@@ -37,6 +37,9 @@ h2{font-size:17px;margin:0 0 10px}
 input[type=date]{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px;color-scheme:dark}
 .mutin{margin-top:4px;font-size:12.5px;color:#c3cbe0}
 .mutin a{color:#a9d1ff}
+tr.tw td{opacity:.78}
+tr.tw td:first-child{border-left:3px dashed #5a6a9a}
+.twnote{color:#f2c94c}
 .sug{position:absolute;z-index:30;left:0;right:0;top:64px;background:#0e1530;border:1px solid #3c4f88;border-radius:8px;display:none;max-height:320px;overflow:auto}
 .sug div{padding:8px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px}
 .sug div:hover,.sug div.act{background:#1f2d5a}
@@ -223,7 +226,7 @@ body.mobile .slider input{height:34px}
       <span><i style="background:var(--dt);width:4px;height:12px"></i> double transit</span>
       <span><i style="background:#4fd1c5;width:3px;height:12px"></i> transit simple (si coché)</span>
       <span><i style="background:#e07a5f;width:12px;height:3px"></i> passage de la GTR (si coché)</span>
-      <span>Symbole creux : phénomène mutuel pendant un transit affiché, mais hors filtre de visibilité</span>
+      <span>Symbole creux : occultation ou éclipse au crépuscule nautique (hors filtre « de nuit ») ou pendant un transit affiché</span>
       <span>Taille du symbole ∝ chute d'éclat · ligne verte = maintenant</span>
     </div>
   </div>
@@ -402,7 +405,7 @@ function buildGTR(){ EV.length=NBASE+NTR; const end=T0+NDAYS*DAY; let t=T0;
 function computeMutIn(){ const MU=EV.filter(m=>m.k==='OC'||m.k==='EC');
   for(const e of EV){ if(e.k==='DT'||e.k==='TR'){ e.mutIn=MU.filter(m=>m.t2>e.t1&&m.t1<e.t2); } }
   for(const m of MU){ m.inDT=EV.find(e=>e.k==='DT'&&m.t2>e.t1&&m.t1<e.t2)||null; } }
-function regenGTR(){ buildGTR(); recomputeVis(); shown=EV.filter(pass); renderTable(); drawChart(); }
+function regenGTR(){ buildGTR(); recomputeVis(); shown=computeShown(); renderTable(); drawChart(); }
 function dtObjTxt(o){ return (o.k==='T'?'Transit ':'Ombre ')+ NAMES_DE[o.s]; }
 
 /* ---------- cartes de synthèse ---------- */
@@ -432,13 +435,19 @@ fFrom.value='2026-05'; fTo.value='2027-08'; fFrom.min=fTo.min='2026-05'; fFrom.m
 function monthTs(v,end){ if(!v) return null; const [y,m]=v.split('-').map(Number); return end?Date.UTC(y,m,1):Date.UTC(y,m-1,1); }
 fFrom.onchange=fTo.onchange=()=>refresh();
 
-function pass(e){
+function computeShown(){
+  const S=EV.filter(e=>pass(e)); const set=new Set(S); for(const e of EV) e.tw=false;
+  if(F.vis==='night') for(const e of EV){ if((e.k==='OC'||e.k==='EC') && !set.has(e) && e.v.twil && !e.v.night && pass(e,true)){ e.tw=true; S.push(e); } }
+  return S;
+}
+function pass(e,noVis){
   if(!F.types.has(e.k)) return false;
   if(e.k==='DT' && !F.dt.has(e.cat)) return false;
   for(const s of sats(e)) if(!F.sats.has(s)) return false;
+  if(!noVis){
   if(F.vis==='night' && !e.v.night) return false;
   if(F.vis==='up' && !e.v.up) return false;
-  if(F.vis==='twil' && !e.v.twil) return false;
+  if(F.vis==='twil' && !e.v.twil) return false; }
   if(FOCUS){ if(e.t2<FOCUS.a||e.t1>FOCUS.b) return false; }
   else {
     if(F.future && e.t2<NOW) return false;
@@ -458,9 +467,9 @@ function renderTable(){
   const rows=shown.map(e=>{
     const tag=`<span class="tag t-${e.k}">${({OC:'Occultation',EC:'Éclipse',DT:'Double transit',TR:'Transit',GTR:'GTR'})[e.k]}</span>`;
     const dist = e.dc===undefined?'—':`${nf(e.dc,0)}″ <span class="small">(limbe ${e.dl<0?'devant le disque':nf(e.dl,0)+'″'})</span>`;
-    return `<tr data-id="${e.id}" class="${e.t2<NOW?'past':''}">
+    return `<tr data-id="${e.id}" class="${e.t2<NOW?'past':''}${e.tw?' tw':''}">
       <td class="c-main nowrap"><b>${fDate(e.t1)}</b><br>${e.k==='GTR'?'à '+fTime(e.tm):fTime(e.t1)+' → '+fTime(e.t2)} <span class="small">(${fUT(e.t1)})</span></td>
-      <td>${tag} ${titleHTML(e)}${(e.mutIn&&e.mutIn.length)?`<div class="mutin">${e.mutIn.map(m=>`+ <span class="tag t-${m.k}">${m.k==='OC'?'Occultation':'Éclipse'}</span> <a href="#" data-open="${m.id}">${title(m)}</a> ${fTime(m.t1)}–${fTime(m.t2)} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span>`).join('<br>')}</div>`:''}${e.inDT?`<div class="mutin">pendant un <a href="#" data-open="${e.inDT.id}">double transit</a></div>`:''}</td>
+      <td>${tag} ${titleHTML(e)}${(e.mutIn&&e.mutIn.length)?`<div class="mutin">${e.mutIn.map(m=>`+ <span class="tag t-${m.k}">${m.k==='OC'?'Occultation':'Éclipse'}</span> <a href="#" data-open="${m.id}">${title(m)}</a> ${fTime(m.t1)}–${fTime(m.t2)} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span>`).join('<br>')}</div>`:''}${e.tw?`<div class="mutin twnote">au crépuscule nautique : hors du filtre « de nuit », affiché à titre indicatif</div>`:''}${e.inDT?`<div class="mutin">pendant un <a href="#" data-open="${e.inDT.id}">double transit</a></div>`:''}</td>
       <td data-l="Durée" class="nowrap">${e.k==='GTR'?'—':fDur(e.dur)}</td>
       <td data-l="Chute d'éclat">${e.df===undefined?'—':nf(e.df,0)+' %'}</td>
       <td data-l="Impact">${e.imp===undefined?'—':nf(e.imp,2)}</td>
@@ -472,7 +481,8 @@ function renderTable(){
   tb.innerHTML=rows.join('')||'<tr><td colspan="8" class="small">Aucun événement ne correspond aux filtres.</td></tr>';
   tb.querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>openDetail(EV[+tr.dataset.id]));
   tb.querySelectorAll('a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); openDetail(EV[+a.dataset.open]); });
-  document.getElementById('count').textContent=` — ${shown.length} événement${shown.length>1?'s':''}`;
+  const ntw=shown.filter(e=>e.tw).length, nn=shown.length-ntw;
+  document.getElementById('count').textContent=` — ${nn} événement${nn>1?'s':''}`+(ntw?` (+ ${ntw} au crépuscule nautique, en retrait)`:'');
 }
 
 /* ---------- carte de la saison ---------- */
@@ -568,10 +578,10 @@ function drawChart(){
       hits.push({e,x0:X-Math.max(w,6)/2-2,x1:X+Math.max(w,6)/2+2,y0:ya-2,y1:Math.max(ya+6,yb)+2});
     } else {
       const r=(2.2+Math.sqrt(Math.max(0,e.df))*0.55)*(g.focus?(g.pxd>110?1.6:1.25):1);
-      x.fillStyle=e.k==='OC'?'#5aa9ff':'#ffa24a'; x.strokeStyle='#0b1020'; x.lineWidth=1;
+      x.fillStyle=e.k==='OC'?'#5aa9ff':'#ffa24a'; x.strokeStyle=e.tw?(e.k==='OC'?'#5aa9ff':'#ffa24a'):'#0b1020'; x.lineWidth=e.tw?1.6:1;
       x.beginPath();
       if(e.k==='OC') x.arc(X,Y,r,0,7); else { x.moveTo(X,Y-r*1.25); x.lineTo(X+r*1.25,Y); x.lineTo(X,Y+r*1.25); x.lineTo(X-r*1.25,Y); x.closePath(); }
-      x.fill(); x.stroke();
+      if(!e.tw) x.fill(); x.stroke(); x.lineWidth=1;
       hits.push({e,x0:X-r-3,x1:X+r+3,y0:Y-r-3,y1:Y+r+3});
     }
   }
@@ -633,7 +643,7 @@ document.getElementById('rangeBtn').onclick=()=>{
 (function(){ const a=nightStartOf(NOW); dFrom.value=isoLocal(a+3600000); dTo.value=isoLocal(a+6*DAY+3600000); })();
 let rT; addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{geom=null;drawChart();},150);});
 
-function refresh(){ shown=EV.filter(pass); renderTable(); drawChart(); }
+function refresh(){ shown=computeShown(); renderTable(); drawChart(); }
 
 /* ---------- géométrie : recouvrement de disques ---------- */
 function overlap(r1,r2,d){ if(d>=r1+r2) return 0; if(d<=Math.abs(r1-r2)) return Math.PI*Math.min(r1,r2)**2;
@@ -1086,7 +1096,7 @@ function applySite(redraw){
   document.getElementById('optUp').textContent=`Jupiter levé (> ${JMIN}°), même au crépuscule`;
   document.getElementById('jmin').value=String(JMIN); document.getElementById('tmode').value=TMODE;
   document.title='Phénomènes mutuels de Jupiter 2026-2027 — '+SITE.name;
-  recomputeVis(); renderCards(); geom=null; shown=EV.filter(pass); renderTable(); drawChart();
+  recomputeVis(); renderCards(); geom=null; shown=computeShown(); renderTable(); drawChart();
   if(redraw && cur && dl.style.display==='block') openDetail(cur);
 }
 
