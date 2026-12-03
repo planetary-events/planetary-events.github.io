@@ -120,6 +120,28 @@ body.mobile .dhead .btn{padding:6px 10px;font-size:13.5px}
 body.mobile .dhead{gap:8px}
 body.mobile .slider input{height:34px}
 @media (max-width:900px){ .dgrid{grid-template-columns:1fr} }
+/* smartphone : pas de défilement horizontal, fiche détaillée compacte */
+body.mobile{overflow-x:hidden}
+body.mobile .fgroup{min-width:0!important;max-width:100%}
+body.mobile select,body.mobile input[type=search]{max-width:100%;min-width:0}
+body.mobile #fVis{width:100%}
+body.mobile #detail{overflow-x:hidden}
+body.mobile #detail .box{padding:6px 8px 14px}
+body.mobile .dhead{gap:4px}
+body.mobile .dhead h2{font-size:15px;line-height:1.25}
+body.mobile #dSub{font-size:12px;line-height:1.3}
+body.mobile .dhead .btn{padding:4px 8px;font-size:12.5px}
+body.mobile .slider{margin:4px -8px 0;padding:6px 8px;gap:2px 8px;flex-wrap:wrap}
+body.mobile .slider .btn{padding:6px 10px;font-size:14px}
+body.mobile .slider input{min-width:0;height:30px}
+body.mobile #tlabel{font-size:12px;line-height:1.3}
+body.mobile .dgrid{gap:6px;margin-top:6px}
+body.mobile .dgrid>div{gap:6px!important;min-width:0}
+body.mobile .viz{padding:3px 4px;border-radius:8px;min-width:0}
+body.mobile .viz h3{font-size:10.5px;margin:0 2px 2px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.mobile #detail .viz[style]{margin-top:6px!important}
+body.mobile .facts{grid-template-columns:1fr 1fr;gap:6px}
+body.mobile .fact{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -844,7 +866,19 @@ function openDetail(e){
     document.getElementById('dNote').innerHTML=t('Faites glisser le curseur pour suivre le phénomène de {0} min avant à {0} min après le maximum.',e.half)+' '+t('Schéma et courbe calculés avec la théorie E5.')+(e.src==='IMCCE'?' '+t('Les heures, l’impact et la chute d’éclat affichés sont ceux de l’IMCCE (léger écart possible avec le schéma).'):'')+' '+(e.k==='EC'?t('Ombre pure (umbra) en noir, pénombre en dégradé.')+' ':'')+t('Équateur de Jupiter horizontal, Nord en haut, Ouest à droite.');
   }
   document.getElementById('v3t').textContent=t('Configuration générale');
-  requestAnimationFrame(()=>drawDetail());
+  requestAnimationFrame(()=>{ dl.scrollTop=0; drawDetail(); const m2=mobH(); if(JSON.stringify(m2)!==JSON.stringify(MHc)){ MHc=m2; drawDetail(); } });
+}
+/* smartphone : hauteurs des 4 cadres calculées pour tenir dans l'écran sous l'en-tête et la barre de lecture */
+let MHc=null;
+function mobH(){
+  if(!document.body.classList.contains('mobile')) return null;
+  const g=document.querySelector('#detail .dgrid'), v=document.querySelector('#detail .viz');
+  const top=g.offsetTop, ov=Math.max(24,v.offsetHeight-cv1.offsetHeight)+6;
+  const avail=dl.clientHeight-top-4*ov-14;
+  const W=cv1.clientWidth||300;
+  let c1=Math.min(W*0.85,Math.max(140,avail*0.42)), c2=Math.max(70,avail*0.22), c3=Math.max(56,avail*0.17), c4=Math.max(64,avail*0.19);
+  const s=avail/(c1+c2+c3+c4); if(s>1){ c2*=s; c3*=s; c4*=s; c2=Math.min(c2,170); c3=Math.min(c3,170); c4=Math.min(c4,130); }
+  return {c1:Math.round(c1),c2:Math.round(c2),c3:Math.round(c3),c4:Math.round(c4)};
 }
 function altAt(e,ts){ return altOf(ts); }
 function winOf(e){ if(e.k==='DT') return [e.fs, e.fs+(e.frames.length-1)*e.fstep];
@@ -852,7 +886,7 @@ function winOf(e){ if(e.k==='DT') return [e.fs, e.fs+(e.frames.length-1)*e.fstep
   return [e.tm-e.half*60000, e.tm+e.half*60000]; }
 function skyCol(s){ return s>-0.8?'#4a5a86': s>-6?'#30406c': s>-12?'#22305a':'#0a1024'; }
 function drawAlt(e,ts){
-  const c=document.getElementById('cv4'); const {x,w,h}=fitCanvas(c,115);
+  const c=document.getElementById('cv4'); const {x,w,h}=fitCanvas(c,MHc?MHc.c4:115);
   const [ta,tb]=winOf(e); const pl=44,pr=12,pt=10,pb=22;
   const n=60, smp=[]; for(let k=0;k<=n;k++){ const t=ta+(tb-ta)*k/n; smp.push([t,altAt(e,t)]); }
   const js=smp.map(p=>p[1].j); let lo=Math.min(-10,Math.floor((Math.min(...js)-4)/10)*10), hi=Math.max(20,Math.ceil((Math.max(...js)+4)/10)*10);
@@ -862,7 +896,8 @@ function drawAlt(e,ts){
   // sol sous l'horizon
   x.fillStyle='rgba(30,22,10,.85)'; x.fillRect(pl,Y(0),w-pl-pr,Y(lo)-Y(0));
   x.font='11px system-ui'; x.textAlign='right'; x.fillStyle='#9aa7c7';
-  for(let a=lo;a<=hi;a+=10){ x.strokeStyle=a===0?'#d9b36c':'rgba(255,255,255,.10)'; x.beginPath(); x.moveTo(pl,Y(a)); x.lineTo(w-pr,Y(a)); x.stroke(); x.fillText(a+'°',pl-5,Y(a)+4); }
+  const stA=(h-pt-pb)/((hi-lo)/10)<14?20:10;
+  for(let a=lo;a<=hi;a+=10){ if(a%stA) continue; x.strokeStyle=a===0?'#d9b36c':'rgba(255,255,255,.10)'; x.beginPath(); x.moveTo(pl,Y(a)); x.lineTo(w-pr,Y(a)); x.stroke(); x.fillText(a+'°',pl-5,Y(a)+4); }
   x.setLineDash([4,4]); x.strokeStyle='rgba(255,210,122,.55)'; x.beginPath(); x.moveTo(pl,Y(JMIN)); x.lineTo(w-pr,Y(JMIN)); x.stroke(); x.setLineDash([]);
   x.textAlign='left'; x.fillStyle='#d9b36c'; x.fillText(t('horizon'),pl+4,Y(0)+13);
   x.strokeStyle='#ffd27a'; x.lineWidth=2.2; x.beginPath(); smp.forEach(([t,v],k)=>{ k?x.lineTo(X(t),Y(v.j)):x.moveTo(X(t),Y(v.j)); }); x.stroke(); x.lineWidth=1;
@@ -886,7 +921,7 @@ function stelUrl(e,ts){
   return `https://stellarium-web.org/skysource/Jupiter?date=${d}&lat=${SITE.lat.toFixed(4)}&lng=${SITE.lon.toFixed(4)}&fov=${fov.toFixed(3)}`;
 }
 function drawDetail(){
-  const e=cur; if(!e) return; const m=+sl.value; const ts=sliderTime();
+  const e=cur; if(!e||dl.style.display!=='block') return; const m=+sl.value; const ts=sliderTime();
   document.getElementById('stelBtn').href=stelUrl(e,ts);
   const rel = isGlobe(e) ? (ts-e.tm)/60000 : m;
   document.getElementById('tlabel').innerHTML=`<b>${fTime(ts,1)}</b> ${TMODE==='ut'?'':`<span class="small">(${fUT(ts,1)})</span>`} · ${rel>=0?'+':'−'}${nf(Math.abs(rel),1)} min / ${e.k==='GTR'?t('méridien central'):e.k==='JE'?(e.t1===e.t2?t('phénomène'):t('milieu')):isGlobe(e)?t('milieu'):t('maximum')}`
@@ -896,9 +931,9 @@ function drawDetail(){
   if(isGlobe(e)){
     const tr=grsTransit(ts);
     document.getElementById('grsInfo').innerHTML=`${t('Méridien central (Syst. II) :')} <b>${nf(cmII(ts),1)}°</b> · ${t('GTR à {0}°',nf(grsL(ts),1))} · ${tr<ts?t('passage de la GTR au méridien central il y a {0}',fDur(Math.abs(tr-ts)/60000)):t('passage de la GTR au méridien central dans {0}',fDur(Math.abs(tr-ts)/60000))} (<b>${fTime(tr)}</b>)`;
-    if(e.k==='DT'){ drawGlobe(e,ts); drawSystem(cv3, frameScene(e,ts), sats(e), 170); } else { drawGlobePlain(e,ts); drawSystem(cv3, sceneLow(ts), sats(e), 170); }
+    if(e.k==='DT'){ drawGlobe(e,ts); drawSystem(cv3, frameScene(e,ts), sats(e), MHc?MHc.c3:170); } else { drawGlobePlain(e,ts); drawSystem(cv3, sceneLow(ts), sats(e), MHc?MHc.c3:170); }
     drawTimeline(e,ts); }
-  else { drawClose(e,m); drawCurve(e,m); drawSystem(cv3, sceneLow(ts), sats(e), 170); }
+  else { drawClose(e,m); drawCurve(e,m); drawSystem(cv3, sceneLow(ts), sats(e), MHc?MHc.c3:170); }
 }
 sl.addEventListener('input',drawDetail);
 function syncGRSInputs(){ document.getElementById('grsShow').checked=GRS.show; document.getElementById('grsL').value=nf(grsL(NOW),1).replace(',','.'); document.getElementById('grsD').value=GRS.drift; }
@@ -916,7 +951,7 @@ playBtn.onclick=()=>{ if(play){stopPlay();return;}
     sl.value=pos; drawDetail(); play=requestAnimationFrame(step); };
   sl.value=pos; drawDetail(); play=requestAnimationFrame(step); };
 function stopPlay(){ if(play) cancelAnimationFrame(play); play=null; playBtn.textContent='▶ '+t('Lecture'); }
-addEventListener('resize',()=>{ if(cur&&dl.style.display==='block') drawDetail(); });
+addEventListener('resize',()=>{ if(cur&&dl.style.display==='block'){ MHc=mobH(); drawDetail(); } });
 
 function satBody(x,cx,cy,r,s,lit=1){
   const g=x.createRadialGradient(cx-r*0.35,cy-r*0.35,r*0.1,cx,cy,r);
@@ -926,7 +961,7 @@ function satBody(x,cx,cy,r,s,lit=1){
 function shade(hex,f){ const n=parseInt(hex.slice(1),16); const r=(n>>16)*f|0,g=((n>>8)&255)*f|0,b=(n&255)*f|0; return `rgb(${r},${g},${b})`; }
 
 function drawClose(e,m){
-  const H=Math.min(380,Math.max(260,cv1.clientWidth*0.62));
+  const H=MHc?MHc.c1:Math.min(380,Math.max(260,cv1.clientWidth*0.62));
   const {x,w,h}=fitCanvas(cv1,H);
   x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   const rt=RKM[e.b], ra=RKM[e.a];
@@ -964,7 +999,7 @@ function drawClose(e,m){
 function label(x,t,X,Y,c,font){ x.font=font||'12.5px system-ui'; x.textAlign='center'; x.lineJoin='round'; x.lineWidth=3.5; x.strokeStyle='rgba(3,5,12,.9)'; x.strokeText(t,X,Y); x.fillStyle=c||'#dfe6f7'; x.fillText(t,X,Y); x.lineWidth=1; }
 
 function drawCurve(e,m){
-  const {x,w,h}=fitCanvas(cv2,170);
+  const {x,w,h}=fitCanvas(cv2,MHc?MHc.c2:170);
   x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   const pl=44,pr=26,pt=12,pb=24; const mx0=Math.max(...curve.map(c=>c[1]))*1.1; const mx=[0.02,0.05,0.1,0.2,0.4,0.6,0.8,1].find(v=>v>=mx0)||1;
   const X=t=>pl+(t+e.half)/(2*e.half)*(w-pl-pr), Y=f=>pt+(1-f)/mx*(h-pt-pb);
@@ -996,7 +1031,7 @@ function jupiter(x,cx,cy,R){ if(!(R>0)) return;
   x.fillStyle=rg; x.fillRect(cx-R,cy-Rp,2*R,2*Rp); x.restore();
 }
 function drawGlobe(e,ts){
-  const H=Math.min(380,Math.max(250,cv1.clientWidth*0.62));
+  const H=MHc?MHc.c1:Math.min(380,Math.max(250,cv1.clientWidth*0.62));
   const {x,w,h}=fitCanvas(cv1,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   const S=interpScene(e,ts); const ext=2.6; const R=Math.min(w/2/ext, h/2/1.45); const cx=w/2, cy=h/2;
   const inv=sats(e);
@@ -1033,9 +1068,10 @@ function drawSystem(c,S,inv,H){
 function drawTimeline(e,ts){
   if(e.k==='JE'&&!e.objs){ const [a,b]=winOf(e); e.objs=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2})); }
   const mut=e.mut||[];
-  const {x,w,h}=fitCanvas(cv2,Math.max(110,40+(e.objs.length+mut.length)*26));
+  const nR=Math.max(1,e.objs.length+mut.length), {x,w,h}=fitCanvas(cv2,MHc?MHc.c2:Math.max(110,40+nR*26));
+  const rh=MHc?Math.max(11,Math.min(26,(h-30)/nR)):26, bh=Math.min(14,rh-2), y0=MHc?5:14, fs=MHc&&rh<18?10.5:12;
   x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
-  const [a,b]=winOf(e), pl=150, pr=12;
+  const [a,b]=winOf(e), pl=MHc?Math.min(150,w*0.36):150, pr=12;
   const X=t=>pl+(t-a)/(b-a)*(w-pl-pr);
   x.fillStyle=e.k==='TR'?'rgba(79,209,197,.14)':e.k==='GTR'?'rgba(224,122,95,.14)':'rgba(197,140,255,.16)'; x.fillRect(X(e.t1),4,X(e.t2)-X(e.t1),h-26);
   if(e.k==='GTR'){ x.fillStyle='rgba(224,122,95,.22)'; x.fillRect(X(e.tm-3600000),4,X(e.tm+3600000)-X(e.tm-3600000),h-26); }
@@ -1043,12 +1079,12 @@ function drawTimeline(e,ts){
   if(GRS.show){ const seen=new Set(); for(const q of [a,(a+b)/2,b]){ const tr=grsTransit(q), k=Math.round(tr/60000); if(tr<a||tr>b||seen.has(k)) continue; seen.add(k);
     x.strokeStyle='#e07a5f'; x.setLineDash([4,3]); x.beginPath(); x.moveTo(X(tr),4); x.lineTo(X(tr),h-22); x.stroke(); x.setLineDash([]);
     x.fillStyle='#ffb39c'; x.font='bold 11px system-ui'; x.textAlign='center'; x.fillText('GTR',X(tr),h-24); } }
-  e.objs.forEach((o,i)=>{ const y=14+i*26; x.fillStyle=o.k==='S'?'#2b2b2b':SCOL[o.s]; x.strokeStyle=SCOL[o.s];
-    x.fillRect(X(Math.max(a,o.t1)),y,Math.max(2,X(Math.min(b,o.t2))-X(Math.max(a,o.t1))),14); x.strokeRect(X(Math.max(a,o.t1)),y,Math.max(2,X(Math.min(b,o.t2))-X(Math.max(a,o.t1))),14);
-    x.fillStyle='#dfe6f7'; x.font='12px system-ui'; x.textAlign='left'; x.fillText(dtObjTxt(o),6,y+11); });
-  mut.forEach((m,k)=>{ const y=14+(e.objs.length+k)*26, c=m.k==='OC'?'#5aa9ff':'#ffa24a';
-    x.fillStyle=c; const xa=X(Math.max(a,m.t1)), xb=X(Math.min(b,m.t2)); x.fillRect(xa,y,Math.max(3,xb-xa),14);
-    x.fillStyle=c; x.font='bold 12px system-ui'; x.textAlign='left'; x.fillText((m.k==='OC'?t('Occ.'):t('Écl.'))+' '+NAMES[m.a]+' → '+NAMES[m.b],6,y+11); });
+  e.objs.forEach((o,i)=>{ const y=y0+i*rh; x.fillStyle=o.k==='S'?'#2b2b2b':SCOL[o.s]; x.strokeStyle=SCOL[o.s];
+    x.fillRect(X(Math.max(a,o.t1)),y,Math.max(2,X(Math.min(b,o.t2))-X(Math.max(a,o.t1))),bh); x.strokeRect(X(Math.max(a,o.t1)),y,Math.max(2,X(Math.min(b,o.t2))-X(Math.max(a,o.t1))),bh);
+    x.fillStyle='#dfe6f7'; x.font=fs+'px system-ui'; x.textAlign='left'; x.fillText(dtObjTxt(o),6,y+bh-3); });
+  mut.forEach((m,k)=>{ const y=y0+(e.objs.length+k)*rh, c=m.k==='OC'?'#5aa9ff':'#ffa24a';
+    x.fillStyle=c; const xa=X(Math.max(a,m.t1)), xb=X(Math.min(b,m.t2)); x.fillRect(xa,y,Math.max(3,xb-xa),bh);
+    x.fillStyle=c; x.font='bold '+fs+'px system-ui'; x.textAlign='left'; x.fillText((m.k==='OC'?t('Occ.'):t('Écl.'))+' '+NAMES[m.a]+' → '+NAMES[m.b],6,y+bh-3); });
   x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='center';
   const stepM = (b-a)/60000>200?60:30;
   for(let t=Math.ceil(a/(stepM*60000))*stepM*60000;t<=b;t+=stepM*60000) x.fillText(fTime(t),X(t),h-6);
@@ -1076,7 +1112,7 @@ function sceneLow(ts){ const S=moonsLow(ts);
   return S; }
 function trPos(o,ts){ const yF=o.y*FLAT, xl=Math.sqrt(Math.max(0,1-yF*yF)); const u=(ts-o.t1)/(o.t2-o.t1); return [-xl+2*xl*u, o.y]; }
 function drawGlobePlain(e,ts){
-  const H=Math.min(380,Math.max(250,cv1.clientWidth*0.62));
+  const H=MHc?MHc.c1:Math.min(380,Math.max(250,cv1.clientWidth*0.62));
   const {x,w,h}=fitCanvas(cv1,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   const ML=e.k==='JE'?moonsLow(ts):null;
   const ext=e.k==='JE'?Math.max(2.6,Math.abs(ML[e.s-1].x)+0.9):2.6; const R=Math.min(w/2/ext, h/2/1.45); const cx=w/2, cy=h/2;
