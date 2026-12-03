@@ -544,7 +544,7 @@ function e5Fact(e){
   if(!e.e5) return e.src==='IMCCE' && (e.k==='OC'||e.k==='EC'||e.k==='TR') ? fact(t('Vérification par mon calcul (E5)'),t('non retrouvé')) : '';
   return fact(t('Vérification par mon calcul (E5)'),`${t('début')} ${fTime(e.e5[0],1)} <span class="small">(${sgnMin(e.e5[0]-e.t1)})</span><br>${t('fin')} ${fTime(e.e5[1],1)} <span class="small">(${sgnMin(e.e5[1]-e.t2)})</span>${e.e5.length>2?`<br>${t('impact')} ${nf(e.e5[2],2)} <span class="small">(IMCCE ${nf(e.imp,2)})</span>`:''}`); }
 let sortKey=(PF&&PF.sk)||'t1', sortDir=(PF&&PF.sd)||1, shown=[];
-function saveF(){ try{ localStorage.setItem('phemuFilters',JSON.stringify({types:[...F.types],dt:[...F.dt],sats:[...F.sats],vis:F.vis,future:F.future,df:F.df,from:fFrom.value,to:fTo.value,sk:sortKey,sd:sortDir,zoom:document.getElementById('zoom').value})); }catch(_){} }
+function saveF(){ try{ localStorage.setItem('phemuFilters',JSON.stringify({types:[...F.types],dt:[...F.dt],sats:[...F.sats],vis:F.vis,future:F.future,df:F.df,from:fFrom.value,to:fTo.value,sk:sortKey,sd:sortDir,zoom:document.getElementById('zoom').value,focus:(typeof FOCUS!=='undefined'&&FOCUS)?{today:!!FOCUS.today,zv:FOCUS.zv||'custom',a:FOCUS.a,b:FOCUS.b,nd:FOCUS.nd}:null})); }catch(_){} }
 document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{ const k=th.dataset.s; if(sortKey===k) sortDir=-sortDir; else {sortKey=k;sortDir=1;} renderTable(); saveF(); });
 function renderTable(){
   const kf={k:e=>e.k, src:e=>e.src, vis:e=>-e.vis, df:e=>e.df===undefined?-1:e.df, imp:e=>e.imp===undefined?9:e.imp, dc:e=>e.dc===undefined?-1:e.dc};
@@ -587,7 +587,8 @@ function isoLocal(ts){ const {d}=loc(ts); return d.getUTCFullYear()+'-'+p2(d.get
 function chartLayout(){
   const z=+document.getElementById('zoom').value||0;
   const W0=wrap.clientWidth;
-  const H = document.body.classList.contains('mobile')? 380 : 430;
+  const mob=document.body.classList.contains('mobile');
+  const H = FOCUS ? (mob? 520 : 600) : (mob? 380 : 430);
   if(FOCUS){ const nd=FOCUS.nd, pxd=(W0-PAD.l-PAD.r)/nd; return {W:W0,H,pxd,ph:H-PAD.t-PAD.b,xoff:xy(FOCUS.a+3600000)[0],nd,focus:true}; }
   const pxd = z===0 ? (W0-PAD.l-PAD.r)/NDAYS : z;
   const W = Math.max(W0, Math.round(PAD.l+PAD.r+pxd*NDAYS));
@@ -644,6 +645,32 @@ function placeLbl(g,placed,X,y0,tw){
   if(hit(ly)) ly=y0;
   placed.push({y:ly,x0:lx,x1:lx+tw}); return [lx,ly];
 }
+/* étiquettes de la vue zoomée : à droite du symbole, repliées sur 2-3 lignes pour rester dans la colonne de la nuit */
+function wrapTxt(x,txt,maxW,maxL){
+  const words=txt.replace(/ · /g,' ·\u00a0').split(' '), L=[]; let cur='';
+  for(const w of words){ const tst=cur?cur+' '+w:w; if(!cur||x.measureText(tst).width<=maxW) cur=tst; else { L.push(cur); cur=w; } }
+  if(cur) L.push(cur);
+  if(L.length>maxL){ const keep=L.slice(0,maxL); let last=L.slice(maxL-1).join(' '); while(last.length>1&&x.measureText(last+'…').width>maxW) last=last.slice(0,-1); keep[maxL-1]=last+'…'; return keep; }
+  return L;
+}
+function drawLabels(x,g,LB){
+  const LH=13, rects=[];
+  x.font='11.5px system-ui'; x.textAlign='left'; x.textBaseline='alphabetic';
+  const ymin=PAD.t+10, ymax=PAD.t+g.ph-4;
+  for(const L of LB.sort((a,b)=>a.di-b.di||a.y0-b.y0)){
+    const colR=PAD.l+(L.di-g.xoff+1)*g.pxd-4, xmax=g.W-PAD.r-3;
+    let lx=L.X+8, maxW=Math.min(colR,xmax)-lx, lines;
+    if(maxW>=70){ lines=wrapTxt(x,L.txt,maxW,3); }
+    else { lines=[L.txt]; const tw=x.measureText(L.txt).width; if(lx+tw>xmax) lx=L.X-8-tw; if(lx<PAD.l+3) lx=Math.max(PAD.l+3,xmax-tw); }
+    const w=Math.max(...lines.map(s=>x.measureText(s).width)), hh=lines.length*LH;
+    const hit=y=>rects.some(r=>lx<r.x1+3 && lx+w>r.x0-3 && y-10<r.y1 && y-10+hh>r.y0);
+    let ly=Math.min(Math.max(L.y0,ymin),ymax-hh+LH);
+    if(hit(ly)){ let best=null; for(let k=1;k<=24;k++){ const c=ly+(k%2?1:-1)*Math.ceil(k/2)*7; if(c<ymin||c>ymax-hh+LH) continue; if(!hit(c)){ best=c; break; } } if(best!==null) ly=best; }
+    rects.push({x0:lx,x1:lx+w,y0:ly-10,y1:ly-10+hh});
+    x.lineWidth=3; x.strokeStyle='rgba(3,5,12,.88)'; x.fillStyle=L.col;
+    lines.forEach((s,i)=>{ x.strokeText(s,lx,ly+i*LH); x.fillText(s,lx,ly+i*LH); }); x.lineWidth=1;
+  }
+}
 function drawChart(){
   const g=chartLayout(); const dpr=window.devicePixelRatio||1;
   if(!geom||geom.W!==g.W||geom.H!==g.H){ bgCache=drawBg(g); }
@@ -651,15 +678,14 @@ function drawChart(){
   geom=g; cv.width=g.W*dpr; cv.height=g.H*dpr; cv.style.width=g.W+'px'; cv.style.height=g.H+'px';
   const x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.drawImage(bgCache,0,0);
   hits=[];
-  const rank={GTR:0,JE:0.5,TR:1,DT:2}; const placed=[];
+  const rank={GTR:0,JE:0.5,TR:1,DT:2}; const placed=[], LB=[];
   for(const e of shown.slice().sort((a,b)=>g.focus? a.t1-b.t1 : (rank[a.k]??3)-(rank[b.k]??3))){
     const [di,fy]=xy(e.tm); if(di<g.xoff||di>=g.xoff+g.nd) continue;
     const big=g.focus&&g.pxd>110;
     const X=PAD.l+(di-g.xoff+0.5)*g.pxd + (big?({GTR:-0.36,TR:-0.24,DT:-0.12,JE:-0.3}[e.k]??0)*g.pxd:0), Y=PAD.t+fy*g.ph;
     if(big){ const yl=e.k==='DT'||e.k==='TR'||e.k==='JE'?PAD.t+xy(e.t1)[1]*g.ph+10:Y+4; x.font='11.5px system-ui'; x.textAlign='left'; x.textBaseline='alphabetic';
       label(x,'',0,0); x.font='11.5px system-ui'; x.textAlign='left'; const txt=e.k==='JE'?`${fTime(e.t1)} `+(e.tD&&e.tR?t('{0} éclipsé par Jupiter (jusqu’à {1})',NAMES[e.s],fTime(e.tR)):e.tD?t('{0} disparaît dans l’ombre de Jupiter',NAMES[e.s]):t('{0} sort de l’ombre de Jupiter',NAMES[e.s])):e.k==='GTR'?`${t('GTR visible')} ${fTime(e.t1)}–${fTime(e.t2)} · ${t('MC')} ${fTime(e.tm)}`:`${fTime(e.t1)} ${title(e)}`;
-      const [lx,ly]=placeLbl(g,placed,X,yl,x.measureText(txt).width);
-      x.lineWidth=3; x.strokeStyle='rgba(3,5,12,.85)'; x.strokeText(txt,lx,ly); x.fillStyle=e.k==='OC'?'#a9d1ff':e.k==='EC'?'#ffd0a3':e.k==='DT'?'#e2c8ff':e.k==='TR'?'#9ff0e6':e.k==='JE'?'#d7e0ee':'#ffb39c'; x.fillText(txt,lx,ly); x.lineWidth=1; }
+      LB.push({X,di,y0:yl,txt,col:e.k==='OC'?'#a9d1ff':e.k==='EC'?'#ffd0a3':e.k==='DT'?'#e2c8ff':e.k==='TR'?'#9ff0e6':e.k==='JE'?'#d7e0ee':'#ffb39c'}); }
     if(e.k==='JE'){ const s=g.focus?(g.pxd>110?5:4):3.2; x.fillStyle='#cfd8e3';
       const tri=(ts,down)=>{ const [d,fy2]=xy(ts); const XX=X+(d-di)*g.pxd, YY=PAD.t+fy2*g.ph; x.beginPath();
         if(down){ x.moveTo(XX-s,YY-s*0.8); x.lineTo(XX+s,YY-s*0.8); x.lineTo(XX,YY+s*0.8); } else { x.moveTo(XX-s,YY+s*0.8); x.lineTo(XX+s,YY+s*0.8); x.lineTo(XX,YY-s*0.8); } x.closePath(); x.fill(); };
@@ -696,8 +722,8 @@ function drawChart(){
     if(m.k==='OC') x.arc(X,Y,r,0,7); else { x.moveTo(X,Y-r*1.25); x.lineTo(X+r*1.25,Y); x.lineTo(X,Y+r*1.25); x.lineTo(X-r*1.25,Y); x.closePath(); }
     x.stroke(); x.lineWidth=1; hits.push({e:m,x0:X-r-3,x1:X+r+3,y0:Y-r-3,y1:Y+r+3});
     if(big){ const txt=`${fTime(m.t1)} ${title(m)} ${t('(pendant le transit)')}`; x.font='11.5px system-ui'; x.textAlign='left';
-      const [lx,ly]=placeLbl(g,placed,X,Y+4,x.measureText(txt).width);
-      x.lineWidth=3; x.strokeStyle='rgba(3,5,12,.85)'; x.strokeText(txt,lx,ly); x.fillStyle=m.k==='OC'?'#a9d1ff':'#ffd0a3'; x.fillText(txt,lx,ly); x.lineWidth=1; } } }
+      LB.push({X,di,y0:Y+4,txt,col:m.k==='OC'?'#a9d1ff':'#ffd0a3'}); } } }
+  drawLabels(x,g,LB);
   const ya=document.getElementById('yax'); ya.width=PAD.l*dpr; ya.height=g.H*dpr; ya.style.width=PAD.l+'px'; ya.style.height=g.H+'px';
   const yx=ya.getContext('2d'); yx.setTransform(dpr,0,0,dpr,0,0); yx.fillStyle='rgba(11,16,32,.92)'; yx.fillRect(0,0,PAD.l,g.H);
   yx.fillStyle='#9aa7c7'; yx.font='11px system-ui'; yx.textAlign='right'; yx.textBaseline='middle';
@@ -717,12 +743,12 @@ cv.addEventListener('mouseleave',()=>tip.style.display='none');
 cv.addEventListener('click',ev=>{ const e=hitAt(ev); if(e){tip.style.display='none'; openDetail(e);} });
 document.getElementById('zoom').onchange=ev=>{ const v=ev.target.value;
   if(v.startsWith('w')){ const n=+v.slice(1); let a=FOCUS?FOCUS.a:nightStartOf(NOW); if(a<T0||a>=T0+NDAYS*DAY) a=T0; a=Math.min(a,T0+(NDAYS-n)*DAY); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:v}); }
-  else if(FOCUS) setFocus(null); else { geom=null; drawChart(); scrollToday(); } };
+  else if(FOCUS) setFocus(null); else { geom=null; drawChart(); scrollToday(); saveF(); } };
 function shiftFocus(dir){ if(!FOCUS) return; const n=FOCUS.nd; let a=FOCUS.a+dir*n*DAY; a=Math.max(T0,Math.min(a,T0+(NDAYS-n)*DAY)); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:FOCUS.zv||'custom'}); }
 function scrollToday(){ if(!geom) return; const [dn]=xy(NOW); wrap.scrollLeft=Math.max(0,PAD.l+dn*geom.pxd-wrap.clientWidth*0.25); }
 const todayBtn=document.getElementById('todayBtn'), dFrom=document.getElementById('dFrom'), dTo=document.getElementById('dTo'), seasonBtn=document.getElementById('seasonBtn');
 dFrom.min=dTo.min='2026-05-09'; dFrom.max=dTo.max='2027-08-13';
-function setFocus(r){
+function setFocus(r,quiet){
   FOCUS=r; todayBtn.classList.toggle('on',!!(r&&r.today)); seasonBtn.style.display=r?'':'none';
   const zs=document.getElementById('zoom'); zs.value = r ? (r.zv||'custom') : (String(zs.value).startsWith('w')||zs.value==='custom' ? '0' : zs.value);
   document.getElementById('zPrev').style.display=document.getElementById('zNext').style.display=r?'':'none';
@@ -730,7 +756,7 @@ function setFocus(r){
     document.getElementById('rangeInfo').textContent=(r.nd>1?t('{0} nuits affichées',r.nd):t('{0} nuit affichée',r.nd))+' — '+t('la liste suit la même période'); }
   else document.getElementById('rangeInfo').textContent='';
   geom=null; refresh(); if(!r) scrollToday(); else wrap.scrollLeft=0;
-  if(r) document.getElementById('chartWrap').scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(r&&!quiet) document.getElementById('chartWrap').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 todayBtn.onclick=()=>setFocus(Object.assign(focusRange(),{zv:'w3'}));
 document.getElementById('zPrev').onclick=()=>shiftFocus(-1); document.getElementById('zNext').onclick=()=>shiftFocus(1);
@@ -1248,6 +1274,12 @@ let pref=null; try{pref=localStorage.getItem('phemuMobile');}catch(_){}
 buildTR(); buildJE(); buildGTR(); computeMutIn();
 if(PF&&PF.zoom&&/^(0|4|8|16)$/.test(PF.zoom)) document.getElementById('zoom').value=PF.zoom;
 applySite(false);
+/* vue zoomée mémorisée : « Aujourd'hui + 2 nuits » et les vues de N nuits repartent de la nuit en cours ; les dates choisies sont reprises telles quelles */
+if(PF&&PF.focus){ try{ const f=PF.focus, END=T0+NDAYS*DAY;
+  if(f.today) setFocus(Object.assign(focusRange(),{zv:'w3'}),true);
+  else if(/^w\d+$/.test(f.zv)){ const n=+f.zv.slice(1); let a=nightStartOf(NOW); if(a<T0||a>=END) a=T0; a=Math.min(a,T0+(NDAYS-n)*DAY); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:f.zv},true); }
+  else if(f.a>=T0&&f.b<=END&&f.b>f.a) setFocus({a:f.a,b:f.b,nd:f.nd,today:false},true);
+}catch(_){} }
 const langSel=document.getElementById('langSel'); langSel.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}"${k===LANG?' selected':''}>${v}</option>`).join('');
 langSel.onchange=()=>{ try{ localStorage.setItem('phemuLang',langSel.value); }catch(_){} const u=new URL(location.href); u.searchParams.delete('lang'); location.href=u.toString(); };
 document.getElementById('resetAll').onclick=ev=>{ ev.preventDefault(); if(!confirm(t('Effacer tous les réglages mémorisés (site, filtres, langue, Grande Tache Rouge, affichage) et revenir aux valeurs par défaut ?'))) return;
