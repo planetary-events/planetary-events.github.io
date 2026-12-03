@@ -70,6 +70,13 @@ tr.past{opacity:.5}
 #count{color:var(--mut);font-size:14px;margin-left:8px}
 .tablewrap{max-height:70vh;overflow:auto}
 /* détail */
+#obsMap{position:fixed;inset:0;background:#050814cc;display:none;z-index:45;overflow:auto;padding:24px}
+#obsMap .box{background:var(--panel);border:1px solid #33457a;border-radius:14px;max-width:1100px;margin:0 auto;padding:14px 18px}
+#obsLeaflet.leaflet-container{background:#0a0f1e}
+#obsLeaflet{height:min(70vh,640px);margin-top:10px;border-radius:10px;overflow:hidden;background:#0b1020;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+body.mobile #obsMap{padding:0} body.mobile #obsMap .box{border-radius:0;min-height:100%;padding:8px}
+body.mobile #obsLeaflet{height:calc(100vh - 170px)}
+.leaflet-popup-content{color:#111;font:13px system-ui}
 #detail{position:fixed;inset:0;background:#050814cc;display:none;z-index:40;overflow:auto;padding:24px}
 #detail .box{background:var(--panel);border:1px solid #33457a;border-radius:14px;max-width:1100px;margin:0 auto;padding:18px}
 .dhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -167,6 +174,10 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
         </div>
         <div id="siteSug" class="sug"></div>
         <div class="small" id="siteCur" style="margin-top:6px"></div>
+        <div class="small obsline" id="obsLine" style="margin-top:6px;display:none">
+          <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--muted)"><input type="checkbox" id="obsShare" checked> <span>Apparaître sur la carte des observateurs</span> <span>(lieu arrondi à ~10 km, anonyme)</span></label>
+          <a href="#" id="obsOpen" style="margin-left:10px;white-space:nowrap">🌍 Carte des observateurs</a>
+        </div>
       </div>
       <div class="fgroup"><label>Hauteur min. de Jupiter</label>
         <select id="jmin"><option value="5">5°</option><option value="10">10°</option><option value="15">15°</option><option value="20">20°</option><option value="25">25°</option></select></div>
@@ -293,6 +304,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
         <li data-h="m12"><b>Visibilité</b> : hauteurs du Soleil et de Jupiter calculées pour le site choisi (positions apparentes issues de l’éphéméride JPL DE421, sans réfraction, précision ≈ 0,1°) au début, au milieu et à la fin de chaque événement, et en continu dans les animations. « De nuit » signifie Soleil à plus de 12° sous l’horizon et Jupiter au-dessus de la hauteur minimale choisie au milieu de l’événement.</li>
         <li data-h="m13"><b>Sources</b> : les heures (début, fin), paramètres d’impact et chutes d’éclat des phénomènes mutuels proviennent du serveur <b>MULTI-SAT de l’IMCCE</b> (géocentre, TU ; 304 phénomènes du 11 mai 2026 au 10 août 2027). Quelques phénomènes ayant lieu <b>devant le disque de Jupiter</b>, que MULTI-SAT ne liste pas, viennent des éphémérides IMCCE 2026 ou, à défaut, de mon calcul. Les heures des transits de satellites et d’ombres proviennent des éphémérides de l’IMCCE pour 2026 et 2027 (TU). Mon propre calcul (théorie analytique E5 de Lieske, méthode « haute précision » de Meeus, <i>Astronomical Algorithms</i>, ch. 44) sert aux schémas et animations, et de <b>vérification</b> : chaque fiche affiche son heure et son écart avec l’IMCCE (colonne « Source »). Sur la saison, il retrouve 297 des 304 phénomènes MULTI-SAT avec un écart médian de +0,3 min sur l’heure de début (90 % des écarts sous 2,5 min ; davantage pour quelques phénomènes très lents ou rasants), et les 967 transits avec un écart médian de 0,2 min (maximum 3,8 min).</li>
         <li data-h="m17"><b>Rendu réaliste</b> (bouton « ◐ » des fiches, mémorisé) : cartes de surface fournies avec Stellarium. Jupiter : James Hastings-Trew, d’après les données Cassini ; Io, Europe et Ganymède : Oleg Pluton (« Helleformer », CC BY 4.0) ; Callisto : John van Vliet, d’après les données PDS, modifiée par RVS (CC BY-SA). La carte de Jupiter tourne avec le méridien central calculé (Système II) et est décalée pour que sa Grande Tache Rouge soit à la longitude réglée : l’aspect des bandes est celui de l’époque Cassini (2000), seule la position de la GTR suit l’actualité. Les satellites montrent la face tournée vers la Terre (rotation synchrone). Le bouton « ◐ Schéma » revient au dessin simplifié, plus lisible pour les ombres.</li>
+        <li data-h="m18"><b>Carte des observateurs</b> : quand vous choisissez un site d’observation et que la case « Apparaître sur la carte des observateurs » reste cochée, la page envoie une seule fois ce lieu, arrondi à 0,1° (≈ 10 km), avec le nom de la localité et le pays, à un petit service hébergé chez Cloudflare. Aucune adresse IP ni aucun identifiant n’est enregistré. Le site par défaut (Liège) n’est envoyé que si vous le choisissez vous-même. Décochez la case pour ne rien envoyer.</li>
         <li data-h="m14"><b>Schémas</b> : équateur de Jupiter horizontal, Nord en haut, Ouest à droite (vue « à l'œil nu » ; une lunette astronomique peut inverser l'image). Les tailles relatives des satellites sont respectées.</li>
         <li data-h="m15">Heures affichées dans le fuseau horaire du site (changements d’heure compris) ou en TU, au choix ; le TU est rappelé entre parenthèses. ΔT = TT − TU ≈ 69 s.</li>
         <li data-h="m16">Campagne d'observation PHEMU 2026-2027 de l'IMCCE : <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — campagne PHEMU</a> (envoi des observations : phemu.imcce@obspm.fr).</li>
@@ -301,10 +313,20 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
   </div>
 </div>
 
+<div id="obsMap" role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="dhead" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div><h2 style="margin:0">Carte des observateurs</h2><div class="small" id="obsCount"></div></div>
+      <button class="btn" id="obsClose">Fermer ✕</button>
+    </div>
+    <div id="obsLeaflet"></div>
+    <p class="small" style="margin:8px 0 0">Chaque point est un site d’observation choisi sur cette page par un visiteur qui a laissé cochée la case « Apparaître sur la carte des observateurs ». Seuls le lieu arrondi à ~10 km, le nom de la localité et le pays sont enregistrés : aucune adresse IP ni aucun identifiant. Fond de carte : Natural Earth.</p>
+  </div>
+</div>
 <footer class="foot">
   <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 3 décembre 2026<br>
   Données : IMCCE / Observatoire de Paris (MULTI-SAT, éphémérides des phénomènes des satellites galiléens) · BAA / JUPOS (Grande Tache Rouge) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · théorie E5 (Lieske) et méthodes de J. Meeus · cartes de surface : Stellarium (J. Hastings-Trew ; O. Pluton, CC BY 4.0 ; J. van Vliet / RVS, CC BY-SA)</span><br>
-  <a href="#" id="resetAll">Réinitialiser tous les réglages mémorisés</a>
+  <a href="#" id="obsOpen2" style="display:none;margin-right:14px">🌍 Carte des observateurs</a><a href="#" id="resetAll">Réinitialiser tous les réglages mémorisés</a>
 </footer>
 
 <div id="tip"></div>
@@ -344,6 +366,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
 <script id="gaz" type="application/json">/*GAZ*/</script>
 <script id="i18n" type="application/json">/*I18N*/</script>
 <script id="tex" type="application/json">/*TEX*/</script>
+<script id="world" type="application/json">/*WORLD*/</script>
 <script>
 "use strict";
 /* ---------- langues ---------- */
@@ -1277,7 +1300,60 @@ async function searchOnline(){
 document.getElementById('siteOnline').onclick=searchOnline;
 function chooseSite(s){
   SITE={name:s.name, cc:s.cc||'', lat:+(+s.lat).toFixed(4), lon:+(+s.lon).toFixed(4), tz:s.tz||nearestTz(+s.lat,+s.lon)};
-  siteQ.value=''; showSug([]); saveSite(); applySite(true);
+  siteQ.value=''; showSug([]); saveSite(); applySite(true); obsSend();
+}
+/* ---------- carte des observateurs (service Cloudflare Worker) ---------- */
+const OBS_API_RAW='/*OBSAPI*/', OBS_API=OBS_API_RAW.startsWith('/*')?'':OBS_API_RAW; // adresse du Worker, ex. 'https://phemu-obs.exemple.workers.dev' (vide = fonction masquée)
+let OBS_SHARE=true; try{ const v=localStorage.getItem('phemuObsShare'); if(v!==null) OBS_SHARE=v==='1'; }catch(_){}
+const obsKey=()=>(Math.round(SITE.lat*10)/10).toFixed(1)+','+(Math.round(SITE.lon*10)/10).toFixed(1);
+function obsSend(){
+  if(!OBS_API||!OBS_SHARE) return;
+  let chosen=false, sent=''; try{ chosen=!!localStorage.getItem('phemuSite'); sent=localStorage.getItem('phemuObsSent')||''; }catch(_){}
+  if(!chosen||sent===obsKey()) return;
+  const k=obsKey();
+  fetch(OBS_API.replace(/\/$/,'')+'/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lat:SITE.lat,lon:SITE.lon,name:SITE.cc?SITE.name:'',cc:SITE.cc||''})})
+    .then(r=>{ if(r.ok){ try{ localStorage.setItem('phemuObsSent',k); }catch(_){} } }).catch(()=>{});
+}
+function loadCss(h){ return new Promise((ok,ko)=>{ const l=document.createElement('link'); l.rel='stylesheet'; l.href=h; l.onload=ok; l.onerror=ko; document.head.appendChild(l); }); }
+function loadJs(h){ return new Promise((ok,ko)=>{ const s=document.createElement('script'); s.src=h; s.onload=ok; s.onerror=ko; document.head.appendChild(s); }); }
+let obsLMap=null;
+async function obsOpenMap(ev){
+  if(ev) ev.preventDefault();
+  const M=document.getElementById('obsMap'), box=document.getElementById('obsLeaflet'), cnt=document.getElementById('obsCount');
+  M.style.display='block'; document.body.style.overflow='hidden';
+  if(!obsLMap) box.textContent=t('Chargement de la carte…'); cnt.textContent='';
+  try{
+    if(!window.L){ await loadCss('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'); await loadJs('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'); }
+    const data=await fetch(OBS_API.replace(/\/$/,'')+'/sites',{cache:'no-store'}).then(r=>r.json());
+    if(!obsLMap){ box.textContent=''; box.style.display='block';
+      obsLMap=L.map(box,{worldCopyJump:false,maxZoom:9,minZoom:1,maxBounds:[[-85,-200],[85,200]]}).setView([35,10],2);
+      // fond de carte intégré (Natural Earth 1:110 M, domaine public) : aucun serveur de tuiles nécessaire
+      const WD=JSON.parse(document.getElementById('world').textContent);
+      L.geoJSON({type:'Feature',geometry:{type:'MultiPolygon',coordinates:WD.land}},{style:{color:'#41558c',weight:0.8,fillColor:'#1c2645',fillOpacity:1},interactive:false}).addTo(obsLMap);
+      L.geoJSON({type:'Feature',geometry:{type:'MultiLineString',coordinates:WD.borders}},{style:{color:'#3a4c80',weight:0.6,opacity:0.9},interactive:false}).addTo(obsLMap);
+      obsLMap.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>'); }
+    else obsLMap.eachLayer(l=>{ if(l instanceof L.CircleMarker) obsLMap.removeLayer(l); });
+    const mine=obsKey(); const sites=data.sites||[];
+    for(const [la,lo,nm,cc,n] of sites){
+      const me=(la.toFixed(1)+','+lo.toFixed(1))===mine;
+      const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+      L.circleMarker([la,lo],{radius:5+3*Math.log2(n),color:me?'#1f9d55':'#b5651d',weight:1.5,fillColor:me?'#45d483':'#f5a142',fillOpacity:.75})
+        .bindPopup(`<b>${esc(nm||fmtCoord(la,lo))}</b>${cc?' ('+esc(ccName(cc))+')':''}<br>${n>1?t('{0} visiteurs',n):t('{0} visiteur',n)}${me?'<br><i>'+t('Votre site')+'</i>':''}`).addTo(obsLMap);
+    }
+    cnt.textContent=t('Lieux : {0} · visiteurs : {1}',sites.length,data.total||0);
+    setTimeout(()=>obsLMap.invalidateSize(),60);
+  }catch(_){ if(!obsLMap){ box.textContent=t('Carte indisponible (pas de connexion ?)'); } }
+}
+function obsCloseMap(){ document.getElementById('obsMap').style.display='none'; document.body.style.overflow=''; }
+if(OBS_API){
+  document.getElementById('obsLine').style.display='';
+  document.getElementById('obsOpen2').style.display='';
+  const cb=document.getElementById('obsShare'); cb.checked=OBS_SHARE;
+  cb.onchange=()=>{ OBS_SHARE=cb.checked; try{ localStorage.setItem('phemuObsShare',OBS_SHARE?'1':'0'); }catch(_){} obsSend(); };
+  document.getElementById('obsOpen').onclick=obsOpenMap; document.getElementById('obsOpen2').onclick=obsOpenMap;
+  document.getElementById('obsClose').onclick=obsCloseMap;
+  document.getElementById('obsMap').addEventListener('click',ev=>{ if(ev.target.id==='obsMap') obsCloseMap(); });
+  addEventListener('keydown',ev=>{ if(ev.key==='Escape') obsCloseMap(); });
 }
 document.getElementById('mApply').onclick=()=>{
   const la=parseFloat(document.getElementById('mLat').value), lo=parseFloat(document.getElementById('mLon').value);
@@ -1295,7 +1371,7 @@ function applySite(redraw){
   document.getElementById('siteCoord').textContent=fmtCoord(SITE.lat,SITE.lon);
   document.getElementById('tzName').textContent=tzLabel();
   document.getElementById('siteCur').innerHTML=`${t('Site actuel :')} <b>${SITE.name}</b>${SITE.cc?', '+ccName(SITE.cc):''} — ${fmtCoord(SITE.lat,SITE.lon)} — ${t('fuseau')} ${SITE.tz.replace(/_/g,' ')} <a href="#" id="siteReset" style="margin-left:8px">${t('revenir à Liège')}</a>`;
-  document.getElementById('siteReset').onclick=ev=>{ ev.preventDefault(); SITE=Object.assign({},SITE_DEF); saveSite(); applySite(true); };
+  document.getElementById('siteReset').onclick=ev=>{ ev.preventDefault(); SITE=Object.assign({},SITE_DEF); saveSite(); applySite(true); obsSend(); };
   document.getElementById('optNight').textContent=t('Visibles de nuit (Soleil < −12°, Jupiter > {0}°)',JMIN);
   document.getElementById('optTwil').textContent=t('Visibles de nuit ou au crépuscule nautique (Soleil < −6°, Jupiter > {0}°)',JMIN);
   document.getElementById('optUp').textContent=t('Jupiter levé (> {0}°), même au crépuscule',JMIN);
@@ -1310,6 +1386,7 @@ let pref=null; try{pref=localStorage.getItem('phemuMobile');}catch(_){}
 buildTR(); buildJE(); buildGTR(); computeMutIn();
 if(PF&&PF.zoom&&/^(0|4|8|16)$/.test(PF.zoom)) document.getElementById('zoom').value=PF.zoom;
 applySite(false);
+setTimeout(obsSend,1500);
 /* vue zoomée mémorisée : « Aujourd'hui + 2 nuits » et les vues de N nuits repartent de la nuit en cours ; les dates choisies sont reprises telles quelles */
 if(PF&&PF.focus){ try{ const f=PF.focus, END=T0+NDAYS*DAY;
   if(f.today) setFocus(Object.assign(focusRange(),{zv:'w3'}),true);
