@@ -292,6 +292,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
         <li data-h="m11"><b>Site d’observation</b> : tapez une localité (et au besoin le pays, après une virgule). La liste intégrée (environ 20 000 localités, dont toutes les communes et la plupart des villages de Belgique et du Luxembourg) fonctionne hors ligne ; « Chercher en ligne » interroge OpenStreetMap (Nominatim) pour les autres lieux. Vous pouvez aussi saisir des coordonnées. Le choix est mémorisé dans votre navigateur.</li>
         <li data-h="m12"><b>Visibilité</b> : hauteurs du Soleil et de Jupiter calculées pour le site choisi (positions apparentes issues de l’éphéméride JPL DE421, sans réfraction, précision ≈ 0,1°) au début, au milieu et à la fin de chaque événement, et en continu dans les animations. « De nuit » signifie Soleil à plus de 12° sous l’horizon et Jupiter au-dessus de la hauteur minimale choisie au milieu de l’événement.</li>
         <li data-h="m13"><b>Sources</b> : les heures (début, fin), paramètres d’impact et chutes d’éclat des phénomènes mutuels proviennent du serveur <b>MULTI-SAT de l’IMCCE</b> (géocentre, TU ; 304 phénomènes du 11 mai 2026 au 10 août 2027). Quelques phénomènes ayant lieu <b>devant le disque de Jupiter</b>, que MULTI-SAT ne liste pas, viennent des éphémérides IMCCE 2026 ou, à défaut, de mon calcul. Les heures des transits de satellites et d’ombres proviennent des éphémérides de l’IMCCE pour 2026 et 2027 (TU). Mon propre calcul (théorie analytique E5 de Lieske, méthode « haute précision » de Meeus, <i>Astronomical Algorithms</i>, ch. 44) sert aux schémas et animations, et de <b>vérification</b> : chaque fiche affiche son heure et son écart avec l’IMCCE (colonne « Source »). Sur la saison, il retrouve 297 des 304 phénomènes MULTI-SAT avec un écart médian de +0,3 min sur l’heure de début (90 % des écarts sous 2,5 min ; davantage pour quelques phénomènes très lents ou rasants), et les 967 transits avec un écart médian de 0,2 min (maximum 3,8 min).</li>
+        <li data-h="m17"><b>Rendu réaliste</b> (bouton « ◐ » des fiches, mémorisé) : cartes de surface fournies avec Stellarium. Jupiter : James Hastings-Trew, d’après les données Cassini ; Io, Europe et Ganymède : Oleg Pluton (« Helleformer », CC BY 4.0) ; Callisto : John van Vliet, d’après les données PDS, modifiée par RVS (CC BY-SA). La carte de Jupiter tourne avec le méridien central calculé (Système II) et est décalée pour que sa Grande Tache Rouge soit à la longitude réglée : l’aspect des bandes est celui de l’époque Cassini (2000), seule la position de la GTR suit l’actualité. Les satellites montrent la face tournée vers la Terre (rotation synchrone). Le bouton « ◐ Schéma » revient au dessin simplifié, plus lisible pour les ombres.</li>
         <li data-h="m14"><b>Schémas</b> : équateur de Jupiter horizontal, Nord en haut, Ouest à droite (vue « à l'œil nu » ; une lunette astronomique peut inverser l'image). Les tailles relatives des satellites sont respectées.</li>
         <li data-h="m15">Heures affichées dans le fuseau horaire du site (changements d’heure compris) ou en TU, au choix ; le TU est rappelé entre parenthèses. ΔT = TT − TU ≈ 69 s.</li>
         <li data-h="m16">Campagne d'observation PHEMU 2026-2027 de l'IMCCE : <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — campagne PHEMU</a> (envoi des observations : phemu.imcce@obspm.fr).</li>
@@ -302,7 +303,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
 
 <footer class="foot">
   <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 3 décembre 2026<br>
-  Données : IMCCE / Observatoire de Paris (MULTI-SAT, éphémérides des phénomènes des satellites galiléens) · BAA / JUPOS (Grande Tache Rouge) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · théorie E5 (Lieske) et méthodes de J. Meeus</span><br>
+  Données : IMCCE / Observatoire de Paris (MULTI-SAT, éphémérides des phénomènes des satellites galiléens) · BAA / JUPOS (Grande Tache Rouge) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · théorie E5 (Lieske) et méthodes de J. Meeus · cartes de surface : Stellarium (J. Hastings-Trew ; O. Pluton, CC BY 4.0 ; J. van Vliet / RVS, CC BY-SA)</span><br>
   <a href="#" id="resetAll">Réinitialiser tous les réglages mémorisés</a>
 </footer>
 
@@ -312,7 +313,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
   <div class="box">
     <div class="dhead">
       <div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div>
-      <div class="dbtns" style="display:flex;gap:6px"><a class="btn" id="stelBtn" target="_blank" rel="noopener" title="Ouvre Stellarium Web dans un nouvel onglet : date et heure du curseur, site choisi, centré sur Jupiter avec ses satellites concernés">Stellarium ↗</a><button class="btn" id="icsBtn" title="Ajouter à mon agenda">Agenda (.ics)</button><button class="btn" id="closeBtn">Fermer ✕</button></div>
+      <div class="dbtns" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" id="realBtn" title="Basculer entre le rendu réaliste (cartes de surface de Stellarium) et le schéma simplifié"></button><a class="btn" id="stelBtn" target="_blank" rel="noopener" title="Ouvre Stellarium Web dans un nouvel onglet : date et heure du curseur, site choisi, centré sur Jupiter avec ses satellites concernés">Stellarium ↗</a><button class="btn" id="icsBtn" title="Ajouter à mon agenda">Agenda (.ics)</button><button class="btn" id="closeBtn">Fermer ✕</button></div>
     </div>
     <div class="slider">
       <button class="btn" id="playBtn">▶ Lecture</button>
@@ -342,6 +343,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
 <script id="data" type="application/json">/*DATA*/</script>
 <script id="gaz" type="application/json">/*GAZ*/</script>
 <script id="i18n" type="application/json">/*I18N*/</script>
+<script id="tex" type="application/json">/*TEX*/</script>
 <script>
 "use strict";
 /* ---------- langues ---------- */
@@ -363,6 +365,8 @@ function i18nStatic(){
   document.querySelectorAll('[title],[placeholder]').forEach(el=>{ for(const at of ['title','placeholder']){ const v=el.getAttribute(at); if(!v) continue; if(TT[v]!==undefined) el.setAttribute(at,TT[v]); else MISSING.add(v); } });
 }
 i18nStatic();
+let REAL=true; try{ const v=localStorage.getItem('phemuReal'); if(v!==null) REAL=v==='1'; }catch(_){}
+let DRAW_TS=Date.now();
 const D = JSON.parse(document.getElementById('data').textContent);
 const EV = D.events; const NBASE=EV.length; let NTR=0; const TRL=[];
 const NAMES = ({fr:{1:'Io',2:'Europe',3:'Ganymède',4:'Callisto'},en:{1:'Io',2:'Europa',3:'Ganymede',4:'Callisto'},nl:{1:'Io',2:'Europa',3:'Ganymedes',4:'Callisto'},de:{1:'Io',2:'Europa',3:'Ganymed',4:'Kallisto'},ja:{1:'イオ',2:'エウロパ',3:'ガニメデ',4:'カリスト'}})[LANG];
@@ -821,7 +825,8 @@ function drawGRS(x,cx,cy,R,ts){
   x.save(); x.beginPath(); x.ellipse(cx,cy,R,R/FLAT,0,0,7); x.clip();
   x.beginPath();
   for(let k=0;k<=56;k++){ const th=k/56*2*Math.PI; const [X,Y]=P(L+5.8*Math.cos(th),-22+4.2*Math.sin(th)); k?x.lineTo(X,Y):x.moveTo(X,Y); }
-  x.closePath(); x.fillStyle='rgba(196,96,64,.82)'; x.fill(); x.strokeStyle='rgba(110,40,28,.75)'; x.lineWidth=1.2; x.stroke(); x.lineWidth=1;
+  x.closePath(); if(REAL&&TEX.j){ x.setLineDash([3,2]); x.strokeStyle='rgba(255,170,140,.9)'; x.lineWidth=1.2; x.stroke(); x.setLineDash([]); x.lineWidth=1; }
+  else { x.fillStyle='rgba(196,96,64,.82)'; x.fill(); x.strokeStyle='rgba(110,40,28,.75)'; x.lineWidth=1.2; x.stroke(); x.lineWidth=1; }
   x.restore();
   if(Math.cos((w-L)*r)>0.05){ const [X,Y]=P(L,-22); label(x,'GTR',X,Y+R*0.16,'#ffb39c','bold 11.5px system-ui'); }
 }
@@ -947,7 +952,7 @@ function stelUrl(e,ts){
   return `https://stellarium-web.org/skysource/Jupiter?date=${d}&lat=${SITE.lat.toFixed(4)}&lng=${SITE.lon.toFixed(4)}&fov=${fov.toFixed(3)}`;
 }
 function drawDetail(){
-  const e=cur; if(!e||dl.style.display!=='block') return; const m=+sl.value; const ts=sliderTime();
+  const e=cur; if(!e||dl.style.display!=='block') return; const m=+sl.value; const ts=sliderTime(); DRAW_TS=ts;
   document.getElementById('stelBtn').href=stelUrl(e,ts);
   const rel = isGlobe(e) ? (ts-e.tm)/60000 : m;
   document.getElementById('tlabel').innerHTML=`<b>${fTime(ts,1)}</b> ${TMODE==='ut'?'':`<span class="small">(${fUT(ts,1)})</span>`} · ${rel>=0?'+':'−'}${nf(Math.abs(rel),1)} min / ${e.k==='GTR'?t('méridien central'):e.k==='JE'?(e.t1===e.t2?t('phénomène'):t('milieu')):isGlobe(e)?t('milieu'):t('maximum')}`
@@ -967,6 +972,10 @@ document.getElementById('grsShow').onchange=ev=>{ GRS.show=ev.target.checked; sa
 document.getElementById('grsL').onchange=ev=>{ const v=parseFloat(ev.target.value); if(isFinite(v)){ GRS.L0=v; GRS.t0=NOW; saveGRS(); regenGTR(); drawDetail(); } };
 document.getElementById('grsD').onchange=ev=>{ const v=parseFloat(ev.target.value); if(isFinite(v)){ const Lnow=grsL(NOW); GRS.drift=v; GRS.L0=Lnow; GRS.t0=NOW; saveGRS(); regenGTR(); drawDetail(); } };
 document.getElementById('grsReset').onclick=()=>{ GRS=Object.assign({},GRS_DEF); saveGRS(); syncGRSInputs(); regenGTR(); drawDetail(); };
+const realBtn=document.getElementById('realBtn');
+function syncReal(){ realBtn.textContent=REAL?'◐ '+t('Réaliste'):'◐ '+t('Schéma'); realBtn.classList.toggle('on',REAL); }
+realBtn.onclick=()=>{ REAL=!REAL; try{ localStorage.setItem('phemuReal',REAL?'1':'0'); }catch(_){} syncReal(); drawDetail(); };
+syncReal();
 const playBtn=document.getElementById('playBtn');
 playBtn.onclick=()=>{ if(play){stopPlay();return;}
   let pos=+sl.value; if(pos>=+sl.max-1e-6) pos=+sl.min;
@@ -980,6 +989,7 @@ function stopPlay(){ if(play) cancelAnimationFrame(play); play=null; playBtn.tex
 addEventListener('resize',()=>{ if(cur&&dl.style.display==='block'){ MHc=mobH(); drawDetail(); } });
 
 function satBody(x,cx,cy,r,s,lit=1){
+  if(REAL&&TEX[s]&&r>=5){ const T=TEX[s]; texSphere(x,T,cx,cy,r,1,T.w/2-subLon(s,DRAW_TS)*T.w/360,lit); return; }
   const g=x.createRadialGradient(cx-r*0.35,cy-r*0.35,r*0.1,cx,cy,r);
   g.addColorStop(0,'#fff'); g.addColorStop(0.25,SCOL[s]); g.addColorStop(1,shade(SCOL[s],0.45));
   x.globalAlpha=lit; x.fillStyle=g; x.beginPath(); x.arc(cx,cy,r,0,7); x.fill(); x.globalAlpha=1;
@@ -1047,7 +1057,33 @@ function interpScene(e,ts){
   return A.map((a,j)=>{ const b=B[j]; const o={x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,z:a.z,e:u<.5?a.e:b.e,h:u<.5?a.h:b.h,sh:null};
     if(a.sh&&b.sh) o.sh=[a.sh[0]+(b.sh[0]-a.sh[0])*u,a.sh[1]+(b.sh[1]-a.sh[1])*u]; else o.sh=u<.5?a.sh:b.sh; return o; });
 }
+/* ---------- rendu réaliste : cartes de surface de Stellarium projetées sur les globes ---------- */
+const TEX_SRC=JSON.parse(document.getElementById('tex').textContent), TEX={};
+const TEX_GRS_U=188; // colonne (sur 512) de la Grande Tache Rouge sur la carte de Jupiter de Stellarium
+for(const k of Object.keys(TEX_SRC)){ const im=new Image(); im.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const g=c.getContext('2d'); g.drawImage(im,0,0);
+  TEX[k]={w:im.width,h:im.height,d:g.getImageData(0,0,im.width,im.height).data}; if(cur&&dl.style.display==='block') drawDetail(); }catch(_){} }; im.src=TEX_SRC[k]; }
+const geoCache=new Map(), offCache=new Map();
+function sphereGeo(N,Ny){ const key=N+'x'+Ny; let G=geoCache.get(key); if(G) return G;
+  const n=N*Ny, dlA=new Float32Array(n), vA=new Float32Array(n), shA=new Float32Array(n), inA=new Uint8Array(n);
+  for(let j=0;j<Ny;j++){ const y=1-(j+0.5)/Ny*2; for(let i=0;i<N;i++){ const x=(i+0.5)/N*2-1, q=1-x*x-y*y, k=j*N+i; if(q<=0) continue;
+    const z=Math.sqrt(q); inA[k]=1; dlA[k]=Math.atan2(x,z)/(2*Math.PI); vA[k]=0.5-Math.asin(y)/Math.PI; shA[k]=0.2+0.8*Math.pow(z,0.6); } }
+  G={dlA,vA,shA,inA}; if(geoCache.size>16) geoCache.clear(); geoCache.set(key,G); return G; }
+// dessine la texture T sur un ellipsoïde (rayon équatorial R, aplatissement flat) ; uc = colonne de la carte au centre du disque
+function texSphere(x,T,cx,cy,R,flat,uc,lit){
+  const q=Math.min(window.devicePixelRatio||1,2), N=Math.max(8,Math.min(900,Math.round(2*R*q))), Ny=Math.max(8,Math.round(N/flat));
+  const G=sphereGeo(N,Ny); let O=offCache.get(N+'x'+Ny);
+  if(!O){ const c=document.createElement('canvas'); c.width=N; c.height=Ny; O={c,g:c.getContext('2d'),im:null}; O.im=O.g.createImageData(N,Ny); if(offCache.size>16) offCache.clear(); offCache.set(N+'x'+Ny,O); }
+  const d=O.im.data, td=T.d, W=T.w, H=T.h;
+  for(let k=0;k<N*Ny;k++){ const o=k*4; if(!G.inA[k]){ d[o+3]=0; continue; }
+    let u=Math.floor(uc+G.dlA[k]*W)%W; if(u<0) u+=W; let v=Math.floor(G.vA[k]*H); if(v>=H) v=H-1;
+    const p=(v*W+u)*4, s=G.shA[k]; d[o]=td[p]*s; d[o+1]=td[p+1]*s; d[o+2]=td[p+2]*s; d[o+3]=255; }
+  O.g.putImageData(O.im,0,0);
+  x.save(); x.globalAlpha=lit===undefined?1:lit; x.imageSmoothingEnabled=true; x.drawImage(O.c,cx-R,cy-R/flat,2*R,2*R/flat); x.restore();
+}
+// longitude (Ouest) du point subterrestre d'un satellite en rotation synchrone : 180° + angle orbital compté depuis la conjonction inférieure
+function subLon(s,ts){ const o=moonsLow(ts)[s-1]; return ((180+Math.atan2(o.x,-o.z)*180/Math.PI)%360+360)%360; }
 function jupiter(x,cx,cy,R){ if(!(R>0)) return;
+  if(REAL&&TEX.j){ const T=TEX.j; texSphere(x,T,cx,cy,R,FLAT,TEX_GRS_U*T.w/512-(cmII(DRAW_TS)-grsL(DRAW_TS))*T.w/360); return; }
   const Rp=R/FLAT;
   x.save(); x.beginPath(); x.ellipse(cx,cy,R,Rp,0,0,7); x.clip();
   const g=x.createLinearGradient(0,cy-Rp,0,cy+Rp);
