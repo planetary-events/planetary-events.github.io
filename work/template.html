@@ -292,9 +292,10 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
       <div style="display:flex;gap:6px;align-items:center"><span class="small">Zoom</span>
         <button class="btn" id="zPrev" title="Période précédente" style="display:none">◀</button>
         <select id="zoom"><option value="0">Saison entière</option><option value="4">×4</option><option value="8">×8</option><option value="16">×16</option>
-          <option value="w30">30 nuits</option><option value="w14">14 nuits</option><option value="w7">7 nuits</option><option value="w3">3 nuits</option><option value="custom" disabled>Dates choisies</option></select>
+          <option value="w30">30 nuits</option><option value="w14">14 nuits</option><option value="w7">7 nuits</option><option value="w3">3 nuits</option><option value="w1">1 nuit</option><option value="custom" disabled>Dates choisies</option></select>
         <button class="btn" id="zNext" title="Période suivante" style="display:none">▶</button>
-        <button class="btn" id="todayBtn" title="Zoom sur la nuit en cours et les deux suivantes">Aujourd'hui + 2 nuits</button></div>
+        <button class="btn" id="nextBtn" title="Zoom sur une nuit, de midi à midi : celle qui commence aujourd’hui à midi">Prochaine nuit</button>
+        <button class="btn" id="todayBtn" title="Zoom sur la nuit en cours et les deux suivantes">3 jours</button></div>
     </div>
     <div class="rangebar">
       <span class="small">Nuits du</span> <input type="date" id="dFrom"> <span class="small">au</span> <input type="date" id="dTo">
@@ -641,7 +642,7 @@ function e5Fact(e){
   if(!e.e5) return e.src==='IMCCE' && (e.k==='OC'||e.k==='EC'||e.k==='TR') ? fact(t('Vérification par mon calcul (E5)'),t('non retrouvé')) : '';
   return fact(t('Vérification par mon calcul (E5)'),`${t('début')} ${fTime(e.e5[0],1)} <span class="small">(${sgnMin(e.e5[0]-e.t1)})</span><br>${t('fin')} ${fTime(e.e5[1],1)} <span class="small">(${sgnMin(e.e5[1]-e.t2)})</span>${e.e5.length>2?`<br>${t('impact')} ${nf(e.e5[2],2)} <span class="small">(IMCCE ${nf(e.imp,2)})</span>`:''}`); }
 let sortKey=(PF&&PF.sk)||'t1', sortDir=(PF&&PF.sd)||1, shown=[];
-function saveF(){ try{ localStorage.setItem('phemuFilters',JSON.stringify({types:[...F.types],dt:[...F.dt],sats:[...F.sats],vis:F.vis,future:F.future,df:F.df,from:fFrom.value,to:fTo.value,sk:sortKey,sd:sortDir,zoom:document.getElementById('zoom').value,focus:(typeof FOCUS!=='undefined'&&FOCUS)?{today:!!FOCUS.today,zv:FOCUS.zv||'custom',a:FOCUS.a,b:FOCUS.b,nd:FOCUS.nd}:null})); }catch(_){} }
+function saveF(){ try{ localStorage.setItem('phemuFilters',JSON.stringify({types:[...F.types],dt:[...F.dt],sats:[...F.sats],vis:F.vis,future:F.future,df:F.df,from:fFrom.value,to:fTo.value,sk:sortKey,sd:sortDir,zoom:document.getElementById('zoom').value,focus:(typeof FOCUS!=='undefined'&&FOCUS)?{today:!!FOCUS.today,next:!!FOCUS.next,zv:FOCUS.zv||'custom',a:FOCUS.a,b:FOCUS.b,nd:FOCUS.nd}:null})); }catch(_){} }
 document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{ const k=th.dataset.s; if(sortKey===k) sortDir=-sortDir; else {sortKey=k;sortDir=1;} renderTable(); saveF(); });
 function renderTable(){
   const kf={k:e=>e.k, src:e=>e.src, vis:e=>-e.vis, df:e=>e.df===undefined?-1:e.df, imp:e=>e.imp===undefined?9:e.imp, dc:e=>e.dc===undefined?-1:e.dc};
@@ -679,6 +680,8 @@ const PAD={l:44,r:10,t:18,b:26};
 let FOCUS=null;
 function nightStartOf(ts){ const off=tzOff(ts)*3600000; const l=ts+off-12*3600000; return Math.floor(l/DAY)*DAY+12*3600000-off; }
 function focusRange(){ const a=nightStartOf(NOW); return {a, b:a+3*DAY, nd:3, today:true}; }
+// prochaine nuit : de midi à midi (heure du site) — la période en cours après midi, la suivante avant midi
+function nextNightRange(){ const lh=((NOW+tzOff(NOW)*3600000)/3600000)%24; const a=nightStartOf(NOW)+(lh<12?DAY:0); return {a, b:a+DAY, nd:1, today:false, next:true, zv:'w1'}; }
 function dateNoon(v){ const [y,m,d]=v.split('-').map(Number); const t=Date.UTC(y,m-1,d,12); return t-tzOff(t)*3600000; }
 function isoLocal(ts){ const {d}=loc(ts); return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate()); }
 function chartLayout(){
@@ -839,6 +842,7 @@ cv.addEventListener('mousemove',ev=>{ const e=hitAt(ev); if(!e){tip.style.displa
 cv.addEventListener('mouseleave',()=>tip.style.display='none');
 cv.addEventListener('click',ev=>{ const e=hitAt(ev); if(e){tip.style.display='none'; openDetail(e);} });
 document.getElementById('zoom').onchange=ev=>{ const v=ev.target.value;
+  if(v==='w1'&&!FOCUS){ setFocus(nextNightRange()); return; }
   if(v.startsWith('w')){ const n=+v.slice(1); let a=FOCUS?FOCUS.a:nightStartOf(NOW); if(a<T0||a>=T0+NDAYS*DAY) a=T0; a=Math.min(a,T0+(NDAYS-n)*DAY); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:v}); }
   else if(FOCUS) setFocus(null); else { geom=null; drawChart(); scrollToday(); saveF(); } };
 function shiftFocus(dir){ if(!FOCUS) return; const n=FOCUS.nd; let a=FOCUS.a+dir*n*DAY; a=Math.max(T0,Math.min(a,T0+(NDAYS-n)*DAY)); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:FOCUS.zv||'custom'}); }
@@ -846,7 +850,7 @@ function scrollToday(){ if(!geom) return; const [dn]=xy(NOW); wrap.scrollLeft=Ma
 const todayBtn=document.getElementById('todayBtn'), dFrom=document.getElementById('dFrom'), dTo=document.getElementById('dTo'), seasonBtn=document.getElementById('seasonBtn');
 dFrom.min=dTo.min='2026-05-09'; dFrom.max=dTo.max='2027-08-13';
 function setFocus(r,quiet){
-  FOCUS=r; todayBtn.classList.toggle('on',!!(r&&r.today)); seasonBtn.style.display=r?'':'none';
+  FOCUS=r; todayBtn.classList.toggle('on',!!(r&&r.today)); document.getElementById('nextBtn').classList.toggle('on',!!(r&&r.next)); seasonBtn.style.display=r?'':'none';
   const zs=document.getElementById('zoom'); zs.value = r ? (r.zv||'custom') : (String(zs.value).startsWith('w')||zs.value==='custom' ? '0' : zs.value);
   document.getElementById('zPrev').style.display=document.getElementById('zNext').style.display=r?'':'none';
   if(r){ dFrom.value=isoLocal(r.a+3600000); dTo.value=isoLocal(r.b-3600000-12*3600000);
@@ -856,6 +860,7 @@ function setFocus(r,quiet){
   if(r&&!quiet) document.getElementById('chartWrap').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 todayBtn.onclick=()=>setFocus(Object.assign(focusRange(),{zv:'w3'}));
+document.getElementById('nextBtn').onclick=()=>setFocus(nextNightRange());
 document.getElementById('zPrev').onclick=()=>shiftFocus(-1); document.getElementById('zNext').onclick=()=>shiftFocus(1);
 seasonBtn.onclick=()=>setFocus(null);
 document.getElementById('rangeBtn').onclick=()=>{
@@ -1015,12 +1020,12 @@ function openDetail(e){
   if(isGlobe(e)) syncGRSInputs();
   if(isGlobe(e)){
     const [wa,wb]=winOf(e); sl.min=0; sl.max=Math.round((wb-wa)/60000); sl.step='any';
-    sl.value=Math.round((e.tm-wa)/60000);
+    sl.value=Math.max(0,Math.round((e.t1-wa)/60000)); // l'animation démarre au début du phénomène
     document.getElementById('v1t').textContent=t('Globe de Jupiter (satellites et ombres)');
     document.getElementById('v2t').textContent=t('Chronologie des transits');
     document.getElementById('dNote').innerHTML=(e.k==='JE'?t('Faites glisser le curseur pour voir le satellite s’éteindre ou se rallumer en entrant dans l’ombre de Jupiter ou en en sortant (de 15 min avant à 15 min après). Positions des satellites calculées (méthode simplifiée).'):e.k==='GTR'&&e.f?t('Faites glisser le curseur pour suivre la rotation de Jupiter : {0} apparaît au bord est (gauche) et disparaît au bord ouest (droite). Satellites et ombres sur le disque placés par interpolation.',spotName(e.f)):e.k==='GTR'?t('Faites glisser le curseur pour suivre la rotation de Jupiter, de l’apparition de la GTR au bord est (gauche) à sa disparition au bord ouest (droite). Satellites et ombres sur le disque placés par interpolation.'):e.k==='TR'?t('Faites glisser le curseur pour suivre le passage (de 15 min avant à 15 min après). Satellites et ombres placés par interpolation entre l’entrée et la sortie du disque.'):t('Faites glisser le curseur pour suivre le phénomène (de 15 min avant à 15 min après).'))+' '+t('Les ombres sont en noir, les satellites en couleur, la Grande Tache Rouge en rouge brique (position réglable ci-dessus). Schéma calculé (théorie E5), équateur de Jupiter horizontal, Nord en haut, Ouest à droite.');
   } else {
-    sl.min=-e.half; sl.max=e.half; sl.step='any'; sl.value=0;
+    sl.min=-e.half; sl.max=e.half; sl.step='any'; sl.value=Math.max(-e.half,Math.min(e.half,(e.t1-e.tm)/60000)); // début du phénomène
     curve=[]; for(let m=-e.half;m<=e.half;m+=0.5) curve.push([m,lossAt(e,m)]);
     document.getElementById('v1t').textContent= e.k==='OC'?t('Gros plan : {0} passe devant {1}',NAMES[e.a],NAMES[e.b]):t('Gros plan : l’ombre {0} sur {1}',NAMES_DE[e.a],NAMES[e.b]);
     document.getElementById('v2t').textContent= e.k==='OC'?t('Courbe de lumière (flux combiné des deux satellites)'):t('Courbe de lumière (flux {0})',NAMES_DE[e.b]);
@@ -1554,6 +1559,7 @@ setTimeout(obsSend,1500);
 /* vue zoomée mémorisée : « Aujourd'hui + 2 nuits » et les vues de N nuits repartent de la nuit en cours ; les dates choisies sont reprises telles quelles */
 if(PF&&PF.focus){ try{ const f=PF.focus, END=T0+NDAYS*DAY;
   if(f.today) setFocus(Object.assign(focusRange(),{zv:'w3'}),true);
+  else if(f.next||f.zv==='w1') setFocus(nextNightRange(),true);
   else if(/^w\d+$/.test(f.zv)){ const n=+f.zv.slice(1); let a=nightStartOf(NOW); if(a<T0||a>=END) a=T0; a=Math.min(a,T0+(NDAYS-n)*DAY); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:f.zv},true); }
   else if(f.a>=T0&&f.b<=END&&f.b>f.a) setFocus({a:f.a,b:f.b,nd:f.nd,today:false},true);
 }catch(_){} }
