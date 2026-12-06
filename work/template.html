@@ -114,6 +114,7 @@ body.mobile .wxgrid{grid-template-columns:1fr 1fr;gap:6px}body.mobile .wxcard{fo
 .wxev{margin-top:auto;padding-top:3px}
 .lsysrow{margin:8px 0 4px;font-size:14px}
 .wxls{display:inline-flex;gap:4px 12px;flex-wrap:wrap;margin:0 10px;font-weight:400;font-size:12.5px}.wxl{display:inline-block;width:46px;height:7px;border-radius:3px;background:#1b2340;overflow:hidden;vertical-align:middle}.wxl i{display:block;height:100%;background:#d7deec}
+.wxnow{margin:0 0 4px;font-size:14px}.wxlinks{margin:0 0 8px}
 .wxctl{display:flex;gap:8px 16px;flex-wrap:wrap;margin-bottom:8px;font-size:13.5px}.wxctl label{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}.wxctl select{min-width:0;max-width:100%}
 body.mobile .wxctl label{width:100%}body.mobile .wxctl select{flex:1;width:0}.wxcmp{margin-top:4px;border-top:1px dashed var(--line);padding-top:3px}
 #wxDet summary,#spotDet summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-size:15px}
@@ -169,7 +170,7 @@ body.mobile .dhead .btn{padding:4px 8px;font-size:12.5px}
 body.mobile .slider{margin:4px -8px 0;padding:6px 8px;gap:2px 8px;flex-wrap:wrap}
 body.mobile .slider .btn{padding:6px 10px;font-size:14px}
 body.mobile .slider input{min-width:0;height:30px}
-body.mobile #recBtn{font-size:0;padding:6px 10px}body.mobile #recBtn::before{content:'⏺';font-size:15px}
+body.mobile #recBtn{font-size:0;padding:4px 10px}body.mobile #recBtn::before{content:'🎬';font-size:19px}
 body.mobile #playBtn{min-width:44px;font-size:16px;padding:5px 10px}
 body.mobile #icsBtn,body.mobile #closeBtn{font-size:0;padding:4px 10px}body.mobile #icsBtn::before{content:'📅';font-size:15px}body.mobile #closeBtn::before{content:'✕';font-size:16px}
 body.mobile #tlabel{font-size:12.5px;line-height:1.35}
@@ -388,7 +389,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
         <li data-h="m22"><b>Zoom automatique</b> : en plage élargie, le menu de zoom de la barre de lecture adapte en continu le cadrage de la vue d’ensemble. « Zoom auto » cadre les satellites concernés par les phénomènes de la plage, « Zoom auto (4 satellites) » garde les quatre satellites dans le champ, « Zoom fixe » conserve un cadrage unique calculé sur toute la plage. Le cadrage anticipe d’environ 20 minutes pour qu’un satellite ne sorte pas du champ, puis évolue en douceur ; il est identique en lecture, en déplacement du curseur et dans les exports.</li>
         <li data-h="m23"><b>Vision nocturne</b> : le bouton « 🔴 Vision nocturne » transforme toute la page (graphiques et animations compris) en rouge sombre, ce qui préserve l’adaptation de l’œil à l’obscurité au télescope. Le choix est mémorisé.</li>
         <li data-h="m24"><b>Dispersion atmosphérique</b> : l’atmosphère étale l’image d’une planète en un petit spectre vertical, d’autant plus que la planète est basse. La page calcule l’écart entre 450 nm (bleu) et 650 nm (rouge) avec l’indice de l’air d’Edlén (15 °C, 1013 hPa ; environ 10 % de moins à 1000 m d’altitude), multiplié par la tangente de la distance zénithale. Repères : moins de 0,5″ négligeable, de 0,5″ à 1,5″ un correcteur de dispersion (ADC) est utile, au-delà il est recommandé. Le conseil vaut pour toutes les techniques, en couleur comme en monochrome avec filtres (R, V, B, infrarouge, méthane), car l’image s’étale aussi à l’intérieur de chaque filtre ; la dispersion est plus faible en infrarouge mais reste sensible quand Jupiter est bas. Le conseil suit le curseur : dans la barre de lecture et dans la fiche, il est recalculé à chaque instant de l’animation, et la fiche indique aussi la valeur la plus faible et la plus forte pendant la partie observable de la plage, avec leur heure.</li>
-        <li data-h="m25"><b>Météo et seeing</b> : le panneau « Météo et seeing des prochaines nuits » interroge Open-Meteo (gratuit, sans compte) pour le site choisi : couverture nuageuse totale, basse, moyenne et haute, et vent à 250 hPa (environ 10 km, le jet-stream), heure par heure sur 7 à 8 jours. Les valeurs sont moyennées sur la plage où Jupiter est observable. Le jet-stream est un bon indicateur de la turbulence d’altitude qui dégrade les images planétaires : moins de 20 m/s favorable, 20 à 35 m/s moyen, au-delà défavorable. La turbulence locale (sol, bâtiments, tube) n’est pas prise en compte. Les deux bandes en haut du graphique de hauteur montrent les nuages (gris) et le jet-stream (vert, jaune, rouge) ; la fiche reprend les moyennes. Les prévisions sont gardées une heure dans le navigateur et se mettent à jour quand on change de site. Le menu « Modèle » permet de choisir le modèle de prévision : automatique (Open-Meteo prend pour chaque heure le modèle le plus fin disponible sur le lieu, par exemple KNMI HARMONIE et ICON en Belgique, AROME en France), Météo-France AROME/ARPEGE, DWD ICON, KNMI HARMONIE, ECMWF IFS ou UK Met Office. « Comparer avec » ajoute un second modèle sur chaque nuit et dans la fiche, avec un indicateur d’accord : quand deux modèles indépendants donnent des nuages proches, la prévision est plus fiable. Les modèles régionaux ne couvrent que quelques jours ; au-delà, la nuit indique « pas de prévision à cette date ». Pour un modèle sans niveau 250 hPa (KNMI), le vent à 300 hPa est utilisé. Pendant l’animation, le graphique de hauteur montre heure par heure les nuages hauts, moyens et bas (sur smartphone, la nébulosité totale) et le jet-stream ; dans la fiche, la ligne « à … » suit le curseur avec le détail des trois couches.</li>
+        <li data-h="m25"><b>Météo et seeing</b> : le panneau « Météo et seeing des prochaines nuits » interroge Open-Meteo (gratuit, sans compte) pour le site choisi : couverture nuageuse totale, basse, moyenne et haute, et vent à 250 hPa (environ 10 km, le jet-stream), heure par heure sur 7 à 8 jours. Les valeurs sont moyennées sur la plage où Jupiter est observable. Le jet-stream est un bon indicateur de la turbulence d’altitude qui dégrade les images planétaires : moins de 20 m/s favorable, 20 à 35 m/s moyen, au-delà défavorable. La turbulence locale (sol, bâtiments, tube) n’est pas prise en compte. Les deux bandes en haut du graphique de hauteur montrent les nuages (gris) et le jet-stream (vert, jaune, rouge) ; la fiche reprend les moyennes. Les prévisions sont gardées une heure dans le navigateur et se mettent à jour quand on change de site. Le menu « Modèle » permet de choisir le modèle de prévision : automatique (Open-Meteo prend pour chaque heure le modèle le plus fin disponible sur le lieu, par exemple KNMI HARMONIE et ICON en Belgique, AROME en France), Météo-France AROME/ARPEGE, DWD ICON, KNMI HARMONIE, ECMWF IFS ou UK Met Office. « Comparer avec » ajoute un second modèle sur chaque nuit et dans la fiche, avec un indicateur d’accord : quand deux modèles indépendants donnent des nuages proches, la prévision est plus fiable. Les modèles régionaux ne couvrent que quelques jours ; au-delà, la nuit indique « pas de prévision à cette date ». Pour un modèle sans niveau 250 hPa (KNMI), le vent à 300 hPa est utilisé. Pendant l’animation, le graphique de hauteur montre heure par heure les nuages hauts, moyens et bas (sur smartphone, la nébulosité totale) et le jet-stream ; dans la fiche, la ligne « à … » suit le curseur avec le détail des trois couches. Par défaut, la page choisit le meilleur modèle régional selon le lieu : AROME (Météo-France, 1,3 km) en France, en Belgique, au Luxembourg, en Suisse et alentours, le Met Office au Royaume-Uni et en Irlande, MET Norway en Scandinavie, ICON ailleurs en Europe, HRRR/GFS aux États-Unis, GEM au Canada, JMA au Japon et ECMWF partout ailleurs ; elle le compare d’office avec ECMWF, modèle mondial indépendant (ou ICON là où ECMWF est déjà le modèle principal). Les nuages bas d’hiver (stratus sous inversion) sont le point faible de tous les modèles : la ligne « Maintenant », l’indicateur d’accord entre modèles et les liens vers l’image satellite et la carte AROME des couches nuageuses permettent de vérifier la situation réelle.</li>
         <li data-h="m26"><b>Agenda et mesures PHEMU</b> : « Agenda de la liste (.ics) » crée un seul fichier avec tous les phénomènes à venir de la liste filtrée, à importer dans Google Agenda, Outlook ou Apple Calendrier. Pour chaque occultation ou éclipse mutuelle, la fiche donne une aide à la mesure photométrique pour la campagne PHEMU de l’IMCCE : plage d’enregistrement (avec une marge de 10 à 30 minutes avant et après pour mesurer le niveau de référence), cadence, satellite de référence le plus proche qui n’est ni impliqué, ni devant ou derrière Jupiter, ni dans son ombre, conseils d’horodatage, et le lien vers la campagne (identifiant d’observateur et envoi des mesures à phemu@imcce.fr).</li>
         <li data-h="m27"><b>Application et hors connexion</b> : sur le site publié, la page peut s’installer comme une application (bouton « 📲 Installer » quand le navigateur le propose, ou menu « Ajouter à l’écran d’accueil » sur smartphone, « Partager → Sur l’écran d’accueil » sur iPhone). Elle reste alors utilisable sans connexion, avec la dernière version consultée. À chaque ouverture avec une connexion, la page est rechargée depuis le site : l’application suit donc automatiquement les mises à jour. Sans réseau, la météo, la recherche en ligne et la carte des observateurs ne sont pas disponibles.</li>
         <li data-h="m28"><b>Système de longitudes</b> : les longitudes joviennes peuvent s’exprimer en Système II (rotation moyenne des latitudes tempérées, longtemps la référence des observateurs) ou en Système III (rotation du champ magnétique mesurée en radio, désormais utilisé par les rapports de la BAA, de l’ALPO ou de WinJUPOS). Le menu « Longitudes en » (panneau « Taches et objets » et fiches de la GTR) choisit le système affiché et saisi pour la GTR, l’ovale BA, l’objet personnalisé et le méridien central ; le Système III est proposé par défaut et le choix est mémorisé. Les calculs restent faits en Système II puis convertis avec L3 − L2 = −118° le 10 décembre 2025 et une dérive relative de +8,0° par 30 jours (BAA) ; une dérive saisie en Système III vaut donc environ 8,1°/mois de plus qu’en Système II. Les valeurs déjà enregistrées sont conservées et simplement affichées dans le système choisi.</li>
@@ -1588,17 +1589,34 @@ function dispFact(a,b){ let lo=null,hi=null; const st=Math.max(60000,(b-a)/80);
       `<span style="color:${dispCol(hi.d)}">${nf(hi.d,1)}″</span> (${fTime(hi.q)}, ${nf(hi.al,0)}°, ${dispShort(hi.d)})`);
   return fact(t('Dispersion atmosphérique (450–650 nm)'),`<span id="dispNow">${dispNowHTML(sliderTime())}</span><br><span class="small" style="font-weight:400">${rng}${rng?' · ':''}${t('diamètre de Jupiter {0}″',nf(2*jRadAs((a+b)/2),1))}</span>`); }
 /* ===== Météo Open-Meteo : nuages + vent à 250 hPa (jet-stream), choix du modèle et comparaison ===== */
-const WXMODELS={auto:{n:'Automatique (meilleur modèle local)',ids:['best_match']},arome:{n:'Météo-France AROME / ARPEGE',ids:['meteofrance_seamless']},
+const WXMODELS={region:{n:'Automatique (meilleur modèle régional)',ids:null},auto:{n:'Open-Meteo (modèle le plus fin disponible)',ids:['best_match']},arome:{n:'Météo-France AROME / ARPEGE',ids:['meteofrance_seamless']},
   icon:{n:'DWD ICON',ids:['icon_seamless','dwd_icon_seamless']},knmi:{n:'KNMI HARMONIE',ids:['knmi_seamless']},
-  ecmwf:{n:'ECMWF IFS',ids:['ecmwf_ifs025','ecmwf_ifs']},ukmo:{n:'UK Met Office',ids:['ukmo_seamless']}};
-let WXM={}, WXERR='', WXMOD='auto', WXCMP='';
-try{ const o=JSON.parse(localStorage.getItem('phemuWxOpt')||'null'); if(o){ if(WXMODELS[o.m]) WXMOD=o.m; if(o.c===''||WXMODELS[o.c]) WXCMP=o.c; } }catch(_){}
+  ecmwf:{n:'ECMWF IFS',ids:['ecmwf_ifs025','ecmwf_ifs']},ukmo:{n:'UK Met Office',ids:['ukmo_seamless']},
+  metno:{n:'MET Norway',ids:['metno_seamless']},gfs:{n:'NOAA GFS / HRRR',ids:['gfs_seamless']},gem:{n:'GEM (Canada)',ids:['gem_seamless']},jma:{n:'JMA (Japon)',ids:['jma_seamless']}};
+const WXID_NAME={meteofrance_seamless:'Météo-France AROME / ARPEGE',ukmo_seamless:'UK Met Office',metno_seamless:'MET Norway',icon_seamless:'DWD ICON',dwd_icon_seamless:'DWD ICON',
+  gfs_seamless:'NOAA GFS / HRRR',gem_seamless:'GEM (Canada)',jma_seamless:'JMA (Japon)',ecmwf_ifs025:'ECMWF IFS',ecmwf_ifs:'ECMWF IFS',knmi_seamless:'KNMI HARMONIE',best_match:'Open-Meteo (modèle le plus fin disponible)'};
+// meilleur modèle régional selon la position du site (modèles à maille fine quand ils couvrent le lieu, ECMWF ailleurs)
+const inB=(la,lo,a,b,c,d)=>la>=a&&la<=b&&lo>=c&&lo<=d;
+function regionIds(la=SITE.lat,lo=SITE.lon){ let r;
+  if(inB(la,lo,49.5,61,-11,1.8)) r=['ukmo_seamless'];                       // Royaume-Uni, Irlande
+  else if(inB(la,lo,41,55.5,-6,16)) r=['meteofrance_seamless'];             // AROME : France, Benelux, Suisse, ouest de l'Allemagne
+  else if(inB(la,lo,54,72,4,32)) r=['metno_seamless'];                      // Scandinavie
+  else if(inB(la,lo,34,72,-25,45)) r=['icon_seamless','dwd_icon_seamless']; // reste de l'Europe
+  else if(inB(la,lo,20,53,-130,-60)) r=['gfs_seamless'];                    // États-Unis (HRRR)
+  else if(inB(la,lo,41,84,-141,-52)) r=['gem_seamless'];                    // Canada (HRDPS)
+  else if(inB(la,lo,24,46,122,146)) r=['jma_seamless'];                     // Japon (MSM)
+  else r=[];
+  return r.concat(['ecmwf_ifs025','ecmwf_ifs','best_match']); }
+let WXM={}, WXERR='', WXMOD='region', WXCMP='ecmwf';
+try{ const o=JSON.parse(localStorage.getItem('phemuWxOpt2')||'null'); if(o){ if(WXMODELS[o.m]) WXMOD=o.m; if(o.c===''||WXMODELS[o.c]) WXCMP=o.c; } }catch(_){}
+// comparaison effective : si le modèle régional est déjà ECMWF, on compare avec ICON (mondial)
+function wxCmpEff(){ if(!WXCMP) return ''; if(WXCMP===WXMOD) return ''; if(WXMOD==='region'&&WXCMP==='ecmwf'&&/^ecmwf/.test(regionIds()[0])) return 'icon'; return WXCMP; }
 try{ WXM=JSON.parse(localStorage.getItem('phemuWx2')||'{}')||{}; }catch(_){ WXM={}; }
 const wxKey=()=>`${SITE.lat.toFixed(2)},${SITE.lon.toFixed(2)}`;
-const wxName=m=>t(WXMODELS[m].n);
+const wxName=m=>m==='region'&&WXM.region&&WXM.region.id?t('Automatique : {0}',t(WXID_NAME[WXM.region.id]||WXM.region.id)):t(WXMODELS[m].n);
 function wxValid(m=WXMOD){ const W=WXM[m]; return !!(W&&W.k===wxKey()&&W.h&&W.h.length); }
 async function wxFetch(m){
-  for(const id of WXMODELS[m].ids){
+  for(const id of (m==='region'?regionIds():WXMODELS[m].ids)){
     const u=`https://api.open-meteo.com/v1/forecast?latitude=${SITE.lat}&longitude=${SITE.lon}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_250hPa,wind_speed_300hPa&wind_speed_unit=ms&timezone=GMT&timeformat=unixtime&forecast_days=8&models=${id}`;
     let r; try{ r=await fetch(u); }catch(_){ throw 'net'; } if(!r.ok) continue;
     const j=await r.json(), H=j.hourly; if(!H||!H.time) continue;
@@ -1606,12 +1624,13 @@ async function wxFetch(m){
     let p300=0; const h=H.time.map((tt,i)=>{ let w=g('wind_speed_250hPa',i); if(w==null){ w=g('wind_speed_300hPa',i); if(w!=null) p300++; } return [tt*1000,g('cloud_cover',i),g('cloud_cover_low',i),g('cloud_cover_mid',i),g('cloud_cover_high',i),w]; });
     // on coupe la fin sans aucune donnée (modèles à courte échéance)
     while(h.length&&h[h.length-1][1]==null&&h[h.length-1][5]==null) h.pop();
+    if(!h.slice(0,24).some(x=>x[1]!=null)) continue;   // modèle sans données ici (hors domaine) → suivant
     return {k:wxKey(),ft:Date.now(),id,p300:p300>0,h};
   }
   throw 'model';
 }
 async function wxLoad(force){
-  const need=[WXMOD].concat(WXCMP&&WXCMP!==WXMOD?[WXCMP]:[]).filter(m=>force||!wxValid(m)||Date.now()-WXM[m].ft>3600000);
+  const CE=wxCmpEff(), need=[WXMOD].concat(CE?[CE]:[]).filter(m=>force||!wxValid(m)||Date.now()-WXM[m].ft>3600000);
   if(!need.length){ renderWx(); return; }
   WXERR=''; renderWx(true);
   for(const m of need){ try{ WXM[m]=await wxFetch(m); }catch(x){ WXERR=x==='model'?t('Modèle {0} indisponible pour ce lieu',wxName(m)):t('Prévisions indisponibles (pas de connexion ?)'); if(x==='model') delete WXM[m]; } }
@@ -1634,7 +1653,7 @@ function wxAgree(s1,s2){ if(!s1||!s2) return ''; const dc=Math.abs(s1.c-s2.c), d
 const f0=v=>v==null?'–':nf(v,0);
 function wxFact(a,b){ const s=wxSummary(a,b); if(!s) return ''; const [v,c]=wxVerdict(s);
   let h=`<span class="small">${wxName(WXMOD)}</span><br><span style="color:${c}">☁ ${f0(s.c)} % — ${v}</span> <span class="small">(${t('bas {0} % · moyens {1} % · hauts {2} %',f0(s.cl),f0(s.cm),f0(s.ch))})</span><br><span style="color:${jetCol(s.j)}">${t('jet-stream 250 hPa : {0} m/s',f0(s.j))} — ${jetTxt(s.j)}</span>`;
-  if(WXCMP&&WXCMP!==WXMOD){ const s2=wxSummary(a,b,WXCMP); h+=`<br><span class="small">${wxName(WXCMP)} : ${s2?`☁ ${f0(s2.c)} % · ${t('jet {0} m/s',f0(s2.j))}`:t('pas de prévision à cette date')}</span> ${wxAgree(s,s2)}`; }
+  const CE=wxCmpEff(); if(CE){ const s2=wxSummary(a,b,CE); h+=`<br><span class="small">${wxName(CE)} : ${s2?`☁ ${f0(s2.c)} % · ${t('jet {0} m/s',f0(s2.j))}`:t('pas de prévision à cette date')}</span> ${wxAgree(s,s2)}`; }
   h+=`<br><span id="wxNow">${wxNowHTML(sliderTime())}</span>`;
   return fact(t('Météo prévue (Open-Meteo)'),h); }
 function wxNowHTML(ts){ const w=wxAt(ts); if(!w) return '';
@@ -1649,7 +1668,7 @@ function renderWx(loading){
   const el=document.getElementById('wxBody'); if(!el) return;
   const opts=Object.keys(WXMODELS).map(k=>`<option value="${k}">${wxName(k)}</option>`).join('');
   const ctl=`<div class="wxctl"><label class="nowrap">${t('Modèle')} <select id="wxMod">${opts}</select></label> <label class="nowrap">${t('Comparer avec')} <select id="wxCmp"><option value="">${t('aucun')}</option>${opts}</select></label></div>`;
-  const cmp=WXCMP&&WXCMP!==WXMOD;
+  const CE=wxCmpEff(), cmp=!!CE;
   if(!wxValid()){ el.innerHTML=ctl+`<div class="small">${loading?t('Chargement des prévisions…'):WXERR||t('Prévisions indisponibles (pas de connexion ?)')}</div>`; wxBind(); return; }
   const h=WXM[WXMOD].h, end=h[h.length-1][0]; let A=nightStartOf(Date.now()); const cards=[];
   for(let n=0;n<8&&A+DAY/2<end;n++,A+=DAY){
@@ -1662,17 +1681,24 @@ function renderWx(loading){
       if(!s) body+=`<div class="small">${t('pas de prévision à cette date')}</div>`;
       else body+=`<div><b style="color:${c}">☁ ${f0(s.c)} %</b> <span class="small">${v}</span></div>
         <div style="color:${jetCol(s.j)}">${t('jet {0} m/s',f0(s.j))} <span class="small">· ${jetTxt(s.j)}</span></div>`;
-      if(cmp){ const s2=wxSummary(ow[0],ow[1],WXCMP); body+=`<div class="small wxcmp">${wxName(WXCMP)}</div>`+(wxValid(WXCMP)?wxStrips(ow,WXCMP,false):'')+
+      if(cmp){ const s2=wxSummary(ow[0],ow[1],CE); body+=`<div class="small wxcmp">${wxName(CE)}</div>`+(wxValid(CE)?wxStrips(ow,CE,false):'')+
         `<div class="small">${s2?`☁ ${f0(s2.c)} % · ${t('jet {0} m/s',f0(s2.j))}`:t('pas de prévision à cette date')}</div>`+(s&&s2?`<div class="small">${wxAgree(s,s2)}</div>`:''); } }
     cards.push(`<div class="wxcard" data-night="${A}"><div class="wxh">${fDay(d1)} → ${fDay(d2)}</div>${body}<div class="small wxev">${evn?t('{0} phénomène(s) à voir',evn):t('aucun phénomène majeur')} · <a href="#">▶ ${t('animation')}</a></div></div>`); }
-  const age=Math.round((Date.now()-WXM[WXMOD].ft)/60000), p3=WXM[WXMOD].p300||(cmp&&WXM[WXCMP]&&WXM[WXCMP].p300);
-  el.innerHTML=ctl+`<div class="wxgrid">${cards.join('')}</div><div class="small" style="margin-top:6px">${t('Prévisions Open-Meteo pour {0}, mises à jour il y a {1} min.',SITE.name,age)} ${WXERR?'· '+WXERR:''} <a href="#" id="wxRef">↻ ${t('Actualiser')}</a> · ${t('Jet-stream (vent à ~10 km) : < 20 m/s favorable, 20–35 m/s moyen, > 35 m/s défavorable à la netteté planétaire.')}${p3?' '+t('Pour un modèle sans niveau 250 hPa, le vent à 300 hPa est utilisé.'):''}</div>`;
+  const age=Math.round((Date.now()-WXM[WXMOD].ft)/60000), p3=WXM[WXMOD].p300||(cmp&&WXM[CE]&&WXM[CE].p300);
+  const nw=Date.now(), w1=wxAt(nw), w2=cmp?wxAt(nw,CE):null;
+  const nowTxt=(w,m)=>w?`<b>${wxName(m)}</b> : ☁ ${f0(w.c)} % <span class="small">(${t('bas {0} %',f0(w.cl))})</span>`:'';
+  const s1=w1&&{c:w1.c,j:w1.j}, s2=w2&&{c:w2.c,j:w2.j};
+  const nowLine=w1?`<div class="wxnow">🕒 ${t('Maintenant')} (${fTime(nw)}) : ${nowTxt(w1,WXMOD)}${w2?' · '+nowTxt(w2,CE)+' '+wxAgree(s1,s2):''}</div>`:'';
+  const aromeBE=inB(SITE.lat,SITE.lon,49.4,51.6,2.5,6.5), aromeFR=inB(SITE.lat,SITE.lon,41,55.5,-6,16);
+  const links=`<div class="small wxlinks">🛰 <a href="https://zoom.earth/maps/satellite/#view=${SITE.lat.toFixed(2)},${SITE.lon.toFixed(2)},7z" target="_blank" rel="noopener">${t('Image satellite (Zoom Earth)')} ↗</a>`+
+    (aromeFR?` · <a href="https://www.meteociel.fr/modeles/arome.php?mode=138${aromeBE?'&map=5':''}" target="_blank" rel="noopener">${t('Carte AROME des couches nuageuses (Meteociel)')} ↗</a>`:'')+`</div>`;
+  el.innerHTML=ctl+nowLine+links+`<div class="wxgrid">${cards.join('')}</div><div class="small" style="margin-top:6px">${t('Prévisions Open-Meteo pour {0}, mises à jour il y a {1} min.',SITE.name,age)} ${WXERR?'· '+WXERR:''} <a href="#" id="wxRef">↻ ${t('Actualiser')}</a> · ${t('Jet-stream (vent à ~10 km) : < 20 m/s favorable, 20–35 m/s moyen, > 35 m/s défavorable à la netteté planétaire.')}${p3?' '+t('Pour un modèle sans niveau 250 hPa, le vent à 300 hPa est utilisé.'):''}</div>`;
   el.querySelectorAll('.wxcard').forEach(c=>c.querySelector('a').onclick=ev=>{ ev.preventDefault(); openNight(+c.dataset.night); });
   document.getElementById('wxRef').onclick=ev=>{ ev.preventDefault(); wxLoad(true); };
   wxBind();
 }
 function wxBind(){ const a=document.getElementById('wxMod'), b=document.getElementById('wxCmp'); if(!a) return; a.value=WXMOD; b.value=WXCMP;
-  const ch=()=>{ WXMOD=a.value; WXCMP=b.value; try{ localStorage.setItem('phemuWxOpt',JSON.stringify({m:WXMOD,c:WXCMP})); }catch(_){} wxLoad(false); };
+  const ch=()=>{ WXMOD=a.value; WXCMP=b.value; try{ localStorage.setItem('phemuWxOpt2',JSON.stringify({m:WXMOD,c:WXCMP})); }catch(_){} wxLoad(false); };
   a.onchange=ch; b.onchange=ch; }
 
 /* ===== Aide à la mesure PHEMU ===== */
