@@ -156,6 +156,7 @@ body.mobile .dhead .btn{padding:4px 8px;font-size:12.5px}
 body.mobile .slider{margin:4px -8px 0;padding:6px 8px;gap:2px 8px;flex-wrap:wrap}
 body.mobile .slider .btn{padding:6px 10px;font-size:14px}
 body.mobile .slider input{min-width:0;height:30px}
+body.mobile .slider input[type=range]{flex:1 1 100%;order:5} body.mobile .slider select{font-size:13px;padding:4px 6px} body.mobile #tlabel{order:6}
 body.mobile #tlabel{font-size:12px;line-height:1.3}
 body.mobile .dgrid{gap:6px;margin-top:6px}
 body.mobile .dgrid>div{gap:6px!important;min-width:0}
@@ -207,7 +208,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
     </div>
   </div>
   <div class="panel" id="spotPanel">
-    <details id="spotDet"><summary><b>🔴 Taches et objets sur Jupiter</b> <span class="small">— ovale BA, objet personnalisé (impact…)</span><span class="sbtn">Ouvrir</span></summary>
+    <details id="spotDet"><summary><b>🔴 Taches et objets sur Jupiter</b> <span class="small">— ovale BA, objet personnalisé (outbreak, impact…)</span><span class="sbtn">Ouvrir</span></summary>
     <div class="spotgrid">
       <div class="spotbox"><h4>Ovale BA</h4>
         <label class="nowrap"><input type="checkbox" id="baShow"> Afficher sur les globes</label>
@@ -295,7 +296,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
           <option value="w30">30 nuits</option><option value="w14">14 nuits</option><option value="w7">7 nuits</option><option value="w3">3 nuits</option><option value="w1">1 nuit</option><option value="custom" disabled>Dates choisies</option></select>
         <button class="btn" id="zNext" title="Période suivante" style="display:none">▶</button>
         <button class="btn" id="nextBtn" title="Zoom sur une nuit, de midi à midi : celle qui commence aujourd’hui à midi">Prochaine nuit</button>
-        <button class="btn" id="todayBtn" title="Zoom sur la nuit en cours et les deux suivantes">3 jours</button></div>
+        <button class="btn" id="todayBtn" title="Zoom sur la nuit en cours et les deux suivantes">3 nuits</button></div>
     </div>
     <div class="rangebar">
       <span class="small">Nuits du</span> <input type="date" id="dFrom"> <span class="small">au</span> <input type="date" id="dTo">
@@ -353,6 +354,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
         <li data-h="m17"><b>Rendu réaliste</b> (bouton « ◐ » des fiches, mémorisé) : cartes de surface fournies avec Stellarium. Jupiter : James Hastings-Trew, d’après les données Cassini ; Io, Europe et Ganymède : Oleg Pluton (« Helleformer », CC BY 4.0) ; Callisto : John van Vliet, d’après les données PDS, modifiée par RVS (CC BY-SA). La carte de Jupiter tourne avec le méridien central calculé (Système II) et est décalée pour que sa Grande Tache Rouge soit à la longitude réglée : l’aspect des bandes est celui de l’époque Cassini (2000), seule la position de la GTR suit l’actualité. Les satellites montrent la face tournée vers la Terre (rotation synchrone). Le bouton « ◐ Schéma » revient au dessin simplifié, plus lisible pour les ombres.</li>
         <li data-h="m18"><b>Carte des observateurs</b> : quand vous choisissez un site d’observation et que la case « Apparaître sur la carte des observateurs » reste cochée, la page envoie une seule fois ce lieu, arrondi à 0,1° (≈ 10 km), avec le nom de la localité et le pays, à un petit service hébergé chez Cloudflare. Aucune adresse IP ni aucun identifiant n’est enregistré. Le site par défaut (Liège) n’est envoyé que si vous le choisissez vous-même. Décochez la case pour ne rien envoyer.</li>
         <li data-h="m19"><b>Ovale BA et objet personnalisé</b> (panneau « Taches et objets sur Jupiter », boutons non cochés par défaut) : comme pour la GTR, la page calcule chaque passage au méridien central et la plage de visibilité, du bord est au bord ouest. Ovale BA : longitude de 332° (Système II) le 10 décembre 2025 et dérive de −17,2° par 30 jours (BAA, <i>Jupiter in 2025/26</i>, rapport n° 4), latitude 33,5° S (BAA) ; sa dérive varie, et la position extrapolée pour 2026-2027 peut s’écarter de plusieurs dizaines de degrés : recalez-la dès que vous disposez d’une mesure récente. Objet personnalisé (impact, tache…) : donnez sa latitude, puis soit sa longitude dans le Système I, II ou III avec la date de la mesure, soit sa distance au méridien central sur une image à un instant donné (la page en déduit la longitude). La dérive est en Système II ; elle peut aussi se calculer depuis la vitesse du vent à cette latitude (Système III, DL3 = DL2 + 8,0°/30 j). Un débris d’impact flotte souvent plus haut que les nuages et dérive plus lentement que le vent mesuré sur ceux-ci : corrigez la dérive après les premières mesures.</li>
+        <li data-h="m20"><b>Animations et plage</b> : chaque animation démarre 5 minutes avant le début du phénomène. Le menu de la barre de lecture élargit la plage : « ± 1 h » ou « ± 2 h » autour du phénomène, ou « Séquence », qui regroupe automatiquement tous les phénomènes de la nuit qui s’enchaînent avec celui-ci (phénomènes mutuels, transits et ombres, éclipses par Jupiter, doubles transits) tant qu’il n’y a pas plus de 45 minutes sans rien entre eux. Deux autres choix couvrent « Jupiter observable » (la partie de la nuit où Jupiter dépasse la hauteur minimale, Soleil sous −12°, ou −6° avec le filtre « crépuscule nautique ») et « Nuit entière » (de midi à midi, y compris ce qui se passe quand Jupiter est couché ou de jour). En plage élargie, le globe montre tous les satellites, leurs ombres, la GTR, l’ovale BA et l’objet personnalisé s’ils sont affichés ; le gros plan bascule sur le phénomène mutuel en cours dès que le curseur y entre ; la chronologie liste tout ce qui se passe (cliquez dessus pour vous y placer) ; la vitesse de lecture (×½, ×1, ×2) et la plage choisie sont mémorisées. Dans la liste, la mention « ▶ séquence de la nuit » ouvre directement l’animation complète. Sur le graphique de la saison zoomé, un clic sur une zone vide d’une nuit ouvre l’animation de toute cette nuit. Les satellites hors du disque y sont placés par une méthode simplifiée (≈ 0,1 rayon de Jupiter), les phénomènes mutuels gardent leur calcul précis dans le gros plan.</li>
         <li data-h="m14"><b>Schémas</b> : équateur de Jupiter horizontal, Nord en haut, Ouest à droite (vue « à l'œil nu » ; une lunette astronomique peut inverser l'image). Les tailles relatives des satellites sont respectées.</li>
         <li data-h="m15">Heures affichées dans le fuseau horaire du site (changements d’heure compris) ou en TU, au choix ; le TU est rappelé entre parenthèses. ΔT = TT − TU ≈ 69 s.</li>
         <li data-h="m16">Campagne d'observation PHEMU 2026-2027 de l'IMCCE : <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — campagne PHEMU</a> (envoi des observations : phemu.imcce@obspm.fr).</li>
@@ -372,7 +374,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
   </div>
 </div>
 <footer class="foot">
-  <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 5 décembre 2026<br>
+  <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 6 décembre 2026<br>
   Données : IMCCE / Observatoire de Paris (MULTI-SAT, éphémérides des phénomènes des satellites galiléens) · BAA / JUPOS (Grande Tache Rouge) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · théorie E5 (Lieske) et méthodes de J. Meeus · cartes de surface : Stellarium (J. Hastings-Trew ; O. Pluton, CC BY 4.0 ; J. van Vliet / RVS, CC BY-SA)</span><br>
   <a href="#" id="obsOpen2" style="display:none;margin-right:14px">🌍 Carte des observateurs</a><a href="#" id="resetAll">Réinitialiser tous les réglages mémorisés</a>
 </footer>
@@ -387,6 +389,8 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
     </div>
     <div class="slider">
       <button class="btn" id="playBtn">▶ Lecture</button>
+      <select id="rangeSel" title="Plage de l’animation"><option value="evt">Phénomène</option><option value="h1">± 1 h</option><option value="h2">± 2 h</option><option value="seq">Séquence</option><option value="obs">Jupiter observable</option><option value="night">Nuit entière</option></select>
+      <select id="speedSel" title="Vitesse de lecture"><option value="0.5">×½</option><option value="1">×1</option><option value="2">×2</option></select>
       <input type="range" id="slider" min="-15" max="15" step="any" value="0">
       <span id="tlabel"></span>
     </div>
@@ -418,14 +422,14 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
 <script>
 "use strict";
 /* ---------- langues ---------- */
-const LANGS={fr:'Français',en:'English',nl:'Nederlands',de:'Deutsch',ja:'日本語'};
+const LANGS={fr:'Français',en:'English',nl:'Nederlands',de:'Deutsch',es:'Español',it:'Italiano',pt:'Português',ja:'日本語',zh:'简体中文'};
 let LANG=null;
 try{ const q=new URLSearchParams(location.search).get('lang'); if(q&&LANGS[q]){ LANG=q; localStorage.setItem('phemuLang',q); } }catch(_){}
 if(!LANG){ try{ const s=localStorage.getItem('phemuLang'); if(s&&LANGS[s]) LANG=s; }catch(_){} }
 if(!LANG){ const nl=(navigator.languages||[navigator.language||'fr']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>LANGS[x]); LANG=nl||'en'; }
 const I18N=JSON.parse(document.getElementById('i18n').textContent), TT=I18N[LANG]||{}, MISSING=new Set();
 function t(s,...a){ let r=s; if(LANG!=='fr'){ if(TT[s]!==undefined) r=TT[s]; else MISSING.add(s); } return a.length? r.replace(/\{(\d)\}/g,(m,i)=>a[+i]) : r; }
-const LOCALE={fr:'fr-BE',en:'en-GB',nl:'nl-BE',de:'de-DE',ja:'ja-JP'}[LANG];
+const LOCALE={fr:'fr-BE',en:'en-GB',nl:'nl-BE',de:'de-DE',es:'es-ES',it:'it-IT',pt:'pt-BR',ja:'ja-JP',zh:'zh-CN'}[LANG];
 document.documentElement.lang=LANG;
 function i18nStatic(){
   if(LANG==='fr') return;
@@ -438,9 +442,11 @@ function i18nStatic(){
 i18nStatic();
 let REAL=true; try{ const v=localStorage.getItem('phemuReal'); if(v!==null) REAL=v==='1'; }catch(_){}
 let DRAW_TS=Date.now();
+let RANGE='evt', SPEED=1, WIDE=null, WOBJS=[], WMUT=[], WJE=[], WEXT=2.6, WSATS=new Set(), TLG=null;
+try{ const r=localStorage.getItem('phemuRange'); if(r&&/^(evt|h1|h2|seq|obs|night)$/.test(r)) RANGE=r; const s=parseFloat(localStorage.getItem('phemuSpeed')); if(s>0) SPEED=s; }catch(_){}
 const D = JSON.parse(document.getElementById('data').textContent);
 const EV = D.events; const NBASE=EV.length; let NTR=0; const TRL=[];
-const NAMES = ({fr:{1:'Io',2:'Europe',3:'Ganymède',4:'Callisto'},en:{1:'Io',2:'Europa',3:'Ganymede',4:'Callisto'},nl:{1:'Io',2:'Europa',3:'Ganymedes',4:'Callisto'},de:{1:'Io',2:'Europa',3:'Ganymed',4:'Kallisto'},ja:{1:'イオ',2:'エウロパ',3:'ガニメデ',4:'カリスト'}})[LANG];
+const NAMES = ({fr:{1:'Io',2:'Europe',3:'Ganymède',4:'Callisto'},en:{1:'Io',2:'Europa',3:'Ganymede',4:'Callisto'},nl:{1:'Io',2:'Europa',3:'Ganymedes',4:'Callisto'},de:{1:'Io',2:'Europa',3:'Ganymed',4:'Kallisto'},ja:{1:'イオ',2:'エウロパ',3:'ガニメデ',4:'カリスト'},es:{1:'Ío',2:'Europa',3:'Ganímedes',4:'Calisto'},it:{1:'Io',2:'Europa',3:'Ganimede',4:'Callisto'},pt:{1:'Io',2:'Europa',3:'Ganimedes',4:'Calisto'},zh:{1:'木卫一',2:'木卫二',3:'木卫三',4:'木卫四'}})[LANG];
 const NAMES_DE = LANG==='fr'? {1:"d'Io",2:"d'Europe",3:'de Ganymède',4:'de Callisto'} : NAMES;
 const RKM = {1:1821.6,2:1560.8,3:2631.2,4:2410.3};
 const VMAG = {1:4.97,2:5.29,3:4.61,4:5.65};
@@ -467,7 +473,7 @@ function tzOff(ts){
   }catch(_){ v=Math.round(SITE.lon/15); }
   tzCache.set(key,v); return v;
 }
-const UTL=LANG==='fr'?'TU':'UT';
+const UTL=['fr','es','it','pt'].includes(LANG)?'TU':'UT';
 function tzLabel(){ if(TMODE==='ut') return UTL; if(SITE.tz==='Europe/Brussels') return t('heure belge'); return t('heure locale ({0})',SITE.tz.replace(/_/g,' ')); }
 const p2=n=>String(n).padStart(2,'0');
 let JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'], MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
@@ -534,7 +540,7 @@ function buildCats(){
     e.cseg=seg; e.cat=e.cats[0];
   }
 }
-const lc1=s=>LANG==='ja'?s:s.charAt(0).toLowerCase()+s.slice(1);
+const lc1=s=>(LANG==='ja'||LANG==='zh')?s:s.charAt(0).toLowerCase()+s.slice(1);
 function catTxt(e){ const C=e.cats.length>1?e.cats.filter(c=>c!=='mixte'):e.cats; return C.map((c,i)=>i?lc1(CATTXT[c]):CATTXT[c]).join(' + '); }
 function title(e){
   if(e.k==='DT') return catTxt(e);
@@ -556,7 +562,7 @@ function titleHTML(e){
   const A=`<span class="sat s${e.a}">${NAMES[e.a]}</span>`, B=`<span class="sat s${e.b}">${NAMES[e.b]}</span>`;
   return (e.k==='OC'? t('{0} occulte {1}',A,B) : t('{0} éclipse {1}',A,B))+` <span class="small">${SUBTXT[e.k][e.sub]||''}</span>`;
 }
-function sats(e){ return e.k==='DT'? new Set(e.objs.map(o=>o.s)) : e.k==='TR'||e.k==='JE'? new Set([e.s]) : e.k==='GTR'? new Set() : new Set([e.a,e.b]); }
+function sats(e){ return e.k==='NIGHT'? new Set([1,2,3,4]) : e.k==='DT'? new Set(e.objs.map(o=>o.s)) : e.k==='TR'||e.k==='JE'? new Set([e.s]) : e.k==='GTR'? new Set() : new Set([e.a,e.b]); }
 const isGlobe=e=>e.k==='DT'||e.k==='TR'||e.k==='GTR'||e.k==='JE'||e.k==='JE', isPlain=e=>e.k==='TR'||e.k==='GTR'||e.k==='JE';
 function buildTR(){ for(const r of D.tr){ const e={id:EV.length,k:'TR',sh:r[0],s:r[1],t1:r[2],t2:r[3],tm:(r[2]+r[3])/2,y:r[4]/1000,rj:r[5]/10,dur:(r[3]-r[2])/60000,src:'IMCCE',srcd:'IMCCE (heures) · position E5',e5:r.length>6?[r[6],r[7]]:null}; EV.push(e); TRL.push(e); } NTR=TRL.length; }
 function buildJE(){ for(const r of D.je){ const tD=r[1], tR=r[2], t1=tD??tR, t2=tR??tD;
@@ -653,7 +659,7 @@ function renderTable(){
     const dist = e.dc===undefined?'—':`${nf(e.dc,0)}″ <span class="small">(${t('limbe')} ${e.dl<0?t('devant le disque'):nf(e.dl,0)+'″'})</span>`;
     return `<tr data-id="${e.id}" class="${e.t2<NOW?'past':''}${e.tw?' tw':''}">
       <td class="c-main nowrap"><b>${fDate(e.t1)}</b><br>${e.t1===e.t2?t('à {0}',fTime(e.t1)):fTime(e.t1)+' → '+fTime(e.t2)} <span class="small">(${fUT(e.t1)})</span></td>
-      <td>${tag} ${titleHTML(e)}${(e.mutIn&&e.mutIn.length)?`<div class="mutin">${e.mutIn.map(m=>`+ <span class="tag t-${m.k}">${m.k==='OC'?t('Occultation'):t('Éclipse')}</span> <a href="#" data-open="${m.id}">${title(m)}</a> ${fTime(m.t1)}–${fTime(m.t2)} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span>`).join('<br>')}</div>`:''}${e.hidp?`<div class="mutin twnote">⚠ ${hidTxt(e)}</div>`:''}${e.tw?`<div class="mutin twnote">${t('au crépuscule nautique : hors du filtre « de nuit », affiché à titre indicatif')}</div>`:''}${e.inDT?`<div class="mutin">${t('pendant un {0}',`<a href="#" data-open="${e.inDT.id}">${t('double transit')}</a>`)}</div>`:''}</td>
+      <td>${tag} ${titleHTML(e)}${(e.mutIn&&e.mutIn.length)?`<div class="mutin">${e.mutIn.map(m=>`+ <span class="tag t-${m.k}">${m.k==='OC'?t('Occultation'):t('Éclipse')}</span> <a href="#" data-open="${m.id}">${title(m)}</a> ${fTime(m.t1)}–${fTime(m.t2)} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span>`).join('<br>')}</div>`:''}${e.hidp?`<div class="mutin twnote">⚠ ${hidTxt(e)}</div>`:''}${e.tw?`<div class="mutin twnote">${t('au crépuscule nautique : hors du filtre « de nuit », affiché à titre indicatif')}</div>`:''}${e.inDT?`<div class="mutin">${t('pendant un {0}',`<a href="#" data-open="${e.inDT.id}">${t('double transit')}</a>`)}</div>`:''}${e.k!=='GTR'&&seqWorth(e)?`<div class="mutin"><a href="#" data-seq="${e.id}">▶ ${t('séquence de la nuit')}</a></div>`:''}</td>
       <td data-l="${t('Durée')}" class="nowrap">${e.dur?fDur(e.dur):'—'}</td>
       <td data-l="${t('Chute d’éclat')}">${e.df===undefined?'—':nf(e.df,0)+' %'+(e.dm!==undefined?`<div class="small">Δm ${nf(e.dm,2)}</div>`:'')}</td>
       <td data-l="${t('Impact')}">${e.imp===undefined?'—':nf(e.imp,2)}</td>
@@ -665,6 +671,7 @@ function renderTable(){
   tb.innerHTML=rows.join('')||`<tr><td colspan="8" class="small">${t('Aucun événement ne correspond aux filtres.')}</td></tr>`;
   tb.querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>openDetail(EV[+tr.dataset.id]));
   tb.querySelectorAll('a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); openDetail(EV[+a.dataset.open]); });
+  tb.querySelectorAll('a[data-seq]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); openDetail(EV[+a.dataset.seq],'seq'); });
   const ntw=shown.filter(e=>e.tw).length, nn=shown.length-ntw;
   document.getElementById('count').textContent=' — '+(nn>1?t('{0} événements',nn):t('{0} événement',nn))+(ntw?' '+t('(+ {0} au crépuscule nautique, en retrait)',ntw):'');
 }
@@ -721,7 +728,7 @@ function drawBg(g){
       if(k%every) continue;
       const now=di===dnow; x.fillStyle=now?'#4fd18b':'#c9d2ea'; x.font=(now?'bold ':'')+(g.pxd>110?'12px':'11px')+' system-ui';
       const lab = g.pxd>110 ? (LANG==='fr'?`nuit du ${JOURS[d1.getUTCDay()]} ${d1.getUTCDate()} au ${JOURS[d2.getUTCDay()]} ${d2.getUTCDate()} ${MOIS[d2.getUTCMonth()]}`:t('nuit du {0} au {1}',DFMT3.format(d1),DFMT2.format(d2)))
-        : g.pxd>60 ? (LANG==='ja'?`${d1.getUTCMonth()+1}/${d1.getUTCDate()} (${JOURS[d1.getUTCDay()]})`:`${JOURS[d1.getUTCDay()]} ${d1.getUTCDate()}/${d1.getUTCMonth()+1}`) : (LANG==='ja'?`${d1.getUTCMonth()+1}/${d1.getUTCDate()}`:`${d1.getUTCDate()}/${d1.getUTCMonth()+1}`);
+        : g.pxd>60 ? ((LANG==='ja'||LANG==='zh')?`${d1.getUTCMonth()+1}/${d1.getUTCDate()} (${JOURS[d1.getUTCDay()]})`:`${JOURS[d1.getUTCDay()]} ${d1.getUTCDate()}/${d1.getUTCMonth()+1}`) : ((LANG==='ja'||LANG==='zh')?`${d1.getUTCMonth()+1}/${d1.getUTCDate()}`:`${d1.getUTCDate()}/${d1.getUTCMonth()+1}`);
       x.fillText(lab,X+g.pxd*Math.min(every,1)/2,PAD.t+g.ph+6); }
     return c;
   }
@@ -836,11 +843,15 @@ function drawChart(){
 }
 function hitAt(ev){ const r=cv.getBoundingClientRect(); const mx=ev.clientX-r.left, my=ev.clientY-r.top; let best=null,bd=1e9;
   for(const h of hits){ if(mx>=h.x0&&mx<=h.x1&&my>=h.y0&&my<=h.y1){ const d=Math.abs((h.x0+h.x1)/2-mx)+Math.abs((h.y0+h.y1)/2-my); if(d<bd){bd=d;best=h.e;} } } return best; }
-cv.addEventListener('mousemove',ev=>{ const e=hitAt(ev); if(!e){tip.style.display='none';cv.style.cursor='default';return;}
+cv.addEventListener('mousemove',ev=>{ const e=hitAt(ev); if(!e){ const A=nightAt(ev); if(A===null){ tip.style.display='none'; cv.style.cursor='default'; return; }
+    cv.style.cursor='pointer'; tip.innerHTML=`<span class="small">${t('Cliquer : animation de la nuit du {0} au {1}',fDate(A+3600000),fDate(A+DAY-3600000))}</span>`; tip.style.display='block'; tip.style.left=Math.min(ev.clientX+14,innerWidth-300)+'px'; tip.style.top=(ev.clientY+14)+'px'; return; }
   cv.style.cursor='pointer'; tip.innerHTML=`<b>${titleHTML(e)}</b><br>${fDate(e.t1)}, ${e.t1===e.t2?t('à {0}',fTime(e.t1)):fTime(e.t1)+' → '+fTime(e.t2)}<br>${e.df===undefined?'':t('Chute d’éclat')+' '+nf(e.df,0)+' % · '}<span class="tag ${e.v.c}">${e.v.t}</span>${(e.mutIn&&e.mutIn.length)?'<br>'+e.mutIn.map(m=>'+ '+title(m)+' '+fTime(m.t1)).join('<br>'):''}<br><span class="small">${t('Cliquer pour le détail')}</span>`;
   tip.style.display='block'; tip.style.left=Math.min(ev.clientX+14,innerWidth-300)+'px'; tip.style.top=(ev.clientY+14)+'px'; });
 cv.addEventListener('mouseleave',()=>tip.style.display='none');
-cv.addEventListener('click',ev=>{ const e=hitAt(ev); if(e){tip.style.display='none'; openDetail(e);} });
+function nightAt(ev){ if(!geom||geom.pxd<20) return null; /* seulement quand les nuits sont bien distinctes */ const r=cv.getBoundingClientRect(), mx=ev.clientX-r.left, my=ev.clientY-r.top;
+  if(mx<PAD.l||my<PAD.t||my>PAD.t+geom.ph) return null; const di=Math.floor((mx-PAD.l)/geom.pxd+geom.xoff); if(di<0||di>=NDAYS) return null;
+  const A=nightStartOf((di+day0Local)*DAY+DAY-tzOff(T0+di*DAY)*3600000); return (A<T0-DAY||A>T0+NDAYS*DAY)?null:A; }
+cv.addEventListener('click',ev=>{ const e=hitAt(ev); if(e){tip.style.display='none'; openDetail(e); return;} const A=nightAt(ev); if(A!==null){ tip.style.display='none'; openNight(A); } });
 document.getElementById('zoom').onchange=ev=>{ const v=ev.target.value;
   if(v==='w1'&&!FOCUS){ setFocus(nextNightRange()); return; }
   if(v.startsWith('w')){ const n=+v.slice(1); let a=FOCUS?FOCUS.a:nightStartOf(NOW); if(a<T0||a>=T0+NDAYS*DAY) a=T0; a=Math.min(a,T0+(NDAYS-n)*DAY); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:v}); }
@@ -974,8 +985,34 @@ function closeDetail(){ dl.style.display='none'; stopPlay(); document.body.style
 function fact(l,v){ return `<div class="fact"><span>${l}</span><b>${v}</b></div>`; }
 function fitCanvas(c,h){ const dpr=window.devicePixelRatio||1; const w=c.clientWidth||c.parentNode.clientWidth-16; c.width=w*dpr; c.height=h*dpr; c.style.height=h+'px'; const x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return {x,w,h}; }
 
-function openDetail(e){
+/* animation d'une nuit entière, ouverte par un clic sur une colonne du graphique */
+function openNight(A){
+  const e={id:-1,k:'NIGHT',t1:A,t2:A+DAY,tm:A+DAY/2,dur:1440};
   cur=e; stopPlay(); dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
+  document.getElementById('rangeSel').style.display='none'; document.getElementById('icsBtn').style.display='none';
+  document.getElementById('speedSel').value=String(SPEED);
+  WIDE=[A,A+DAY]; prepWide(e);
+  const ow=obsWin(e), d1=A+3600000, d2=A+DAY-3600000;
+  document.getElementById('dTitle').innerHTML=t('Nuit du {0} au {1}',fDate(d1),fDate(d2));
+  document.getElementById('dSub').innerHTML=(ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1])):t('Jupiter n’est pas observable cette nuit-là depuis ce site.'))+` (${tzLabel()}) · ${t('site : {0}',SITE.name)}`;
+  const list=EV.filter(q=>q.k!=='GTR'&&q.t2>A&&q.t1<A+DAY).sort((p,q)=>p.t1-q.t1);
+  const facts=[fact(t('Phénomènes de la nuit'),list.length?list.map(q=>`<a href="#" data-open="${q.id}">${title(q)}</a> <span class="small">${q.t1===q.t2?fTime(q.t1):fTime(q.t1)+'–'+fTime(q.t2)} · <span class="tag ${q.v.c}">${q.v.t}</span></span>`).join('<br>'):t('aucun'))];
+  if(ow) facts.unshift(fact(t('Jupiter observable'),`${fTime(ow[0])} → ${fTime(ow[1])}`));
+  document.getElementById('dFacts').innerHTML=facts.join('');
+  document.querySelectorAll('#dFacts a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(EV[+a.dataset.open]); });
+  document.getElementById('grsRow').style.display='flex'; syncGRSInputs();
+  sl.min=0; sl.max=Math.round(DAY/60000); sl.step='any'; sl.value=ow?Math.round((ow[0]-A)/60000):0;
+  document.getElementById('v1t').textContent=t('Système de Jupiter (satellites, ombres, taches)');
+  document.getElementById('v2t').textContent=t('Chronologie de la plage (cliquez pour vous y placer)');
+  document.getElementById('dNote').innerHTML=t('Plage élargie : le globe montre tous les satellites, leurs ombres et les taches affichées ; le gros plan bascule sur le phénomène mutuel en cours dès que le curseur y entre. Satellites hors du disque placés par la méthode simplifiée (≈ 0,1 rayon de Jupiter) ; heures des transits de l’IMCCE.');
+  requestAnimationFrame(()=>{ dl.scrollTop=0; drawDetail(); const m2=mobH(); if(JSON.stringify(m2)!==JSON.stringify(MHc)){ MHc=m2; drawDetail(); } });
+}
+function openDetail(e,rangeOverride){
+  cur=e; stopPlay(); dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
+  document.getElementById('rangeSel').style.display=''; document.getElementById('icsBtn').style.display='';
+  if(rangeOverride){ RANGE=rangeOverride; try{ localStorage.setItem('phemuRange',RANGE); }catch(_){} }
+  document.getElementById('rangeSel').value=RANGE; document.getElementById('speedSel').value=String(SPEED);
+  WIDE=RANGE==='evt'?null:wideWin(e); if(WIDE) prepWide(e);
   const TAGS={OC:t('Occultation'),EC:t('Éclipse'),TR:t('Transit simple'),GTR:t('Grande Tache Rouge'),JE:t('Éclipse par Jupiter')};
   document.getElementById('dTitle').innerHTML=(e.k==='DT'?'':e.f?`<span class="tag t-${e.f}">${e.f==='BA'?t('Ovale BA'):t('Objet')}</span> `:`<span class="tag t-${e.k}">${TAGS[e.k]}</span> `)+titleHTML(e);
   document.getElementById('dSub').innerHTML=(e.k==='JE'?`${fDate(e.t1)} · ${e.tD?t('disparition {0}',fTime(e.tD,1)):t('disparition cachée derrière le globe')} · ${e.tR?t('réapparition {0}',fTime(e.tR,1)):t('réapparition cachée derrière le globe')} (${tzLabel()})`:e.k==='GTR'?`${fDate(e.t1)} · ${t('apparition au bord est {0}',fTime(e.t1))} · <b>${t('méridien central {0}',fTime(e.tm,1))}</b> · ${t('disparition au bord ouest {0}',fTime(e.t2))} (${tzLabel()})`+(TMODE==='ut'?'':` · ${t('MC')} ${fUT(e.tm,1)}`):`${fDate(e.t1)} · ${fTime(e.t1,1)} → ${fTime(e.t2,1)} (${tzLabel()})`+(TMODE==='ut'?'':` · ${fUT(e.t1,1)} → ${fUT(e.t2,1)}`))+` · ${t('site : {0}',SITE.name)}`;
@@ -994,6 +1031,7 @@ function openDetail(e){
   else facts.push(fact(t('Hauteur de Jupiter (début / milieu / fin)'),e.jup.map(a=>nf(a,0)+'°').join(' / ')),
     fact(t('Hauteur du Soleil (début / milieu / fin)'),e.sun.map(a=>nf(a,0)+'°').join(' / ')),
     fact(t('Durée'),fDur(e.dur)));
+  if(WIDE&&RANGE==='seq'){ const s=seqOf(e); facts.push(fact(t('Séquence de la nuit ({0} → {1})',fTime(s.a),fTime(s.b)),s.list.map(q=>`<a href="#" data-open="${q.id}">${title(q)}</a> <span class="small">${q.t1===q.t2?fTime(q.t1):fTime(q.t1)+'–'+fTime(q.t2)}</span>`).join('<br>'))); }
   if(isGlobe(e)){ const [a,b]=winOf(e); e.mut=EV.filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b);
     if(e.mut.length) facts.push(fact(t('Phénomène mutuel pendant cette période'),e.mut.map(m=>`<a href="#" data-open="${m.id}">${title(m)}</a> <span class="small">${fTime(m.t1)}–${fTime(m.t2)} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span></span>`).join('<br>'))); }
   if(isPlain(e)&&e.k!=='JE'){ const [a,b]=winOf(e); e.objs=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2,self:o===e}));
@@ -1016,16 +1054,22 @@ function openDetail(e){
   }
   document.getElementById('dFacts').innerHTML=facts.join('');
   document.querySelectorAll('#dFacts a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(EV[+a.dataset.open]); });
-  document.getElementById('grsRow').style.display = isGlobe(e)?'flex':'none';
-  if(isGlobe(e)) syncGRSInputs();
-  if(isGlobe(e)){
+  document.getElementById('grsRow').style.display = (isGlobe(e)||WIDE)?'flex':'none';
+  if(isGlobe(e)||WIDE) syncGRSInputs();
+  if(WIDE){
+    const [wa,wb]=WIDE; sl.min=0; sl.max=Math.round((wb-wa)/60000); sl.step='any';
+    sl.value=Math.max(0,Math.round((e.t1-5*60000-wa)/60000)); // départ 5 min avant le début du phénomène
+    document.getElementById('v1t').textContent=t('Système de Jupiter (satellites, ombres, taches)');
+    document.getElementById('v2t').textContent=t('Chronologie de la plage (cliquez pour vous y placer)');
+    document.getElementById('dNote').innerHTML=(RANGE==='obs'&&!obsWin(e)?'<b>'+t('Jupiter n’est pas observable cette nuit-là depuis ce site : la nuit entière est affichée.')+'</b> ':'')+t('Plage élargie : le globe montre tous les satellites, leurs ombres et les taches affichées ; le gros plan bascule sur le phénomène mutuel en cours dès que le curseur y entre. Satellites hors du disque placés par la méthode simplifiée (≈ 0,1 rayon de Jupiter) ; heures des transits de l’IMCCE.');
+  } else if(isGlobe(e)){
     const [wa,wb]=winOf(e); sl.min=0; sl.max=Math.round((wb-wa)/60000); sl.step='any';
-    sl.value=Math.max(0,Math.round((e.t1-wa)/60000)); // l'animation démarre au début du phénomène
+    sl.value=Math.max(0,Math.round((e.t1-5*60000-wa)/60000)); // départ 5 min avant le début du phénomène
     document.getElementById('v1t').textContent=t('Globe de Jupiter (satellites et ombres)');
     document.getElementById('v2t').textContent=t('Chronologie des transits');
     document.getElementById('dNote').innerHTML=(e.k==='JE'?t('Faites glisser le curseur pour voir le satellite s’éteindre ou se rallumer en entrant dans l’ombre de Jupiter ou en en sortant (de 15 min avant à 15 min après). Positions des satellites calculées (méthode simplifiée).'):e.k==='GTR'&&e.f?t('Faites glisser le curseur pour suivre la rotation de Jupiter : {0} apparaît au bord est (gauche) et disparaît au bord ouest (droite). Satellites et ombres sur le disque placés par interpolation.',spotName(e.f)):e.k==='GTR'?t('Faites glisser le curseur pour suivre la rotation de Jupiter, de l’apparition de la GTR au bord est (gauche) à sa disparition au bord ouest (droite). Satellites et ombres sur le disque placés par interpolation.'):e.k==='TR'?t('Faites glisser le curseur pour suivre le passage (de 15 min avant à 15 min après). Satellites et ombres placés par interpolation entre l’entrée et la sortie du disque.'):t('Faites glisser le curseur pour suivre le phénomène (de 15 min avant à 15 min après).'))+' '+t('Les ombres sont en noir, les satellites en couleur, la Grande Tache Rouge en rouge brique (position réglable ci-dessus). Schéma calculé (théorie E5), équateur de Jupiter horizontal, Nord en haut, Ouest à droite.');
   } else {
-    sl.min=-e.half; sl.max=e.half; sl.step='any'; sl.value=Math.max(-e.half,Math.min(e.half,(e.t1-e.tm)/60000)); // début du phénomène
+    sl.min=-e.half; sl.max=e.half; sl.step='any'; sl.value=Math.max(-e.half,Math.min(e.half,(e.t1-5*60000-e.tm)/60000)); // 5 min avant le début
     curve=[]; for(let m=-e.half;m<=e.half;m+=0.5) curve.push([m,lossAt(e,m)]);
     document.getElementById('v1t').textContent= e.k==='OC'?t('Gros plan : {0} passe devant {1}',NAMES[e.a],NAMES[e.b]):t('Gros plan : l’ombre {0} sur {1}',NAMES_DE[e.a],NAMES[e.b]);
     document.getElementById('v2t').textContent= e.k==='OC'?t('Courbe de lumière (flux combiné des deux satellites)'):t('Courbe de lumière (flux {0})',NAMES_DE[e.b]);
@@ -1047,7 +1091,7 @@ function mobH(){
   return {c1:Math.round(c1),c2:Math.round(c2),c3:Math.round(c3),c4:Math.round(c4)};
 }
 function altAt(e,ts){ return altOf(ts); }
-function winOf(e){ if(e.k==='DT') return [e.fs, e.fs+(e.frames.length-1)*e.fstep];
+function winOf(e){ if(WIDE&&e===cur) return WIDE; if(e.k==='DT') return [e.fs, e.fs+(e.frames.length-1)*e.fstep];
   if(e.k==='TR') return [e.t1-15*60000, e.t2+15*60000]; if(e.k==='GTR'||e.k==='JE') return [e.t1-15*60000, e.t2+15*60000];
   return [e.tm-e.half*60000, e.tm+e.half*60000]; }
 function skyCol(s){ return s>-0.8?'#4a5a86': s>-6?'#30406c': s>-12?'#22305a':'#0a1024'; }
@@ -1068,7 +1112,7 @@ function drawAlt(e,ts){
   x.textAlign='left'; x.fillStyle='#d9b36c'; x.fillText(t('horizon'),pl+4,Y(0)+13);
   x.strokeStyle='#ffd27a'; x.lineWidth=2.2; x.beginPath(); smp.forEach(([t,v],k)=>{ k?x.lineTo(X(t),Y(v.j)):x.moveTo(X(t),Y(v.j)); }); x.stroke(); x.lineWidth=1;
   // graduations horaires
-  x.fillStyle='#9aa7c7'; x.textAlign='center'; const span=(tb-ta)/60000; const st=(span>240?60:span>90?30:span>40?10:5)*60000;
+  x.fillStyle='#9aa7c7'; x.textAlign='center'; const st=tickStep((tb-ta)/60000,w-pl-pr);
   for(let t=Math.ceil(ta/st)*st;t<=tb;t+=st) x.fillText(fTime(t),X(t),h-6);
   // curseur
   const v=altAt(e,ts); const cx=X(ts), cy=Y(v.j);
@@ -1078,7 +1122,54 @@ function drawAlt(e,ts){
   const tw=x.measureText(txt).width; let lx=cx+9; if(lx+tw>w-pr) lx=cx-9-tw; const ly=Math.max(pt+12,Math.min(h-pb-6,cy-8));
   x.textAlign='left'; x.lineWidth=3.5; x.strokeStyle='rgba(3,5,12,.9)'; x.strokeText(txt,lx,ly); x.fillStyle='#fff'; x.fillText(txt,lx,ly); x.lineWidth=1;
 }
-function sliderTime(){ const e=cur, m=+sl.value; return isGlobe(e)? winOf(e)[0]+m*60000 : e.tm+m*60000; }
+function sliderTime(){ const e=cur, m=+sl.value; return (isGlobe(e)||WIDE)? winOf(e)[0]+m*60000 : e.tm+m*60000; }
+/* ---------- plage élargie : ±1 h, ±2 h, séquence de phénomènes enchaînés ---------- */
+function seqOf(e){ if(e._seq&&e._seqK===SITE.tz) return e._seq; e._seqK=SITE.tz;
+  const A0=nightStartOf(e.tm), B0=A0+DAY, G=45*60000;
+  const pool=EV.filter(q=>(q.k==='OC'||q.k==='EC'||q.k==='TR'||q.k==='DT'||q.k==='JE')&&q.t2>A0&&q.t1<B0);
+  let a=e.t1,b=e.t2,ch=true; const S=new Set([e]);
+  while(ch){ ch=false; for(const q of pool){ if(S.has(q)) continue; if(q.t1<=b+G&&q.t2>=a-G){ S.add(q); a=Math.min(a,q.t1); b=Math.max(b,q.t2); ch=true; } } }
+  e._seq={a:Math.max(a,A0),b:Math.min(b,B0),list:[...S].sort((p,q)=>p.t1-q.t1)}; return e._seq; }
+function seqWorth(e){ const s=seqOf(e); return s.list.filter(q=>q.k!=='DT').length>=3; }
+// plage où Jupiter est observable cette nuit-là (Soleil sous −12°, ou −6° avec le filtre « crépuscule nautique », et Jupiter au-dessus de la hauteur minimale)
+function obsWin(e){ const A=nightStartOf(e.tm), B=A+DAY, sMax=F.vis==='twil'?-6:-12, st=5*60000; let best=null, cur0=null;
+  for(let q=A;q<=B;q+=st){ const v=altAt(e,q), ok=v.s<sMax&&v.j>JMIN;
+    if(ok&&cur0===null) cur0=q; if((!ok||q+st>B)&&cur0!==null){ const seg=[cur0,ok?q:q-st]; if(!best||(seg[1]-seg[0])>(best[1]-best[0])) best=seg; cur0=null; } }
+  return best&&best[1]>best[0]?best:null; }
+function wideWin(e){ if(RANGE==='night'){ const A=nightStartOf(e.tm); return [A,A+DAY]; }
+  if(RANGE==='obs'){ const w=obsWin(e); if(w) return w; const A=nightStartOf(e.tm); return [A,A+DAY]; }
+  if(RANGE==='h1') return [e.t1-3600000,e.t2+3600000]; if(RANGE==='h2') return [e.t1-7200000,e.t2+7200000];
+  const s=seqOf(e); return [s.a-15*60000,s.b+15*60000]; }
+function jeInt(r){ const D=r[1],R=r[2]; return [D??(R-6*3600000), R??(D+6*3600000)]; }
+function prepWide(e){
+  const [a,b]=WIDE; WOBJS=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2}));
+  WMUT=EV.filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b); WJE=D.je.filter(r=>{ const [p,q]=jeInt(r); return q>a&&p<b; });
+  WSATS=new Set(); for(const q of (e.k==='NIGHT'?[]:RANGE==='seq'?seqOf(e).list:[e])) if(q.k!=='GTR') for(const s of sats(q)) if(s) WSATS.add(s);
+  WOBJS.forEach(o=>WSATS.add(o.s)); WMUT.forEach(m=>{WSATS.add(m.a);WSATS.add(m.b);}); WJE.forEach(r=>WSATS.add(r[0]));
+  let mx=1.6; for(let k=0;k<=24;k++){ const ML=moonsLow(a+(b-a)*k/24); for(const s of WSATS) mx=Math.max(mx,Math.abs(ML[s-1].x)); } WEXT=Math.min(28,Math.max(2.6,mx+0.8));
+}
+function activeMut(ts){ return WMUT.find(m=>m.t1-60000<=ts&&ts<=m.t2+60000); }
+function nextMut(ts){ return WMUT.filter(m=>m.t1>ts).sort((p,q)=>p.t1-q.t1)[0]; }
+function drawGlobeWide(e,ts){
+  const H=MHc?MHc.c1:Math.min(380,Math.max(250,cv1.clientWidth*0.62));
+  const {x,w,h}=fitCanvas(cv1,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
+  const ML=moonsLow(ts), R=Math.min(w/2/WEXT, h/2/1.45), cx=w/2, cy=h/2, am=activeMut(ts);
+  jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
+  const onDisc=s=>TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2);
+  ML.forEach((o,i)=>{ const s=i+1; if(Math.abs(o.x)>WEXT) return; if(o.z>0 && o.x*o.x+(o.y*FLAT)**2<1) return; if(onDisc(s)) return;
+    let lit=1, st='';
+    if(WJE.some(r=>{ const [p,q]=jeInt(r); return r[0]===s&&p<=ts&&ts<=q; })){ lit=0.12; st=' '+t('(dans l’ombre)'); }
+    else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); lit=Math.max(0.15,1-l); if(l>0.02) st=' '+t('(éclipsé)'); }
+    const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5,RKM[s]/RJ*R); satBody(x,X,Y,r,s,lit);
+    if(lit<0.5){ x.strokeStyle='rgba(207,216,227,.6)'; x.setLineDash([2,2]); x.beginPath(); x.arc(X,Y,r+2,0,7); x.stroke(); x.setLineDash([]); }
+    label(x,NAMES[s]+st,X,Y-r-6,WSATS.has(s)?SCOL[s]:'#c9d2ea',(WSATS.has(s)?'bold ':'')+'12px system-ui'); });
+  const near=TRL.filter(o=>o.t1<=ts && ts<=o.t2);
+  near.filter(o=>o.sh).forEach(o=>{ const [px,py]=trPos(o,ts); const r=Math.max(2,RKM[o.s]/RJ*R*1.15); x.fillStyle='rgba(0,0,0,.93)'; x.beginPath(); x.arc(cx+px*R,cy-py*R,r,0,7); x.fill(); });
+  near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=trPos(o,ts); const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5,RKM[o.s]/RJ*R);
+    satBody(x,X,Y,r,o.s); x.strokeStyle='rgba(0,0,0,.5)'; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); label(x,NAMES[o.s],X,Y-r-6,SCOL[o.s],'bold 12px system-ui'); });
+  near.filter(o=>o.sh).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18),'#ffe9c9','11.5px system-ui'); });
+  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-10,16);
+}
 function stelUrl(e,ts){
   const ML=moonsLow(ts), rj=rjAt(ts); let dmax=1;
   for(const s of sats(e)) dmax=Math.max(dmax,Math.hypot(ML[s-1].x,ML[s-1].y));
@@ -1089,16 +1180,22 @@ function stelUrl(e,ts){
 function drawDetail(){
   const e=cur; if(!e||dl.style.display!=='block') return; const m=+sl.value; const ts=sliderTime(); DRAW_TS=ts;
   document.getElementById('stelBtn').href=stelUrl(e,ts);
-  const rel = isGlobe(e) ? (ts-e.tm)/60000 : m;
-  document.getElementById('tlabel').innerHTML=`<b>${fTime(ts,1)}</b> ${TMODE==='ut'?'':`<span class="small">(${fUT(ts,1)})</span>`} · ${rel>=0?'+':'−'}${nf(Math.abs(rel),1)} min / ${e.k==='GTR'?t('méridien central'):e.k==='JE'?(e.t1===e.t2?t('phénomène'):t('milieu')):isGlobe(e)?t('milieu'):t('maximum')}`
-    + (!isGlobe(e)?` · perte ${nf(lossAt(e,m)*100,0)} %`:'')
+  const G=isGlobe(e)||!!WIDE, rel = G ? (ts-e.tm)/60000 : m, am=WIDE?activeMut(ts):null;
+  if(e.k==='NIGHT'){ const v=altAt(e,ts), c=v.j<0?'var(--bad)':v.j<JMIN?'var(--warn)':'var(--ok)';
+    document.getElementById('tlabel').innerHTML=`<b>${fDate(ts)} ${fTime(ts,1)}</b> ${TMODE==='ut'?'':`<span class="small">(${fUT(ts,1)})</span>`}`+(am?` · ${escH(title(am))} : ${t('perte {0} %',nf(lossAt(am,(ts-am.tm)/60000)*100,0))}`:'')+` · <span style="color:${c}">${t('Jupiter à {0}',`<b>${nf(v.j,0)}°</b>`)}</span> <span class="small">(${t('Soleil {0}°',nf(v.s,0))})</span>`; }
+  else document.getElementById('tlabel').innerHTML=`<b>${fTime(ts,1)}</b> ${TMODE==='ut'?'':`<span class="small">(${fUT(ts,1)})</span>`} · ${rel>=0?'+':'−'}${nf(Math.abs(rel),1)} min / ${e.k==='GTR'?t('méridien central'):e.k==='JE'?(e.t1===e.t2?t('phénomène'):t('milieu')):isGlobe(e)?t('milieu'):t('maximum')}`
+    + (!G?` · ${t('perte {0} %',nf(lossAt(e,m)*100,0))}`:am?` · ${escH(title(am))} : ${t('perte {0} %',nf(lossAt(am,(ts-am.tm)/60000)*100,0))}`:'')
     + (()=>{ const v=altAt(e,ts); const c=v.j<0?'var(--bad)':v.j<JMIN?'var(--warn)':'var(--ok)'; return ` · <span style="color:${c}">${t('Jupiter à {0}',`<b>${nf(v.j,0)}°</b>`)}</span> <span class="small">(${t('Soleil {0}°',nf(v.s,0))})</span>`; })();
   drawAlt(e,ts);
-  if(isGlobe(e)){
+  if(G){
     const tr=grsTransit(ts);
     if(e.f){ const tr2=spotTransit(e.f,ts); document.getElementById('grsInfo').innerHTML=`${t('Méridien central (Syst. II) :')} <b>${nf(cmII(ts),1)}°</b> · ${escH(spotName(e.f))} : ${nf(spotLon(e.f,ts),1)}° · ${tr2<ts?t('passage au méridien central il y a {0}',fDur(Math.abs(tr2-ts)/60000)):t('passage au méridien central dans {0}',fDur(Math.abs(tr2-ts)/60000))} (<b>${fTime(tr2)}</b>)`; } else
     document.getElementById('grsInfo').innerHTML=`${t('Méridien central (Syst. II) :')} <b>${nf(cmII(ts),1)}°</b> · ${t('GTR à {0}°',nf(grsL(ts),1))} · ${tr<ts?t('passage de la GTR au méridien central il y a {0}',fDur(Math.abs(tr-ts)/60000)):t('passage de la GTR au méridien central dans {0}',fDur(Math.abs(tr-ts)/60000))} (<b>${fTime(tr)}</b>)`;
-    if(e.k==='DT'){ drawGlobe(e,ts); drawSystem(cv3, frameScene(e,ts), sats(e), MHc?MHc.c3:170); } else { drawGlobePlain(e,ts); drawSystem(cv3, sceneLow(ts), sats(e), MHc?MHc.c3:170); }
+    if(WIDE){ drawGlobeWide(e,ts); const mm=am||nextMut(ts);
+      if(mm){ const v3=document.getElementById('v3t'); v3.textContent=(am?'':t('Prochain phénomène mutuel :')+' '+fTime(mm.t1)+' — ')+(mm.k==='OC'?t('Gros plan : {0} passe devant {1}',NAMES[mm.a],NAMES[mm.b]):t('Gros plan : l’ombre {0} sur {1}',NAMES_DE[mm.a],NAMES[mm.b]));
+        drawClose(mm,Math.max(-mm.half,Math.min(mm.half,(ts-mm.tm)/60000)),cv3,MHc?MHc.c3:200); }
+      else { document.getElementById('v3t').textContent=t('Configuration générale'); drawSystem(cv3, sceneLow(ts), WSATS, MHc?MHc.c3:170); } }
+    else if(e.k==='DT'){ drawGlobe(e,ts); drawSystem(cv3, frameScene(e,ts), sats(e), MHc?MHc.c3:170); } else { drawGlobePlain(e,ts); drawSystem(cv3, sceneLow(ts), sats(e), MHc?MHc.c3:170); }
     drawTimeline(e,ts); }
   else { drawClose(e,m); drawCurve(e,m); drawSystem(cv3, sceneLow(ts), sats(e), MHc?MHc.c3:170); }
 }
@@ -1153,10 +1250,15 @@ function syncReal(){ realBtn.textContent=REAL?'◐ '+t('Réaliste'):'◐ '+t('Sc
 realBtn.onclick=()=>{ REAL=!REAL; try{ localStorage.setItem('phemuReal',REAL?'1':'0'); }catch(_){} syncReal(); drawDetail(); };
 syncReal();
 const playBtn=document.getElementById('playBtn');
+document.getElementById('rangeSel').onchange=ev=>{ if(cur) openDetail(cur,ev.target.value); };
+document.getElementById('speedSel').onchange=ev=>{ SPEED=parseFloat(ev.target.value)||1; try{ localStorage.setItem('phemuSpeed',String(SPEED)); }catch(_){} };
+cv2.addEventListener('click',ev=>{ if(!cur||!(WIDE||isGlobe(cur))) return; const r=cv2.getBoundingClientRect(); const g=WIDE?TLG:null;
+  const [a,b]=winOf(cur), pl=g?g.pl:(MHc?Math.min(150,r.width*0.36):150), pr=12; const u=(ev.clientX-r.left-pl)/(r.width-pl-pr); if(u<0||u>1) return;
+  stopPlay(); sl.value=Math.max(+sl.min,Math.min(+sl.max,u*(b-a)/60000)); drawDetail(); });
 playBtn.onclick=()=>{ if(play){stopPlay();return;}
   let pos=+sl.value; if(pos>=+sl.max-1e-6) pos=+sl.min;
   playBtn.textContent='❚❚ '+t('Pause'); let last=performance.now();
-  const span=(+sl.max-(+sl.min)); const speed=span/12; // 12 s pour tout parcourir
+  const span=(+sl.max-(+sl.min)); const dur=Math.max(12,Math.min(40,span/16))/SPEED; const speed=span/dur; // 12 s pour un phénomène, jusqu'à ~40 s pour une longue plage
   const step=t=>{ const dt=Math.min(0.1,(t-last)/1000); last=t; pos+=dt*speed;
     if(pos>=+sl.max){ sl.value=sl.max; drawDetail(); stopPlay(); return; }
     sl.value=pos; drawDetail(); play=requestAnimationFrame(step); };
@@ -1172,9 +1274,9 @@ function satBody(x,cx,cy,r,s,lit=1){
 }
 function shade(hex,f){ const n=parseInt(hex.slice(1),16); const r=(n>>16)*f|0,g=((n>>8)&255)*f|0,b=(n&255)*f|0; return `rgb(${r},${g},${b})`; }
 
-function drawClose(e,m){
-  const H=MHc?MHc.c1:Math.min(380,Math.max(260,cv1.clientWidth*0.62));
-  const {x,w,h}=fitCanvas(cv1,H);
+function drawClose(e,m,cv,Hc){
+  cv=cv||cv1; const H=Hc||(MHc?MHc.c1:Math.min(380,Math.max(260,cv1.clientWidth*0.62)));
+  const {x,w,h}=fitCanvas(cv,H);
   x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   const rt=RKM[e.b], ra=RKM[e.a];
   const ext = e.k==='OC' ? (ra+rt)*1.45 : (rt+e.rp)*1.45;
@@ -1304,6 +1406,7 @@ function drawSystem(c,S,inv,H){
   x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('O →'),w-8,14);
 }
 function drawTimeline(e,ts){
+  if(WIDE) return drawTimelineW(e,ts);
   if(e.k==='JE'&&!e.objs){ const [a,b]=winOf(e); e.objs=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2})); }
   const mut=e.mut||[];
   const nR=Math.max(1,e.objs.length+mut.length), {x,w,h}=fitCanvas(cv2,MHc?MHc.c2:Math.max(110,40+nR*26));
@@ -1329,6 +1432,32 @@ function drawTimeline(e,ts){
   x.strokeStyle='#ffd27a'; x.beginPath(); x.moveTo(X(ts),2); x.lineTo(X(ts),h-20); x.stroke();
 }
 
+// pas des graduations horaires : au moins ~46 px entre deux étiquettes
+function tickStep(spanMin,px){ for(const s of [5,10,15,30,60,120,180,240,360]) if(px/(spanMin/s)>=46) return s*60000; return 720*60000; }
+function drawTimelineW(e,ts){
+  const objs=WOBJS, mut=WMUT, nR=Math.max(1,objs.length+mut.length);
+  const {x,w,h}=fitCanvas(cv2,MHc?MHc.c2:Math.max(120,48+nR*22));
+  const rh=MHc?Math.max(10,Math.min(22,(h-32)/nR)):22, bh=Math.min(13,rh-2), y0=MHc?5:12, fs=rh<16?10:11.5;
+  x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
+  const [a,b]=WIDE, pl=MHc?Math.min(140,w*0.34):150, pr=12, X=q=>pl+(q-a)/(b-a)*(w-pl-pr); TLG={a,b,pl,pr,w};
+  x.fillStyle='rgba(197,140,255,.10)'; x.fillRect(X(Math.max(a,e.t1)),2,Math.max(2,X(Math.min(b,e.t2))-X(Math.max(a,e.t1))),h-24);
+  const marks=[]; const addTr=(trf,col,lab)=>{ for(let q=a-0.5*DAY;q<=b+0.5*DAY;q+=0.4*DAY){ const tr=trf(q); if(tr>=a&&tr<=b&&!marks.some(m=>m.lab===lab&&Math.abs(m.tr-tr)<3600000)) marks.push({tr,col,lab}); } };
+  if(GRS.show) addTr(grsTransit,'#e07a5f',t('GTR'));
+  for(const f of ['BA','OBJ']){ const S=SPOTS[f]; if(S&&S.show) addTr(q=>spotTransit(f,q),f==='BA'?'#e8c39e':'#5ad1ff',f==='BA'?'BA':(S.name||t('Objet'))); }
+  for(const m of marks){ x.strokeStyle=m.col; x.setLineDash([4,3]); x.beginPath(); x.moveTo(X(m.tr),2); x.lineTo(X(m.tr),h-22); x.stroke(); x.setLineDash([]);
+    x.fillStyle=m.col; x.font='bold 10.5px system-ui'; x.textAlign='center'; x.fillText(m.lab,X(m.tr),h-24); }
+  for(const r of WJE){ for(const [tt,sym] of [[r[1],'▼'],[r[2],'▲']]){ if(!tt||tt<a||tt>b) continue; x.strokeStyle='#cfd8e3'; x.setLineDash([2,3]); x.beginPath(); x.moveTo(X(tt),2); x.lineTo(X(tt),h-22); x.stroke(); x.setLineDash([]);
+    x.fillStyle='#d7e0ee'; x.font='bold 10.5px system-ui'; x.textAlign='center'; x.fillText(sym+' '+NAMES[r[0]],X(tt),12); } }
+  objs.forEach((o,i)=>{ const y=y0+i*rh; x.fillStyle=o.k==='S'?'#2b2b2b':SCOL[o.s]; x.strokeStyle=SCOL[o.s];
+    const xa=X(Math.max(a,o.t1)), xb=X(Math.min(b,o.t2)); x.fillRect(xa,y,Math.max(2,xb-xa),bh); x.strokeRect(xa,y,Math.max(2,xb-xa),bh);
+    x.fillStyle='#dfe6f7'; x.font=fs+'px system-ui'; x.textAlign='left'; x.fillText(dtObjTxt(o),6,y+bh-2); });
+  mut.forEach((m,k)=>{ const y=y0+(objs.length+k)*rh, c=m.k==='OC'?'#5aa9ff':'#ffa24a'; const xa=X(Math.max(a,m.t1)), xb=X(Math.min(b,m.t2));
+    x.fillStyle=c; x.fillRect(xa,y,Math.max(3,xb-xa),bh); x.font='bold '+fs+'px system-ui'; x.textAlign='left'; x.fillText((m.k==='OC'?t('Occ.'):t('Écl.'))+' '+NAMES[m.a]+' → '+NAMES[m.b],6,y+bh-2); });
+  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='center';
+  const stp=tickStep((b-a)/60000,w-pl-pr);
+  for(let q=Math.ceil(a/stp)*stp;q<=b;q+=stp) x.fillText(fTime(q),X(q),h-6);
+  x.strokeStyle='#ffd27a'; x.lineWidth=1.5; x.beginPath(); x.moveTo(X(ts),2); x.lineTo(X(ts),h-20); x.stroke(); x.lineWidth=1;
+}
 function moonsLow(ts){ const r=Math.PI/180, d=ts/86400000+2440587.5+69.2/86400-2451545.0;
   const V=172.74+0.00111588*d, M=357.529+0.9856003*d, N=20.020+0.0830853*d+0.329*Math.sin(V*r), J=66.115+0.9025179*d-0.329*Math.sin(V*r);
   const A=1.915*Math.sin(M*r)+0.020*Math.sin(2*M*r), B=5.555*Math.sin(N*r)+0.168*Math.sin(2*N*r), K=J+A-B;
@@ -1376,7 +1505,7 @@ document.getElementById('csvBtn').onclick=()=>{
   const head=(LANG==='fr'?['date','debut_local','fin_local','debut_TU','fin_TU','type','phenomene','sous_type','duree_min','chute_eclat_pct','impact','dist_centre_arcsec','dist_limbe_arcsec','jupiter_alt_deg','soleil_alt_deg','visibilite_site','source','delta_m_mag','debut_E5_TU','ecart_debut_E5_min']:t('CSV_HEAD').split(','));
   const L=[head.join(';')].concat(shown.map(e=>[fDate(e.t1),fTime(e.t1,1),fTime(e.t2,1),fUT(e.t1,1),fUT(e.t2,1),e.k,title(e)+(e.k==='DT'?' ('+[...sats(e)].map(s=>NAMES[s]).join(', ')+')':''),e.k==='DT'?catTxt(e):e.k==='TR'?(e.sh?t('ombre'):t('satellite')):e.k==='GTR'?'':e.k==='JE'?jeTxt(e):((SUBTXT[e.k]||{})[e.sub]||''),
     String(Math.round(e.dur*10)/10).replace('.',','),e.df===undefined?'':String(e.df).replace('.',','),e.imp===undefined?'':String(e.imp).replace('.',','),e.dc===undefined?'':String(e.dc).replace('.',','),e.dl===undefined?'':String(e.dl).replace('.',','),
-    String(e.jup[1]).replace('.',','),String(e.sun[1]).replace('.',','),e.v.t,t(e.srcd||e.src),e.dm===undefined?'':String(e.dm).replace('.',','),e.e5?fUT(e.e5[0],1):'',e.e5?String(Math.round((e.e5[0]-e.t1)/6000)/10).replace('.',','):''].map(x=>LANG==='fr'||LANG==='nl'||LANG==='de'?x:String(x).replace(/^(-?\d+),(\d+)$/,'$1.$2')).map(esc).join(';')));
+    String(e.jup[1]).replace('.',','),String(e.sun[1]).replace('.',','),e.v.t,t(e.srcd||e.src),e.dm===undefined?'':String(e.dm).replace('.',','),e.e5?fUT(e.e5[0],1):'',e.e5?String(Math.round((e.e5[0]-e.t1)/6000)/10).replace('.',','):''].map(x=>['fr','nl','de','es','it','pt'].includes(LANG)?x:String(x).replace(/^(-?\d+),(\d+)$/,'$1.$2')).map(esc).join(';')));
   L.unshift('# '+t('site : {0}',SITE.name)+' ('+SITE.lat+' ; '+SITE.lon+') — '+t('heures locales : {0}',tzLabel()));
   dlBlob('\ufeff'+L.join('\r\n'),'phenomenes_jupiter_2026-2027_'+norm(SITE.name).replace(/[^a-z0-9]+/g,'-')+'.csv','text/csv;charset=utf-8');
 };
