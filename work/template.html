@@ -392,6 +392,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
         <li data-h="m26"><b>Agenda et mesures PHEMU</b> : « Agenda de la liste (.ics) » crée un seul fichier avec tous les phénomènes à venir de la liste filtrée, à importer dans Google Agenda, Outlook ou Apple Calendrier. Pour chaque occultation ou éclipse mutuelle, la fiche donne une aide à la mesure photométrique pour la campagne PHEMU de l’IMCCE : plage d’enregistrement (avec une marge de 10 à 30 minutes avant et après pour mesurer le niveau de référence), cadence, satellite de référence le plus proche qui n’est ni impliqué, ni devant ou derrière Jupiter, ni dans son ombre, conseils d’horodatage, et le lien vers la campagne (identifiant d’observateur et envoi des mesures à phemu@imcce.fr).</li>
         <li data-h="m27"><b>Application et hors connexion</b> : sur le site publié, la page peut s’installer comme une application (bouton « 📲 Installer » quand le navigateur le propose, ou menu « Ajouter à l’écran d’accueil » sur smartphone, « Partager → Sur l’écran d’accueil » sur iPhone). Elle reste alors utilisable sans connexion, avec la dernière version consultée. À chaque ouverture avec une connexion, la page est rechargée depuis le site : l’application suit donc automatiquement les mises à jour. Sans réseau, la météo, la recherche en ligne et la carte des observateurs ne sont pas disponibles.</li>
         <li data-h="m28"><b>Système de longitudes</b> : les longitudes joviennes peuvent s’exprimer en Système II (rotation moyenne des latitudes tempérées, longtemps la référence des observateurs) ou en Système III (rotation du champ magnétique mesurée en radio, désormais utilisé par les rapports de la BAA, de l’ALPO ou de WinJUPOS). Le menu « Longitudes en » (panneau « Taches et objets » et fiches de la GTR) choisit le système affiché et saisi pour la GTR, l’ovale BA, l’objet personnalisé et le méridien central ; le Système III est proposé par défaut et le choix est mémorisé. Les calculs restent faits en Système II puis convertis avec L3 − L2 = −118° le 10 décembre 2025 et une dérive relative de +8,0° par 30 jours (BAA) ; une dérive saisie en Système III vaut donc environ 8,1°/mois de plus qu’en Système II. Les valeurs déjà enregistrées sont conservées et simplement affichées dans le système choisi.</li>
+        <li data-h="m29"><b>Écran toujours allumé</b> : en mode smartphone, la page empêche automatiquement l’écran de s’éteindre tant qu’elle est affichée, comme une application vidéo ; c’est pratique au télescope. L’écran retrouve sa mise en veille normale dès qu’on quitte la page, qu’on change d’onglet ou qu’on repasse en vue ordinateur. Cela fonctionne avec Chrome et Samsung Internet sur Android et Safari sur iPhone (iOS 16.4 ou plus récent), sur le site publié ou avec la page installée ; sur un navigateur plus ancien, l’écran se met en veille comme d’habitude.</li>
         <li data-h="m14"><b>Schémas</b> : équateur de Jupiter horizontal, Nord en haut, Ouest à droite (vue « à l'œil nu » ; une lunette astronomique peut inverser l'image). Les tailles relatives des satellites sont respectées.</li>
         <li data-h="m15">Heures affichées dans le fuseau horaire du site (changements d’heure compris) ou en TU, au choix ; le TU est rappelé entre parenthèses. ΔT = TT − TU ≈ 69 s.</li>
         <li data-h="m16">Campagne d'observation PHEMU 2026-2027 de l'IMCCE : <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — campagne PHEMU</a> (envoi des observations : phemu.imcce@obspm.fr).</li>
@@ -1551,6 +1552,15 @@ async function exportAnim(){
   document.getElementById('recGo').onclick=exportAnim;
   document.getElementById('recCancel').onclick=()=>{ REC_CANCEL=true; };
 })();
+/* ===== Écran toujours allumé en mode smartphone (Screen Wake Lock), automatiquement, comme un lecteur vidéo ===== */
+let WL=null;
+async function wakeSync(){ const want=document.body.classList.contains('mobile')&&document.visibilityState==='visible';
+  if(want&&!WL&&navigator.wakeLock){ try{ WL=await navigator.wakeLock.request('screen'); WL.addEventListener('release',()=>{ WL=null; }); }catch(_){ WL=null; } }
+  if(!want&&WL){ try{ await WL.release(); }catch(_){} WL=null; } }
+document.addEventListener('visibilitychange',wakeSync);
+addEventListener('pointerdown',()=>{ if(!WL) wakeSync(); },{passive:true}); // certains navigateurs exigent une première interaction
+wakeSync();
+
 /* ===== Vision nocturne (rouge) ===== */
 let NIGHTV=false; try{ NIGHTV=localStorage.getItem('phemuNight')==='1'; }catch(_){}
 function syncNight(){ document.documentElement.classList.toggle('night',NIGHTV); const b=document.getElementById('nightBtn'); b.textContent=NIGHTV?t('☀ Vision normale'):t('🔴 Vision nocturne'); b.classList.toggle('on',NIGHTV); }
@@ -1959,7 +1969,7 @@ document.getElementById('icsBtn').onclick=()=>{ if(!cur) return; const e=cur;
 const mb=document.getElementById('mobileBtn');
 function setMobile(on,save){ document.body.classList.toggle('mobile',on); mb.classList.toggle('on',on); mb.textContent=on?t('Vue ordinateur'):t('Vue smartphone');
   if(save){ try{localStorage.setItem('phemuMobile',on?'1':'0');}catch(_){} }
-  const z=document.getElementById('zoom'); if(on && z.value==='0') z.value='4'; geom=null; drawChart(); scrollToday(); if(!play) stopPlay(); if(cur&&dl.style.display==='block'){ MOBFIX=0; MHc=mobH(); fitMob(); } }
+  const z=document.getElementById('zoom'); if(on && z.value==='0') z.value='4'; geom=null; drawChart(); scrollToday(); if(!play) stopPlay(); try{ wakeSync(); }catch(_){} if(cur&&dl.style.display==='block'){ MOBFIX=0; MHc=mobH(); fitMob(); } }
 mb.onclick=()=>setMobile(!document.body.classList.contains('mobile'),true);
 
 /* ---------- choix du site ---------- */
