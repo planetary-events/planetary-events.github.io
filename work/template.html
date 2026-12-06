@@ -14,7 +14,8 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
 a{color:var(--occ)}
-header{padding:22px 24px 10px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+header{padding:22px 24px 10px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;max-width:1500px;margin:0 auto;box-sizing:border-box}
+header>div:last-child{justify-content:center}
 h1{font-size:24px;margin:0 0 4px;letter-spacing:.2px}
 h2{font-size:17px;margin:0 0 10px}
 .sub{color:var(--mut);font-size:14px}
@@ -112,6 +113,7 @@ body.mobile .wxgrid{grid-template-columns:1fr 1fr;gap:6px}body.mobile .wxcard{fo
 .wxh{font-weight:600;font-size:13.5px}
 .wxstrip{display:flex;height:9px;border-radius:3px;overflow:hidden;gap:1px;margin-top:3px}.wxstrip i{flex:1}.wxstrip.jet{height:5px;margin-top:1px}
 .wxev{margin-top:auto;padding-top:3px}
+.lsysrow{margin:8px 0 4px;font-size:14px}
 .wxls{display:inline-flex;gap:4px 12px;flex-wrap:wrap;margin:0 10px;font-weight:400;font-size:12.5px}.wxl{display:inline-block;width:46px;height:7px;border-radius:3px;background:#1b2340;overflow:hidden;vertical-align:middle}.wxl i{display:block;height:100%;background:#d7deec}
 .wxctl{display:flex;gap:8px 16px;flex-wrap:wrap;margin-bottom:8px;font-size:13.5px}.wxctl label{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}.wxctl select{min-width:0;max-width:100%}
 body.mobile .wxctl label{width:100%}body.mobile .wxctl select{flex:1;width:0}.wxcmp{margin-top:4px;border-top:1px dashed var(--line);padding-top:3px}
@@ -229,11 +231,12 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
   </div>
   <div class="panel" id="spotPanel">
     <details id="spotDet"><summary><b>🔴 Taches et objets sur Jupiter</b> <span class="small">— ovale BA, objet personnalisé (outbreak, impact…)</span><span class="sbtn">Ouvrir</span></summary>
+    <div class="lsysrow"><label class="nowrap">Longitudes en <select class="lsysSel"><option value="3">Système III</option><option value="2">Système II</option></select></label> <span class="small">— Système III : rotation du champ magnétique (radio), référence actuelle ; Système II : ancienne référence des latitudes tempérées</span></div>
     <div class="spotgrid">
       <div class="spotbox"><h4>Ovale BA</h4>
         <label class="nowrap"><input type="checkbox" id="baShow"> Afficher sur les globes</label>
-        <label class="nowrap">Longitude (Système II) aujourd’hui : <input type="number" id="baL" step="0.5" min="0" max="360" style="width:78px"> °</label>
-        <label class="nowrap">dérive : <input type="number" id="baD" step="0.1" style="width:72px"> °/mois</label>
+        <label class="nowrap"><span class="lsysLab">Longitude (Système II) aujourd’hui :</span> <input type="number" id="baL" step="0.5" min="0" max="360" style="width:78px"> °</label>
+        <label class="nowrap">dérive : <input type="number" id="baD" step="0.1" style="width:72px"> °/mois <span class="small lsysD">(Système II)</span></label>
         <button class="btn" id="baReset">Valeurs par défaut</button>
         <div class="small" id="baInfo"></div>
       </div>
@@ -248,7 +251,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
           <label class="nowrap">mesurée le <input type="datetime-local" id="obT" step="60"> <span class="small">TU</span></label></div>
         <div id="obDiskRow" style="display:none"><label class="nowrap">Instant : <input type="datetime-local" id="obT2" step="1"> <span class="small">TU</span></label>
           <label class="nowrap">Distance au méridien central : <input type="number" id="obX" step="0.01" min="-1" max="1" style="width:72px"> <span class="small">× rayon équatorial, + vers le bord ouest</span></label></div>
-        <label class="nowrap">dérive : <input type="number" id="obD" step="0.1" style="width:72px" value="0"> °/mois <span class="small">(Système II)</span></label>
+        <label class="nowrap">dérive : <input type="number" id="obD" step="0.1" style="width:72px" value="0"> °/mois <span class="small lsysD">(Système II)</span></label>
         <label class="nowrap">ou vitesse du vent : <input type="number" id="obU" step="1" style="width:72px"> m/s <span class="small">(Système III, est +)</span> <button class="btn" id="obUconv">→ dérive</button></label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="obApply">Calculer les passages</button><button class="btn" id="obClear">Effacer</button></div>
         <div class="small" id="obInfo"></div>
@@ -382,6 +385,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
         <li data-h="m25"><b>Météo et seeing</b> : le panneau « Météo et seeing des prochaines nuits » interroge Open-Meteo (gratuit, sans compte) pour le site choisi : couverture nuageuse totale, basse, moyenne et haute, et vent à 250 hPa (environ 10 km, le jet-stream), heure par heure sur 7 à 8 jours. Les valeurs sont moyennées sur la plage où Jupiter est observable. Le jet-stream est un bon indicateur de la turbulence d’altitude qui dégrade les images planétaires : moins de 20 m/s favorable, 20 à 35 m/s moyen, au-delà défavorable. La turbulence locale (sol, bâtiments, tube) n’est pas prise en compte. Les deux bandes en haut du graphique de hauteur montrent les nuages (gris) et le jet-stream (vert, jaune, rouge) ; la fiche reprend les moyennes. Les prévisions sont gardées une heure dans le navigateur et se mettent à jour quand on change de site. Le menu « Modèle » permet de choisir le modèle de prévision : automatique (Open-Meteo prend pour chaque heure le modèle le plus fin disponible sur le lieu, par exemple KNMI HARMONIE et ICON en Belgique, AROME en France), Météo-France AROME/ARPEGE, DWD ICON, KNMI HARMONIE, ECMWF IFS ou UK Met Office. « Comparer avec » ajoute un second modèle sur chaque nuit et dans la fiche, avec un indicateur d’accord : quand deux modèles indépendants donnent des nuages proches, la prévision est plus fiable. Les modèles régionaux ne couvrent que quelques jours ; au-delà, la nuit indique « pas de prévision à cette date ». Pour un modèle sans niveau 250 hPa (KNMI), le vent à 300 hPa est utilisé. Pendant l’animation, le graphique de hauteur montre heure par heure les nuages hauts, moyens et bas (sur smartphone, la nébulosité totale) et le jet-stream ; dans la fiche, la ligne « à … » suit le curseur avec le détail des trois couches.</li>
         <li data-h="m26"><b>Agenda et mesures PHEMU</b> : « Agenda de la liste (.ics) » crée un seul fichier avec tous les phénomènes à venir de la liste filtrée, à importer dans Google Agenda, Outlook ou Apple Calendrier. Pour chaque occultation ou éclipse mutuelle, la fiche donne une aide à la mesure photométrique pour la campagne PHEMU de l’IMCCE : plage d’enregistrement (avec une marge de 10 à 30 minutes avant et après pour mesurer le niveau de référence), cadence, satellite de référence le plus proche qui n’est ni impliqué, ni devant ou derrière Jupiter, ni dans son ombre, conseils d’horodatage, et le lien vers la campagne (identifiant d’observateur et envoi des mesures à phemu@imcce.fr).</li>
         <li data-h="m27"><b>Application et hors connexion</b> : sur le site publié, la page peut s’installer comme une application (bouton « 📲 Installer » quand le navigateur le propose, ou menu « Ajouter à l’écran d’accueil » sur smartphone, « Partager → Sur l’écran d’accueil » sur iPhone). Elle reste alors utilisable sans connexion, avec la dernière version consultée. À chaque ouverture avec une connexion, la page est rechargée depuis le site : l’application suit donc automatiquement les mises à jour. Sans réseau, la météo, la recherche en ligne et la carte des observateurs ne sont pas disponibles.</li>
+        <li data-h="m28"><b>Système de longitudes</b> : les longitudes joviennes peuvent s’exprimer en Système II (rotation moyenne des latitudes tempérées, longtemps la référence des observateurs) ou en Système III (rotation du champ magnétique mesurée en radio, désormais utilisé par les rapports de la BAA, de l’ALPO ou de WinJUPOS). Le menu « Longitudes en » (panneau « Taches et objets » et fiches de la GTR) choisit le système affiché et saisi pour la GTR, l’ovale BA, l’objet personnalisé et le méridien central ; le Système III est proposé par défaut et le choix est mémorisé. Les calculs restent faits en Système II puis convertis avec L3 − L2 = −118° le 10 décembre 2025 et une dérive relative de +8,0° par 30 jours (BAA) ; une dérive saisie en Système III vaut donc environ 8,1°/mois de plus qu’en Système II. Les valeurs déjà enregistrées sont conservées et simplement affichées dans le système choisi.</li>
         <li data-h="m14"><b>Schémas</b> : équateur de Jupiter horizontal, Nord en haut, Ouest à droite (vue « à l'œil nu » ; une lunette astronomique peut inverser l'image). Les tailles relatives des satellites sont respectées.</li>
         <li data-h="m15">Heures affichées dans le fuseau horaire du site (changements d’heure compris) ou en TU, au choix ; le TU est rappelé entre parenthèses. ΔT = TT − TU ≈ 69 s.</li>
         <li data-h="m16">Campagne d'observation PHEMU 2026-2027 de l'IMCCE : <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — campagne PHEMU</a> (envoi des observations : phemu.imcce@obspm.fr).</li>
@@ -440,8 +444,9 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
     <div class="facts" style="margin-top:12px" id="dFacts"></div>
     <div class="grsrow" id="grsRow">
       <label class="nowrap"><input type="checkbox" id="grsShow"> Grande Tache Rouge (GTR)</label>
-      <label class="nowrap">Longitude (Système II) aujourd’hui : <input type="number" id="grsL" step="0.5" min="0" max="360" style="width:78px"> °</label>
-      <label class="nowrap">dérive : <input type="number" id="grsD" step="0.05" style="width:66px"> °/mois</label>
+      <label class="nowrap"><span class="lsysLab">Longitude (Système II) aujourd’hui :</span> <input type="number" id="grsL" step="0.5" min="0" max="360" style="width:78px"> °</label>
+      <label class="nowrap">dérive : <input type="number" id="grsD" step="0.05" style="width:66px"> °/mois <span class="small lsysD">(Système II)</span></label>
+      <label class="nowrap">Longitudes en <select class="lsysSel"><option value="3">Système III</option><option value="2">Système II</option></select></label>
       <button class="btn" id="grsReset">Valeurs par défaut</button>
       <span class="small" id="grsInfo"></span>
     </div>
@@ -591,8 +596,8 @@ function title(e){
 function titleHTML(e){
   if(e.k==='JE') return t('{0} éclipsé par Jupiter',`<span class="sat s${e.s}">${NAMES[e.s]}</span>`)+` <span class="small">(${jeTxt(e)})</span>`;
   if(e.k==='TR') return e.sh?t('Ombre {0} sur Jupiter',`<span class="sat s${e.s}">${NAMES_DE[e.s]}</span>`):t('Transit {0}',`<span class="sat s${e.s}">${NAMES_DE[e.s]}</span>`);
-  if(e.k==='GTR'&&e.f) return t('{0} visible',`<b>${escH(spotName(e.f))}</b>`)+` · <b>${t('méridien central à {0}',fTime(e.tm))}</b> <span class="small">(L2 ${nf(spotLon(e.f,e.tm),0)}° · ${nf(SPOTS[e.f].lat,1)}°)</span>`;
-  if(e.k==='GTR') return t('Grande Tache Rouge visible')+` · <b>${t('méridien central à {0}',fTime(e.tm))}</b> <span class="small">(L2 ${nf(grsL(e.tm),0)}°)</span>`;
+  if(e.k==='GTR'&&e.f) return t('{0} visible',`<b>${escH(spotName(e.f))}</b>`)+` · <b>${t('méridien central à {0}',fTime(e.tm))}</b> <span class="small">(${LTAG()} ${nf(lonOut(spotLon(e.f,e.tm),e.tm),0)}° · ${nf(SPOTS[e.f].lat,1)}°)</span>`;
+  if(e.k==='GTR') return t('Grande Tache Rouge visible')+` · <b>${t('méridien central à {0}',fTime(e.tm))}</b> <span class="small">(${LTAG()} ${nf(lonOut(grsL(e.tm),e.tm),0)}°)</span>`;
   if(e.k==='DT'){
     const sats=[...new Set(e.objs.map(o=>o.s))].sort();
     return `${catTxt(e)} <span class="small">(${sats.map(s=>`<span class="sat s${s}">${NAMES[s]}</span>`).join(', ')})</span>`;
@@ -973,6 +978,16 @@ const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function spotName(f){ return f==='BA'?t('Ovale BA'):(SPOTS.OBJ&&SPOTS.OBJ.name)||t('Objet'); }
 function spotLon(f,ts){ const S=SPOTS[f]; return ((S.L0+S.drift*(ts-S.t0)/(30.4375*DAY))%360+360)%360; }
 function spotTransit(f,ts){ const dl=wrap180(spotLon(f,ts)-cmII(ts)); return ts+dl/870.27*DAY; }
+// Système de longitudes affiché/saisi (calculs internes en Système II) : III par défaut
+let LSYS=3; try{ const v=localStorage.getItem('phemuLsys'); if(v==='2'||v==='3') LSYS=+v; }catch(_){}
+const D3M=8.0*30.4375/30;                       // DL3 − DL2 en °/mois
+const d23=ts=>cmSys(ts,3)-cmII(ts);
+const nrm=v=>((v%360)+360)%360;
+function lonOut(L2,ts){ return LSYS===3?nrm(L2+d23(ts)):L2; }
+function lonIn(L,ts){ return LSYS===3?nrm(L-d23(ts)):L; }
+function drOut(d2){ return LSYS===3?d2+D3M:d2; }
+function drIn(d){ return LSYS===3?d-D3M:d; }
+const SYSN=()=>LSYS===3?t('Système III'):t('Système II'), SYSS=()=>LSYS===3?t('Syst. III'):t('Syst. II'), LTAG=()=>LSYS===3?'L3':'L2';
 // méridiens centraux des Systèmes I et III à partir du Système II
 function cmSys(ts,sys){ const d=ts/86400000+2440587.5+69.2/86400-2451545, c2=cmII(ts);
   if(sys===1) return ((c2+23.75+7.63*d)%360+360)%360;          // Meeus, ch. 43 : ω1 − ω2
@@ -1068,8 +1083,8 @@ function openDetail(e,rangeOverride){
     fact(t('Bien placée (±1 h autour du méridien)'),`${fTime(e.tm-3600000)} → ${fTime(e.tm+3600000)}`),
     ...(e.nightwin?[fact(t('Visible de nuit depuis {0}',SITE.name),`${fTime(e.nightwin[0])} → ${fTime(e.nightwin[1])}`)]:[]),
     fact(t('Hauteur de Jupiter (apparition / méridien / disparition)'),e.jup.map(a=>nf(a,0)+'°').join(' / ')), fact(t('Hauteur du Soleil (apparition / méridien / disparition)'),e.sun.map(a=>nf(a,0)+'°').join(' / ')),
-    ...(e.f?[fact(t('Longitude (Système II) au passage'),nf(spotLon(e.f,e.tm),1)+'°'), fact(t('Latitude'),nf(SPOTS[e.f].lat,1)+'°'), fact(t('Dérive'),nf(SPOTS[e.f].drift,2)+' °/'+t('mois'))]
-      :[fact(t('Longitude de la GTR (Système II)'),nf(grsL(e.tm),1)+'°')]), fact(t('Diamètre apparent de Jupiter'),nf(2*rjAt(e.tm),1)+'″'));
+    ...(e.f?[fact(t('Longitude ({0}) au passage',SYSN()),nf(lonOut(spotLon(e.f,e.tm),e.tm),1)+'°'), fact(t('Latitude'),nf(SPOTS[e.f].lat,1)+'°'), fact(t('Dérive'),nf(drOut(SPOTS[e.f].drift),2)+' °/'+t('mois')+' ('+SYSN()+')')]
+      :[fact(t('Longitude de la GTR ({0})',SYSN()),nf(lonOut(grsL(e.tm),e.tm),1)+'°')]), fact(t('Diamètre apparent de Jupiter'),nf(2*rjAt(e.tm),1)+'″'));
   else facts.push(fact(t('Hauteur de Jupiter (début / milieu / fin)'),e.jup.map(a=>nf(a,0)+'°').join(' / ')),
     fact(t('Hauteur du Soleil (début / milieu / fin)'),e.sun.map(a=>nf(a,0)+'°').join(' / ')),
     fact(t('Durée'),fDur(e.dur)));
@@ -1247,8 +1262,8 @@ function drawDetail(){
   drawAlt(e,ts); const dn=document.getElementById('dispNow'); if(dn) dn.innerHTML=dispNowHTML(ts); const wn=document.getElementById('wxNow'); if(wn) wn.innerHTML=wxNowHTML(ts);
   if(G){
     const tr=grsTransit(ts);
-    if(e.f){ const tr2=spotTransit(e.f,ts); document.getElementById('grsInfo').innerHTML=`${t('Méridien central (Syst. II) :')} <b>${nf(cmII(ts),1)}°</b> · ${escH(spotName(e.f))} : ${nf(spotLon(e.f,ts),1)}° · ${tr2<ts?t('passage au méridien central il y a {0}',fDur(Math.abs(tr2-ts)/60000)):t('passage au méridien central dans {0}',fDur(Math.abs(tr2-ts)/60000))} (<b>${fTime(tr2)}</b>)`; } else
-    document.getElementById('grsInfo').innerHTML=`${t('Méridien central (Syst. II) :')} <b>${nf(cmII(ts),1)}°</b> · ${t('GTR à {0}°',nf(grsL(ts),1))} · ${tr<ts?t('passage de la GTR au méridien central il y a {0}',fDur(Math.abs(tr-ts)/60000)):t('passage de la GTR au méridien central dans {0}',fDur(Math.abs(tr-ts)/60000))} (<b>${fTime(tr)}</b>)`;
+    if(e.f){ const tr2=spotTransit(e.f,ts); document.getElementById('grsInfo').innerHTML=`${t('Méridien central ({0}) :',SYSS())} <b>${nf(cmSys(ts,LSYS),1)}°</b> · ${escH(spotName(e.f))} : ${nf(lonOut(spotLon(e.f,ts),ts),1)}° · ${tr2<ts?t('passage au méridien central il y a {0}',fDur(Math.abs(tr2-ts)/60000)):t('passage au méridien central dans {0}',fDur(Math.abs(tr2-ts)/60000))} (<b>${fTime(tr2)}</b>)`; } else
+    document.getElementById('grsInfo').innerHTML=`${t('Méridien central ({0}) :',SYSS())} <b>${nf(cmSys(ts,LSYS),1)}°</b> · ${t('GTR à {0}°',nf(lonOut(grsL(ts),ts),1))} · ${tr<ts?t('passage de la GTR au méridien central il y a {0}',fDur(Math.abs(tr-ts)/60000)):t('passage de la GTR au méridien central dans {0}',fDur(Math.abs(tr-ts)/60000))} (<b>${fTime(tr)}</b>)`;
     if(WIDE){ drawGlobeWide(e,ts); const mm=am||nextMut(ts);
       if(mm){ const v3=document.getElementById('v3t'); v3.textContent=(am?'':t('Prochain phénomène mutuel :')+' '+fTime(mm.t1)+' — ')+(mm.k==='OC'?t('Gros plan : {0} passe devant {1}',NAMES[mm.a],NAMES[mm.b]):t('Gros plan : l’ombre {0} sur {1}',NAMES_DE[mm.a],NAMES[mm.b]));
         drawClose(mm,Math.max(-mm.half,Math.min(mm.half,(ts-mm.tm)/60000)),cv3,MHc?MHc.c3:200); }
@@ -1258,10 +1273,10 @@ function drawDetail(){
   else { drawClose(e,m); drawCurve(e,m); drawSystem(cv3, sceneLow(ts), sats(e), MHc?MHc.c3:170); }
 }
 sl.addEventListener('input',drawDetail);
-function syncGRSInputs(){ document.getElementById('grsShow').checked=GRS.show; document.getElementById('grsL').value=nf(grsL(NOW),1).replace(',','.'); document.getElementById('grsD').value=GRS.drift; }
+function syncGRSInputs(){ document.getElementById('grsShow').checked=GRS.show; document.getElementById('grsL').value=lonOut(grsL(NOW),NOW).toFixed(1); document.getElementById('grsD').value=+drOut(GRS.drift).toFixed(2); }
 document.getElementById('grsShow').onchange=ev=>{ GRS.show=ev.target.checked; saveGRS(); drawDetail(); };
-document.getElementById('grsL').onchange=ev=>{ const v=parseFloat(ev.target.value); if(isFinite(v)){ GRS.L0=v; GRS.t0=NOW; saveGRS(); regenGTR(); drawDetail(); } };
-document.getElementById('grsD').onchange=ev=>{ const v=parseFloat(ev.target.value); if(isFinite(v)){ const Lnow=grsL(NOW); GRS.drift=v; GRS.L0=Lnow; GRS.t0=NOW; saveGRS(); regenGTR(); drawDetail(); } };
+document.getElementById('grsL').onchange=ev=>{ const v=parseFloat(ev.target.value); if(isFinite(v)){ GRS.L0=lonIn(v,NOW); GRS.t0=NOW; saveGRS(); regenGTR(); drawDetail(); } };
+document.getElementById('grsD').onchange=ev=>{ const v=parseFloat(ev.target.value); if(isFinite(v)){ const Lnow=grsL(NOW); GRS.drift=drIn(v); GRS.L0=Lnow; GRS.t0=NOW; saveGRS(); regenGTR(); drawDetail(); } };
 document.getElementById('grsReset').onclick=()=>{ GRS=Object.assign({},GRS_DEF); saveGRS(); syncGRSInputs(); regenGTR(); drawDetail(); };
 /* ---------- panneau « Taches et objets » ---------- */
 const $=id=>document.getElementById(id);
@@ -1270,26 +1285,26 @@ const parseUT=v=>{ if(!v) return NaN; return Date.parse(v.length===16?v+':00Z':v
 function nextTransitTxt(f){ const now=Date.now(); let tr=spotTransit(f,now); if(tr<now-60000) tr=spotTransit(f,now+0.6*DAY);
   return t('prochain passage au méridien central : {0} ({1})',fDate(tr)+' '+fTime(tr),tzLabel()); }
 function syncSpotUI(){
-  const B=SPOTS.BA; $('baShow').checked=!!B.show; $('baL').value=spotLon('BA',NOW).toFixed(1); $('baD').value=B.drift.toFixed(2);
+  const B=SPOTS.BA; $('baShow').checked=!!B.show; $('baL').value=lonOut(spotLon('BA',NOW),NOW).toFixed(1); $('baD').value=drOut(B.drift).toFixed(2);
   $('baInfo').textContent=t('Latitude {0}° · {1}',nf(B.lat,1),nextTransitTxt('BA'));
   const O=SPOTS.OBJ; $('chipOBJtxt').textContent=O?t('Passages de {0}',O.name||t('l’objet')):t('Passages de l’objet');
   $('chipOBJ').title=O?'':t('Aucun objet défini : cliquez pour ouvrir le panneau « Taches et objets sur Jupiter ».');
-  if(O){ $('obName').value=O.name||''; $('obLat').value=O.lat; $('obD').value=(+O.drift).toFixed(2);
+  if(O){ $('obName').value=O.name||''; $('obLat').value=O.lat; $('obD').value=drOut(+O.drift).toFixed(2);
     document.querySelector(`input[name=obMode][value=${O.mode||'lon'}]`).checked=true; obModeUI();
     if(O.mode==='disk'){ $('obT2').value=dtVal2(O.tin); $('obX').value=O.x; } else { $('obLon').value=O.Lin; $('obSys').value=String(O.sys); $('obT').value=dtVal(O.tin); }
-    $('obInfo').innerHTML=t('Longitude (Système II) aujourd’hui : {0}°',nf(spotLon('OBJ',NOW),1))+' · '+nextTransitTxt('OBJ'); }
+    $('obInfo').innerHTML=t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(spotLon('OBJ',NOW),NOW),1))+' · '+nextTransitTxt('OBJ'); }
   else { if(!$('obT').value) $('obT').value=dtVal(Date.now()); if(!$('obT2').value) $('obT2').value=dtVal2(Date.now()); $('obInfo').textContent=''; }
 }
 function obModeUI(){ const m=document.querySelector('input[name=obMode]:checked').value; $('obLonRow').style.display=m==='lon'?'':'none'; $('obDiskRow').style.display=m==='disk'?'':'none'; }
 document.querySelectorAll('input[name=obMode]').forEach(r=>r.onchange=obModeUI);
 $('baShow').onchange=()=>{ SPOTS.BA.show=$('baShow').checked; saveSpots(); drawDetail(); };
-$('baL').onchange=()=>{ const v=parseFloat($('baL').value); if(isFinite(v)){ SPOTS.BA.L0=v; SPOTS.BA.t0=NOW; saveSpots(); regenGTR(); syncSpotUI(); drawDetail(); } };
-$('baD').onchange=()=>{ const v=parseFloat($('baD').value); if(isFinite(v)){ const Ln=spotLon('BA',NOW); SPOTS.BA.drift=v; SPOTS.BA.L0=Ln; SPOTS.BA.t0=NOW; saveSpots(); regenGTR(); syncSpotUI(); drawDetail(); } };
+$('baL').onchange=()=>{ const v=parseFloat($('baL').value); if(isFinite(v)){ SPOTS.BA.L0=lonIn(v,NOW); SPOTS.BA.t0=NOW; saveSpots(); regenGTR(); syncSpotUI(); drawDetail(); } };
+$('baD').onchange=()=>{ const v=parseFloat($('baD').value); if(isFinite(v)){ const Ln=spotLon('BA',NOW); SPOTS.BA.drift=drIn(v); SPOTS.BA.L0=Ln; SPOTS.BA.t0=NOW; saveSpots(); regenGTR(); syncSpotUI(); drawDetail(); } };
 $('baReset').onclick=()=>{ SPOTS.BA=Object.assign({},BA_DEF); saveSpots(); regenGTR(); syncSpotUI(); drawDetail(); };
 $('obUconv').onclick=()=>{ const u=parseFloat($('obU').value), la=parseFloat($('obLat').value); if(!isFinite(u)||!isFinite(la)){ $('obInfo').textContent=t('Indiquez la latitude et la vitesse du vent.'); return; }
-  $('obD').value=windToDrift(u,la).toFixed(2); };
+  $('obD').value=drOut(windToDrift(u,la)).toFixed(2); };
 $('obApply').onclick=()=>{
-  const la=parseFloat($('obLat').value), m=document.querySelector('input[name=obMode]:checked').value, dr=parseFloat($('obD').value)||0;
+  const la=parseFloat($('obLat').value), m=document.querySelector('input[name=obMode]:checked').value, dr=drIn(parseFloat($('obD').value)||0);
   if(!isFinite(la)||Math.abs(la)>89){ $('obInfo').textContent=t('Latitude invalide.'); return; }
   let O={name:($('obName').value||'').trim().slice(0,40), lat:la, drift:dr, show:true, mode:m};
   if(m==='lon'){ const L=parseFloat($('obLon').value), sys=+$('obSys').value, tin=parseUT($('obT').value);
@@ -1302,7 +1317,13 @@ $('obApply').onclick=()=>{
     O.x=xx; O.tin=tin; O.t0=tin; O.L0=((cmII(tin)-Math.asin(s)*180/Math.PI)%360+360)%360; }
   SPOTS.OBJ=O; saveSpots(); F.types.add('OBJ'); syncChips('fType',F.types,x=>x); regenGTR(); syncSpotUI(); saveF(); };
 $('obClear').onclick=()=>{ SPOTS.OBJ=null; saveSpots(); F.types.delete('OBJ'); syncChips('fType',F.types,x=>x); regenGTR(); syncSpotUI(); saveF(); };
-syncSpotUI();
+function syncLsys(){ document.querySelectorAll('.lsysSel').forEach(s=>s.value=String(LSYS));
+  document.querySelectorAll('.lsysLab').forEach(s=>s.textContent=t('Longitude ({0}) aujourd’hui :',SYSN()));
+  document.querySelectorAll('.lsysD').forEach(s=>s.textContent='('+SYSN()+')');
+  if(!SPOTS.OBJ) $('obSys').value=String(LSYS); }
+document.querySelectorAll('.lsysSel').forEach(s=>s.onchange=()=>{ LSYS=+s.value; try{ localStorage.setItem('phemuLsys',String(LSYS)); }catch(_){}
+  syncLsys(); syncSpotUI(); syncGRSInputs(); renderTable(); if(cur&&dl.style.display==='block'){ if(cur.k==='NIGHT') drawDetail(); else openDetail(cur,RANGE); } });
+syncLsys(); syncSpotUI();
 const realBtn=document.getElementById('realBtn');
 function syncReal(){ realBtn.textContent=REAL?'◐ '+t('Réaliste'):'◐ '+t('Schéma'); realBtn.classList.toggle('on',REAL); }
 realBtn.onclick=()=>{ REAL=!REAL; try{ localStorage.setItem('phemuReal',REAL?'1':'0'); }catch(_){} syncReal(); drawDetail(); };
