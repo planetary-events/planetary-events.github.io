@@ -14,8 +14,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
 a{color:var(--occ)}
-header{padding:22px 24px 10px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;max-width:1500px;margin:0 auto;box-sizing:border-box}
-header>div:last-child{justify-content:center}
+header{padding:22px 24px 10px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;text-align:left;max-width:1500px;margin:0 auto;box-sizing:border-box}
 h1{font-size:24px;margin:0 0 4px;letter-spacing:.2px}
 h2{font-size:17px;margin:0 0 10px}
 .sub{color:var(--mut);font-size:14px}
@@ -170,6 +169,13 @@ body.mobile .dhead .btn{padding:4px 8px;font-size:12.5px}
 body.mobile .slider{margin:4px -8px 0;padding:6px 8px;gap:2px 8px;flex-wrap:wrap}
 body.mobile .slider .btn{padding:6px 10px;font-size:14px}
 body.mobile .slider input{min-width:0;height:30px}
+body.mobile #recBtn{font-size:0;padding:6px 10px}body.mobile #recBtn::before{content:'⏺';font-size:15px}
+body.mobile #playBtn{min-width:44px;font-size:16px;padding:5px 10px}
+body.mobile #icsBtn,body.mobile #closeBtn{font-size:0;padding:4px 10px}body.mobile #icsBtn::before{content:'📅';font-size:15px}body.mobile #closeBtn::before{content:'✕';font-size:16px}
+body.mobile #tlabel{font-size:12.5px;line-height:1.35}
+body.mobile .dbtns{flex-wrap:nowrap!important}
+body.mobile .grsrow label.nowrap{white-space:normal}
+body.mobile #dSub{font-size:12.5px;line-height:1.3}
 body.mobile .slider input[type=range]{flex:1 1 100%;order:5} body.mobile .slider select{font-size:13px;padding:4px 6px} body.mobile #tlabel{order:6}
 body.mobile #tlabel{font-size:12px;line-height:1.3}
 body.mobile .dgrid{gap:6px;margin-top:6px}
@@ -313,7 +319,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
       <h2 style="margin:0">Carte de la saison <span class="small">— chaque colonne est une nuit, de midi à midi (heure locale)</span></h2>
-      <div style="display:flex;gap:6px;align-items:center"><span class="small">Zoom</span>
+      <div class="zrow" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%"><span class="small">Zoom</span>
         <button class="btn" id="zPrev" title="Période précédente" style="display:none">◀</button>
         <select id="zoom"><option value="0">Saison entière</option><option value="4">×4</option><option value="8">×8</option><option value="16">×16</option>
           <option value="w30">30 nuits</option><option value="w14">14 nuits</option><option value="w7">7 nuits</option><option value="w3">3 nuits</option><option value="w1">1 nuit</option><option value="custom" disabled>Dates choisies</option></select>
@@ -1061,7 +1067,7 @@ function openNight(A){
   document.getElementById('v1t').textContent=t('Système de Jupiter (satellites, ombres, taches)');
   document.getElementById('v2t').textContent=t('Chronologie de la plage (cliquez pour vous y placer)');
   document.getElementById('dNote').innerHTML=t('Plage élargie : le globe montre tous les satellites, leurs ombres et les taches affichées ; le gros plan bascule sur le phénomène mutuel en cours dès que le curseur y entre. Satellites hors du disque placés par la méthode simplifiée (≈ 0,1 rayon de Jupiter) ; heures des transits de l’IMCCE.');
-  requestAnimationFrame(()=>{ dl.scrollTop=0; drawDetail(); const m2=mobH(); if(JSON.stringify(m2)!==JSON.stringify(MHc)){ MHc=m2; drawDetail(); } });
+  MOBFIX=0; requestAnimationFrame(fitMob);
 }
 function openDetail(e,rangeOverride){
   cur=e; stopPlay(); dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
@@ -1134,17 +1140,26 @@ function openDetail(e,rangeOverride){
     document.getElementById('dNote').innerHTML=t('Faites glisser le curseur pour suivre le phénomène de {0} min avant à {0} min après le maximum.',e.half)+' '+t('Schéma et courbe calculés avec la théorie E5.')+(e.src==='IMCCE'?' '+t('Les heures, l’impact et la chute d’éclat affichés sont ceux de l’IMCCE (léger écart possible avec le schéma).'):'')+' '+(e.k==='EC'?t('Ombre pure (umbra) en noir, pénombre en dégradé.')+' ':'')+t('Équateur de Jupiter horizontal, Nord en haut, Ouest à droite.');
   }
   document.getElementById('v3t').textContent=t('Configuration générale');
-  requestAnimationFrame(()=>{ dl.scrollTop=0; drawDetail(); const m2=mobH(); if(JSON.stringify(m2)!==JSON.stringify(MHc)){ MHc=m2; drawDetail(); } });
+  MOBFIX=0; requestAnimationFrame(fitMob);
 }
 /* smartphone : hauteurs des 4 cadres calculées pour tenir dans l'écran sous l'en-tête et la barre de lecture */
 let MHc=null;
+let MOBFIX=0;
+// smartphone : tout le haut de la fiche (titre, lecture, 4 graphiques) doit tenir dans l'écran → on mesure et on corrige
+function fitMob(){ dl.scrollTop=0; drawDetail(); let m2=mobH(); if(JSON.stringify(m2)!==JSON.stringify(MHc)){ MHc=m2; drawDetail(); }
+  if(!MHc) return;
+  for(let k=0;k<3;k++){ const v=document.getElementById('cv4').closest('.viz').getBoundingClientRect(), lim=dl.getBoundingClientRect().bottom-4, ov=v.bottom-lim;
+    if(ov<=1) break; MOBFIX+=ov+2; MHc=mobH(); drawDetail(); }
+  dl.scrollTop=0; }
 function mobH(){
   if(!document.body.classList.contains('mobile')) return null;
   const g=document.querySelector('#detail .dgrid'), v=document.querySelector('#detail .viz');
   const top=g.offsetTop, ov=Math.max(24,v.offsetHeight-cv1.offsetHeight)+6;
   const avail=dl.clientHeight-top-4*ov-14;
   const W=cv1.clientWidth||300;
-  let c1=Math.min(W*0.85,Math.max(140,avail*0.42)), c2=Math.max(70,avail*0.22), c3=Math.max(56,avail*0.17), c4=Math.max(64,avail*0.19);
+  const ww=cur&&(()=>{ try{ const [a,b]=winOf(cur); return !!(wxAt(a)||wxAt(b)||wxAt((a+b)/2)); }catch(_){ return false; } })();
+  const av=avail-MOBFIX;
+  const mf=MOBFIX>0?0.78:1; let c1=Math.min(W*0.85,Math.max(120*mf,av*(ww?0.38:0.42))), c2=Math.max(60*mf,av*(ww?0.19:0.22)), c3=Math.max(48*mf,av*(ww?0.15:0.17)), c4=Math.max((ww?108:64)*mf,av*(ww?0.28:0.19));
   const s=avail/(c1+c2+c3+c4); if(s>1){ c2*=s; c3*=s; c4*=s; c2=Math.min(c2,170); c3=Math.min(c3,170); c4=Math.min(c4,130); }
   return {c1:Math.round(c1),c2:Math.round(c2),c3:Math.round(c3),c4:Math.round(c4)};
 }
@@ -1155,7 +1170,7 @@ function winOf(e){ if(WIDE&&e===cur) return WIDE; if(e.k==='DT') return [e.fs, e
 function skyCol(s){ return s>-0.8?'#4a5a86': s>-6?'#30406c': s>-12?'#22305a':'#0a1024'; }
 function drawAlt(e,ts){
   const [ta,tb]=winOf(e); const hasWx=!!(wxAt(ta)||wxAt(tb)||wxAt((ta+tb)/2));
-  const c=document.getElementById('cv4'); const {x,w,h}=fitCanvas(c,MHc?MHc.c4:(hasWx?150:115)); const pl=MHc?40:50,pr=12,pt=hasWx?(MHc?14:42):10,pb=22;
+  const c=document.getElementById('cv4'); const {x,w,h}=fitCanvas(c,MHc?MHc.c4:(hasWx?150:115)); const pl=MHc?40:50,pr=12,pt=hasWx?(MHc?33:42):10,pb=22;
   const n=60, smp=[]; for(let k=0;k<=n;k++){ const t=ta+(tb-ta)*k/n; smp.push([t,altAt(e,t)]); }
   const js=smp.map(p=>p[1].j); let lo=Math.min(-10,Math.floor((Math.min(...js)-4)/10)*10), hi=Math.max(20,Math.ceil((Math.max(...js)+4)/10)*10);
   const X=t=>pl+(t-ta)/(tb-ta)*(w-pl-pr), Y=a=>pt+(hi-a)/(hi-lo)*(h-pt-pb);
@@ -1169,12 +1184,12 @@ function drawAlt(e,ts){
   x.setLineDash([4,4]); x.strokeStyle='rgba(255,210,122,.55)'; x.beginPath(); x.moveTo(pl,Y(JMIN)); x.lineTo(w-pr,Y(JMIN)); x.stroke(); x.setLineDash([]);
   x.textAlign='left'; x.fillStyle='#d9b36c'; x.fillText(t('horizon'),pl+4,Y(0)+13);
   if(hasWx){ // trois couches nuageuses (hautes, moyennes, basses) + jet-stream, heure par heure
-    const rh=MHc?5:8, gap=MHc?6:9, rows=MHc?[['c',2]]:[['ch',2],['cm',2+gap],['cl',2+2*gap]], jy=2+rows.length*gap+1;
+    const rh=MHc?5:8, gap=MHc?6:9, rows=[['ch',2],['cm',2+gap],['cl',2+2*gap]], jy=2+rows.length*gap+1;
     for(let k=0;k<n;k++){ const w=wxAt((smp[k][0]+smp[k+1][0])/2); if(!w) continue; const x0=X(smp[k][0]), dx=X(smp[k+1][0])-x0+0.6;
       for(const [key,y] of rows){ const v=w[key]; x.fillStyle=v==null?'#1b2340':`rgba(215,222,236,${(0.06+0.88*v/100).toFixed(2)})`; x.fillRect(x0,y,dx,rh); }
       x.fillStyle=jetCol(w.j); x.fillRect(x0,jy,dx,rh-2); }
-    x.font=(MHc?'7.5':'9')+'px system-ui'; x.textAlign='right'; x.fillStyle='#9aa7c7'; x.textBaseline='middle';
-    rows.forEach(([key,y],i)=>x.fillText(MHc?'☁':[t('hauts'),t('moyens'),t('bas')][i],pl-4,y+rh/2)); x.fillText(t('jet'),pl-4,jy+(rh-2)/2); x.textBaseline='alphabetic'; }
+    x.font=(MHc?'7':'9')+'px system-ui'; x.textAlign='right'; x.fillStyle='#9aa7c7'; x.textBaseline='middle';
+    rows.forEach(([key,y],i)=>x.fillText([t('hauts'),t('moyens'),t('bas')][i],pl-4,y+rh/2)); x.fillText(t('jet'),pl-4,jy+(rh-2)/2); x.textBaseline='alphabetic'; }
   x.strokeStyle='#ffd27a'; x.lineWidth=2.2; x.beginPath(); smp.forEach(([t,v],k)=>{ k?x.lineTo(X(t),Y(v.j)):x.moveTo(X(t),Y(v.j)); }); x.stroke(); x.lineWidth=1;
   // graduations horaires
   x.fillStyle='#9aa7c7'; x.textAlign='center'; const st=tickStep((tb-ta)/60000,w-pl-pr);
@@ -1183,9 +1198,14 @@ function drawAlt(e,ts){
   const v=altAt(e,ts); const cx=X(ts), cy=Y(v.j);
   x.strokeStyle='#fff'; x.beginPath(); x.moveTo(cx,hasWx?0:pt); x.lineTo(cx,h-pb); x.stroke();
   x.fillStyle=v.j<0?'#ff6b6b':v.j<JMIN?'#f2c94c':'#4fd18b'; x.beginPath(); x.arc(cx,cy,5,0,7); x.fill(); x.strokeStyle='#03050c'; x.stroke();
-  const dsp=dispAt(v.j), ww=w>520?wxAt(ts):null; const txt=t('Jupiter {0}° · Soleil {1}°',nf(v.j,1),nf(v.s,0))+(dsp!==null?' · '+t('dispersion {0}″',nf(dsp,1)):'')+(ww&&ww.c!=null?` · ☁ ${Math.round(ww.c)} %`:''); x.font='bold 12px system-ui';
-  const tw=x.measureText(txt).width; let lx=cx+9; if(lx+tw>w-pr) lx=cx-9-tw; lx=Math.max(2,Math.min(lx,w-pr-tw)); const ly=Math.max(pt+12,Math.min(h-pb-6,cy-8));
-  x.textAlign='left'; x.lineWidth=3.5; x.strokeStyle='rgba(3,5,12,.9)'; x.strokeText(txt,lx,ly); x.fillStyle='#fff'; x.fillText(txt,lx,ly); x.lineWidth=1;
+  const dsp=dispAt(v.j), ww=wxAt(ts);
+  const p1=t('Jupiter {0}° · Soleil {1}°',nf(v.j,1),nf(v.s,0)), p2=(dsp!==null?t('dispersion {0}″',nf(dsp,1)):'')+(ww&&ww.c!=null?(dsp!==null?' · ':'')+`☁ ${Math.round(ww.c)} %`:'');
+  x.font=(MHc?'bold 11px':'bold 12px')+' system-ui';
+  const one=p1+(p2?' · '+p2:''), lines=x.measureText(one).width<=w-pl-pr-20?[one]:(p2?[p1,p2]:[p1]);
+  const tw=Math.max(...lines.map(s=>x.measureText(s).width)), lh=MHc?12:14; let lx=cx+9; if(lx+tw>w-pr) lx=cx-9-tw; lx=Math.max(2,Math.min(lx,w-pr-tw));
+  let ly=Math.max(pt+12,Math.min(h-pb-6-(lines.length-1)*lh,cy-8));
+  x.textAlign='left'; x.lineWidth=3.5; x.strokeStyle='rgba(3,5,12,.9)';
+  lines.forEach((s,k)=>{ x.strokeText(s,lx,ly+k*lh); x.fillStyle='#fff'; x.fillText(s,lx,ly+k*lh); }); x.lineWidth=1;
 }
 function sliderTime(){ const e=cur, m=+sl.value; return (isGlobe(e)||WIDE)? winOf(e)[0]+m*60000 : e.tm+m*60000; }
 /* ---------- plage élargie : ±1 h, ±2 h, séquence de phénomènes enchaînés ---------- */
@@ -1337,13 +1357,13 @@ cv2.addEventListener('click',ev=>{ if(!cur||!(WIDE||isGlobe(cur))) return; const
   stopPlay(); sl.value=Math.max(+sl.min,Math.min(+sl.max,u*(b-a)/60000)); drawDetail(); });
 playBtn.onclick=()=>{ if(play){stopPlay();return;}
   let pos=+sl.value; if(pos>=+sl.max-1e-6) pos=+sl.min;
-  playBtn.textContent='❚❚ '+t('Pause'); let last=performance.now();
+  playBtn.textContent=document.body.classList.contains('mobile')?'❚❚':'❚❚ '+t('Pause'); playBtn.title=t('Pause'); let last=performance.now();
   const span=(+sl.max-(+sl.min)); const speed=span/baseDur(span); // 12 s pour un phénomène, jusqu'à ~40 s pour une longue plage ; SPEED lu en direct
   const step=t=>{ const dt=Math.min(0.1,(t-last)/1000); last=t; pos+=dt*speed*SPEED;
     if(pos>=+sl.max){ sl.value=sl.max; drawDetail(); stopPlay(); return; }
     sl.value=pos; drawDetail(); play=requestAnimationFrame(step); };
   sl.value=pos; drawDetail(); play=requestAnimationFrame(step); };
-function stopPlay(){ if(play) cancelAnimationFrame(play); play=null; playBtn.textContent='▶ '+t('Lecture'); }
+function stopPlay(){ if(play) cancelAnimationFrame(play); play=null; playBtn.textContent=document.body.classList.contains('mobile')?'▶':'▶ '+t('Lecture'); playBtn.title=t('Lecture'); }
 /* ===== Export de l'animation : MP4 (WebCodecs + muxeur maison), WebM (repli), GIF (encodeur maison) ===== */
 let RECOPT={fmt:'mp4',what:'all'}; try{ const o=JSON.parse(localStorage.getItem('phemuRec')||'null'); if(o&&o.fmt) RECOPT=Object.assign(RECOPT,o); }catch(_){}
 let EXPORTING=false, REC_CANCEL=false;
@@ -1587,7 +1607,7 @@ async function wxLoad(force){
   for(const m of need){ try{ WXM[m]=await wxFetch(m); }catch(x){ WXERR=x==='model'?t('Modèle {0} indisponible pour ce lieu',wxName(m)):t('Prévisions indisponibles (pas de connexion ?)'); if(x==='model') delete WXM[m]; } }
   for(const k of Object.keys(WXM)) if(!WXMODELS[k]) delete WXM[k];
   try{ localStorage.setItem('phemuWx2',JSON.stringify(WXM)); }catch(_){}
-  renderWx(); if(cur&&dl.style.display==='block') drawDetail();
+  renderWx(); if(cur&&dl.style.display==='block'){ if(MHc){ MOBFIX=0; fitMob(); } else drawDetail(); }
 }
 function wxAt(ts,m=WXMOD){ if(!wxValid(m)) return null; const h=WXM[m].h, k=(ts-h[0][0])/3600000; if(k<0||k>h.length-1) return null;
   const i=Math.min(h.length-2,Math.floor(k)), u=k-i, f=c=>h[i][c]==null||h[i+1][c]==null?(h[i][c]??h[i+1][c]??null):h[i][c]+(h[i+1][c]-h[i][c])*u;
@@ -1683,7 +1703,7 @@ document.getElementById('instBtn').onclick=async()=>{ if(!INSTP) return; INSTP.p
 renderWx(); wxLoad(false);
 
 
-addEventListener('resize',()=>{ if(cur&&dl.style.display==='block'){ MHc=mobH(); drawDetail(); } });
+addEventListener('resize',()=>{ if(cur&&dl.style.display==='block'){ if(EXPORTING) return; MOBFIX=0; MHc=mobH(); fitMob(); } });
 
 function satBody(x,cx,cy,r,s,lit=1){
   if(REAL&&TEX[s]&&r>=5){ const T=TEX[s]; texSphere(x,T,cx,cy,r,1,T.w/2-subLon(s,DRAW_TS)*T.w/360,lit); return; }
@@ -1939,7 +1959,7 @@ document.getElementById('icsBtn').onclick=()=>{ if(!cur) return; const e=cur;
 const mb=document.getElementById('mobileBtn');
 function setMobile(on,save){ document.body.classList.toggle('mobile',on); mb.classList.toggle('on',on); mb.textContent=on?t('Vue ordinateur'):t('Vue smartphone');
   if(save){ try{localStorage.setItem('phemuMobile',on?'1':'0');}catch(_){} }
-  const z=document.getElementById('zoom'); if(on && z.value==='0') z.value='4'; geom=null; drawChart(); scrollToday(); if(cur&&dl.style.display==='block') drawDetail(); }
+  const z=document.getElementById('zoom'); if(on && z.value==='0') z.value='4'; geom=null; drawChart(); scrollToday(); if(!play) stopPlay(); if(cur&&dl.style.display==='block'){ MOBFIX=0; MHc=mobH(); fitMob(); } }
 mb.onclick=()=>setMobile(!document.body.classList.contains('mobile'),true);
 
 /* ---------- choix du site ---------- */
