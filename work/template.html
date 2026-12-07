@@ -50,6 +50,9 @@ tr.tw td:first-child{border-left:3px dashed #5a6a9a}
 input[type=search],input[type=number]{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;font-size:14px}
 select,input[type=month]{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px}
 #chartWrap{overflow-x:auto;position:relative;border-radius:8px;border:1px solid var(--line)}
+.chartNav{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:4;padding:14px 9px;font-size:16px;border-radius:12px;background:rgba(18,26,49,.82);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+#cPrev{left:4px}#cNext{right:4px}
+body.mobile .chartNav.on{display:block}
 #chart{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:10px}
 .legend i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px}
@@ -171,6 +174,7 @@ body.mobile .dhead .btn{padding:4px 8px;font-size:12.5px}
 body.mobile .slider{margin:4px -8px 0;padding:6px 8px;gap:2px 8px;flex-wrap:wrap}
 body.mobile .slider .btn{padding:6px 10px;font-size:14px}
 body.mobile .slider input{min-width:0;height:30px}
+#closeBtn2{display:none}body.mobile #closeBtn2{display:inline-block;order:4;margin-left:auto;padding:4px 11px;font-size:16px}
 body.mobile #recBtn{font-size:0;padding:4px 10px}body.mobile #recBtn::before{content:'🎬';font-size:19px}
 body.mobile #playBtn{min-width:44px;font-size:16px;padding:5px 10px}
 body.mobile #icsBtn,body.mobile #closeBtn{font-size:0;padding:4px 10px}body.mobile #icsBtn::before{content:'📅';font-size:15px}body.mobile #closeBtn::before{content:'✕';font-size:16px}
@@ -335,7 +339,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
       <button class="btn on" id="seasonBtn" style="display:none">↩ Toute la saison</button>
       <span class="small" id="rangeInfo"></span>
     </div>
-    <div style="position:relative"><div id="chartWrap"><canvas id="chart"></canvas></div><canvas id="yax" style="position:absolute;left:1px;top:1px;pointer-events:none"></canvas></div>
+    <div style="position:relative"><div id="chartWrap"><canvas id="chart"></canvas></div><canvas id="yax" style="position:absolute;left:1px;top:1px;pointer-events:none"></canvas><button class="btn chartNav" id="cPrev" title="Période précédente">◀</button><button class="btn chartNav" id="cNext" title="Période suivante">▶</button></div>
     <div class="legend">
       <span><i style="background:#060a18"></i>Nuit (Soleil &lt; −12°)</span>
       <span><i style="background:#22305a"></i>Crépuscule</span>
@@ -432,6 +436,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
       <select id="rangeSel" title="Plage de l’animation"><option value="evt">Phénomène</option><option value="h1">± 1 h</option><option value="h2">± 2 h</option><option value="seq">Séquence</option><option value="obs">Jupiter observable</option><option value="night">Nuit entière</option></select>
       <select id="speedSel" title="Vitesse de lecture"><option value="0.5">×½</option><option value="1">×1</option><option value="2">×2</option></select>
       <select id="zoomSel" title="Zoom de la vue d’ensemble en plage élargie"><option value="auto">Zoom auto</option><option value="all">Zoom auto (4 satellites)</option><option value="fix">Zoom fixe</option></select>
+      <button class="btn" id="closeBtn2" title="Fermer">✕</button>
       <button class="btn" id="recBtn" title="Enregistrer l’animation en vidéo (MP4) ou en GIF animé">⏺ Exporter</button>
       <input type="range" id="slider" min="-15" max="15" step="any" value="0">
       <span id="tlabel"></span>
@@ -920,6 +925,7 @@ function setFocus(r,quiet){
   FOCUS=r; todayBtn.classList.toggle('on',!!(r&&r.today)); document.getElementById('nextBtn').classList.toggle('on',!!(r&&r.next)); seasonBtn.style.display=r?'':'none';
   const zs=document.getElementById('zoom'); zs.value = r ? (r.zv||'custom') : (String(zs.value).startsWith('w')||zs.value==='custom' ? '0' : zs.value);
   document.getElementById('zPrev').style.display=document.getElementById('zNext').style.display=r?'':'none';
+  document.getElementById('cPrev').classList.toggle('on',!!r); document.getElementById('cNext').classList.toggle('on',!!r);
   if(r){ dFrom.value=isoLocal(r.a+3600000); dTo.value=isoLocal(r.b-3600000-12*3600000);
     document.getElementById('rangeInfo').textContent=(r.nd>1?t('{0} nuits affichées',r.nd):t('{0} nuit affichée',r.nd))+' — '+t('la liste suit la même période'); }
   else document.getElementById('rangeInfo').textContent='';
@@ -929,6 +935,7 @@ function setFocus(r,quiet){
 todayBtn.onclick=()=>setFocus(Object.assign(focusRange(),{zv:'w3'}));
 document.getElementById('nextBtn').onclick=()=>setFocus(nextNightRange());
 document.getElementById('zPrev').onclick=()=>shiftFocus(-1); document.getElementById('zNext').onclick=()=>shiftFocus(1);
+document.getElementById('cPrev').onclick=()=>shiftFocus(-1); document.getElementById('cNext').onclick=()=>shiftFocus(1);
 seasonBtn.onclick=()=>setFocus(null);
 document.getElementById('rangeBtn').onclick=()=>{
   if(!dFrom.value){ dFrom.focus(); return; } let a=dateNoon(dFrom.value), b=dateNoon(dTo.value||dFrom.value)+DAY;
@@ -1044,7 +1051,7 @@ function drawGRS0(x,cx,cy,R,ts){
 /* ---------- détail ---------- */
 const dl=document.getElementById('detail'), sl=document.getElementById('slider'), cv1=document.getElementById('cv1'), cv2=document.getElementById('cv2'), cv3=document.getElementById('cv3');
 let cur=null, play=null, curve=null;
-document.getElementById('closeBtn').onclick=closeDetail;
+document.getElementById('closeBtn').onclick=closeDetail; document.getElementById('closeBtn2').onclick=closeDetail;
 dl.addEventListener('click',ev=>{ if(ev.target===dl) closeDetail(); });
 addEventListener('keydown',ev=>{ if(ev.key==='Escape') closeDetail(); });
 function closeDetail(){ REC_CANCEL=true; dl.style.display='none'; stopPlay(); document.body.style.overflow=''; }
@@ -1153,15 +1160,19 @@ function openDetail(e,rangeOverride){
 let MHc=null;
 let MOBFIX=0;
 // smartphone : tout le haut de la fiche (titre, lecture, 4 graphiques) doit tenir dans l'écran → on mesure et on corrige
-function fitMob(){ dl.scrollTop=0; drawDetail(); let m2=mobH(); if(JSON.stringify(m2)!==JSON.stringify(MHc)){ MHc=m2; drawDetail(); }
-  if(!MHc) return;
+// sur smartphone, on fait défiler la fiche pour que la barre de lecture soit tout en haut (le titre reste accessible en remontant)
+function barTop(){ if(!document.body.classList.contains('mobile')){ dl.scrollTop=0; return; }
+  const s=document.querySelector('#detail .slider'); dl.scrollTop=0; dl.scrollTop=Math.max(0,s.getBoundingClientRect().top-dl.getBoundingClientRect().top); }
+function fitMob(){ barTop(); drawDetail(); let m2=mobH(); if(JSON.stringify(m2)!==JSON.stringify(MHc)){ MHc=m2; drawDetail(); }
+  if(!MHc){ dl.scrollTop=0; return; }
+  barTop();
   for(let k=0;k<3;k++){ const v=document.getElementById('cv4').closest('.viz').getBoundingClientRect(), lim=dl.getBoundingClientRect().bottom-4, ov=v.bottom-lim;
-    if(ov<=1) break; MOBFIX+=ov+2; MHc=mobH(); drawDetail(); }
-  dl.scrollTop=0; }
+    if(ov<=1) break; MOBFIX+=ov+2; MHc=mobH(); drawDetail(); barTop(); }
+  barTop(); }
 function mobH(){
   if(!document.body.classList.contains('mobile')) return null;
   const g=document.querySelector('#detail .dgrid'), v=document.querySelector('#detail .viz');
-  const top=g.offsetTop, ov=Math.max(24,v.offsetHeight-cv1.offsetHeight)+6;
+  const sb=document.querySelector('#detail .slider'), top=g.getBoundingClientRect().top-sb.getBoundingClientRect().top, ov=Math.max(24,v.offsetHeight-cv1.offsetHeight)+6;
   const avail=dl.clientHeight-top-4*ov-14;
   const W=cv1.clientWidth||300;
   const ww=cur&&(()=>{ try{ const [a,b]=winOf(cur); return !!(wxAt(a)||wxAt(b)||wxAt((a+b)/2)); }catch(_){ return false; } })();
