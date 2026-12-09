@@ -336,7 +336,7 @@ body.oldHost .newAddr{display:block}
       </div>
       <div class="fgroup"><label>Période</label>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <input type="month" id="fFrom"> <span class="small">→</span> <input type="month" id="fTo">
+          <select id="fFrom"></select> <span class="small">→</span> <select id="fTo"></select>
           <span class="chip on" id="fFuture">À venir seulement</span>
         </div>
       </div>
@@ -738,8 +738,13 @@ document.getElementById('fVis').onchange=e=>{F.vis=e.target.value;refresh();};
 document.getElementById('fDf').onchange=e=>{F.df=+e.target.value;refresh();};
 const fut=document.getElementById('fFuture'); fut.onclick=()=>{F.future=!F.future;fut.classList.toggle('on',F.future);refresh();};
 const fFrom=document.getElementById('fFrom'), fTo=document.getElementById('fTo');
-fFrom.value='2026-05'; fTo.value='2027-08'; fFrom.min=fTo.min='2026-05'; fFrom.max=fTo.max='2027-08';
+// listes des mois de la saison, nommés dans la langue de la page (le sélecteur natif de mois suivrait la langue du navigateur)
+{ const MF=new Intl.DateTimeFormat(LOCALE,{month:'long',year:'numeric',timeZone:'UTC'}); let o='';
+  for(let y=2026,m=4;y<2027||(y===2027&&m<=7);m++){ if(m>11){ m=0; y++; } const v=y+'-'+String(m+1).padStart(2,'0'); let n=MF.format(Date.UTC(y,m,15)); n=n.charAt(0).toUpperCase()+n.slice(1); o+=`<option value="${v}">${n}</option>`; }
+  fFrom.innerHTML=fTo.innerHTML=o; }
+fFrom.value='2026-05'; fTo.value='2027-08';
 if(PF){ if(PF.from) fFrom.value=PF.from; if(PF.to) fTo.value=PF.to; }
+if(!fFrom.value) fFrom.value='2026-05'; if(!fTo.value) fTo.value='2027-08';
 function monthTs(v,end){ if(!v) return null; const [y,m]=v.split('-').map(Number); return end?Date.UTC(y,m,1):Date.UTC(y,m-1,1); }
 fFrom.onchange=fTo.onchange=()=>refresh();
 
