@@ -265,6 +265,10 @@ body.mobile .mngrid{grid-template-columns:1fr}
 header h1,header .sub{visibility:hidden;animation:hdrShow 0s 2s forwards}
 html.hdrOk header h1,html.hdrOk header .sub{visibility:visible;animation:none}
 @keyframes hdrShow{to{visibility:visible}}
+#mnPanel.mnMob .mnslider{position:sticky;top:0;z-index:6;background:var(--panel);margin:6px -6px 4px;padding:8px 6px;border-bottom:1px solid var(--line)}
+#mnPanel.mnMob .mnslider{gap:6px}#mnPanel.mnMob .mnslider input[type=date]{width:128px;padding:6px 4px;font-size:13px}#mnPanel.mnMob .mnslider .btn{padding:6px 10px;font-size:13px}#mnPanel.mnMob .mnslider input[type=range]{min-width:140px}#mnPanel.mnMob #mnTime{font-size:12px}
+#mnPanel.mnMob .mngrid,#mnPanel.mnMob .mngrid2{gap:2px;margin-top:0}#mnPanel.mnMob .mnvt{font-size:10.5px;margin:3px 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mnPanel.mnMob #mnInfo{margin-top:12px}#mnPanel.mnMob .mngrid2>div,#mnPanel.mnMob .mngrid>*,#mnPanel.mnMob>div{min-width:0;max-width:100%}#mnPanel.mnMob [data-mt=mn_wx]{margin:4px 0}
 .proto{font-size:12px;color:var(--warn);border:1px solid #5a4a1a;border-radius:999px;padding:2px 10px}
 </style>
 </head>
@@ -710,8 +714,8 @@ function mGlobe(cv,ts,H){
   x.fillStyle='#78ffaa'; x.fillText(fitTxt(x,M_('vert : zone où chercher nuages d’altitude et aurores (100–140 km au-dessus du limbe nocturne, hauteur ×4)'),M_('vert : nuages d’altitude et aurores (100–140 km, ×4)'),w-14),8,h-20); if(MMAG){ x.fillStyle='#ffd27a'; x.fillText(fitTxt(x,M_('couleurs : champ magnétique du sol (bleu / rouge = sens opposés, Mars Global Surveyor)'),M_('couleurs : champ magnétique du sol (MGS)'),w-14),8,h-7); } else { x.fillStyle='#b49cff'; x.fillText(fitTxt(x,M_('violet : sol très magnétique (foncé : zone à aurores)'),M_('violet : sol très magnétique'),w-14),8,h-7); }
 }
 /* chronologie : méridien central des formations et zone à aurores côté nuit */
-function mTimeline(cv,ts,win){
-  const mh=win?null:MHc, [a,b]=win||winOf(cur); let rows=['SYR','OLY','VAL','ELY','ACI','CRU','CRN']; if(mh){ const u=rows.filter(f=>EV.some(e=>e.f===f&&e.t2>=a&&e.t1<=b)); if(u.length) rows=u; } const {x,w,h}=fitCanvas(cv,mh?mh.c2:Math.max(120,40+rows.length*20));
+function mTimeline(cv,ts,win,HH){
+  const mh=win?(HH?{c2:HH}:null):MHc, [a,b]=win||winOf(cur); let rows=['SYR','OLY','VAL','ELY','ACI','CRU','CRN']; if(mh){ const u=rows.filter(f=>EV.some(e=>e.f===f&&e.t2>=a&&e.t1<=b)); if(u.length) rows=u; } const {x,w,h}=fitCanvas(cv,mh?mh.c2:Math.max(120,40+rows.length*20));
   x.fillStyle='#03050c'; x.fillRect(0,0,w,h); x.font='11px system-ui'; const nar=w<560, lab=f=>nar&&f==='CRU'?M_('Aurores, côté Terre'):nar&&f==='CRN'?M_('Aurores, côté nuit'):MF[f].n;
   const pl=Math.min(nar?w*0.42:220,Math.max(...rows.map(f=>x.measureText(lab(f)).width))+14), pr=12, rh=(h-30)/rows.length, X=q=>pl+(q-a)/(b-a)*(w-pl-pr); if(!win) TLG={a,b,pl,pr,w};
   x.font='11px system-ui';
@@ -1465,9 +1469,9 @@ function winOf(e){ if(WIDE&&e===cur) return WIDE; if(e.k==='DT') return [e.fs, e
   if(e.k==='TR') return [e.t1-15*60000, e.t2+15*60000]; if(e.k==='GTR'||e.k==='JE') return [e.t1-15*60000, e.t2+15*60000];
   return [e.tm-e.half*60000, e.tm+e.half*60000]; }
 function skyCol(s){ return s>-0.8?'#4a5a86': s>-6?'#30406c': s>-12?'#22305a':'#0a1024'; }
-function drawAlt(e,ts,cvId,win){
+function drawAlt(e,ts,cvId,win,HH){
   const [ta,tb]=win||winOf(e); const hasWx=!!(wxAt(ta)||wxAt(tb)||wxAt((ta+tb)/2));
-  const c=document.getElementById(cvId||'cv4'); const {x,w,h}=fitCanvas(c,(MHc&&!cvId)?MHc.c4:(hasWx?150:115)); const pl=MHc?40:50,pr=12,pt=hasWx?(MHc?33:42):10,pb=22;
+  const c=document.getElementById(cvId||'cv4'); const {x,w,h}=fitCanvas(c,HH||((MHc&&!cvId)?MHc.c4:(hasWx?150:115))); const pl=MHc?40:50,pr=12,pt=hasWx?(MHc?33:42):10,pb=22;
   const n=60, smp=[]; for(let k=0;k<=n;k++){ const t=ta+(tb-ta)*k/n; smp.push([t,altAt(e,t)]); }
   const js=smp.map(p=>p[1].j); let lo=Math.min(-10,Math.floor((Math.min(...js)-4)/10)*10), hi=Math.max(20,Math.ceil((Math.max(...js)+4)/10)*10);
   const X=t=>pl+(t-ta)/(tb-ta)*(w-pl-pr), Y=a=>pt+(hi-a)/(hi-lo)*(h-pt-pb);
@@ -2608,11 +2612,15 @@ if(/^xaviermeex\.github\.io$/i.test(location.hostname)){ document.body.classList
   // « Mars cette nuit » : globe animé de la nuit choisie
   const mn={A:null,w:null,play:null}, mnCv=document.getElementById('mnCv'), mnSl=document.getElementById('mnSl');
   const mnIso=A=>{ const d=new Date(A+3600000+tzOff(A+3600000)*3600000); return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); };
+  function mnLayout(mob){ const P=document.getElementById('mnPanel'), info=document.getElementById('mnInfo'), g=P.querySelector('.mngrid'); const wx=P.querySelector('[data-mt=mn_wx]'), alt=document.getElementById('mnAlt').parentNode; if(mob&&info.parentNode===g){ P.appendChild(info); P.appendChild(wx); } else if(!mob&&info.parentNode!==g){ g.appendChild(info); P.insertBefore(wx,alt); } P.classList.toggle('mnMob',mob); }
   function mnSet(A){ mn.A=A; mn.w=(()=>{ const ow=obsWin({tm:A+DAY/2}); if(!ow) return [A+6*3600000,A+18*3600000]; // début : Mars à la hauteur minimale ; fin : lever du Soleil (ou coucher de Mars)
     let b=ow[1]; mn.why=M_('lever du jour'); for(let q=ow[1];q<=A+DAY;q+=5*60000){ const v=altOf(q); if(v.s>-0.8){ mn.why=M_('lever du jour'); break; } if(v.j<0){ mn.why=M_('coucher de Mars'); break; } b=q; } return [ow[0],Math.max(b,ow[1])]; })(); document.getElementById('mnDate').value=mnIso(A); mnSl.value=500; mnDraw(); }
   function mnDraw(){ if(mn.A==null) return; if(!TEX.m&&(mn.tries=(mn.tries||0)+1)<40) setTimeout(mnDraw,250); const ts=mn.w[0]+(mn.w[1]-mn.w[0])*(+mnSl.value)/1000, v=altOf(ts), aa=jupAltAz(ts), g=mGeo(ts), cr=mCrust(g), fd=mFiltDisp(v.j);
-    mGlobe(mnCv,ts,Math.round(Math.min(520,mnCv.clientWidth||480)*0.92));
-    mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY]); mPhase(document.getElementById('mnPh'),ts,170); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY]);
+    const mob=document.body.classList.contains('mobile'); mnLayout(mob);
+    if(mob){ const sh=document.querySelector('#mnPanel .mnslider').offsetHeight, av=Math.max(420,innerHeight-sh-12), cw=mnCv.clientWidth||340;
+      mGlobe(mnCv,ts,Math.round(Math.min(cw,av*0.37))); mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY],Math.round(av*0.21)); mPhase(document.getElementById('mnPh'),ts,Math.round(av*0.15),1); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY],Math.round(av*0.19)); }
+    else { mGlobe(mnCv,ts,Math.round(Math.min(520,mnCv.clientWidth||480)*0.92));
+    mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY]); mPhase(document.getElementById('mnPh'),ts,170); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY]); }
     document.getElementById('mnTime').textContent=`${fDate(ts)} ${fTime(ts)}`;
     document.getElementById('mnTitle').textContent='— '+M_('nuit du {0} · de {1} (Mars à {2}°) à {3} ({4})',fDate(mn.A+3600000),fTime(mn.w[0]),JMIN,fTime(mn.w[1]),mn.why||M_('lever du jour'));
     const it=(b,l)=>`<div><b>${b}</b><span>${l}</span></div>`;
