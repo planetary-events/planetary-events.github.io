@@ -191,6 +191,31 @@ body.mobile .viz h3{font-size:10.5px;margin:0 2px 2px;letter-spacing:.3px;white-
 body.mobile #detail .viz[style]{margin-top:6px!important}
 body.mobile .facts{grid-template-columns:1fr 1fr;gap:6px}
 body.mobile .fact{min-width:0;overflow-wrap:anywhere}
+
+/* encart « Ce soir » */
+#tonPanel h2{margin:0 0 4px;font-size:17px}
+.tonHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.tonSyn{margin:6px 0 2px;font-size:14px}
+.tonWrap{overflow-x:auto;margin:6px 0 2px}
+table.tonwx{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-variant-numeric:tabular-nums}
+table.tonwx th{font-weight:500;color:var(--mut);text-align:right;padding:0 6px 0 0;white-space:nowrap;text-transform:none;letter-spacing:0;background:none;border:none;font-size:11.5px}
+table.tonwx thead th{text-align:center;padding:0;font-weight:500}
+table.tonwx td{min-width:30px;height:20px;text-align:center;border-radius:3px;padding:0 2px;color:#0b1020}
+table.tonwx td.lt{color:#dfe6f7}
+table.tonwx tr.jet td{color:#0b1020;font-weight:600}
+.tonEv{margin-top:6px;display:flex;flex-direction:column;gap:2px}
+.tonEv a{color:inherit;text-decoration:none}.tonEv a:hover{text-decoration:underline}
+.mobOnly{display:none}
+body.mobile .mobOnly{display:flex}
+.siteMini,.fltMini{align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:13.5px}
+.siteMini .btn,.fltMini .btn{padding:3px 10px;font-size:13px;flex:none}
+body.mobile #sitePanel:not(.open)>.filters,body.mobile #fltPanel:not(.open)>.filters{display:none}
+body.mobile #sitePanel.open>.siteMini,body.mobile #fltPanel.open>.fltMini{margin-bottom:8px}
+body.mobile table.tonwx{display:table;width:auto}body.mobile table.tonwx thead{display:table-header-group}body.mobile table.tonwx tbody{display:table-row-group;width:auto}
+body.mobile table.tonwx tr,body.mobile table.tonwx tbody tr{display:table-row;width:auto;border:none;padding:0;margin:0;background:none}
+body.mobile table.tonwx td,body.mobile table.tonwx th{display:table-cell;width:auto;min-width:22px;font-size:10.5px;padding:0 1px}
+body.mobile table.tonwx th{padding-right:4px}
+body.mobile #tonPanel h2{font-size:15.5px}
 </style>
 </head>
 <body>
@@ -212,6 +237,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
 
 <div class="wrap">
   <div class="panel" id="sitePanel">
+    <div class="siteMini mobOnly" id="siteMini"></div>
     <div class="filters">
       <div class="fgroup" style="flex:1;min-width:260px;position:relative"><label>Site d’observation (localité, pays)</label>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -237,42 +263,11 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
           <button class="btn" id="mApply">Appliquer</button></div></div>
     </div>
   </div>
-  <div class="panel" id="wxPanel">
-    <details id="wxDet" open><summary><b>☁ Météo et seeing des prochaines nuits</b> <span class="small">— nuages et jet-stream pendant la visibilité de Jupiter (Open-Meteo)</span><span class="sbtn">Ouvrir</span></summary>
-    <div id="wxBody" style="margin-top:8px"></div></details>
-  </div>
-  <div class="panel" id="spotPanel">
-    <details id="spotDet"><summary><b>🔴 Taches et objets sur Jupiter</b> <span class="small">— ovale BA, objet personnalisé (outbreak, impact…)</span><span class="sbtn">Ouvrir</span></summary>
-    <div class="lsysrow"><label class="nowrap">Longitudes en <select class="lsysSel"><option value="3">Système III</option><option value="2">Système II</option></select></label> <span class="small">— Système III : rotation du champ magnétique (radio), référence actuelle ; Système II : ancienne référence des latitudes tempérées</span></div>
-    <div class="spotgrid">
-      <div class="spotbox"><h4>Ovale BA</h4>
-        <label class="nowrap"><input type="checkbox" id="baShow"> Afficher sur les globes</label>
-        <label class="nowrap"><span class="lsysLab">Longitude (Système II) aujourd’hui :</span> <input type="number" id="baL" step="0.5" min="0" max="360" style="width:78px"> °</label>
-        <label class="nowrap">dérive : <input type="number" id="baD" step="0.1" style="width:72px"> °/mois <span class="small lsysD">(Système II)</span></label>
-        <button class="btn" id="baReset">Valeurs par défaut</button>
-        <div class="small" id="baInfo"></div>
-      </div>
-      <div class="spotbox"><h4>Objet personnalisé</h4>
-        <label class="nowrap">Nom : <input type="text" id="obName" maxlength="40" placeholder="ex. Impact du 12 décembre" style="width:200px"></label>
-        <label class="nowrap">Latitude (planétographique) : <input type="number" id="obLat" step="0.1" min="-89" max="89" style="width:72px"> ° <span class="small">(Nord +)</span></label>
-        <div class="obmode"><span>Position connue par :</span>
-          <label class="nowrap"><input type="radio" name="obMode" value="lon" checked> sa longitude</label>
-          <label class="nowrap"><input type="radio" name="obMode" value="disk"> sa position sur le disque à un instant donné</label></div>
-        <div id="obLonRow"><label class="nowrap">Longitude : <input type="number" id="obLon" step="0.1" min="0" max="360" style="width:78px"> °</label>
-          <label class="nowrap">en <select id="obSys"><option value="1">Système I</option><option value="2" selected>Système II</option><option value="3">Système III</option></select></label>
-          <label class="nowrap">mesurée le <input type="datetime-local" id="obT" step="60"> <span class="small">TU</span></label></div>
-        <div id="obDiskRow" style="display:none"><label class="nowrap">Instant : <input type="datetime-local" id="obT2" step="1"> <span class="small">TU</span></label>
-          <label class="nowrap">Distance au méridien central : <input type="number" id="obX" step="0.01" min="-1" max="1" style="width:72px"> <span class="small">× rayon équatorial, + vers le bord ouest</span></label></div>
-        <label class="nowrap">dérive : <input type="number" id="obD" step="0.1" style="width:72px" value="0"> °/mois <span class="small lsysD">(Système II)</span></label>
-        <label class="nowrap">ou vitesse du vent : <input type="number" id="obU" step="1" style="width:72px"> m/s <span class="small">(Système III, est +)</span> <button class="btn" id="obUconv">→ dérive</button></label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="obApply">Calculer les passages</button><button class="btn" id="obClear">Effacer</button></div>
-        <div class="small" id="obInfo"></div>
-      </div>
-    </div></details>
-  </div>
-  <div class="cards" id="cards"></div>
 
-  <div class="panel">
+  <div class="panel" id="tonPanel"><div id="tonBody"></div></div>
+
+  <div class="panel" id="fltPanel">
+    <div class="fltMini mobOnly" id="fltMini"></div>
     <div class="filters">
       <div class="fgroup"><label>Phénomènes</label>
         <div class="chips" id="fType">
@@ -356,6 +351,40 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
     </div>
   </div>
 
+  <div class="panel" id="spotPanel">
+    <details id="spotDet"><summary><b>🔴 Taches et objets sur Jupiter</b> <span class="small">— ovale BA, objet personnalisé (outbreak, impact…)</span><span class="sbtn">Ouvrir</span></summary>
+    <div class="lsysrow"><label class="nowrap">Longitudes en <select class="lsysSel"><option value="3">Système III</option><option value="2">Système II</option></select></label> <span class="small">— Système III : rotation du champ magnétique (radio), référence actuelle ; Système II : ancienne référence des latitudes tempérées</span></div>
+    <div class="spotgrid">
+      <div class="spotbox"><h4>Ovale BA</h4>
+        <label class="nowrap"><input type="checkbox" id="baShow"> Afficher sur les globes</label>
+        <label class="nowrap"><span class="lsysLab">Longitude (Système II) aujourd’hui :</span> <input type="number" id="baL" step="0.5" min="0" max="360" style="width:78px"> °</label>
+        <label class="nowrap">dérive : <input type="number" id="baD" step="0.1" style="width:72px"> °/mois <span class="small lsysD">(Système II)</span></label>
+        <button class="btn" id="baReset">Valeurs par défaut</button>
+        <div class="small" id="baInfo"></div>
+      </div>
+      <div class="spotbox"><h4>Objet personnalisé</h4>
+        <label class="nowrap">Nom : <input type="text" id="obName" maxlength="40" placeholder="ex. Impact du 12 décembre" style="width:200px"></label>
+        <label class="nowrap">Latitude (planétographique) : <input type="number" id="obLat" step="0.1" min="-89" max="89" style="width:72px"> ° <span class="small">(Nord +)</span></label>
+        <div class="obmode"><span>Position connue par :</span>
+          <label class="nowrap"><input type="radio" name="obMode" value="lon" checked> sa longitude</label>
+          <label class="nowrap"><input type="radio" name="obMode" value="disk"> sa position sur le disque à un instant donné</label></div>
+        <div id="obLonRow"><label class="nowrap">Longitude : <input type="number" id="obLon" step="0.1" min="0" max="360" style="width:78px"> °</label>
+          <label class="nowrap">en <select id="obSys"><option value="1">Système I</option><option value="2" selected>Système II</option><option value="3">Système III</option></select></label>
+          <label class="nowrap">mesurée le <input type="datetime-local" id="obT" step="60"> <span class="small">TU</span></label></div>
+        <div id="obDiskRow" style="display:none"><label class="nowrap">Instant : <input type="datetime-local" id="obT2" step="1"> <span class="small">TU</span></label>
+          <label class="nowrap">Distance au méridien central : <input type="number" id="obX" step="0.01" min="-1" max="1" style="width:72px"> <span class="small">× rayon équatorial, + vers le bord ouest</span></label></div>
+        <label class="nowrap">dérive : <input type="number" id="obD" step="0.1" style="width:72px" value="0"> °/mois <span class="small lsysD">(Système II)</span></label>
+        <label class="nowrap">ou vitesse du vent : <input type="number" id="obU" step="1" style="width:72px"> m/s <span class="small">(Système III, est +)</span> <button class="btn" id="obUconv">→ dérive</button></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="obApply">Calculer les passages</button><button class="btn" id="obClear">Effacer</button></div>
+        <div class="small" id="obInfo"></div>
+      </div>
+    </div></details>
+  </div>
+  <div class="panel" id="wxPanel">
+    <details id="wxDet" open><summary><b>☁ Météo et seeing des prochaines nuits</b> <span class="small">— nuages et jet-stream pendant la visibilité de Jupiter (Open-Meteo)</span><span class="sbtn">Ouvrir</span></summary>
+    <div id="wxBody" style="margin-top:8px"></div></details>
+  </div>
+
   <div class="panel">
     <h2>Liste des événements<span id="count"></span></h2>
     <div class="tablewrap">
@@ -368,6 +397,8 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
       </table>
     </div>
   </div>
+
+  <div class="cards" style="margin-bottom:14px" id="cards"></div>
 
   <div class="panel methods">
     <details>
@@ -400,6 +431,7 @@ body.mobile .fact{min-width:0;overflow-wrap:anywhere}
         <li data-h="m28"><b>Système de longitudes</b> : les longitudes joviennes peuvent s’exprimer en Système II (rotation moyenne des latitudes tempérées, longtemps la référence des observateurs) ou en Système III (rotation du champ magnétique mesurée en radio, désormais utilisé par les rapports de la BAA, de l’ALPO ou de WinJUPOS). Le menu « Longitudes en » (panneau « Taches et objets » et fiches de la GTR) choisit le système affiché et saisi pour la GTR, l’ovale BA, l’objet personnalisé et le méridien central ; le Système III est proposé par défaut et le choix est mémorisé. Les calculs restent faits en Système II puis convertis avec L3 − L2 = −118° le 10 décembre 2025 et une dérive relative de +8,0° par 30 jours (BAA) ; une dérive saisie en Système III vaut donc environ 8,1°/mois de plus qu’en Système II. Les valeurs déjà enregistrées sont conservées et simplement affichées dans le système choisi.</li>
         <li data-h="m29"><b>Écran toujours allumé</b> : en mode smartphone, la page empêche automatiquement l’écran de s’éteindre tant qu’elle est affichée, comme une application vidéo ; c’est pratique au télescope. L’écran retrouve sa mise en veille normale dès qu’on quitte la page, qu’on change d’onglet ou qu’on repasse en vue ordinateur. Cela fonctionne avec Chrome et Samsung Internet sur Android et Safari sur iPhone (iOS 16.4 ou plus récent), sur le site publié ou avec la page installée ; sur un navigateur plus ancien, l’écran se met en veille comme d’habitude.</li>
         <li data-h="m30"><b>Positions des satellites dans les animations</b> : les instants des transits, éclipses et phénomènes mutuels viennent des éphémérides de l’IMCCE. Entre ces instants, la page place les satellites avec une théorie simplifiée (Meeus, ch. 44) corrigée par la théorie complète E5 (Lieske), tabulée toutes les 3 heures sur la saison : elle tient compte de l’inclinaison des orbites, qui décale les satellites jusqu’à 0,13 rayon jovien vers le nord ou le sud. Autour de chaque transit, la position est en plus recalée sur les instants d’entrée et de sortie de l’IMCCE, pour que le satellite entre et sorte du disque sans saut. L’écart restant avec l’IMCCE est d’environ une minute.</li>
+        <li data-h="m31"><b>Ce soir</b> : l’encart en haut de page résume la nuit qui vient (ou la nuit en cours, jusqu’à la fin de la visibilité de Jupiter) : heures où Jupiter est observable depuis le site, météo heure par heure avec la couverture nuageuse en % de chaque couche (☁ hauts > 6 km, moyens 2–6 km, bas < 2 km) et la vitesse du jet-stream en m/s, la meilleure fenêtre (plus longue suite d’heures avec au plus 30 % de nuages), les phénomènes de la nuit (cliquez pour ouvrir leur animation) et un bouton pour l’animation de toute la nuit. Les nuits suivantes restent résumées dans le panneau météo, placé sous la carte de la saison et le panneau des taches. En vue smartphone, le site d’observation et les filtres se replient sur une ligne : touchez « Modifier » pour les ouvrir.</li>
         <li data-h="m14"><b>Schémas</b> : équateur de Jupiter horizontal, Nord en haut, Ouest à droite (vue « à l'œil nu » ; une lunette astronomique peut inverser l'image). Les tailles relatives des satellites sont respectées.</li>
         <li data-h="m15">Heures affichées dans le fuseau horaire du site (changements d’heure compris) ou en TU, au choix ; le TU est rappelé entre parenthèses. ΔT = TT − TU ≈ 69 s.</li>
         <li data-h="m16">Campagne d'observation PHEMU 2026-2027 de l'IMCCE : <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — campagne PHEMU</a> (envoi des observations : phemu.imcce@obspm.fr).</li>
@@ -713,7 +745,8 @@ function e5Fact(e){
 let sortKey=(PF&&PF.sk)||'t1', sortDir=(PF&&PF.sd)||1, shown=[];
 function saveF(){ try{ localStorage.setItem('phemuFilters',JSON.stringify({types:[...F.types],dt:[...F.dt],sats:[...F.sats],vis:F.vis,future:F.future,df:F.df,from:fFrom.value,to:fTo.value,sk:sortKey,sd:sortDir,zoom:document.getElementById('zoom').value,focus:(typeof FOCUS!=='undefined'&&FOCUS)?{today:!!FOCUS.today,next:!!FOCUS.next,zv:FOCUS.zv||'custom',a:FOCUS.a,b:FOCUS.b,nd:FOCUS.nd}:null})); }catch(_){} }
 document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{ const k=th.dataset.s; if(sortKey===k) sortDir=-sortDir; else {sortKey=k;sortDir=1;} renderTable(); saveF(); });
-function renderTable(){
+function renderTable(){ try{ updMini(); }catch(_){}
+
   const kf={k:e=>e.k, src:e=>e.src, vis:e=>-e.vis, df:e=>e.df===undefined?-1:e.df, imp:e=>e.imp===undefined?9:e.imp, dc:e=>e.dc===undefined?-1:e.dc};
   const f=kf[sortKey]||(e=>e[sortKey]);
   shown.sort((x,y)=>{const a=f(x),b=f(y); return (a<b?-1:a>b?1:0)*sortDir || x.t1-y.t1;});
@@ -1215,7 +1248,7 @@ function drawAlt(e,ts){
       for(const [key,y] of rows){ const v=w[key]; x.fillStyle=v==null?'#1b2340':`rgba(215,222,236,${(0.06+0.88*v/100).toFixed(2)})`; x.fillRect(x0,y,dx,rh); }
       x.fillStyle=jetCol(w.j); x.fillRect(x0,jy,dx,rh-2); }
     x.font=(MHc?'7':'9')+'px system-ui'; x.textAlign='right'; x.fillStyle='#9aa7c7'; x.textBaseline='middle';
-    rows.forEach(([key,y],i)=>x.fillText([t('hauts'),t('moyens'),t('bas')][i],pl-4,y+rh/2)); x.fillText(t('jet'),pl-4,jy+(rh-2)/2); x.textBaseline='alphabetic'; }
+    rows.forEach(([key,y],i)=>x.fillText('☁ '+[t('hauts'),t('moyens'),t('bas')][i],pl-4,y+rh/2)); x.fillText(t('jet'),pl-4,jy+(rh-2)/2); x.textBaseline='alphabetic'; }
   x.strokeStyle='#ffd27a'; x.lineWidth=2.2; x.beginPath(); smp.forEach(([t,v],k)=>{ k?x.lineTo(X(t),Y(v.j)):x.moveTo(X(t),Y(v.j)); }); x.stroke(); x.lineWidth=1;
   // graduations horaires
   x.fillStyle='#9aa7c7'; x.textAlign='center'; const st=tickStep((tb-ta)/60000,w-pl-pr);
@@ -1702,7 +1735,57 @@ function wxStrips(ow,m,jet){ let a='',b=''; const hrs=Math.max(1,Math.round((ow[
     a+=`<i style="background:${cc==null?'#1b2340':`rgba(215,222,236,${(0.08+0.85*cc/100).toFixed(2)})`}" title="${fTime(ts)} ☁ ${cc==null?'–':Math.round(cc)+' %'}"></i>`;
     if(jet) b+=`<i style="background:${jetCol(w&&w.j)}" title="${t('jet {0} m/s',w&&w.j!=null?Math.round(w.j):'–')}"></i>`; }
   return `<div class="wxstrip">${a}</div>`+(jet?`<div class="wxstrip jet">${b}</div>`:''); }
+
+/* ---------- encart « Ce soir » : météo heure par heure de la nuit, événements, animation ---------- */
+function tonightStart(){ const n=Date.now(); let A=nightStartOf(n); const ow=obsWin({tm:A+DAY/2}); if(ow&&n>ow[1]) A+=DAY; return A; }
+function renderTonight(loading){
+  const el=document.getElementById('tonBody'); if(!el) return;
+  const A=tonightStart(), ow=obsWin({tm:A+DAY/2}), d1=A+3600000, d2=A+DAY-3600000, now=Date.now(), isNow=ow&&now>=ow[0]&&now<=ow[1];
+  let h=`<div class="tonHead"><div><h2>🌙 ${isNow?t('Cette nuit'):t('Ce soir')} <span class="small">— ${t('nuit du {0} au {1}',fDay(d1),fDay(d2))}</span></h2>
+    <div class="small">${ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1]))+` (${tzLabel()}, ${t('site : {0}',SITE.name)})`:t('Jupiter n’est pas observable cette nuit-là depuis ce site.')}</div></div>
+    <button class="btn" id="tonAnim">▶ ${t('Animation de la nuit')}</button></div>`;
+  if(ow){
+    if(!wxValid()) h+=`<div class="small" style="margin-top:6px">${loading?t('Chargement des prévisions…'):WXERR||t('Prévisions indisponibles (pas de connexion ?)')}</div>`;
+    else {
+      const H0=Math.floor(ow[0]/3600000)*3600000, H1=Math.ceil(ow[1]/3600000)*3600000, hrs=[];
+      for(let q=H0;q<H1;q+=3600000){ const a=Math.max(q,ow[0]), b=Math.min(q+3600000,ow[1]); if(b-a<10*60000) continue; hrs.push({q,s:wxSummary(a,b)}); }
+      // meilleure fenêtre : plus longue suite d'heures avec couverture totale ≤ 30 %
+      let best=null, run=null; hrs.forEach((o,k)=>{ const ok=o.s&&o.s.c<=30; if(ok){ run=run||{a:k,b:k}; run.b=k; if(!best||run.b-run.a>best.b-best.a) best={...run}; } else run=null; });
+      const S=wxSummary(ow[0],ow[1]), [v,c]=wxVerdict(S);
+      let syn;
+      if(!S) syn=t('pas de prévision à cette date');
+      else if(best){ const a=hrs[best.a].q, b=hrs[best.b].q+3600000, sc=wxSummary(Math.max(a,ow[0]),Math.min(b,ow[1]));
+        syn=`<b style="color:#4fd18b">☀ ${t('Meilleure fenêtre : {0} – {1}',fTime(Math.max(a,ow[0])),fTime(Math.min(b,ow[1])))}</b> <span class="small">(${t('nuages ≈ {0} %',f0(sc&&sc.c))})</span>`; }
+      else { const mn=Math.min(...hrs.filter(o=>o.s).map(o=>o.s.c)); syn=`<b style="color:${c}">☁ ${v}</b> <span class="small">(${t('nuages au moins {0} % toute la nuit',f0(mn))})</span>`; }
+      if(S&&S.j!=null) syn+=` · <span style="color:${jetCol(S.j)}">${t('jet-stream {0} m/s',f0(S.j))} — ${jetTxt(S.j)}</span>`;
+      const cell=v=>v==null?'<td style="background:#1b2340" class="lt">–</td>':`<td style="background:rgba(215,222,236,${(0.07+0.88*v/100).toFixed(2)})"${v<45?' class="lt"':''}>${Math.round(v)}</td>`;
+      const row=(lab,k)=>`<tr><th>${lab}</th>${hrs.map(o=>cell(o.s?o.s[k]:null)).join('')}</tr>`;
+      const jr=`<tr class="jet"><th>${t('Jet-stream (m/s)')}</th>${hrs.map(o=>{ const j=o.s?o.s.j:null; return `<td style="background:${jetCol(j)}">${j==null?'–':Math.round(j)}</td>`; }).join('')}</tr>`;
+      h+=`<div class="tonSyn">${syn}</div>
+        <div class="tonWrap"><table class="tonwx"><thead><tr><th>%</th>${hrs.map(o=>`<th>${fTime(o.q).replace(/[:h]00$/,'h').replace(/^0(\d)/,'$1')}</th>`).join('')}</tr></thead><tbody>
+        ${row('☁ '+t('hauts'),'ch')}${row('☁ '+t('moyens'),'cm')}${row('☁ '+t('bas'),'cl')}${jr}</tbody></table></div>
+        <div class="small">${t('Couverture nuageuse en % par couche (hauts > 6 km, moyens 2–6 km, bas < 2 km) ; jet-stream : vent à ~10 km d’altitude, < 20 m/s favorable, 20–35 m/s moyen, > 35 m/s défavorable.')} ${wxName(WXMOD)}${(()=>{ const CE=wxCmpEff(); if(!CE||!S) return ''; const s2=wxSummary(ow[0],ow[1],CE); return s2?` · ${wxName(CE)} : ☁ ${f0(s2.c)} % · ${t('jet {0} m/s',f0(s2.j))} ${wxAgree(S,s2)}`:''; })()}</div>`;
+    }
+    if(EV.some(q=>q.k==='DT'&&!q.cats)) buildCats();
+    const evs=EV.filter(q=>!q.f&&q.t2>ow[0]&&q.t1<ow[1]).sort((p,q)=>p.tm-q.tm);
+    h+=`<div class="tonEv"><b>${evs.length?t('Au programme'):t('aucun phénomène majeur')}</b>`+evs.slice(0,8).map(q=>`<a href="#" data-i="${EV.indexOf(q)}">• <b>${q.t2-q.t1<90000?fTime(q.t1):fTime(q.t1)+'–'+fTime(q.t2)}</b> ${escH(title(q))}</a>`).join('')+(evs.length>8?`<span class="small">${t('… et {0} autre(s) : voir la liste',evs.length-8)}</span>`:'')+`</div>`;
+  }
+  el.innerHTML=h;
+  document.getElementById('tonAnim').onclick=()=>openNight(A);
+  el.querySelectorAll('.tonEv a').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(EV[+a.dataset.i]); });
+}
+// lignes compactes du site et des filtres (vue smartphone)
+function updMini(){
+  const sm=document.getElementById('siteMini'), fm=document.getElementById('fltMini'); if(!sm||!fm) return;
+  const sp=document.getElementById('sitePanel'), fp=document.getElementById('fltPanel');
+  sm.innerHTML=`<span>📍 <b>${escH(SITE.name)}</b> <span class="small">(${fmtCoord(SITE.lat,SITE.lon)})</span></span><button class="btn">${sp.classList.contains('open')?t('Fermer'):t('Modifier')}</button>`;
+  const vis=document.getElementById('fVis'), vt=vis.options[vis.selectedIndex]?vis.options[vis.selectedIndex].text:'';
+  fm.innerHTML=`<span>⚙ <b>${t('Filtres')}</b> <span class="small">· ${escH(vt)}${F.future?' · '+t('À venir seulement'):''}</span></span><button class="btn">${fp.classList.contains('open')?t('Fermer'):t('Modifier')}</button>`;
+}
+document.getElementById('siteMini').onclick=()=>{ document.getElementById('sitePanel').classList.toggle('open'); updMini(); };
+document.getElementById('fltMini').onclick=()=>{ document.getElementById('fltPanel').classList.toggle('open'); updMini(); };
 function renderWx(loading){
+  renderTonight(loading); updMini();
   const el=document.getElementById('wxBody'); if(!el) return;
   const opts=Object.keys(WXMODELS).map(k=>`<option value="${k}">${wxName(k)}</option>`).join('');
   const ctl=`<div class="wxctl"><label class="nowrap">${t('Modèle')} <select id="wxMod">${opts}</select></label> <label class="nowrap">${t('Comparer avec')} <select id="wxCmp"><option value="">${t('aucun')}</option>${opts}</select></label></div>`;
