@@ -2402,7 +2402,10 @@ if(PF&&PF.focus){ try{ const f=PF.focus, END=T0+NDAYS*DAY;
   else if(f.a>=T0&&f.b<=END&&f.b>f.a) setFocus({a:f.a,b:f.b,nd:f.nd,today:false},true);
 }catch(_){} }
 const langSel=document.getElementById('langSel'); langSel.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}"${k===LANG?' selected':''}>${v}</option>`).join('');
-langSel.onchange=()=>{ try{ localStorage.setItem('phemuLang',langSel.value); }catch(_){} const u=new URL(location.href); u.searchParams.delete('lang'); location.href=u.toString(); };
+langSel.onchange=()=>{ const v=langSel.value; try{ localStorage.setItem('phemuLang',v); }catch(_){} const u=new URL(location.href);
+  if(v==='fr') u.searchParams.delete('lang'); else u.searchParams.set('lang',v); location.href=u.toString(); };
+// l'adresse affichée reflète toujours la langue de la page (?lang=en…), pour qu'un lien copié l'ouvre dans la même langue
+try{ const u=new URL(location.href), q=u.searchParams.get('lang'); if(LANG!=='fr'&&q!==LANG){ u.searchParams.set('lang',LANG); history.replaceState(history.state,'',u.toString()); } }catch(_){}
 document.getElementById('resetAll').onclick=ev=>{ ev.preventDefault(); if(!confirm(t('Effacer tous les réglages mémorisés (site, filtres, langue, Grande Tache Rouge, affichage) et revenir aux valeurs par défaut ?'))) return;
   try{ Object.keys(localStorage).filter(k=>k.startsWith('phemu')).forEach(k=>localStorage.removeItem(k)); }catch(_){} const u=new URL(location.href); u.searchParams.delete('lang'); location.href=u.toString(); };
 setMobile(pref!==null? pref==='1' : innerWidth<700, false);
