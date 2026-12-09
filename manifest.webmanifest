@@ -1,7 +1,7 @@
 {
-  "name": "Phénomènes mutuels des satellites galiléens et événements du système jovien — 2026-2027",
-  "short_name": "Jupiter 2026-27",
-  "description": "Phénomènes mutuels, transits, éclipses et taches de Jupiter, saison 2026-2027 — Xavier Meex",
+  "name": "Planetary Events",
+  "short_name": "Planetary Events",
+  "description": "Jupiter (phénomènes mutuels, transits, GTR) et Mars (phase, face nocturne, aurores), saison 2026-2027 — Xavier Meex",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
