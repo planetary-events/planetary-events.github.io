@@ -1,7 +1,7 @@
 /* Service worker — Planetary Events, Jupiter et Mars 2026-2027 (Xavier Meex)
    Page : réseau d'abord (mises à jour immédiates), copie locale si hors connexion.
    Bibliothèques externes (Leaflet) : copie locale d'abord. Météo et carte des observateurs : jamais mises en cache. */
-const C='pev-v20261209c';
+const C='pev-v20261209d';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())); });
