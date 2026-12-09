@@ -308,7 +308,7 @@ html.hdrOk header h1,html.hdrOk header .sub{visibility:visible;animation:none}
           <a href="#" id="obsOpen" style="margin-left:10px;white-space:nowrap">🌍 Carte des observateurs</a>
         </div>
       </div>
-      <div class="fgroup"><label>Hauteur min. de Jupiter</label>
+      <div class="fgroup" style="flex:0 0 190px;width:190px"><label style="white-space:normal">Hauteur min. de Jupiter</label>
         <select id="jmin"><option value="5">5°</option><option value="10">10°</option><option value="15">15°</option><option value="20">20°</option><option value="25">25°</option></select></div>
       <div class="fgroup"><label>Heures affichées</label>
         <select id="tmode"><option value="site">Heure locale du site</option><option value="ut">Temps universel (TU)</option></select></div>
@@ -2614,7 +2614,7 @@ function applySite(redraw){
   document.getElementById('thT1').textContent=t('Date & heure')+' ('+tzLabel()+')';
   document.getElementById('siteCoord').textContent=fmtCoord(SITE.lat,SITE.lon);
   document.getElementById('tzName').textContent=tzLabel();
-  document.getElementById('siteCur').innerHTML=`${t('Site actuel :')} <b>${SITE.name}</b>${SITE.cc?', '+ccName(SITE.cc):''} — ${fmtCoord(SITE.lat,SITE.lon)} — ${t('fuseau')} ${SITE.tz.replace(/_/g,' ')} <a href="#" id="siteReset" style="margin-left:8px">${t('revenir à Liège')}</a>`;
+  document.getElementById('siteCur').innerHTML=`<div>${t('Site actuel :')} <b>${SITE.name}</b>${SITE.cc?', '+ccName(SITE.cc):''}<a href="#" id="siteReset" style="margin-left:10px;white-space:nowrap">${t('revenir à Liège')}</a></div><div style="color:var(--muted)">${fmtCoord(SITE.lat,SITE.lon)} · ${t('fuseau')} ${SITE.tz.replace(/_/g,' ')}</div>`;
   document.getElementById('siteReset').onclick=ev=>{ ev.preventDefault(); SITE=Object.assign({},SITE_DEF); saveSite(); applySite(true); obsSend(); };
   document.getElementById('optNight').textContent=t('Visibles de nuit (Soleil < −12°, Jupiter > {0}°)',JMIN);
   document.getElementById('optTwil').textContent=t('Visibles de nuit ou au crépuscule nautique (Soleil < −6°, Jupiter > {0}°)',JMIN);
@@ -2679,7 +2679,7 @@ let pref=null; try{pref=localStorage.getItem('phemuMobile');}catch(_){}
 buildCats(); buildTR(); buildJE(); buildGTR(); computeMutIn();
 if(PF&&PF.zoom&&/^(0|4|8|16)$/.test(PF.zoom)) document.getElementById('zoom').value=PF.zoom;
 applySite(false);
-try{ if(!localStorage.getItem('phemuSite')) document.getElementById('siteCur').insertAdjacentHTML('beforeend',' <span class="small" style="color:var(--accent,#ffd27a)">— '+t('Première visite ? Cliquez sur « 📍 Ma position » ou cherchez votre localité.')+'</span>'); }catch(_){}
+try{ if(!localStorage.getItem('phemuSite')) document.getElementById('siteCur').insertAdjacentHTML('beforeend','<div style="color:var(--accent,#ffd27a);margin-top:2px">'+t('Première visite ? Cliquez sur « 📍 Ma position » ou cherchez votre localité.')+'</div>'); }catch(_){}
 setTimeout(obsSend,1500);
 /* vue zoomée mémorisée : « Aujourd'hui + 2 nuits » et les vues de N nuits repartent de la nuit en cours ; les dates choisies sont reprises telles quelles */
 if(PF&&PF.focus){ try{ const f=PF.focus, END=T0+NDAYS*DAY;
