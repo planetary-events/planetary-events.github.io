@@ -238,6 +238,12 @@ body.mobile .tonHead .btn{padding:4px 10px;font-size:13px;min-height:0}
 body.mobile .tonT{font-size:15px}
 body.mobile .tonEv{font-size:12px}
 .mobOnly{display:none}
+body:not(.mobile) .fgJmin{flex:0 0 190px;width:190px}
+body.mobile #sitePanel .filters{flex-direction:row;flex-wrap:wrap;gap:12px 14px;align-items:flex-end}
+body.mobile #sitePanel .filters>.fgroup{flex:1 1 100%!important}
+body.mobile #sitePanel .filters>.fgJmin,body.mobile #sitePanel .filters>.fgTmode{flex:1 1 40%!important}
+.siteMini .miniTxt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.siteMini .miniSub{font-size:12px;color:var(--muted)}
 body.mobile .mobOnly{display:flex}
 .siteMini,.fltMini{align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:13.5px}
 .siteMini .btn,.fltMini .btn{padding:3px 10px;font-size:13px;flex:none}
@@ -308,9 +314,9 @@ html.hdrOk header h1,html.hdrOk header .sub{visibility:visible;animation:none}
           <a href="#" id="obsOpen" style="margin-left:10px;white-space:nowrap">🌍 Carte des observateurs</a>
         </div>
       </div>
-      <div class="fgroup" style="flex:0 0 190px;width:190px"><label style="white-space:normal">Hauteur min. de Jupiter</label>
+      <div class="fgroup fgJmin"><label style="white-space:normal">Hauteur min. de Jupiter</label>
         <select id="jmin"><option value="5">5°</option><option value="10">10°</option><option value="15">15°</option><option value="20">20°</option><option value="25">25°</option></select></div>
-      <div class="fgroup"><label>Heures affichées</label>
+      <div class="fgroup fgTmode"><label>Heures affichées</label>
         <select id="tmode"><option value="site">Heure locale du site</option><option value="ut">Temps universel (TU)</option></select></div>
       <div class="fgroup"><label>Coordonnées manuelles</label>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
@@ -2100,7 +2106,8 @@ window.addEventListener('resize',()=>{ clearTimeout(window._tonR); window._tonR=
 function updMini(){
   const sm=document.getElementById('siteMini'), fm=document.getElementById('fltMini'); if(!sm||!fm) return;
   const sp=document.getElementById('sitePanel'), fp=document.getElementById('fltPanel');
-  sm.innerHTML=`<span>📍 <b>${escH(SITE.name)}</b> <span class="small">(${fmtCoord(SITE.lat,SITE.lon)})</span></span><button class="btn">${sp.classList.contains('open')?t('Fermer'):t('Modifier')}</button>`;
+  const jm=document.getElementById('jmin'), tmo=document.getElementById('tmode');
+  sm.innerHTML=`<span class="miniTxt"><span>📍 <b>${escH(SITE.name)}</b> <span class="small">(${fmtCoord(SITE.lat,SITE.lon)})</span></span><span class="miniSub">🕒 ${escH(tmo.options[tmo.selectedIndex].text)} · ${escH(t('Hauteur min. de Jupiter'))} ${escH(jm.value)}°</span></span><button class="btn">${sp.classList.contains('open')?t('Fermer'):t('Modifier')}</button>`;
   const vis=document.getElementById('fVis'), vt=vis.options[vis.selectedIndex]?vis.options[vis.selectedIndex].text:'';
   fm.innerHTML=`<span>⚙ <b>${t('Filtres')}</b> <span class="small">· ${escH(vt)}${F.future?' · '+t('À venir seulement'):''}</span></span><button class="btn">${fp.classList.contains('open')?t('Fermer'):t('Modifier')}</button>`;
 }
@@ -2608,8 +2615,8 @@ document.getElementById('siteGeo').onclick=()=>{
   }, err=>{ alertSite(err&&err.code===1?t('Localisation refusée : autorisez-la dans le navigateur, ou cherchez votre localité.'):t('Position introuvable pour le moment : réessayez, ou cherchez votre localité.')); },
   {enableHighAccuracy:false,timeout:15000,maximumAge:600000});
 };
-document.getElementById('jmin').onchange=ev=>{ JMIN=+ev.target.value; saveSite(); applySite(true); };
-document.getElementById('tmode').onchange=ev=>{ TMODE=ev.target.value; saveSite(); applySite(true); };
+document.getElementById('jmin').onchange=ev=>{ JMIN=+ev.target.value; saveSite(); applySite(true); updMini(); };
+document.getElementById('tmode').onchange=ev=>{ TMODE=ev.target.value; saveSite(); applySite(true); updMini(); };
 function applySite(redraw){
   tzCache.clear(); computeDays();
   document.querySelectorAll('.siteName').forEach(el=>el.textContent=SITE.name);
