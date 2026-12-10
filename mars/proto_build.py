@@ -79,7 +79,7 @@ body.mobile #bullBox li{font-size:10.5px;padding:2px 3px;aspect-ratio:1}body.mob
 body.mobile .mngrid{grid-template-columns:1fr}
 .mngrid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}body.mobile .mngrid2{grid-template-columns:1fr}
 .mnvt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 4px}#mnTl,#mnPh,#mnAlt{display:block;width:100%;border-radius:8px}
-.mkv2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mkv2 div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:6px 9px}.mkv2 b{display:block;font-size:15px}.mkv2 span{font-size:11.5px;color:var(--mut)}
+.mkv2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mkv2 div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:5px 9px;line-height:1.3}.mkv2 b{display:block;font-size:15px}.mkv2 span{font-size:11.5px;color:var(--mut)}
 header h1,header .sub{visibility:hidden;animation:hdrShow 0s 2s forwards}
 html.hdrOk header h1,html.hdrOk header .sub{visibility:visible;animation:none}
 @keyframes hdrShow{to{visibility:visible}}
@@ -141,7 +141,8 @@ js_end='''
     const mob=document.body.classList.contains('mobile'); mnLayout(mob);
     if(mob){ const sh=document.querySelector('#mnPanel .mnslider').offsetHeight, av=Math.max(420,innerHeight-sh-12), cw=mnCv.clientWidth||340;
       mGlobe(mnCv,ts,Math.round(Math.min(cw,av*0.37))); mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY],Math.round(av*0.21)); mPhase(document.getElementById('mnPh'),ts,Math.round(av*0.15),1); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY],Math.round(av*0.19)); }
-    else { mGlobe(mnCv,ts,Math.round(Math.min(520,mnCv.clientWidth||480)*0.92));
+    else { // ordinateur : le globe ne dépasse pas la hauteur de l’écran sous son bord supérieur (page en haut), minimum 380 px
+      const top=mnCv.getBoundingClientRect().top+scrollY, av=innerHeight-top-14; mGlobe(mnCv,ts,Math.round(Math.min(Math.min(520,mnCv.clientWidth||480)*0.92,Math.max(380,av))));
     mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY]); mPhase(document.getElementById('mnPh'),ts,170); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY]); }
     document.getElementById('mnTime').textContent=`${fDate(ts)} ${fTime(ts)}`;
     document.getElementById('mnTitle').textContent='— '+M_('nuit du {0} · de {1} (Mars à {2}°) à {3} ({4})',fDate(mn.A+3600000),fTime(mn.w[0]),JMIN,fTime(mn.w[1]),mn.why||M_('lever du jour'));
