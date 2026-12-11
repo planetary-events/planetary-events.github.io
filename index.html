@@ -1516,7 +1516,8 @@ let EXPORT_DPR=0; function DPR(){ return EXPORT_DPR||window.devicePixelRatio||1;
 function fitCanvas(c,h){ const dpr=DPR(); const w=c.clientWidth||c.parentNode.clientWidth-16; c.width=w*dpr; c.height=h*dpr; c.style.height=h+'px'; c._cw=w; const x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return {x,w,h}; }
 /* redessin automatique quand la largeur réelle d'un dessin change (passage vue smartphone / ordinateur, rotation, nouvelle mise en page) :
    sans cela, un dessin fait pour une autre largeur est étiré par le navigateur */
-const CV_RO=(typeof ResizeObserver!=='undefined')?new ResizeObserver(ents=>{ for(const e of ents){ const c=e.target; if(c._cw!=null&&c.clientWidth>0&&Math.abs(c.clientWidth-c._cw)>2&&c._redraw){ clearTimeout(c._rt); c._rt=setTimeout(()=>{ try{ c._redraw(); }catch(_){} },60); } } }):null;
+// redessin immédiat, dans le même rafraîchissement d'écran (avant l'affichage) : aucune image étirée, même brièvement
+const CV_RO=(typeof ResizeObserver!=='undefined')?new ResizeObserver(ents=>{ const F=new Set(); for(const e of ents){ const c=e.target; if(c._cw!=null&&c.clientWidth>0&&Math.abs(c.clientWidth-c._cw)>2&&c._redraw) F.add(c._redraw); } F.forEach(f=>{ try{ f(); }catch(_){} }); }):null;
 function watchCv(ids,fn){ if(!CV_RO) return; ids.forEach(id=>{ const c=document.getElementById(id); if(c){ c._redraw=fn; CV_RO.observe(c); } }); }
 
 /* animation d'une nuit entière, ouverte par un clic sur une colonne du graphique */
