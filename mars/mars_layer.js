@@ -39,10 +39,18 @@ const MF={SYR:{n:'Syrtis Major',lon:290,lat:8,c:'#62c48e',l:'#a8e8c4'},OLY:{n:'O
 const MFEAT=[['Syrtis Major',8,290],['Hellas',-42,290],['Olympus Mons',18,134],['Tharsis',0,112],['Valles Marineris',-12,60],['Solis Lacus',-26,85],['Mare Acidalium',45,30],['Sinus Meridiani',-3,0],['Elysium',25,213],['Utopia',47,248],['Mare Sirenum',-30,155],['Mare Cimmerium',-20,215],['Argyre',-50,43]];
 function fcol(f,light){ if(MARS&&MF[f]) return light?MF[f].l:MF[f].c; return f==='BA'?(light?'#f5dcc0':'#e8c39e'):f==='OBJ'?(light?'#9fe6ff':'#5ad1ff'):(light?'#ffb39c':'#e07a5f'); }
 function ftag(f){ if(MARS&&MF[f]) return f==='KEY'?'Mars':(f==='CRN'||f==='CRU')?M_('Aurores'):M_('Méridien central'); return f==='BA'?t('Ovale BA'):t('Objet'); }
+/* Fenêtre de visibilité d’une formation : son centre est à moins de 70° du centre du disque (un peu après le bord)
+   et le Soleil y est à au moins 10° au-dessus de l’horizon martien (un peu avant le terminateur). Le bord ou le terminateur
+   limite le début ou la fin selon la phase (avant ou après l’opposition). */
+const MF_MU=Math.cos(70*Math.PI/180), MF_SUN=Math.sin(10*Math.PI/180);
+function mFormOk(f,q){ const g=mGeo(q), p=mvec(MF[f].lat,MF[f].lon); return mdot(p,mvec(g.De,g.CM))>=MF_MU&&mdot(p,mvec(g.Ds,g.SSL))>=MF_SUN; }
+function mFormWin(f,tr){ if(!mFormOk(f,tr)) return [tr,tr]; const st=20*60000, lim=9*3600000;
+  const edge=dir=>{ let ok=tr, q=tr; while(Math.abs(q-tr)<lim){ const n=q+dir*st; if(!mFormOk(f,n)) break; ok=q=n; } let lo=ok, hi=ok+dir*st; for(let i=0;i<6;i++){ const m=(lo+hi)/2; if(mFormOk(f,m)) lo=m; else hi=m; } return lo; };
+  return [edge(-1),edge(1)]; }
 function mBuild(){ EV.length=NBASE+NTR; const a=T0, b=T0+NDAYS*DAY, hw=30/MROT*DAY;
   for(const f of ['SYR','OLY','VAL','ELY','ACI']){ const L=MF[f].lon; let t0=a;
     while(t0<b){ let tr=t0+(((L-mCM(t0))%360+360)%360)/MROT*DAY; for(let k=0;k<3;k++) tr+=(((L-mCM(tr)+540)%360)-180)/MROT*DAY;
-      if(tr<b) EV.push({id:EV.length,k:'GTR',f,t1:tr-hw,t2:tr+hw,tm:tr,dur:2*hw/60000,src:'calc'}); t0=tr+0.5*DAY; } }
+      if(tr<b){ const [t1,t2]=mFormWin(f,tr); EV.push({id:EV.length,k:'GTR',f,t1,t2,tm:tr,dur:(t2-t1)/60000,src:'calc'}); } t0=tr+0.5*DAY; } }
   const win={CRN:[],CRU:[]}, on={CRN:null,CRU:null}, best={CRU:null};
   for(let q=a;q<=b;q+=5*60000){ const c=mCrust(mGeo(q)), o=crOn(c);
     for(const [f,ok] of [['CRN',o.night],['CRU',o.face]]){ if(ok&&on[f]===null){ on[f]=q; best[f]=[q,c.vis]; } if(ok&&f==='CRU'&&c.vis>best.CRU[1]) best.CRU=[q,c.vis];
@@ -109,7 +117,7 @@ function mFacts(e){ const g=mGeo(e.tm), L=[];
   if(e.f==='KEY'){ L.push(fact(M_('Événement'),escH(e.name)), fact(M_('Diamètre apparent'),nf(g.D,2)+'″'), fact(M_('Fraction éclairée · défaut'),`${nf(g.k*100,1)} % · ${nf(g.q,2)}″`), fact(M_('Saison martienne'),`Ls ${nf(g.Ls,1)}°`), fact(M_('Magnitude · distance'),`${nf(g.mag,2)} · ${nf(g.dist,3)} ${M_('ua')}`)); return L; }
   if(e.f==='CRU') L.push(fact(M_('Zone à aurores face à la Terre'),`${fTime(e.t1)} → ${fTime(e.t2)} <span class="small">(${fDur(e.dur)}) · ${M_('au moins 40 % de la zone sur le disque visible ; le mieux placée à {0}',fTime(e.tm))}</span>`));
   else if(e.f==='CRN') L.push(fact(M_('Zone à aurores visible côté nuit'),`${fTime(e.t1)} → ${fTime(e.t2)} <span class="small">(${fDur(e.dur)})</span>`), fact(M_('Pourquoi cette zone'),M_('Le sol de Terra Cimmeria et Terra Sirenum (≈ 110–240° O, 20–85° S) est fortement magnétique. Ces « champs magnétiques crustaux » guident les particules du vent solaire : c’est là, du côté nuit de Mars, que les aurores discrètes sont le plus souvent observées par les sondes.')));
-  else L.push(fact(M_('Au méridien central'),fTime(e.tm,1)), fact(M_('Bien placé (±30° du méridien)'),`${fTime(e.tm-30/MROT*DAY)} → ${fTime(e.tm+30/MROT*DAY)}`), fact(M_('Formation'),`${MF[e.f].n} · ${OW(MF[e.f].lon)} · ${MF[e.f].lat}°`));
+  else L.push(fact(M_('Au méridien central'),fTime(e.tm,1)), fact(M_('Bien placé (±30° du méridien)'),`${fTime(e.tm-30/MROT*DAY)} → ${fTime(e.tm+30/MROT*DAY)}`), fact(M_('Visible sur le disque éclairé'),`${fTime(e.t1)} → ${fTime(e.t2)}`), fact(M_('Formation'),`${MF[e.f].n} · ${OW(MF[e.f].lon)} · ${MF[e.f].lat}°`));
   if(e.nightwin) L.push(fact(t('Visible de nuit depuis {0}',SITE.name),`${fTime(e.nightwin[0])} → ${fTime(e.nightwin[1])}`));
   L.push(fact(M_('Hauteur de Mars (début / milieu / fin)'),(e.jup||[]).map(a=>nf(a,0)+'°').join(' / ')),
     fact(M_('Diamètre · fraction éclairée'),`${nf(g.D,2)}″ · ${nf(g.k*100,1)} %`), fact(M_('Défaut d’éclairement (face nocturne)'),nf(g.q,2)+'″'),
@@ -175,7 +183,7 @@ function mTimeline(cv,ts,win,HH){
   const pl=Math.min(nar?w*0.42:220,Math.max(...rows.map(f=>x.measureText(lab(f)).width))+14), pr=12, rh=(h-30)/rows.length, X=q=>pl+(q-a)/(b-a)*(w-pl-pr); if(!win) TLG={a,b,pl,pr,w};
   x.font='11px system-ui';
   rows.forEach((f,i)=>{ const y=6+i*rh; x.fillStyle='#dfe6f7'; x.textAlign='left'; x.fillText(lab(f),6,y+rh*0.65);
-    for(const e of EV){ if(e.f!==f||e.t2<a||e.t1>b) continue; x.fillStyle=MF[f].c; const full=f==='CRN'||f==='CRU'; x.globalAlpha=full?0.8:0.35; const xa=X(Math.max(a,full?e.t1:e.tm-30/MROT*DAY)), xb=X(Math.min(b,full?e.t2:e.tm+30/MROT*DAY)); x.fillRect(xa,y+2,Math.max(2,xb-xa),rh-6); x.globalAlpha=1;
+    for(const e of EV){ if(e.f!==f||e.t2<a||e.t1>b) continue; x.fillStyle=MF[f].c; const full=f==='CRN'||f==='CRU'; x.globalAlpha=full?0.8:0.35; const xa=X(Math.max(a,e.t1)), xb=X(Math.min(b,e.t2)); /* formations : fenêtre de visibilité réelle (mFormWin) */ x.fillRect(xa,y+2,Math.max(2,xb-xa),rh-6); x.globalAlpha=1;
       if(f!=='CRN'&&e.tm>=a&&e.tm<=b){ x.fillStyle=MF[f].l; x.fillRect(X(e.tm)-1,y,2,rh-2); } } });
   x.fillStyle='#9aa7c7'; x.textAlign='center'; const stp=tickStep((b-a)/60000,w-pl-pr); for(let q=Math.ceil(a/stp)*stp;q<=b;q+=stp) x.fillText(fTime(q),X(q),h-6);
   x.strokeStyle='#ffd27a'; x.lineWidth=1.5; x.beginPath(); x.moveTo(X(ts),2); x.lineTo(X(ts),h-20); x.stroke(); x.lineWidth=1;

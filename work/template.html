@@ -49,8 +49,11 @@ header{padding:14px 24px 8px;display:flex;flex-direction:column;gap:9px;align-it
 h1{font-size:24px;margin:0;letter-spacing:.2px}
 /* « Jupiter cette nuit » */
 .jnslider{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
-.jnslider input[type=range]{flex:1;min-width:160px;accent-color:var(--acc)}
+.jnslider input[type=range]{flex:1;min-width:180px}
 .jnslider input[type=date]{width:150px}
+body.mobile .jnslider{gap:6px} body.mobile .jnslider input[type=date]{width:128px;padding:6px 4px;font-size:13px} body.mobile .jnslider .btn{padding:6px 10px;font-size:13px} body.mobile .jnslider input[type=range]{min-width:140px} body.mobile #jnTime{font-size:12px}
+body.mobile .lnkTxt{display:none} body.mobile #jnSl{flex:1 1 50%} body.mobile #jnTime{white-space:nowrap}
+body.mobile .jngrid{gap:2px} body.mobile .jnvt{font-size:10.5px;margin:3px 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} body.mobile #jnKv{margin-top:12px} body.mobile .jnleg{font-size:11px}
 .dnav{display:inline-flex;gap:4px;align-items:center}.dnav .btn{padding:5px 11px;font-size:16px;line-height:1}
 .jngrid{display:grid;grid-template-columns:minmax(260px,520px) 1fr;gap:16px;align-items:start}
 #jnCv,#jnCfg,#jnEv,#jnAlt{display:block;width:100%}
@@ -350,7 +353,7 @@ body.oldHost .newAddr{display:block}
   <div class="panel" id="tonPanel"><div id="tonBody"></div></div>
   <div class="panel" id="jnPanel" style="display:none">
     <h2 style="margin-top:0">🪐 <span>Jupiter cette nuit</span> <span class="small" id="jnTitle"></span></h2>
-    <div class="jnslider"><span class="dnav"><button class="btn" id="jnPrev" title="Nuit précédente">‹</button><input type="date" id="jnDate"><button class="btn" id="jnNext" title="Nuit suivante">›</button></span><button class="btn" id="jnPlay" title="Lecture">▶</button><button class="btn" id="jnStop" title="Arrêter et revenir au début">■</button><button class="btn" id="jnOri"></button><input type="range" id="jnSl" min="0" max="1000" step="1" value="0"><span class="small" id="jnTime"></span></div>
+    <div class="jnslider"><span class="dnav"><button class="btn" id="jnPrev" title="Nuit précédente">‹</button><input type="date" id="jnDate"><button class="btn" id="jnNext" title="Nuit suivante">›</button></span><button class="btn" id="jnPlay" title="Lecture">▶</button><button class="btn" id="jnStop" title="Arrêter et revenir au début">■</button><button class="btn lnkBtn" id="jnLink" title="Copier un lien vers cette nuit et cette heure">🔗<span class="lnkTxt"> <span>Lien</span></span></button><input type="range" id="jnSl" min="0" max="1000" step="1" value="0"><span class="small" id="jnTime"></span></div>
     <div class="jngrid"><div class="jnglobe"><canvas id="jnCv"></canvas></div>
       <div id="jnRight"><div class="jnkv" id="jnKv"></div><div class="jnvt">Configuration générale</div><canvas id="jnCfg"></canvas></div></div>
     <div class="jnvt">Événements de la nuit <span class="jnsub">— tous les phénomènes, même non cochés dans les filtres · cliquez sur une ligne pour ouvrir l’animation détaillée</span></div>
@@ -526,7 +529,7 @@ body.oldHost .newAddr{display:block}
         <li data-h="m30"><b>Positions des satellites dans les animations</b> : les instants des transits, éclipses et phénomènes mutuels viennent des éphémérides de l’IMCCE. Entre ces instants, la page place les satellites avec une théorie simplifiée (Meeus, ch. 44) corrigée par la théorie complète E5 (Lieske), tabulée toutes les 3 heures sur la saison : elle tient compte de l’inclinaison des orbites, qui décale les satellites jusqu’à 0,13 rayon jovien vers le nord ou le sud. Autour de chaque transit, la position est en plus recalée sur les instants d’entrée et de sortie de l’IMCCE, pour que le satellite entre et sorte du disque sans saut. L’écart restant avec l’IMCCE est d’environ une minute.</li>
         <li data-h="m31"><b>Conditions ce soir</b> : l’encart en haut de page résume la nuit qui vient (ou la nuit en cours, jusqu’à la fin de la visibilité de Jupiter), du coucher au lever du Soleil. Les bandes ☁ donnent la couverture nuageuse de chaque couche heure par heure (plus la teinte est claire, plus le ciel est couvert ; hauts > 6 km, moyens 2–6 km, bas < 2 km), suivies de la vitesse du jet-stream en m/s dans des cases colorées (vert < 20 m/s, jaune 20–35 m/s, rouge > 35 m/s). Les nuages sont lus dans la direction de Jupiter : pour chaque heure, la page calcule où la ligne de visée traverse chaque couche (vers 1,5, 4 et 9 km d’altitude) et interroge la prévision en ce point, jusqu’à 90 km du site quand Jupiter est bas ; si ces données manquent, elle prend la verticale du site. La fenêtre où Jupiter est observable est soulignée en jaune ; les teintes gardent le même sens sur toute la nuit. Survolez ou touchez une heure pour lire les valeurs, la hauteur et l’azimut de Jupiter. La meilleure fenêtre est la plus longue suite d’heures avec au plus 30 % de nuages. Les phénomènes de la nuit s’ouvrent d’un clic. Les nuits suivantes restent résumées dans le panneau météo, sous la carte de la saison et le panneau des taches. En vue smartphone, le site d’observation et les filtres se replient sur une ligne : touchez « Modifier » pour les ouvrir.</li>
         <li data-h="m32"><b>Écran allumé pendant les animations</b> : sur smartphone et tablette, l’écran reste allumé tant qu’une animation tourne (phénomène de Jupiter ou de Mars, « Mars cette nuit ») ou qu’une vidéo est enregistrée ; dès la pause, la fin de l’animation ou la fermeture de la fenêtre, le téléphone reprend son réglage de mise en veille habituel. Cette fonction dépend du navigateur (Chrome, Safari 16.4+, Firefox récents) ; ailleurs, la page fonctionne normalement sans elle.</li>
-        <li data-h="m33"><b>Jupiter cette nuit</b> : globe de Jupiter en gros plan pour la nuit choisie (flèches ‹ › pour changer de nuit, ▶ lecture, ■ arrêt et retour au début ; l’animation s’arrête d’elle-même à la fin de la nuit). Les bandes nuageuses sont une carte fixe, mais la Grande Tache Rouge, l’ovale BA, les satellites et leurs ombres sont à leur position calculée. Par défaut, le globe est orienté comme dans le ciel (nord céleste en haut, est à gauche) : l’axe de Jupiter est incliné de l’angle de position de son pôle nord, calculé avec le pôle IAU ; le bouton « Orientation » remet l’équateur à l’horizontale, comme sur la plupart des images d’astrophotographes. La configuration générale suit la même orientation. « Événements de la nuit » montre tous les phénomènes de la nuit, même ceux qui ne sont pas cochés dans les filtres ; un clic sur une ligne ouvre l’animation détaillée.</li>
+        <li data-h="m33"><b>Jupiter cette nuit</b> : globe de Jupiter en gros plan pour la nuit choisie (flèches ‹ › pour changer de nuit, ▶ lecture, ■ arrêt et retour au début ; l’animation s’arrête d’elle-même à la fin de la nuit). Les bandes nuageuses sont une carte fixe, mais la Grande Tache Rouge, l’ovale BA, les satellites et leurs ombres sont à leur position calculée. Par défaut, le globe est orienté comme dans le ciel (nord céleste en haut, est à gauche) : l’axe de Jupiter est incliné de l’angle de position de son pôle nord, calculé avec le pôle IAU, comme dans « Mars cette nuit ». La configuration générale garde l’équateur de Jupiter à l’horizontale. « Événements de la nuit » montre tous les phénomènes de la nuit, même ceux qui ne sont pas cochés dans les filtres ; un clic sur une ligne ouvre l’animation détaillée. Le bouton « 🔗 Lien » copie une adresse qui ouvre la page sur la même nuit et la même heure, pour la partager.</li>
         <li data-h="m14"><b>Schémas</b> : équateur de Jupiter horizontal, Nord en haut, Ouest à droite (vue « à l'œil nu » ; une lunette astronomique peut inverser l'image). Les tailles relatives des satellites sont respectées.</li>
         <li data-h="m15">Heures affichées dans le fuseau horaire du site (changements d’heure compris) ou en TU, au choix ; le TU est rappelé entre parenthèses. ΔT = TT − TU ≈ 69 s.</li>
         <li data-h="m16">Campagne d'observation PHEMU 2026-2027 de l'IMCCE : <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — campagne PHEMU</a> (envoi des observations : phemu.imcce@obspm.fr).</li>
@@ -1454,7 +1457,8 @@ function drawDetail(){
     document.getElementById('grsInfo').innerHTML=`${t('Méridien central ({0}) :',SYSS())} <b>${nf(cmSys(ts,LSYS),1)}°</b> · ${t('GTR à {0}°',nf(lonOut(grsL(ts),ts),1))} · ${tr<ts?t('passage de la GTR au méridien central il y a {0}',fDur(Math.abs(tr-ts)/60000)):t('passage de la GTR au méridien central dans {0}',fDur(Math.abs(tr-ts)/60000))} (<b>${fTime(tr)}</b>)`;
     if(WIDE){ drawGlobeWide(e,ts); const mm=am||nextMut(ts);
       if(mm){ const v3=document.getElementById('v3t'); v3.textContent=(am?'':t('Prochain phénomène mutuel :')+' '+fTime(mm.t1)+' — ')+(mm.k==='OC'?t('Gros plan : {0} passe devant {1}',NAMES[mm.a],NAMES[mm.b]):t('Gros plan : l’ombre {0} sur {1}',NAMES_DE[mm.a],NAMES[mm.b]));
-        drawClose(mm,Math.max(-mm.half,Math.min(mm.half,(ts-mm.tm)/60000)),cv3,MHc?MHc.c3:200); }
+        drawClose(mm,Math.max(-mm.half,Math.min(mm.half,(ts-mm.tm)/60000)),cv3,MHc?MHc.c3:200);
+        if(!am) closeNow(mm,ts); }
       else { document.getElementById('v3t').textContent=t('Configuration générale'); drawSystem(cv3, sceneLow(ts), WSATS, MHc?MHc.c3:170); } }
     else if(e.k==='DT'){ drawGlobe(e,ts); drawSystem(cv3, frameScene(e,ts), sats(e), MHc?MHc.c3:170); } else { drawGlobePlain(e,ts); drawSystem(cv3, sceneLow(ts), sats(e), MHc?MHc.c3:170); }
     drawTimeline(e,ts); }
@@ -2044,6 +2048,13 @@ function satBody(x,cx,cy,r,s,lit=1){
 }
 function shade(hex,f){ const n=parseInt(hex.slice(1),16); const r=(n>>16)*f|0,g=((n>>8)&255)*f|0,b=(n&255)*f|0; return `rgb(${r},${g},${b})`; }
 
+// gros plan d'un phénomène à venir : rappelle l'état réel des deux satellites à l'heure affichée (ombre de Jupiter, derrière le globe)
+function closeNow(mm,ts){ const x=cv3.getContext('2d'), w=cv3.clientWidth, h=parseFloat(cv3.style.height)||200, ML=moonsLow(ts), L=[];
+  for(const s of [...new Set([mm.a,mm.b])]){ const o=ML[s-1];
+    if(o.z>0&&o.x*o.x+(o.y*FLAT)**2<1) L.push(t('{0} derrière Jupiter',NAMES[s]));
+    else { const r=D.je.find(r=>r[0]===s&&Math.abs((r[1]??r[2])-ts)<6*3600000&&(()=>{ const [p,q]=jeInt(r); return p<=ts&&ts<=q; })()); if(r) L.push(t('{0} dans l’ombre de Jupiter jusqu’à {1}',NAMES[s],fTime(jeInt(r)[1]))); } }
+  if(!L.length) return; x.save(); x.font='bold 12px system-ui'; const tx='⚠ '+t('En ce moment :')+' '+L.join(' · '), tw=x.measureText(tx).width;
+  x.fillStyle='rgba(3,5,12,.82)'; x.fillRect(Math.max(4,w/2-tw/2-8),h-28,Math.min(w-8,tw+16),20); label(x,tx,w/2,h-13,'#ffcf9e','bold 12px system-ui'); x.restore(); }
 function drawClose(e,m,cv,Hc){
   cv=cv||cv1; const H=Hc||(MHc?MHc.c1:Math.min(380,Math.max(260,cv1.clientWidth*0.62)));
   const {x,w,h}=fitCanvas(cv,H);
@@ -2499,9 +2510,15 @@ function applySite(redraw){
 if(/^xaviermeex\.github\.io$/i.test(location.hostname)){ document.body.classList.add('oldHost');
   const u='https://planetary-events.github.io/'+location.search;
   document.getElementById('newAddr').innerHTML=`📢 ${t('Nouvelle adresse de cette page : {0} — pensez à mettre vos favoris à jour.',`<a href="${u}">planetary-events.github.io</a>`)}`; }
+/* ---------- lien de partage : ouvre la page sur une nuit et une heure précises (?planet=…&t=AAAA-MM-JJTHH:MMZ) ---------- */
+const PEV_T=(()=>{ try{ const v=new URLSearchParams(location.search).get('t'); if(!v) return null; const q=Date.parse(v); return isFinite(q)?q:null; }catch(_){ return null; } })();
+function pevShareUrl(planet,ts,extra){ const u=new URL(location.href); u.hash=''; const q=new URLSearchParams(); q.set('planet',planet); if(LANG!=='fr') q.set('lang',LANG);
+  q.set('t',new Date(Math.round(ts/60000)*60000).toISOString().slice(0,16)+'Z'); for(const [k,v] of Object.entries(extra||{})) q.set(k,v); u.search=q.toString().replace(/%3A/g,':'); return u.toString(); }
+async function pevCopy(url,btn){ let ok=false; try{ await navigator.clipboard.writeText(url); ok=true; }catch(_){}
+  if(!ok){ try{ const ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove(); }catch(_){} }
+  if(btn){ const old=btn.innerHTML; btn.innerHTML=ok?'✓ '+t('Lien copié'):t('Copie impossible'); btn.title=url; setTimeout(()=>{ btn.innerHTML=old; },2200); } return ok; }
 /* ---------- « Jupiter cette nuit » : globe en gros plan orienté comme dans le ciel, configuration générale et événements de la nuit ---------- */
 const JN={A:null,w:null,play:null,ori:'sky',rows:[],geo:null};
-try{ const v=localStorage.getItem('pevJnOri'); if(v==='sky'||v==='flat') JN.ori=v; }catch(_){}
 // angle de position du pôle nord de Jupiter (compté du nord vers l'est), pôle IAU : α0 = 268,057°, δ0 = 64,495°
 // satellite dans l'ombre de Jupiter (table IMCCE des éclipses, durée réelle via jeInt)
 function jnEcl(s,ts){ return D.je.some(r=>r[0]===s&&Math.abs((r[1]??r[2])-ts)<6*3600000&&(()=>{ const [p,q]=jeInt(r); return p<=ts&&ts<=q; })()); }
@@ -2553,17 +2570,19 @@ function jnCfg(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCfg'), {x,
   const S=sceneLow(ts), maxX=Math.max(...S.map(o=>Math.abs(o.x)))+1.5, R=Math.min((w/2-12)/maxX,h/2/2.4), cx=w/2, cy=h/2;
   jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
   S.forEach(o=>{ if(o.sh){ x.fillStyle='#000'; x.beginPath(); x.arc(cx+o.sh[0]*R,cy-o.sh[1]*R,Math.max(1.5,R*0.05),0,7); x.fill(); } });
+  const LB=[];
   S.forEach((o,i)=>{ const s=i+1; if(o.h) return; if(o.z>0&&o.x*o.x+(o.y*FLAT)**2<1) return; const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(4,RKM[s]/RJ*R*1.6);
     const ecl=jnEcl(s,ts);
     if(ecl){ x.strokeStyle='rgba(207,216,227,.6)'; x.setLineDash([2,2]); x.beginPath(); x.arc(X,Y,r+1,0,7); x.stroke(); x.setLineDash([]); } else satBody(x,X,Y,r,s,o.e?0.2:1);
-    if(R<30&&Math.hypot(o.x,o.y)<1.8) return; label(x,NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''),X,Y+((i%2)?-r-6:r+14),ecl?'#8f9bb8':SCOL[s],'11.5px system-ui'); });
+    if(R<30&&Math.hypot(o.x,o.y)<1.8) return; const tx=NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''); x.font='11.5px system-ui'; const tw=x.measureText(tx).width;
+    const up=LB.some(q=>!q.up&&Math.abs(q.X-X)<(q.w+tw)/2+6); LB.push({X,w:tw,up}); label(x,tx,X,Y+(up?-r-6:r+14),ecl?'#8f9bb8':SCOL[s],'11.5px system-ui'); });
   x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-8,14); }
 function jnEvName(q){ if(q.k==='GTR') return q.f==='BA'?t('Ovale BA'):q.f==='OBJ'?title(q):t('GTR'); if(q.k==='JE') return t('Éclipse {0} par Jupiter',NAMES_DE[q.s]); return title(q); }
 // éclipse par Jupiter : durée réelle dans l'ombre (de la disparition jusqu'à la réapparition, ou jusqu'au passage derrière le globe)
 function jnJEInt(q){ const r=D.je.find(r=>r[0]===q.s&&(r[1]??null)===(q.tD??null)&&(r[2]??null)===(q.tR??null)); return r?jeInt(r):[q.t1,q.t2]; }
 function jnEvCol(q){ return q.k==='OC'?'#5aa9ff':q.k==='EC'?'#ffa24a':q.k==='DT'?'#c58cff':q.k==='JE'?'#cfd8e3':q.k==='TR'?(q.sh?'#2a9d92':'#4fd1c5'):q.f==='BA'?'#e8c39e':q.f==='OBJ'?'#5ad1ff':'#e07a5f'; }
-function jnEvDraw(ts){ const cv=document.getElementById('jnEv'), rows=JN.rows, rh=22, mob=document.body.classList.contains('mobile');
-  const {x,w,h}=fitCanvas(cv,Math.max(70,34+rows.length*rh)); x.fillStyle='#03050c'; x.fillRect(0,0,w,h); x.font='12.5px system-ui';
+function jnEvDraw(ts){ const cv=document.getElementById('jnEv'), rows=JN.rows, mob=document.body.classList.contains('mobile'), rh=mob?20:22;
+  const {x,w,h}=fitCanvas(cv,Math.max(mob?56:70,(mob?28:34)+rows.length*rh)); x.fillStyle='#03050c'; x.fillRect(0,0,w,h); x.font='12.5px system-ui';
   const [a,b]=JN.ev, pl=Math.min(mob?w*0.42:w*0.3,Math.max(90,...rows.map(q=>x.measureText(jnEvName(q)).width))+16), pr=12, X=q=>pl+(Math.max(a,Math.min(b,q))-a)/(b-a)*(w-pl-pr);
   JN.geo={pl,rh,y0:10,a,b,w};
   if(JN.ow){ x.fillStyle='#0f1a36'; x.fillRect(X(JN.ow[0]),4,X(JN.ow[1])-X(JN.ow[0]),h-26); }
@@ -2593,16 +2612,22 @@ function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts)
     card(st.fr.length?st.fr.join(', '):'—',t('devant le disque')+(st.sh.length?' · '+st.sh.join(', '):'')),
     card(st.hid.length?st.hid.map(s=>s.split(' (')[0]).join(', '):'—',st.hid.length?st.hid.map(s=>'('+s.split(' (')[1]).join(' · ').replace(/[()]/g,''):t('aucun satellite caché ou éclipsé'))
   ].join(''); }
-function jnDraw(){ if(JN.A==null) return; const ts=jnTs(), mob=document.body.classList.contains('mobile'), cv=document.getElementById('jnCv');
+// smartphone : globe, configuration, événements et hauteur l'un sous l'autre (un seul écran), cases d'information ensuite
+function jnLayout(mob){ const P=document.getElementById('jnPanel'), kv=document.getElementById('jnKv'), R=document.getElementById('jnRight'), lg=document.getElementById('jnLeg');
+  if(mob&&kv.parentNode===R){ P.appendChild(kv); P.appendChild(lg); } else if(!mob&&kv.parentNode!==R){ R.insertBefore(kv,R.firstChild); P.insertBefore(lg,document.getElementById('jnEv').nextSibling); } }
+function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.contains('mobile')); const ts=jnTs(), mob=document.body.classList.contains('mobile'), cv=document.getElementById('jnCv');
   document.getElementById('jnTime').textContent=`${fDate(ts)} ${fTime(ts)}`;
-  let H; if(mob){ const sh=document.querySelector('#jnPanel .jnslider').offsetHeight, av=Math.max(420,innerHeight-sh-12); H=Math.round(Math.min(cv.clientWidth||340,av*0.5)); }
+  let H, av=0, cfH=170, alH; if(mob){ const sh=document.querySelector('#jnPanel .jnslider').offsetHeight; av=Math.max(420,innerHeight-sh-12);
+    cfH=Math.max(80,Math.round(av*0.12)); alH=Math.max(110,Math.round(av*0.17)); const evH=Math.max(56,28+JN.rows.length*20), heads=3*17+6;
+    H=Math.round(Math.max(200,Math.min(cv.clientWidth||340,av-evH-cfH-alH-heads))); } // le globe prend la place restante (au moins 200 px)
   else { const top=cv.getBoundingClientRect().top+scrollY, av=innerHeight-top-14; H=Math.round(Math.min(Math.min(520,cv.clientWidth||480)*0.92,Math.max(380,av))); }
-  jnGlobe(ts,H); jnKv(ts); jnCfg(ts,mob?150:170); jnEvDraw(ts);
-  try{ drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'jnAlt',[JN.A,JN.A+DAY]); }catch(_){} // hauteur de Jupiter, nuages et jet-stream sur la nuit
-  const ob=document.getElementById('jnOri'); ob.textContent=JN.ori==='sky'?'🧭 '+t('Orientation : ciel'):'↔ '+t('Orientation : équateur à plat'); ob.title=t('Alterner entre l’orientation du ciel (nord céleste en haut, comme dans un télescope) et l’équateur de Jupiter à l’horizontale'); }
+  jnGlobe(ts,H); jnKv(ts); jnCfg(ts,cfH); jnEvDraw(ts);
+  try{ drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'jnAlt',[JN.A,JN.A+DAY],mob?alH:undefined); }catch(_){} // hauteur de Jupiter, nuages et jet-stream sur la nuit
+ }
 function jnStopPlay(){ if(JN.play){ clearInterval(JN.play); JN.play=null; } const b=document.getElementById('jnPlay'); b.textContent='▶'; b.title=t('Lecture'); wlSet('jn',false); }
 function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.getElementById('jnPanel'); if(!P) return; P.style.display='';
   const sl=document.getElementById('jnSl'); jnSet(tonightStart());
+  if(PEV_T){ jnSet(nightStartOf(PEV_T)); sl.value=Math.max(0,Math.min(1000,Math.round((PEV_T-JN.w[0])/(JN.w[1]-JN.w[0])*1000))); setTimeout(()=>P.scrollIntoView({block:'start'}),700); }
   sl.oninput=()=>jnDraw();
   document.getElementById('jnDate').onchange=ev=>{ const v=ev.target.value; if(!v) return; const [y,m,d]=v.split('-').map(Number); const q=Date.UTC(y,m-1,d,20)-tzOff(Date.UTC(y,m-1,d,20))*3600000; jnStopPlay(); jnSet(nightStartOf(q)); jnDraw(); };
   document.getElementById('jnPrev').onclick=()=>{ jnStopPlay(); jnSet(JN.A-DAY); jnDraw(); };
@@ -2610,7 +2635,7 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
   document.getElementById('jnPlay').onclick=()=>{ const b=document.getElementById('jnPlay'); if(JN.play){ jnStopPlay(); return; } if(+sl.value>=1000) sl.value=0; b.textContent='⏸'; b.title=t('Pause'); wlSet('jn',true);
     JN.play=setInterval(()=>{ const v=Math.min(1000,+sl.value+3); sl.value=v; jnDraw(); if(v>=1000) jnStopPlay(); },60); };
   document.getElementById('jnStop').onclick=()=>{ jnStopPlay(); sl.value=0; jnDraw(); };
-  document.getElementById('jnOri').onclick=()=>{ JN.ori=JN.ori==='sky'?'flat':'sky'; try{ localStorage.setItem('pevJnOri',JN.ori); }catch(_){} jnDraw(); };
+  document.getElementById('jnLink').onclick=ev=>pevCopy(pevShareUrl('jupiter',jnTs()),ev.currentTarget);
   document.getElementById('jnEv').onclick=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), y=ev.clientY-r.top, i=Math.floor((y-g.y0)/g.rh); const q=JN.rows[i]; if(q&&i>=0) openDetail(q); };
   document.getElementById('jnEv').onmousemove=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)){ ev.currentTarget.title=''; return; } const [p1,p2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2]; ev.currentTarget.title=(q.k==='GTR'?jnEvName(q)+' · '+t('méridien central')+' '+fTime(q.tm):title(q)+' · '+fTime(p1)+(p2>p1?' → '+fTime(p2):'')); };
   let rz=null; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(jnDraw,150); });
