@@ -166,7 +166,7 @@ html.night{filter:url(#nightF)}
 #nightBtn.on{border-color:#ff6b6b}
 .wxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
 body.mobile .wxgrid{grid-template-columns:1fr 1fr;gap:6px}body.mobile .wxcard{font-size:12.5px;padding:6px 7px}
-.limMsg{color:var(--warn,#f2c94c);margin-left:8px}.btn:disabled{opacity:.35;cursor:default}.wxcard{cursor:pointer}.wxcard:hover{border-color:#5a6a9a}.wxcard.wxSel{border-color:var(--acc,#ffd27a);box-shadow:0 0 0 1px var(--acc,#ffd27a) inset}.tonNoWx{margin:4px 0}.wxcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.nowPill+.small,#jnTitle,#mnTitle{display:block;margin-top:3px}br.mbr{display:none}body.mobile br.mbr{display:inline}body.mobile #jnTitle,body.mobile #mnTitle{display:inline;margin-left:4px}body.mobile #jnPanel>h2,body.mobile #mnPanel>h2{font-size:16.5px}body.mobile h2 .btn.nowPill{font-size:12px;padding:3px 8px;margin:4px 0 0 0;vertical-align:1px}.limMsg{color:var(--warn,#f2c94c);margin-left:8px}.btn:disabled{opacity:.35;cursor:default}.wxcard{cursor:pointer}.wxcard:hover{border-color:#5a6a9a}.wxcard.wxSel{border-color:var(--acc,#ffd27a);box-shadow:0 0 0 1px var(--acc,#ffd27a) inset}.tonNoWx{margin:4px 0}.wxcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;font-size:14px}
 .wxh{font-weight:600;font-size:13.5px}
 .wxstrip{display:flex;height:9px;border-radius:3px;overflow:hidden;gap:1px;margin-top:3px}.wxstrip i{flex:1}.wxstrip.jet{height:5px;margin-top:1px}
 .wxev{margin-top:auto;padding-top:3px}
@@ -355,7 +355,8 @@ body.oldHost .newAddr{display:block}
 
   <div class="panel" id="tonPanel"><div id="tonBody"></div></div>
   <div class="panel" id="jnPanel" style="display:none">
-    <h2 style="margin-top:0">🪐 <span id="jnH">Jupiter cette nuit</span> <button class="btn nowPill" id="jnNow" style="display:none"></button> <span class="small" id="jnTitle"></span></h2>
+    <h2 style="margin-top:0"><span id="jnH">Jupiter cette nuit</span> <br class="mbr"><button class="btn nowPill" id="jnNow" style="display:none"></button> <span class="small" id="jnTitle"></span></h2>
+    <div class="small" id="jnOut" style="display:none;color:var(--warn,#f2c94c);margin:-4px 0 6px"></div>
     <div class="jnslider"><span class="dnav"><button class="btn" id="jnPrev" title="Nuit précédente">‹</button><input type="date" id="jnDate"><button class="btn" id="jnNext" title="Nuit suivante">›</button></span><button class="btn" id="jnPlay" title="Lecture">▶</button><button class="btn" id="jnStop" title="Arrêter et revenir au début">■</button><button class="btn lnkBtn" id="jnLink" title="Copier un lien vers cette nuit et cette heure">🔗<span class="lnkTxt"> <span>Lien</span></span></button><input type="range" id="jnSl" min="0" max="1000" step="1" value="0"><span class="small" id="jnTime"></span></div>
     <div class="jngrid"><div class="jnglobe"><canvas id="jnCv"></canvas></div>
       <div id="jnRight"><div class="jnkv" id="jnKv"></div><div class="jnvt">Configuration générale</div><canvas id="jnCfg"></canvas></div></div>
@@ -533,7 +534,7 @@ body.oldHost .newAddr{display:block}
         <li data-h="m30"><b>Positions des satellites dans les animations</b> : les instants des transits, éclipses et phénomènes mutuels viennent des éphémérides de l’IMCCE. Entre ces instants, la page place les satellites avec une théorie simplifiée (Meeus, ch. 44) corrigée par la théorie complète E5 (Lieske), tabulée toutes les 3 heures sur la saison : elle tient compte de l’inclinaison des orbites, qui décale les satellites jusqu’à 0,13 rayon jovien vers le nord ou le sud. Autour de chaque transit, la position est en plus recalée sur les instants d’entrée et de sortie de l’IMCCE, pour que le satellite entre et sorte du disque sans saut. L’écart restant avec l’IMCCE est d’environ une minute.</li>
         <li data-h="m31"><b>Conditions cette nuit</b> : l’encart en haut de page résume la nuit qui vient (ou la nuit en cours, jusqu’à la fin de la visibilité de Jupiter), du coucher au lever du Soleil. Les bandes ☁ donnent la couverture nuageuse de chaque couche heure par heure (plus la teinte est claire, plus le ciel est couvert ; hauts > 6 km, moyens 2–6 km, bas < 2 km), suivies de la vitesse du jet-stream en m/s dans des cases colorées (vert < 20 m/s, jaune 20–35 m/s, rouge > 35 m/s). Les nuages sont lus dans la direction de Jupiter : pour chaque heure, la page calcule où la ligne de visée traverse chaque couche (vers 1,5, 4 et 9 km d’altitude) et interroge la prévision en ce point, jusqu’à 90 km du site quand Jupiter est bas ; si ces données manquent, elle prend la verticale du site. La fenêtre où Jupiter est observable est soulignée en jaune ; les teintes gardent le même sens sur toute la nuit. Survolez ou touchez une heure pour lire les valeurs, la hauteur et l’azimut de Jupiter. La meilleure fenêtre est la plus longue suite d’heures avec au plus 30 % de nuages. Les phénomènes de la nuit s’ouvrent d’un clic. Les nuits suivantes restent résumées dans le panneau météo, sous la carte de la saison et le panneau des taches. En vue smartphone, le site d’observation et les filtres se replient sur une ligne : touchez « Modifier » pour les ouvrir. L’encart suit la nuit choisie dans « … cette nuit » : son titre devient « Conditions, soirée du … » ; au-delà de l’échéance des prévisions (environ 8 nuits) ou pour une nuit passée, il garde la fenêtre d’observation et les phénomènes et indique « Pas de prévision météo pour cette date ». Un clic sur une nuit du panneau météo l’affiche dans l’encart et dans « … cette nuit ».</li>
         <li data-h="m32"><b>Écran allumé pendant les animations</b> : sur smartphone et tablette, l’écran reste allumé tant qu’une animation tourne (phénomène de Jupiter ou de Mars, « Mars cette nuit ») ou qu’une vidéo est enregistrée ; dès la pause, la fin de l’animation ou la fermeture de la fenêtre, le téléphone reprend son réglage de mise en veille habituel. Cette fonction dépend du navigateur (Chrome, Safari 16.4+, Firefox récents) ; ailleurs, la page fonctionne normalement sans elle.</li>
-        <li data-h="m33"><b>Jupiter cette nuit</b> : globe de Jupiter en gros plan pour la nuit choisie (flèches ‹ › pour changer de nuit, ▶ lecture, ■ arrêt et retour au début ; l’animation s’arrête d’elle-même à la fin de la nuit). Les bandes nuageuses sont une carte fixe, mais la Grande Tache Rouge, l’ovale BA, les satellites et leurs ombres sont à leur position calculée. Par défaut, le globe est orienté comme dans le ciel (nord céleste en haut, est à gauche) : l’axe de Jupiter est incliné de l’angle de position de son pôle nord, calculé avec le pôle IAU, comme dans « Mars cette nuit ». La configuration générale garde l’équateur de Jupiter à l’horizontale. « Événements de la nuit » montre tous les phénomènes de la nuit, même ceux qui ne sont pas cochés dans les filtres ; un clic sur une ligne ouvre l’animation détaillée. Le bouton « 🔗 Lien » copie une adresse qui ouvre la page sur la même nuit et la même heure, pour la partager. Le réglage « Soleil sous » des Paramètres d’observation (0° Soleil couché, −6° ou −12°) fixe le début et la fin de l’observation : animations « Jupiter cette nuit » et « Mars cette nuit », heures « observable de … à … » et filtre de visibilité par défaut de la carte de la saison (Soleil couché → « Jupiter levé, même au crépuscule », −6° → « nuit ou crépuscule nautique », −12° → « de nuit »). Quand une autre nuit est choisie, le titre devient « soirée du … » et le bouton « ↺ Cette nuit » ramène à la nuit en cours ; l’adresse de la page suit la nuit et l’heure affichées, si bien qu’une actualisation garde la date choisie.</li>
+        <li data-h="m33"><b>Jupiter cette nuit</b> : globe de Jupiter en gros plan pour la nuit choisie (flèches ‹ › pour changer de nuit, ▶ lecture, ■ arrêt et retour au début ; l’animation s’arrête d’elle-même à la fin de la nuit). Les bandes nuageuses sont une carte fixe, mais la Grande Tache Rouge, l’ovale BA, les satellites et leurs ombres sont à leur position calculée. Par défaut, le globe est orienté comme dans le ciel (nord céleste en haut, est à gauche) : l’axe de Jupiter est incliné de l’angle de position de son pôle nord, calculé avec le pôle IAU, comme dans « Mars cette nuit ». La configuration générale garde l’équateur de Jupiter à l’horizontale. « Événements de la nuit » montre tous les phénomènes de la nuit, même ceux qui ne sont pas cochés dans les filtres ; un clic sur une ligne ouvre l’animation détaillée. Le bouton « 🔗 Lien » copie une adresse qui ouvre la page sur la même nuit et la même heure, pour la partager. Le réglage « Soleil sous » des Paramètres d’observation (0° Soleil couché, −6° ou −12°) fixe le début et la fin de l’observation : animations « Jupiter cette nuit » et « Mars cette nuit », heures « observable de … à … » et filtre de visibilité par défaut de la carte de la saison (Soleil couché → « Jupiter levé, même au crépuscule », −6° → « nuit ou crépuscule nautique », −12° → « de nuit »). Quand une autre nuit est choisie, le titre devient « soirée du … » et le bouton « ↺ Cette nuit » ramène à la nuit en cours ; l’adresse de la page suit la nuit et l’heure affichées, si bien qu’une actualisation garde la date choisie. Dates consultables du 1er janvier 2016 au 31 décembre 2035. Hors de la saison 2026-2027, le Soleil et Jupiter viennent de tables DE421 (un point par jour) ; les satellites sont placés avec la théorie E5 complète (Lieske ; Meeus, ch. 44) et leurs passages, ombres et éclipses par Jupiter sont calculés dans la page : sur la saison 2026-2027, ce calcul retrouve les heures de l’IMCCE à 0,2 min près en médiane, 3 min au plus. Dans le passé, la Grande Tache Rouge suit les longitudes mesurées par JUPOS (fichier grs_lon.txt de Guide, Project Pluto), raccordées à l’ajustement de la page ; dans le futur, elle suit la dérive actuelle, à recaler avec de nouvelles mesures. L’ovale BA n’est affiché qu’à partir de septembre 2026 ; les phénomènes mutuels et les passages multiples ne sont listés que pour la saison 2026-2027.</li>
         <li data-h="m14"><b>Schémas</b> : équateur de Jupiter horizontal, Nord en haut, Ouest à droite (vue « à l'œil nu » ; une lunette astronomique peut inverser l'image). Les tailles relatives des satellites sont respectées.</li>
         <li data-h="m15">Heures affichées dans le fuseau horaire du site (changements d’heure compris) ou en TU, au choix ; le TU est rappelé entre parenthèses. ΔT = TT − TU ≈ 69 s.</li>
         <li data-h="m16">Campagne d'observation PHEMU 2026-2027 de l'IMCCE : <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — campagne PHEMU</a> (envoi des observations : phemu.imcce@obspm.fr).</li>
@@ -695,7 +696,15 @@ const LTAB=(()=>{ try{ const j=JSON.parse(document.getElementById('ltab').textCo
   const a=new Int32Array(u8.buffer), n=j.n, O={t0:j.t0,step:j.step,n}; j.keys.forEach((k,r)=>{ const f=new Float64Array(n); let c=0; for(let i=0;i<n;i++){ c+=a[r*n+i]; f[i]=c*1e-5; } O[k]=f; }); return O; }catch(_){ return null; } })();
 /* fenêtre de dates consultables (« … cette nuit », encart Conditions, liens) */
 const PEV_T0=Date.UTC(2016,0,1,12), PEV_T1=Date.UTC(2035,11,31,12);
-function pevWin(pl){ if(pl==='mars'||!D.meta) return [nightStartOf(PEV_T0),nightStartOf(PEV_T1)]; const a=D.meta.T0, b=a+D.meta.NDAYS*DAY; return [nightStartOf(a+DAY/2),nightStartOf(b-DAY/2)]; }
+function pevWin(pl){ if(true) return [nightStartOf(PEV_T0),nightStartOf(PEV_T1)]; const a=D.meta.T0, b=a+D.meta.NDAYS*DAY; return [nightStartOf(a+DAY/2),nightStartOf(b-DAY/2)]; }
+/* saisons : d’une conjonction avec le Soleil à la suivante (DE421) ; nom = années de visibilité (un mois après / avant les conjonctions) */
+const CONJ={jupiter:['2015-08-26','2016-09-26','2017-10-27','2018-11-26','2019-12-28','2021-01-29','2022-03-06','2023-04-12','2024-05-19','2025-06-25','2026-07-30','2027-08-31','2028-10-01','2029-10-31','2030-12-01','2032-01-01','2033-02-03','2034-03-11','2035-04-17','2036-05-23'],
+  mars:['2015-06-14','2017-07-27','2019-09-02','2021-10-08','2023-11-18','2026-01-09','2028-03-21','2030-05-25','2032-07-11','2034-08-19','2036-09-28']};
+function seasonOf(pl,ts){ const C=CONJ[pl].map(Date.parse); let i=0; while(i<C.length-2&&ts>=C[i+1]) i++;
+  const y1=new Date(C[i]+30*DAY).getUTCFullYear(), y2=new Date(C[i+1]-30*DAY).getUTCFullYear(); return y1===y2?String(y1):y1+'-'+y2; }
+function pevTitle(){ try{ if(typeof MARS!=='undefined'&&MARS) return; const now=Date.now(); if(pevSeason(now)||now<D.meta.T0) return; const S=seasonOf('jupiter',now), h=document.querySelector('header h1');
+    if(h) h.textContent=t('Satellites galiléens, passages, ombres et Grande Tache Rouge — saison {0}',S); document.title='Planetary Events — Jupiter '+S; }catch(_){} }
+setTimeout(pevTitle,0);
 function pevSeason(ts){ return !!D.meta&&ts>=D.meta.T0&&ts<=D.meta.T0+D.meta.NDAYS*DAY; }
 /* nuit ramenée dans la fenêtre ; bornes du calendrier, flèches et message */
 function pevClamp(pl,A,P){ const [a,b]=pevWin(pl), c=A<a?a:A>b?b:A, iso=q=>{ const r=q+3600000, d=new Date(r+tzOff(r)*3600000); return d.toISOString().slice(0,10); };
@@ -1155,7 +1164,16 @@ const GRS_DEF=fromL3(75.0,0.310*30.4375,Date.UTC(2026,11,1),{show:true});
 let GRS=Object.assign({},GRS_DEF);
 try{ const s=JSON.parse(localStorage.getItem('phemuGRS2')||'null'); if(s&&s.v===DEFV) GRS=Object.assign(GRS,s); else if(s&&typeof s.show==='boolean') GRS.show=s.show; }catch(_){}
 function saveGRS(){ try{localStorage.setItem('phemuGRS2',JSON.stringify(GRS));}catch(_){} }
-function grsL(ts){ return ((GRS.L0+GRS.drift*(ts-GRS.t0)/(30.4375*DAY))%360+360)%360; }
+/* Passé : longitudes mesurées (JUPOS, via le fichier grs_lon.txt de Guide / Project Pluto ; Système II, non ramenées à 0–360°), interpolées ;
+   entre la dernière mesure de la table (1er déc. 2025) et le début de l’ajustement de la page (2 sept. 2026), raccord linéaire. */
+const GRS_TAB=[[2015,1,1,226],[2015,5,1,227],[2015,12,1,236],[2016,4,1,244],[2016,9,1,253],[2016,12,1,258],[2017,8,1,276],[2017,10,1,280],[2018,4,1,288],[2018,6,1,288],[2018,11,1,296],[2019,1,1,300],[2019,5,1,309],[2019,7,1,313],[2019,9,1,315],[2019,11,1,320],[2020,4,1,330],[2020,8,1,339],[2020,12,1,347],[2021,4,1,357],[2021,9,1,362],[2021,12,1,365],[2022,5,1,374],[2022,11,1,386],[2024,1,1,410],[2024,10,1,421],[2025,12,1,439]].map(r=>[Date.UTC(r[0],r[1]-1,r[2]),r[3]]);
+const GRS_FIT0=Date.UTC(2026,8,2), BA_FROM=Date.UTC(2026,8,1);
+function grsModel(ts){ return GRS.L0+GRS.drift*(ts-GRS.t0)/(30.4375*DAY); }
+function grsL(ts){ let v;
+  if(ts>=GRS_FIT0) v=grsModel(ts);
+  else { const T=GRS_TAB, n=T.length; let pts=T.concat([[GRS_FIT0,null]]); const mF=grsModel(GRS_FIT0), last=T[n-1][1], kF=last+((((mF-last)%360)+540)%360-180);
+    pts[n]=[GRS_FIT0,kF]; if(ts<=pts[0][0]) v=pts[0][1]; else { let i=0; while(i<pts.length-2&&ts>pts[i+1][0]) i++; const [a,va]=pts[i],[b,vb]=pts[i+1]; v=va+(vb-va)*(ts-a)/(b-a); } }
+  return ((v%360)+360)%360; }
 const wrap180=a=>((a+540)%360)-180;
 function grsTransit(ts){ // passage au méridien central le plus proche
   const dl=wrap180(grsL(ts)-cmII(ts)); return ts+dl/870.27*DAY; }
@@ -1190,7 +1208,7 @@ function windToDrift(u,lat){ const re=71492e3, rp=66854e3, tg=Math.tan(lat*Math.
 function drawGRS(x,cx,cy,R,ts){
   drawGRS0(x,cx,cy,R,ts);
   const force=cur&&cur.f;
-  for(const f of ['BA','OBJ']){ const S=SPOTS[f]; if(!S||!(S.show||force===f)) continue;
+  for(const f of ['BA','OBJ']){ const S=SPOTS[f]; if(!S||!(S.show||force===f)) continue; if(f==='BA'&&ts<BA_FROM) continue; /* pas de mesures de BA avant sept. 2026 dans la page */
     const st=f==='BA'?{a:3.6,b:2.6,fill:'rgba(236,196,170,.9)',str:'rgba(150,80,60,.85)',lab:'BA',col:'#f5dcc0',dash:'rgba(255,225,200,.95)'}
                       :{a:2.2,b:2.0,fill:'rgba(15,15,20,.92)',str:'rgba(90,209,255,.95)',lab:S.name||t('Objet'),col:'#9fe6ff',dash:'rgba(90,209,255,.95)'};
     drawSpotShape(x,cx,cy,R,ts,spotLon(f,ts),S.lat,st); }
@@ -1941,9 +1959,9 @@ function renderTonight(loading){
     else { cols=[]; h+=`<div class="small tonNoWx">☁ ${t('Pas de prévision météo pour cette date')}</div>`; }
   }
   if(ow){ if(EV.some(q=>q.k==='DT'&&!q.cats)) buildCats();
-    const tk=q=>q.k==='GTR'?q.tm:q.t1, evs=EV.filter(q=>!q.f&&q.t2>ow[0]&&q.t1<ow[1]).sort((p,q)=>tk(p)-tk(q));
+    const tk=q=>q.k==='GTR'?q.tm:q.t1, evs=(tonPl()==='jupiter'?jnEVs(A):EV).filter(q=>!q.f&&q.t2>ow[0]&&q.t1<ow[1]).sort((p,q)=>tk(p)-tk(q));
     const sh=q=>q.k==='GTR'?`<b>${fTime(q.tm)}</b> ${t('GTR')} <span class="small">(${t('méridien central')})</span>`:`<b>${fTime(q.t1)}</b> ${escH(title(q))}`;
-    if(!pevSeason(A+DAY/2)) h+=`<div class="tonEv"><span class="small">${t('Hors saison : phénomènes non listés')}</span></div>`; else
+    if(!pevSeason(A+DAY/2)&&(tonPl()==='mars'||GEN.A!==A)) h+=`<div class="tonEv"><span class="small">${t('Hors saison : phénomènes non listés')}</span></div>`; else
     h+=`<div class="tonEv">${evs.length?evs.map(q=>`<a href="#" data-i="${EV.indexOf(q)}">${sh(q)}</a>`).join(' <span class="tsep">·</span> '):`<span class="small">${t('aucun phénomène majeur')}</span>`}</div>`; }
   el.innerHTML=h.replace('%%SYN%%','');
   document.getElementById('tonAnim').onclick=()=>openNight(A);
@@ -2293,9 +2311,9 @@ function moonsLow(ts){ const r=Math.PI/180, d=ts/86400000+2440587.5+69.2/86400-2
   const G=331.18+50.310482*dd, H=87.45+21.569231*dd;
   const c1=0.473*Math.sin(2*(u1-u2)*r), c2=1.065*Math.sin(2*(u2-u3)*r), c3=0.165*Math.sin(G*r), c4=0.843*Math.sin(H*r);
   const r1=5.9057-0.0244*Math.cos(2*(u1-u2)*r), r2=9.3966-0.0882*Math.cos(2*(u2-u3)*r), r3=14.9883-0.0216*Math.cos(G*r), r4=26.3627-0.1939*Math.cos(H*r);
-  const C=mcorrAt(ts);
-  return [[u1+c1,r1],[u2+c2,r2],[u3+c3,r3],[u4+c4,r4]].map(([u,ra],i)=>{ let x=ra*Math.sin(u*r), y=-ra*Math.cos(u*r)*Math.sin(DE*r); const z=-ra*Math.cos(u*r);
-    if(C){ x+=C[2*i]; y+=C[2*i+1]; }
+  const C=mcorrAt(ts), E5=(!C&&LTAB&&ts>LTAB.t0+DAY&&ts<LTAB.t0+LTAB.step*(LTAB.n-2))?e5Sat(ts):null;
+  return [[u1+c1,r1],[u2+c2,r2],[u3+c3,r3],[u4+c4,r4]].map(([u,ra],i)=>{ let x=ra*Math.sin(u*r), y=-ra*Math.cos(u*r)*Math.sin(DE*r), z=-ra*Math.cos(u*r);
+    if(C){ x+=C[2*i]; y+=C[2*i+1]; } else if(E5){ x=E5[i][0]; y=E5[i][1]; z=E5[i][2]; }
     return {x,y,z,e:0,h:(z>0 && x*x+(y*1.071374)**2<1)?1:0,sh:null}; });
 }
 // Correction de la théorie simplifiée par la théorie E5 complète (Lieske ; Meeus ch. 44, calculée hors ligne avec PyMeeus) :
@@ -2306,6 +2324,310 @@ const MCORR=(()=>{ try{ const j=JSON.parse(document.getElementById('mcorr').text
 function mcorrAt(ts){ const M=MCORR; if(!M) return null; const k=(ts-M.t0)/M.step; if(k<0||k>M.n-1) return null;
   const i=Math.min(M.n-2,Math.floor(k)), f=k-i, a=M.a, o=[]; for(let c=0;c<8;c++) o.push((a[i*8+c]*(1-f)+a[i*8+8+c]*f)*1e-4); return o; }
 
+/* Positions des satellites galiléens : théorie E5 complète (Lieske ; Meeus, Astronomical Algorithms ch. 44, haute précision),
+   traduite de PyMeeus (JupiterMoons). Soleil et Jupiter (géométriques, écliptique de la date) tirés des tables longues.
+   Renvoie pour chaque satellite [X, Y, Z] en rayons équatoriaux de Jupiter (X vers l'ouest, Y vers le nord, Z > 0 : satellite plus loin que Jupiter). solar : vu du Soleil (pour les ombres). */
+function e5Sat(ts,solar){ const JDE=ts/86400000+2440587.5+69.2/86400;
+  const dS=(ts-LTAB.t0)/86400000; let O=ltI('sO',ts)*RD, beta=ltI('sB',ts)*RD, R=solar?0:ltI('sR',ts);
+  let DELTA=5, x=0,y=0,z=0,tau=0;
+  for(let it=0;it<6;it++){ tau=0.0057755183*DELTA; const q=ts-tau*86400000, l=ltI('jl',q)*RD, b=ltI('jb',q)*RD, r=ltI('jr',q);
+    x=r*Math.cos(b)*Math.cos(l)+R*Math.cos(O); y=r*Math.cos(b)*Math.sin(l)+R*Math.sin(O); z=r*Math.sin(b)+R*Math.sin(beta); DELTA=Math.sqrt(x*x+y*y+z*z); }
+let lambda_0 = Math.atan2(y, x);
+let beta_0 = Math.atan(z / Math.sqrt((x*x) + (y*y)));
+let t = JDE - 2443000.5 - tau;
+let l_1 = 106.07719 + 203.48895579 * t;
+let l_2 = 175.73161 + 101.374724735 * t;
+let l_3 = 120.55883 + 50.317609207 * t;
+let l_4 = 84.44459 + 21.571071177 * t;
+let pi_1 = 97.0881 + 0.16138586 * t;
+let pi_2 = 154.8663 + 0.04726307 * t;
+let pi_3 = 188.184 + 0.00712734 * t;
+let pi_4 = 335.2868 + 0.00184 * t;
+let omega_1 = 312.3346 - 0.13279386 * t;
+let omega_2 = 100.4411 - 0.03263064 * t;
+let omega_3 = 119.1942 - 0.00717703 * t;
+let omega_4 = 322.6186 - 0.00175934 * t;
+let GAMMA = 0.33033 * Math.sin(RD*(163.679 + 0.0010512 * t)) + 0.03439 * Math.sin(RD*(34.486 - 0.0161731 * t));
+let PHI_lambda = 199.6766 + 0.1737919 * t;
+let psi = 316.5182 - 2.08e-06 * t;
+let G = 30.23756 + 0.0830925701 * t + GAMMA;
+let G_ = 31.97853 + 0.0334597339 * t;
+let PI = 13.469942;
+let sum1 = 0;
+sum1 += 0.47259 * Math.sin(2 * RD * (l_1 - l_2));
+sum1 -= 0.03478 * Math.sin(RD*(pi_3 - pi_4));
+sum1 += 0.01081 * Math.sin(RD*(l_2 - 2 * l_3 + pi_3));
+sum1 += 0.00738 * Math.sin(RD*(PHI_lambda));
+sum1 += 0.00713 * Math.sin(RD*(l_2 - 2 * l_3 + pi_2));
+sum1 -= 0.00674 * Math.sin(RD*(pi_1 + pi_3 - 2 * PI - 2 * G));
+sum1 += 0.00666 * Math.sin(RD*(l_2 - 2 * l_3 + pi_4));
+sum1 += 0.00445 * Math.sin(RD*(l_1 - pi_3));
+sum1 -= 0.00354 * Math.sin(RD*(l_1 - l_2));
+sum1 -= 0.00317 * Math.sin(RD*(2 * psi - 2 * PI));
+sum1 += 0.00265 * Math.sin(RD*(l_1 - pi_4));
+sum1 -= 0.00186 * Math.sin(RD*(G));
+sum1 += 0.00162 * Math.sin(RD*(pi_2 - pi_3));
+sum1 += 0.00158 * Math.sin(RD*(4 * (l_1 - l_2)));
+sum1 -= 0.00155 * Math.sin(RD*(l_1 - l_3));
+sum1 -= 0.00138 * Math.sin(RD*(psi + omega_3 - 2 * PI - 2 * G));
+sum1 -= 0.00115 * Math.sin(RD*(2 * (l_1 - 2 * l_2 + omega_2)));
+sum1 += 0.00089 * Math.sin(RD*(pi_2 - pi_4));
+sum1 += 0.00085 * Math.sin(RD*(l_1 + pi_3 - 2 * PI - 2 * G));
+sum1 += 0.00083 * Math.sin(RD*(omega_2 - omega_3));
+sum1 += 0.00053 * Math.sin(RD*(psi - omega_2));
+let sum2 = 0;
+sum2 += 1.06476 * Math.sin(RD*(2 * (l_2 - l_3)));
+sum2 += 0.04256 * Math.sin(RD*(l_1 - 2 * l_2 + pi_3));
+sum2 += 0.03581 * Math.sin(RD*(l_2 - pi_3));
+sum2 += 0.02395 * Math.sin(RD*(l_1 - 2 * l_2 + pi_4));
+sum2 += 0.01984 * Math.sin(RD*(l_2 - pi_4));
+sum2 -= 0.01778 * Math.sin(RD*(PHI_lambda));
+sum2 += 0.01654 * Math.sin(RD*(l_2 - pi_2));
+sum2 += 0.01334 * Math.sin(RD*(l_2 - 2 * l_3 + pi_2));
+sum2 += 0.01294 * Math.sin(RD*(pi_3 - pi_4));
+sum2 -= 0.01142 * Math.sin(RD*(l_2 - l_3));
+sum2 -= 0.01057 * Math.sin(RD*(G));
+sum2 -= 0.00775 * Math.sin(RD*(2 * (psi - PI)));
+sum2 += 0.00524 * Math.sin(RD*(2 * (l_1 - l_2)));
+sum2 -= 0.0046 * Math.sin(RD*(l_1 - l_3));
+sum2 += 0.00316 * Math.sin(RD*(psi - 2 * G + omega_3 - 2 * PI));
+sum2 -= 0.00203 * Math.sin(RD*(pi_1 + pi_3 - 2 * PI - 2 * G));
+sum2 += 0.00146 * Math.sin(RD*(psi - omega_3));
+sum2 -= 0.00145 * Math.sin(RD*(2 * G));
+sum2 += 0.00125 * Math.sin(RD*(psi - omega_4));
+sum2 -= 0.00115 * Math.sin(RD*(l_1 - 2 * l_3 + pi_3));
+sum2 -= 0.00094 * Math.sin(RD*(2 * (l_2 - omega_2)));
+sum2 += 0.00086 * Math.sin(RD*(2 * (l_1 - 2 * l_2 + omega_2)));
+sum2 -= 0.00086 * Math.sin(RD*(5 * G_ - 2 * G + 52.225));
+sum2 -= 0.00078 * Math.sin(RD*(l_2 - l_4));
+sum2 -= 0.00064 * Math.sin(RD*(3 * l_3 - 7 * l_4 + 4 * pi_4));
+sum2 += 0.00064 * Math.sin(RD*(pi_1 - pi_4));
+sum2 -= 0.00063 * Math.sin(RD*(l_1 - 2 * l_3 + pi_4));
+sum2 += 0.00058 * Math.sin(RD*(omega_3 - omega_4));
+sum2 += 0.00056 * Math.sin(RD*(2 * (psi - PI - G)));
+sum2 += 0.00056 * Math.sin(RD*(2 * (l_2 - l_4)));
+sum2 += 0.00055 * Math.sin(RD*(2 * (l_1 - l_3)));
+sum2 += 0.00052 * Math.sin(RD*(3 * l_3 - 7 * l_4 + pi_3 + 3 * pi_4));
+sum2 -= 0.00043 * Math.sin(RD*(l_1 - pi_3));
+sum2 += 0.00041 * Math.sin(RD*(5 * (l_2 - l_3)));
+sum2 += 0.00041 * Math.sin(RD*(pi_4 - PI));
+sum2 += 0.00032 * Math.sin(RD*(omega_2 - omega_3));
+sum2 += 0.00032 * Math.sin(RD*(2 * (l_3 - G - PI)));
+let sum3 = 0;
+sum3 += 0.1649 * Math.sin(RD*(l_3 - pi_3));
+sum3 += 0.09081 * Math.sin(RD*(l_3 - pi_4));
+sum3 -= 0.06907 * Math.sin(RD*(l_2 - l_3));
+sum3 += 0.03784 * Math.sin(RD*(pi_3 - pi_4));
+sum3 += 0.01846 * Math.sin(RD*(2 * (l_3 - l_4)));
+sum3 -= 0.0134 * Math.sin(RD*(G));
+sum3 -= 0.01014 * Math.sin(RD*(2 * (psi - PI)));
+sum3 += 0.00704 * Math.sin(RD*(l_2 - 2 * l_3 + pi_3));
+sum3 -= 0.0062 * Math.sin(RD*(l_2 - 2 * l_3 + pi_2));
+sum3 -= 0.00541 * Math.sin(RD*(l_3 - l_4));
+sum3 += 0.00381 * Math.sin(RD*(l_2 - 2 * l_3 + pi_4));
+sum3 += 0.00235 * Math.sin(RD*(psi - omega_3));
+sum3 += 0.00198 * Math.sin(RD*(psi - omega_4));
+sum3 += 0.00176 * Math.sin(RD*(PHI_lambda));
+sum3 += 0.0013 * Math.sin(RD*(3 * (l_3 - l_4)));
+sum3 += 0.00125 * Math.sin(RD*(l_1 - l_3));
+sum3 -= 0.00119 * Math.sin(RD*(5 * G_ - 2 * G + 52.225));
+sum3 += 0.00109 * Math.sin(RD*(l_1 - l_2));
+sum3 -= 0.001 * Math.sin(RD*(3 * l_3 - 7 * l_4 + 4 * pi_4));
+sum3 += 0.00091 * Math.sin(RD*(omega_3 - omega_4));
+sum3 += 0.0008 * Math.sin(RD*(3 * l_3 - 7 * l_4 + pi_3 + 3 * pi_4));
+sum3 -= 0.00075 * Math.sin(RD*(2 * l_2 - 3 * l_3 + pi_3));
+sum3 += 0.00072 * Math.sin(RD*(pi_1 + pi_3 - 2 * PI - 2 * G));
+sum3 += 0.00069 * Math.sin(RD*(pi_4 - PI));
+sum3 -= 0.00058 * Math.sin(RD*(2 * l_3 - 3 * l_4 + pi_4));
+sum3 -= 0.00057 * Math.sin(RD*(l_3 - 2 * l_4 + pi_4));
+sum3 += 0.00056 * Math.sin(RD*(l_3 + pi_3 - 2 * PI - 2 * G));
+sum3 -= 0.00052 * Math.sin(RD*(l_2 - 2 * l_3 + pi_1));
+sum3 -= 0.0005 * Math.sin(RD*(pi_2 - pi_3));
+sum3 += 0.00048 * Math.sin(RD*(l_3 - 2 * l_4 + pi_3));
+sum3 -= 0.00045 * Math.sin(RD*(2 * l_2 - 3 * l_3 + pi_4));
+sum3 -= 0.00041 * Math.sin(RD*(pi_2 - pi_4));
+sum3 -= 0.00038 * Math.sin(RD*(2 * G));
+sum3 -= 0.00037 * Math.sin(RD*(pi_3 - pi_4 + omega_3 - omega_4));
+sum3 -= 0.00032 * Math.sin(RD*(3 * l_3 - 7 * l_4 + 2 * pi_3 + 2 * pi_4));
+sum3 += 0.0003 * Math.sin(RD*(4 * (l_3 - l_4)));
+sum3 += 0.00029 * Math.sin(RD*(l_3 + pi_4 - 2 * PI - 2 * G));
+sum3 -= 0.00028 * Math.sin(RD*(omega_3 + psi - 2 * PI - 2 * G));
+sum3 += 0.00026 * Math.sin(RD*(l_3 - PI - G));
+sum3 += 0.00024 * Math.sin(RD*(l_2 - 3 * l_3 + 2 * l_4));
+sum3 += 0.00021 * Math.sin(RD*(2 * (l_3 - PI - G)));
+sum3 -= 0.00021 * Math.sin(RD*(l_3 - pi_2));
+sum3 += 0.00017 * Math.sin(RD*(2 * (l_3 - pi_3)));
+let sum4 = 0;
+sum4 += 0.84287 * Math.sin(RD*(l_4 - pi_4));
+sum4 += 0.03431 * Math.sin(RD*(pi_4 - pi_3));
+sum4 -= 0.03305 * Math.sin(RD*(2 * (psi - PI)));
+sum4 -= 0.03211 * Math.sin(RD*(G));
+sum4 -= 0.01862 * Math.sin(RD*(l_4 - pi_3));
+sum4 += 0.01186 * Math.sin(RD*(psi - omega_4));
+sum4 += 0.00623 * Math.sin(RD*(l_4 + pi_4 - 2 * G - 2 * PI));
+sum4 += 0.00387 * Math.sin(RD*(2 * (l_4 - pi_4)));
+sum4 -= 0.00284 * Math.sin(RD*(5 * G_ - 2 * G + 52.225));
+sum4 -= 0.00234 * Math.sin(RD*(2 * (psi - pi_4)));
+sum4 -= 0.00223 * Math.sin(RD*(l_3 - l_4));
+sum4 -= 0.00208 * Math.sin(RD*(l_4 - PI));
+sum4 += 0.00178 * Math.sin(RD*(psi + omega_4 - 2 * pi_4));
+sum4 += 0.00134 * Math.sin(RD*(pi_4 - PI));
+sum4 += 0.00125 * Math.sin(RD*(2 * (l_4 - G - PI)));
+sum4 -= 0.00117 * Math.sin(RD*(2 * G));
+sum4 -= 0.00112 * Math.sin(RD*(2 * (l_3 - l_4)));
+sum4 += 0.00107 * Math.sin(RD*(3 * l_3 - 7 * l_4 + 4 * pi_4));
+sum4 += 0.00102 * Math.sin(RD*(l_4 - G - PI));
+sum4 += 0.00096 * Math.sin(RD*(2 * l_4 - psi - omega_4));
+sum4 += 0.00087 * Math.sin(RD*(2 * (psi - omega_4)));
+sum4 -= 0.00085 * Math.sin(RD*(3 * l_3 - 7 * l_4 + pi_3 + 3 * pi_4));
+sum4 += 0.00085 * Math.sin(RD*(l_3 - 2 * l_4 + pi_4));
+sum4 -= 0.00081 * Math.sin(RD*(2 * (l_4 - psi)));
+sum4 += 0.00071 * Math.sin(RD*(l_4 + pi_4 - 2 * PI - 3 * G));
+sum4 += 0.00061 * Math.sin(RD*(l_1 - l_4));
+sum4 -= 0.00056 * Math.sin(RD*(psi - omega_3));
+sum4 -= 0.00054 * Math.sin(RD*(l_3 - 2 * l_4 + pi_3));
+sum4 += 0.00051 * Math.sin(RD*(l_2 - l_4));
+sum4 += 0.00042 * Math.sin(RD*(2 * (psi - G - PI)));
+sum4 += 0.00039 * Math.sin(RD*(2 * (pi_4 - omega_4)));
+sum4 += 0.00036 * Math.sin(RD*(psi + PI - pi_4 - omega_4));
+sum4 += 0.00035 * Math.sin(RD*(2 * G_ - G + 188.37));
+sum4 -= 0.00035 * Math.sin(RD*(l_4 - pi_4 + 2 * PI - 2 * psi));
+sum4 -= 0.00032 * Math.sin(RD*(l_4 + pi_4 - 2 * PI - G));
+sum4 += 0.0003 * Math.sin(RD*(2 * G_ - 2 * G + 149.15));
+sum4 += 0.00029 * Math.sin(RD*(3 * l_3 - 7 * l_4 + 2 * pi_3 + 2 * pi_4));
+sum4 += 0.00028 * Math.sin(RD*(l_4 - pi_4 + 2 * psi - 2 * PI));
+sum4 -= 0.00028 * Math.sin(RD*(2 * (l_4 - omega_4)));
+sum4 -= 0.00027 * Math.sin(RD*(pi_3 - pi_4 + omega_3 - omega_4));
+sum4 -= 0.00026 * Math.sin(RD*(5 * G_ - 3 * G + 188.37));
+sum4 += 0.00025 * Math.sin(RD*(omega_4 - omega_3));
+sum4 -= 0.00025 * Math.sin(RD*(l_2 - 3 * l_3 + 2 * l_4));
+sum4 -= 0.00023 * Math.sin(RD*(3 * (l_3 - l_4)));
+sum4 += 0.00021 * Math.sin(RD*(2 * l_4 - 2 * PI - 3 * G));
+sum4 -= 0.00021 * Math.sin(RD*(2 * l_3 - 3 * l_4 + pi_4));
+sum4 += 0.00019 * Math.sin(RD*(l_4 - pi_4 - G));
+sum4 -= 0.00019 * Math.sin(RD*(2 * l_4 - pi_3 - pi_4));
+sum4 -= 0.00018 * Math.sin(RD*(l_4 - pi_4 + G));
+sum4 -= 0.00016 * Math.sin(RD*(l_4 + pi_3 - 2 * PI - 2 * G));
+let L1 = l_1 + sum1;
+let L2 = l_2 + sum2;
+let L3 = l_3 + sum3;
+let L4 = l_4 + sum4;
+let tan_B1 = +0.0006393 * Math.sin(RD*(L1 - omega_1)) + 0.0001825 * Math.sin(RD*(L1 - omega_2)) + 3.29e-05 * Math.sin(RD*(L1 - omega_3)) - 3.11e-05 * Math.sin(RD*(L1 - psi)) + 9.3e-06 * Math.sin(RD*(L1 - omega_4)) + 7.5e-06 * Math.sin(RD*(3 * L1 - 4 * l_2 - 1.9927 * sum1 + omega_2)) + 4.6e-06 * Math.sin(RD*(L1 + psi - 2 * PI - 2 * G));
+let tan_B2 = +0.0081004 * Math.sin(RD*(L2 - omega_2)) + 0.0004512 * Math.sin(RD*(L2 - omega_3)) - 0.0003284 * Math.sin(RD*(L2 - psi)) + 0.000116 * Math.sin(RD*(L2 - omega_4)) + 2.72e-05 * Math.sin(RD*(l_1 - 2 * l_3 + 1.0146 * sum2 + omega_2)) - 1.44e-05 * Math.sin(RD*(L2 - omega_1)) + 1.43e-05 * Math.sin(RD*(L2 + psi - 2 * PI - 2 * G)) + 3.5e-06 * Math.sin(RD*(L2 - psi + G)) - 2.8e-06 * Math.sin(RD*(l_1 - 2 * l_3 + 1.0146 * sum2 + omega_3));
+let tan_B3 = +0.0032402 * Math.sin(RD*(L3 - omega_3)) - 0.0016911 * Math.sin(RD*(L3 - psi)) + 0.0006847 * Math.sin(RD*(L3 - omega_4)) - 0.0002797 * Math.sin(RD*(L3 - omega_2)) + 3.21e-05 * Math.sin(RD*(L3 + psi - 2 * PI - 2 * G)) + 5.1e-06 * Math.sin(RD*(L3 - psi + G)) - 4.5e-06 * Math.sin(RD*(L3 - psi - G)) - 4.5e-06 * Math.sin(RD*(L3 + psi - 2 * PI)) + 3.7e-06 * Math.sin(RD*(L3 + psi - 2 * PI - 3 * G)) + 3e-06 * Math.sin(RD*(2 * l_2 - 3 * L3 + 4.03 * sum3 + omega_2)) - 2.1e-06 * Math.sin(RD*(2 * l_2 - 3 * L3 + 4.03 * sum3 + omega_3));
+let tan_B4 = -0.0076579 * Math.sin(RD*(L4 - psi)) + 0.0044134 * Math.sin(RD*(L4 - omega_4)) - 0.0005112 * Math.sin(RD*(L4 - omega_3)) + 7.73e-05 * Math.sin(RD*(L4 + psi - 2 * PI - 2 * G)) + 1.04e-05 * Math.sin(RD*(L4 - psi + G)) - 1.02e-05 * Math.sin(RD*(L4 - psi - G)) + 8.8e-06 * Math.sin(RD*(L4 + psi - 2 * PI - 3 * G)) - 3.8e-06 * Math.sin(RD*(L4 + psi - 2 * PI - G));
+let B_1_rad = Math.atan(tan_B1);
+let B_2_rad = Math.atan(tan_B2);
+let B_3_rad = Math.atan(tan_B3);
+let B_4_rad = Math.atan(tan_B4);
+let sum_r_1 = -0.0041339 * Math.cos(RD*(2 * (l_1 - l_2)));
+sum_r_1 -= 3.87e-05 * Math.cos(RD*(l_1 - pi_3));
+sum_r_1 -= 2.14e-05 * Math.cos(RD*(l_1 - pi_4));
+sum_r_1 += 1.7e-05 * Math.cos(RD*(l_1 - l_2));
+sum_r_1 -= 1.31e-05 * Math.cos(RD*(4 * (l_1 - l_2)));
+sum_r_1 += 1.06e-05 * Math.cos(RD*(l_1 - l_3));
+sum_r_1 -= 6.6e-06 * Math.cos(RD*(l_1 + pi_3 - 2 * PI - 2 * G));
+let sum_r_2 = +0.0093848 * Math.cos(RD*(l_1 - l_2));
+sum_r_2 -= 0.0003116 * Math.cos(RD*(l_2 - pi_3));
+sum_r_2 -= 0.0001744 * Math.cos(RD*(l_2 - pi_4));
+sum_r_2 -= 0.0001442 * Math.cos(RD*(l_2 - pi_2));
+sum_r_2 += 5.53e-05 * Math.cos(RD*(l_2 - l_3));
+sum_r_2 += 5.23e-05 * Math.cos(RD*(l_1 - l_3));
+sum_r_2 -= 2.9e-05 * Math.cos(RD*(2 * (l_1 - l_2)));
+sum_r_2 += 1.64e-05 * Math.cos(RD*(2 * (l_2 - omega_2)));
+sum_r_2 += 1.07e-05 * Math.cos(RD*(l_1 - 2 * l_3 + pi_3));
+sum_r_2 -= 1.02e-05 * Math.cos(RD*(l_2 - pi_1));
+sum_r_2 -= 9.1e-06 * Math.cos(RD*(2 * (l_1 - l_3)));
+let sum_r_3 = -0.0014388 * Math.cos(RD*(l_3 - pi_3));
+sum_r_3 -= 0.0007919 * Math.cos(RD*(l_3 - pi_4));
+sum_r_3 += 0.0006342 * Math.cos(RD*(l_2 - l_3));
+sum_r_3 -= 0.0001761 * Math.cos(RD*(2 * (l_3 - l_4)));
+sum_r_3 += 2.94e-05 * Math.cos(RD*(l_3 - l_4));
+sum_r_3 -= 1.56e-05 * Math.cos(RD*(3 * (l_3 - l_4)));
+sum_r_3 += 1.56e-05 * Math.cos(RD*(l_1 - l_3));
+sum_r_3 -= 1.53e-05 * Math.cos(RD*(l_1 - l_2));
+sum_r_3 += 7e-06 * Math.cos(RD*(2 * l_2 - 3 * l_3 + pi_3));
+sum_r_3 -= 5.1e-06 * Math.cos(RD*(l_3 + pi_3 - 2 * PI - 2 * G));
+let sum_r_4 = -0.0073546 * Math.cos(RD*(l_4 - pi_4));
+sum_r_4 += 0.0001621 * Math.cos(RD*(l_4 - pi_3));
+sum_r_4 += 9.74e-05 * Math.cos(RD*(l_3 - l_4));
+sum_r_4 -= 5.43e-05 * Math.cos(RD*(l_4 + pi_4 - 2 * PI - 2 * G));
+sum_r_4 -= 2.71e-05 * Math.cos(RD*(2 * (l_4 - pi_4)));
+sum_r_4 += 1.82e-05 * Math.cos(RD*(l_4 - PI));
+sum_r_4 += 1.77e-05 * Math.cos(RD*(2 * (l_3 - l_4)));
+sum_r_4 -= 1.67e-05 * Math.cos(RD*(2 * l_4 - psi - omega_4));
+sum_r_4 += 1.67e-05 * Math.cos(RD*(psi - omega_4));
+sum_r_4 -= 1.55e-05 * Math.cos(RD*(2 * (l_4 - PI - G)));
+sum_r_4 += 1.42e-05 * Math.cos(RD*(2 * (l_4 - psi)));
+sum_r_4 += 1.05e-05 * Math.cos(RD*(l_1 - l_4));
+sum_r_4 += 9.2e-06 * Math.cos(RD*(l_2 - l_4));
+sum_r_4 -= 8.9e-06 * Math.cos(RD*(l_4 - PI - G));
+sum_r_4 -= 6.2e-06 * Math.cos(RD*(l_4 + pi_4 - 2 * PI - 3 * G));
+sum_r_4 += 4.8e-06 * Math.cos(RD*(2 * (l_4 - omega_4)));
+let a1 = 5.90569;
+let a2 = 9.39657;
+let a3 = 14.98832;
+let a4 = 26.36273;
+let R_1 = a1 * (1 + sum_r_1);
+let R_2 = a2 * (1 + sum_r_2);
+let R_3 = a3 * (1 + sum_r_3);
+let R_4 = a4 * (1 + sum_r_4);
+let T_0 = (JDE - 2433282.423) / 36525;
+let P = 1.3966626 * T_0 + 0.0003088 * (T_0*T_0);
+let L1_corrected = L1 + P;
+let L2_corrected = L2 + P;
+let L3_corrected = L3 + P;
+let L4_corrected = L4 + P;
+let psi_corrected = psi + P;
+let X_1 = R_1 * Math.cos(RD*(L1_corrected - psi_corrected)) * Math.cos(B_1_rad);
+let Y_1 = R_1 * Math.sin(RD*(L1_corrected - psi_corrected)) * Math.cos(B_1_rad);
+let Z_1 = R_1 * Math.sin(B_1_rad);
+let X_2 = R_2 * Math.cos(RD*(L2_corrected - psi_corrected)) * Math.cos(B_2_rad);
+let Y_2 = R_2 * Math.sin(RD*(L2_corrected - psi_corrected)) * Math.cos(B_2_rad);
+let Z_2 = R_2 * Math.sin(B_2_rad);
+let X_3 = R_3 * Math.cos(RD*(L3_corrected - psi_corrected)) * Math.cos(B_3_rad);
+let Y_3 = R_3 * Math.sin(RD*(L3_corrected - psi_corrected)) * Math.cos(B_3_rad);
+let Z_3 = R_3 * Math.sin(B_3_rad);
+let X_4 = R_4 * Math.cos(RD*(L4_corrected - psi_corrected)) * Math.cos(B_4_rad);
+let Y_4 = R_4 * Math.sin(RD*(L4_corrected - psi_corrected)) * Math.cos(B_4_rad);
+let Z_4 = R_4 * Math.sin(B_4_rad);
+  const JC=(JDE-tau-2451545)/36525, OM=100.464407+1.0209774*JC+0.00040315*JC*JC+4.04e-07*JC*JC*JC, inc=1.303267-0.0054965*JC+4.66e-06*JC*JC-2e-09*JC*JC*JC;
+  const T19=(JDE-2415020.5)/36525, Inc=(3.120262+0.0006*T19)*RD, PHI=(psi_corrected-OM)*RD, ii=inc*RD, Om=OM*RD;
+  const rot=(X,Y,Z)=>{ const A1=X, B1=Y*Math.cos(Inc)-Z*Math.sin(Inc), C1=Y*Math.sin(Inc)+Z*Math.cos(Inc);
+    const A2=A1*Math.cos(PHI)-B1*Math.sin(PHI), B2=A1*Math.sin(PHI)+B1*Math.cos(PHI), C2=C1;
+    const B3=B2*Math.cos(ii)-C2*Math.sin(ii), C3=B2*Math.sin(ii)+C2*Math.cos(ii);
+    const A4=A2*Math.cos(Om)-B3*Math.sin(Om), B4=A2*Math.sin(Om)+B3*Math.cos(Om), C4=C3;
+    const A5=A4*Math.sin(lambda_0)-B4*Math.cos(lambda_0), B5=A4*Math.cos(lambda_0)+B4*Math.sin(lambda_0), C5=C4;
+    return [A5, C5*Math.sin(beta_0)+B5*Math.cos(beta_0), C5*Math.cos(beta_0)-B5*Math.sin(beta_0)]; };
+  const d5=rot(0,0,1), Dd=Math.atan2(d5[0],d5[2]), K=[17295,21819,27558,36548], RR=[R_1,R_2,R_3,R_4];
+  return [[X_1,Y_1,Z_1],[X_2,Y_2,Z_2],[X_3,Y_3,Z_3],[X_4,Y_4,Z_4]].map((p,k)=>{ const a=rot(p[0],p[1],p[2]); let X=a[0]*Math.cos(Dd)-a[2]*Math.sin(Dd), Y=a[0]*Math.sin(Dd)+a[2]*Math.cos(Dd), Z=a[1];
+    X+=Math.abs(Z)/K[k]*Math.sqrt(Math.max(0,1-(X/RR[k])**2)); const W=DELTA/(DELTA+Z/2095); return [X*W,Y*W,Z]; }); }
+
+/* Nuits hors de la saison 2026-2027 : passages, ombres et éclipses par Jupiter calculés dans la page (théorie E5), Tache Rouge et ovale BA */
+var GEN={A:null,tr:[],je:[],ev:[]};
+/* ombres et éclipses vues de la Terre : position du satellite au moment où la lumière part de Jupiter (temps de lumière Jupiter–Terre au lieu de Jupiter–Soleil) */
+const SHDT=q=>0.0057755183*(ltI('jr',q)-jDistAU(q))*DAY;
+function jnGen(A){ if(GEN.A===A) return;
+  for(const o of GEN.tr){ const i=TRL.indexOf(o); if(i>=0) TRL.splice(i,1); } for(const r of GEN.je){ const i=D.je.indexOf(r); if(i>=0) D.je.splice(i,1); }
+  GEN.A=A; GEN.tr=[]; GEN.je=[]; GEN.ev=[]; if(A==null||pevSeason(A+DAY/2)||!LTAB) return;
+  const a=A-12*3600000, b=A+DAY+12*3600000, st=120000, inD=(x,y)=>x*x+(y*FLAT)**2<1;
+  const stOf=q=>{ const E=e5Sat(q), S=e5Sat(q+SHDT(q),1); return E.map((p,i)=>{ const z=S[i]; return [p[2]<0&&inD(p[0],p[1]), z[2]<0&&inD(z[0],z[1]), p[2]>0&&inD(p[0],p[1]), z[2]>0&&inD(z[0],z[1])]; }); };
+  const edge=(q0,q1,i,k)=>{ const v0=stOf(q0)[i][k]; for(let n=0;n<7;n++){ const m=(q0+q1)/2; if(stOf(m)[i][k]===v0) q0=m; else q1=m; } return Math.round((q0+q1)/2/1000)*1000; };
+  const IV=[[],[],[],[]].map(()=>[[],[],[],[]]), open=[[],[],[],[]].map(()=>[null,null,null,null]); let prev=stOf(a);
+  for(let q=a+st;q<=b;q+=st){ const c=stOf(q); for(let i=0;i<4;i++) for(let k=0;k<4;k++) if(c[i][k]!==prev[i][k]){ const tE=edge(q-st,q,i,k);
+      if(c[i][k]) open[i][k]=tE; else if(open[i][k]!=null){ IV[i][k].push([open[i][k],tE]); open[i][k]=null; } } prev=c; }
+  const rj=98.47/jDistAU(A+DAY/2), hidAt=(i,q)=>stOf(q)[i][2];
+  for(let i=0;i<4;i++){ const s=i+1;
+    for(const sh of [0,1]) for(const [t1,t2] of IV[i][sh]){ if(t2<A||t1>A+DAY) continue; const tm=(t1+t2)/2, P=sh?e5Sat(tm+SHDT(tm),1)[i]:e5Sat(tm)[i];
+      const e={id:'g'+GEN.ev.length,k:'TR',sh,s,t1,t2,tm,y:P[1],rj,dur:(t2-t1)/60000,src:'calc',srcd:t('calcul de la page (théorie E5)'),e5:null,gen:1}; GEN.tr.push(e); GEN.ev.push(e); TRL.push(e); }
+    for(const [e1,e2] of IV[i][3]){ if(e2<A||e1>A+DAY) continue; const tD=hidAt(i,e1-60000)?null:e1, tR=hidAt(i,e2+60000)?null:e2; if(tD==null&&tR==null) continue;
+      const r=[s,tD,tR]; GEN.je.push(r); D.je.push(r); const t1=tD??tR, t2=tR??tD;
+      GEN.ev.push({id:'g'+GEN.ev.length,k:'JE',s,tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'calc',srcd:t('calcul de la page (théorie E5)'),gen:1}); } }
+  const hw=90/870.27*DAY, spots=[[null,grsL]].concat(SPOTS.BA&&A>=BA_FROM?[['BA',ts=>spotLon('BA',ts)]]:[]);
+  for(const [f,L] of spots){ let q=A; while(q<A+DAY){ let tr=q+(((L(q)-cmII(q))%360+360)%360)/870.27*DAY; tr+=wrap180(L(tr)-cmII(tr))/870.27*DAY; tr+=wrap180(L(tr)-cmII(tr))/870.27*DAY;
+      if(tr>=A&&tr<A+DAY) GEN.ev.push(Object.assign({id:'g'+GEN.ev.length,k:'GTR',t1:tr-hw,t2:tr+hw,tm:tr,dur:2*hw/60000,src:'calc',gen:1},f?{f}:{})); q=tr+0.2*DAY; } }
+  for(const e of GEN.ev){ e.mutIn=[]; } }
+function jnEVs(A){ return (A!=null&&!pevSeason(A+DAY/2)&&GEN.A===A)?GEN.ev:EV; }
 function sceneLow(ts){ const S=moonsLow(ts);
   for(const o of TRL){ if(o.sh && o.t1<=ts && ts<=o.t2) S[o.s-1].sh=trPos(o,ts); }
   return S; }
@@ -2576,14 +2898,14 @@ function jnPA(ts){ const T=(ts/86400000+2440587.5-2451545)/36525, a0=(268.056595
   return Math.atan2(Math.cos(d0)*Math.sin(a0-a),Math.sin(d0)*Math.cos(d)-Math.cos(d0)*Math.sin(d)*Math.cos(a0-a))/RD; }
 const jnIso=A=>{ const q=A+3600000, d=new Date(q+tzOff(q)*3600000); return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); };
 function jnTs(){ return JN.w[0]+(JN.w[1]-JN.w[0])*(+document.getElementById('jnSl').value)/1000; }
-function jnSet(A,keepNow){ A=pevClamp('jupiter',A,'jn'); JN.A=A; tonNight('jupiter',A); const ow=obsWin({tm:A+DAY/2}); JN.ow=ow; JN.w=ow?[ow[0],ow[1]]:[A+6*3600000,A+18*3600000];
+function jnSet(A,keepNow){ A=pevClamp('jupiter',A,'jn'); jnGen(A); JN.A=A; tonNight('jupiter',A); const ow=obsWin({tm:A+DAY/2}); JN.ow=ow; JN.w=ow?[ow[0],ow[1]]:[A+6*3600000,A+18*3600000];
   document.getElementById('jnDate').value=jnIso(A); jnHead(); const now=Date.now(), sl=document.getElementById('jnSl');
   if(!keepNow) sl.value=(now>=JN.w[0]&&now<=JN.w[1])?Math.round((now-JN.w[0])/(JN.w[1]-JN.w[0])*1000):0;
   const d1=A+3600000, d2=A+DAY-3600000;
   document.getElementById('jnTitle').textContent='— '+t('nuit du {0} au {1}',fDay(d1),fDay(d2))+' · '+(ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1])):t('Jupiter n’est pas observable cette nuit-là depuis ce site.'));
   // événements de la nuit : tous les types, même non cochés
   const a=JN.w[0]-90*60000, b=JN.w[1]+60*60000, tk=q=>q.k==='GTR'?q.tm:q.t1;
-  JN.rows=EV.filter(q=>q.k==='GTR'?(q.tm>=a&&q.tm<=b):(q.t2>=a&&q.t1<=b&&q.k!=='NIGHT')).sort((p,q)=>tk(p)-tk(q)); JN.ev=[a,b]; }
+  JN.rows=jnEVs(A).filter(q=>q.k==='GTR'?(q.tm>=a&&q.tm<=b):(q.t2>=a&&q.t1<=b&&q.k!=='NIGHT')).sort((p,q)=>tk(p)-tk(q)); JN.ev=[a,b]; }
 function jnStatus(ts){ const ML=moonsLow(ts), fr=[], sh=[], hid=[];
   for(let s=1;s<=4;s++){ const o=ML[s-1];
     if(TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2)) fr.push(NAMES[s]);
@@ -2649,8 +2971,8 @@ function jnEvDraw(ts){ const cv=document.getElementById('jnEv'), rows=JN.rows, m
     if(q.k==='JE'){ const et=fTime(q2)+(q.tR==null?' ('+t('derrière Jupiter')+')':q.tD==null?'':''); x.textAlign='left'; if(x2+6+x.measureText(et).width<w-4) x.fillText(et,x2+5,y+4); else { x.textAlign='right'; if(x1-60>pl) {} } } });
   const xn=X(ts); x.strokeStyle='#ffd27a'; x.lineWidth=2; x.beginPath(); x.moveTo(xn,3); x.lineTo(xn,h-22); x.stroke(); x.lineWidth=1; }
 function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts), st=jnStatus(ts), dp=dispAt(aa.alt);
-  const nx=f=>{ const q=EV.filter(e=>e.k==='GTR'&&(f?e.f===f:!e.f)&&e.tm>=ts).sort((p,q)=>p.tm-q.tm)[0]; return q?fTime(q.tm):'—'; };
-  const ba=EV.some(e=>e.k==='GTR'&&e.f==='BA');
+  const nx=f=>{ const q=jnEVs(JN.A).filter(e=>e.k==='GTR'&&(f?e.f===f:!e.f)&&e.tm>=ts).sort((p,q)=>p.tm-q.tm)[0]; return q?fTime(q.tm):'—'; };
+  const ba=jnEVs(JN.A).some(e=>e.k==='GTR'&&e.f==='BA');
   const card=(b,s)=>`<div><b>${b}</b><span>${s}</span></div>`;
   document.getElementById('jnKv').innerHTML=[
     card(`${nf(aa.alt,0)}°`,t('hauteur de Jupiter (azimut {0}°) · Soleil {1}°',nf(aa.az,0),nf(v.s,0))),
@@ -2670,12 +2992,14 @@ function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.conta
   let H, av=0, cfH=170, alH; if(mob){ const sh=document.querySelector('#jnPanel .jnslider').offsetHeight; av=Math.max(420,innerHeight-sh-12);
     cfH=Math.max(80,Math.round(av*0.12)); alH=Math.max(110,Math.round(av*0.17)); const evH=28+4*20, heads=3*17+6; /* place fixe pour 4 lignes d’événements : le globe garde la même taille d’une nuit à l’autre (au-delà, la page s’allonge) */
     H=Math.round(Math.max(200,Math.min(cv.clientWidth||340,av-evH-cfH-alH-heads))); } // le globe prend la place restante (au moins 200 px)
-  else { const top=cv.getBoundingClientRect().top+scrollY, av=innerHeight-top-14; H=Math.round(Math.min(Math.min(520,cv.clientWidth||480)*0.92,Math.max(380,av))); }
+  else { const top=cv.getBoundingClientRect().top-document.getElementById('jnPanel').getBoundingClientRect().top, av=innerHeight-top-14; /* position dans le cadre, pas dans la page : la taille ne dépend plus de la hauteur de l’encart Conditions */ H=Math.round(Math.min(Math.min(520,cv.clientWidth||480)*0.92,Math.max(380,av))); }
   jnGlobe(ts,H); jnKv(ts); jnCfg(ts,cfH); jnEvDraw(ts);
   try{ drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'jnAlt',[JN.A,JN.A+DAY],mob?alH:undefined); }catch(_){} // hauteur de Jupiter, nuages et jet-stream sur la nuit
  }
-function jnHead(){ if(JN.A==null) return; const tn=JN.A===tonightStart(), b=document.getElementById('jnNow');
-  document.getElementById('jnH').textContent=tn?t('Jupiter cette nuit'):t('Jupiter, soirée du {0}',pevEveDate(JN.A)); b.style.display=tn?'none':''; b.textContent='↺ '+t('Cette nuit'); b.title=t('Revenir à la nuit en cours'); }
+function jnHead(){ if(JN.A==null) return;
+  { const o=document.getElementById('jnOut'), m=JN.A+DAY/2, out=!pevSeason(m); o.style.display=out?'':'none';
+    o.textContent=out?t('Saison {0} — hors de la saison 2026-2027 : passages, ombres, éclipses par Jupiter et Grande Tache Rouge calculés par la page (à 2 ou 3 minutes près) ; phénomènes mutuels et passages multiples non listés.',seasonOf('jupiter',m))+(m<BA_FROM?' '+t('Ovale BA non affiché avant septembre 2026.'):''):''; } const tn=JN.A===tonightStart(), b=document.getElementById('jnNow');
+  document.getElementById('jnH').textContent=tn?t('Jupiter cette nuit'):t('Jupiter, soirée du {0}',pevEveDate(JN.A)); b.style.display=''; b.style.visibility=tn?'hidden':''; b.textContent='↺ '+t('Cette nuit'); b.title=t('Revenir à la nuit en cours'); }
 function jnStopPlay(){ if(JN.play){ clearInterval(JN.play); JN.play=null; try{ pevSetUrl('jupiter',jnTs()); }catch(_){} } const b=document.getElementById('jnPlay'); b.textContent='▶'; b.title=t('Lecture'); wlSet('jn',false); }
 function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.getElementById('jnPanel'); if(!P) return; P.style.display='';
   const sl=document.getElementById('jnSl'); jnSet(tonightStart());
