@@ -2143,7 +2143,7 @@ function interpScene(e,ts){
 const TEX_SRC=JSON.parse(document.getElementById('tex').textContent), TEX={};
 const TEX_GRS_U=188; // colonne (sur 512) de la Grande Tache Rouge sur la carte de Jupiter de Stellarium
 for(const k of Object.keys(TEX_SRC)){ const im=new Image(); im.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const g=c.getContext('2d'); g.drawImage(im,0,0);
-  TEX[k]={w:im.width,h:im.height,d:g.getImageData(0,0,im.width,im.height).data}; if(cur&&dl.style.display==='block') drawDetail(); }catch(_){} }; im.src=TEX_SRC[k]; }
+  TEX[k]={w:im.width,h:im.height,d:g.getImageData(0,0,im.width,im.height).data}; if(cur&&dl.style.display==='block') drawDetail(); try{ if(window.jnRefresh) window.jnRefresh(); if(window.mnRedraw) window.mnRedraw(); }catch(_){} }catch(_){} }; im.src=TEX_SRC[k]; }
 const geoCache=new Map(), offCache=new Map();
 function sphereGeo(N,Ny){ const key=N+'x'+Ny; let G=geoCache.get(key); if(G) return G;
   const n=N*Ny, dlA=new Float32Array(n), vA=new Float32Array(n), shA=new Float32Array(n), inA=new Uint8Array(n);
@@ -2166,6 +2166,7 @@ function texSphere(x,T,cx,cy,R,flat,uc,lit){
 function subLon(s,ts){ const o=moonsLow(ts)[s-1]; return ((180+Math.atan2(o.x,-o.z)*180/Math.PI)%360+360)%360; }
 function jupiter(x,cx,cy,R){ if(!(R>0)) return;
   if(REAL&&TEX.j){ const T=TEX.j; texSphere(x,T,cx,cy,R,FLAT,TEX_GRS_U*T.w/512-(cmII(DRAW_TS)-grsL(DRAW_TS))*T.w/360); return; }
+  if(REAL&&TEX_SRC.j){ x.fillStyle='#161c2c'; x.beginPath(); x.ellipse(cx,cy,R,R/FLAT,0,0,7); x.fill(); return; } /* carte pas encore prête : disque sombre (pas de schéma qui clignote) */
   const Rp=R/FLAT;
   x.save(); x.beginPath(); x.ellipse(cx,cy,R,Rp,0,0,7); x.clip();
   const g=x.createLinearGradient(0,cy-Rp,0,cy+Rp);

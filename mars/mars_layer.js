@@ -159,7 +159,7 @@ function mGlobe(cv,ts,H){
   for(let py=Math.max(0,Math.floor((cy-R)*dpr));py<Math.min(h*dpr,(cy+R)*dpr);py++) for(let px=Math.max(0,Math.floor((cx-R)*dpr));px<Math.min(W,(cx+R)*dpr);px++){
     const u=(px/dpr-cx)/R, v=(py/dpr-cy)/R, r2=u*u+v*v; if(r2>1) continue; const z=Math.sqrt(1-r2), xw=u*wv[0]+v*wv[1], yn=u*nv[0]+v*nv[1];
     const la=Math.asin(Math.max(-1,Math.min(1,yn*cD+z*sD)))/RD, lo=(((g.CM+Math.atan2(-xw,z*cD-yn*sD)/RD)%360)+360)%360, lit=mdot(mvec(la,lo),s), k=(py*W+px)*4;
-    let b=[196,112,72]; if(T){ const tu=Math.floor(((180-lo+720)%360)/360*T.w)%T.w, tv=Math.min(T.h-1,Math.floor((90-la)/180*T.h)), o=(tv*T.w+tu)*4; b=[T.d[o],T.d[o+1],T.d[o+2]]; }
+    let b=T||!TEX_SRC.m?[196,112,72]:[40,32,30]; if(T){ const tu=Math.floor(((180-lo+720)%360)/360*T.w)%T.w, tv=Math.min(T.h-1,Math.floor((90-la)/180*T.h)), o=(tv*T.w+tu)*4; b=[T.d[o],T.d[o+1],T.d[o+2]]; }
     let c=lit>0?b.map(q=>q*(0.45+0.6*Math.pow(lit,0.45))):[b[0]*0.13+10,b[1]*0.13+8,b[2]*0.13+14];
     if(!MMAG&&la<5){ const mz=magAt(la,lo); if(mz===2) c=lit>0?[c[0]*0.55+60,c[1]*0.45+20,c[2]*0.5+120]:[70,40,115]; else if(mz===1) c=lit>0?[c[0]*0.8+28,c[1]*0.75+10,c[2]*0.8+55]:[c[0]+18,c[1]+8,c[2]+38]; }
     d[k]=c[0]; d[k+1]=c[1]; d[k+2]=c[2]; d[k+3]=255; }
