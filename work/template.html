@@ -281,10 +281,10 @@ body.mobile .tonEv{font-size:12px}
 .spLbl{font-size:12px;color:var(--mut);min-width:150px}
 #sitePanel .sug{top:100%;margin-top:2px}
 .spAffRow{display:flex;gap:14px;flex-wrap:wrap}
-.fgJmin{width:170px}.fgTmode{width:200px}.fgJmin select,.fgTmode select{width:100%}
+.fgJmin{width:195px}.fgTmode{width:200px}.fgSun{width:230px}.fgJmin select,.fgTmode select,.fgSun select{width:100%}
 @media (max-width:980px){ .spBody{flex-direction:column} .spLieu{padding-right:0} .spAff{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:8px;padding-top:9px} }
 body.mobile .spBody{flex-direction:column} body.mobile .spLieu{padding-right:0} body.mobile .spAff{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:8px;padding-top:9px}
-body.mobile .fgJmin,body.mobile .fgTmode{flex:1 1 40%;width:auto}
+body.mobile .fgJmin,body.mobile .fgTmode,body.mobile .fgSun{flex:1 1 40%;width:auto}
 body.mobile .spLbl{min-width:0;width:100%}
 body.mobile .siteMini .spT{display:none}
 body.mobile .siteMini .dot{display:none}body.mobile .siteMini .miniTxt{gap:3px 12px}
@@ -343,6 +343,8 @@ body.oldHost .newAddr{display:block}
         <div class="spAffRow">
           <div class="fgroup fgJmin"><label style="white-space:normal">Hauteur min. de Jupiter</label>
             <select id="jmin"><option value="5">5°</option><option value="10">10°</option><option value="15">15°</option><option value="20">20°</option><option value="25">25°</option></select></div>
+          <div class="fgroup fgSun"><label>Soleil sous</label>
+            <select id="sunmax"><option value="0">0° (Soleil couché)</option><option value="-6">−6° (fin du crépuscule civil)</option><option value="-12">−12° (fin du crépuscule nautique)</option></select></div>
           <div class="fgroup fgTmode"><label>Heures affichées</label>
             <select id="tmode"><option value="site">Heure locale du site</option><option value="ut">Temps universel (TU)</option></select></div>
         </div>
@@ -363,6 +365,36 @@ body.oldHost .newAddr{display:block}
     <canvas id="jnAlt"></canvas>
   </div>
 
+  <div class="panel" id="spotPanel">
+    <details id="spotDet"><summary><b>🔴 Taches et objets sur Jupiter</b> <span class="small">— GTR, ovale BA, objet personnalisé (outbreak, impact…)</span><span class="sbtn">Ouvrir</span></summary>
+    <div class="lsysrow"><label class="nowrap">Longitudes en <select class="lsysSel"><option value="3">Système III</option><option value="2">Système II</option></select></label> <span class="small">— Système III : rotation du champ magnétique (radio), référence actuelle ; Système II : ancienne référence des latitudes tempérées</span></div>
+    <div class="spotgrid">
+      <div class="spotbox"><h4>Grande Tache Rouge</h4><div class="small" id="grsSpotInfo"></div></div>
+      <div class="spotbox"><h4>Ovale BA</h4>
+        <label class="nowrap"><input type="checkbox" id="baShow"> Afficher sur les globes</label>
+        <label class="nowrap"><span class="lsysLab">Longitude (Système II) aujourd’hui :</span> <input type="number" id="baL" step="0.5" min="0" max="360" style="width:78px"> °</label>
+        <label class="nowrap">dérive : <input type="number" id="baD" step="0.1" style="width:72px"> °/mois <span class="small lsysD">(Système II)</span></label>
+        <button class="btn" id="baReset">Valeurs par défaut</button>
+        <div class="small" id="baInfo"></div>
+      </div>
+      <div class="spotbox"><h4>Objet personnalisé</h4>
+        <label class="nowrap">Nom : <input type="text" id="obName" maxlength="40" placeholder="ex. Impact du 12 décembre" style="width:200px"></label>
+        <label class="nowrap">Latitude (planétographique) : <input type="number" id="obLat" step="0.1" min="-89" max="89" style="width:72px"> ° <span class="small">(Nord +)</span></label>
+        <div class="obmode"><span>Position connue par :</span>
+          <label class="nowrap"><input type="radio" name="obMode" value="lon" checked> sa longitude</label>
+          <label class="nowrap"><input type="radio" name="obMode" value="disk"> sa position sur le disque à un instant donné</label></div>
+        <div id="obLonRow"><label class="nowrap">Longitude : <input type="number" id="obLon" step="0.1" min="0" max="360" style="width:78px"> °</label>
+          <label class="nowrap">en <select id="obSys"><option value="1">Système I</option><option value="2" selected>Système II</option><option value="3">Système III</option></select></label>
+          <label class="nowrap">mesurée le <input type="datetime-local" id="obT" step="60"> <span class="small">TU</span></label></div>
+        <div id="obDiskRow" style="display:none"><label class="nowrap">Instant : <input type="datetime-local" id="obT2" step="1"> <span class="small">TU</span></label>
+          <label class="nowrap">Distance au méridien central : <input type="number" id="obX" step="0.01" min="-1" max="1" style="width:72px"> <span class="small">× rayon équatorial, + vers le bord ouest</span></label></div>
+        <label class="nowrap">dérive : <input type="number" id="obD" step="0.1" style="width:72px" value="0"> °/mois <span class="small lsysD">(Système II)</span></label>
+        <label class="nowrap">ou vitesse du vent : <input type="number" id="obU" step="1" style="width:72px"> m/s <span class="small">(Système III, est +)</span> <button class="btn" id="obUconv">→ dérive</button></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="obApply">Calculer les passages</button><button class="btn" id="obClear">Effacer</button></div>
+        <div class="small" id="obInfo"></div>
+      </div>
+    </div></details>
+  </div>
   <div class="panel" id="fltPanel">
     <div class="fltMini mobOnly" id="fltMini"></div>
     <div class="filters">
@@ -448,35 +480,6 @@ body.oldHost .newAddr{display:block}
     </div>
   </div>
 
-  <div class="panel" id="spotPanel">
-    <details id="spotDet"><summary><b>🔴 Taches et objets sur Jupiter</b> <span class="small">— ovale BA, objet personnalisé (outbreak, impact…)</span><span class="sbtn">Ouvrir</span></summary>
-    <div class="lsysrow"><label class="nowrap">Longitudes en <select class="lsysSel"><option value="3">Système III</option><option value="2">Système II</option></select></label> <span class="small">— Système III : rotation du champ magnétique (radio), référence actuelle ; Système II : ancienne référence des latitudes tempérées</span></div>
-    <div class="spotgrid">
-      <div class="spotbox"><h4>Ovale BA</h4>
-        <label class="nowrap"><input type="checkbox" id="baShow"> Afficher sur les globes</label>
-        <label class="nowrap"><span class="lsysLab">Longitude (Système II) aujourd’hui :</span> <input type="number" id="baL" step="0.5" min="0" max="360" style="width:78px"> °</label>
-        <label class="nowrap">dérive : <input type="number" id="baD" step="0.1" style="width:72px"> °/mois <span class="small lsysD">(Système II)</span></label>
-        <button class="btn" id="baReset">Valeurs par défaut</button>
-        <div class="small" id="baInfo"></div>
-      </div>
-      <div class="spotbox"><h4>Objet personnalisé</h4>
-        <label class="nowrap">Nom : <input type="text" id="obName" maxlength="40" placeholder="ex. Impact du 12 décembre" style="width:200px"></label>
-        <label class="nowrap">Latitude (planétographique) : <input type="number" id="obLat" step="0.1" min="-89" max="89" style="width:72px"> ° <span class="small">(Nord +)</span></label>
-        <div class="obmode"><span>Position connue par :</span>
-          <label class="nowrap"><input type="radio" name="obMode" value="lon" checked> sa longitude</label>
-          <label class="nowrap"><input type="radio" name="obMode" value="disk"> sa position sur le disque à un instant donné</label></div>
-        <div id="obLonRow"><label class="nowrap">Longitude : <input type="number" id="obLon" step="0.1" min="0" max="360" style="width:78px"> °</label>
-          <label class="nowrap">en <select id="obSys"><option value="1">Système I</option><option value="2" selected>Système II</option><option value="3">Système III</option></select></label>
-          <label class="nowrap">mesurée le <input type="datetime-local" id="obT" step="60"> <span class="small">TU</span></label></div>
-        <div id="obDiskRow" style="display:none"><label class="nowrap">Instant : <input type="datetime-local" id="obT2" step="1"> <span class="small">TU</span></label>
-          <label class="nowrap">Distance au méridien central : <input type="number" id="obX" step="0.01" min="-1" max="1" style="width:72px"> <span class="small">× rayon équatorial, + vers le bord ouest</span></label></div>
-        <label class="nowrap">dérive : <input type="number" id="obD" step="0.1" style="width:72px" value="0"> °/mois <span class="small lsysD">(Système II)</span></label>
-        <label class="nowrap">ou vitesse du vent : <input type="number" id="obU" step="1" style="width:72px"> m/s <span class="small">(Système III, est +)</span> <button class="btn" id="obUconv">→ dérive</button></label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="obApply">Calculer les passages</button><button class="btn" id="obClear">Effacer</button></div>
-        <div class="small" id="obInfo"></div>
-      </div>
-    </div></details>
-  </div>
   <div class="panel" id="wxPanel">
     <details id="wxDet" open><summary><b>☁ Météo et seeing des prochaines nuits</b> <span class="small">— nuages et jet-stream pendant la visibilité de Jupiter (Open-Meteo)</span><span class="sbtn">Ouvrir</span></summary>
     <div id="wxBody" style="margin-top:8px"></div></details>
@@ -529,7 +532,7 @@ body.oldHost .newAddr{display:block}
         <li data-h="m30"><b>Positions des satellites dans les animations</b> : les instants des transits, éclipses et phénomènes mutuels viennent des éphémérides de l’IMCCE. Entre ces instants, la page place les satellites avec une théorie simplifiée (Meeus, ch. 44) corrigée par la théorie complète E5 (Lieske), tabulée toutes les 3 heures sur la saison : elle tient compte de l’inclinaison des orbites, qui décale les satellites jusqu’à 0,13 rayon jovien vers le nord ou le sud. Autour de chaque transit, la position est en plus recalée sur les instants d’entrée et de sortie de l’IMCCE, pour que le satellite entre et sorte du disque sans saut. L’écart restant avec l’IMCCE est d’environ une minute.</li>
         <li data-h="m31"><b>Conditions ce soir</b> : l’encart en haut de page résume la nuit qui vient (ou la nuit en cours, jusqu’à la fin de la visibilité de Jupiter), du coucher au lever du Soleil. Les bandes ☁ donnent la couverture nuageuse de chaque couche heure par heure (plus la teinte est claire, plus le ciel est couvert ; hauts > 6 km, moyens 2–6 km, bas < 2 km), suivies de la vitesse du jet-stream en m/s dans des cases colorées (vert < 20 m/s, jaune 20–35 m/s, rouge > 35 m/s). Les nuages sont lus dans la direction de Jupiter : pour chaque heure, la page calcule où la ligne de visée traverse chaque couche (vers 1,5, 4 et 9 km d’altitude) et interroge la prévision en ce point, jusqu’à 90 km du site quand Jupiter est bas ; si ces données manquent, elle prend la verticale du site. La fenêtre où Jupiter est observable est soulignée en jaune ; les teintes gardent le même sens sur toute la nuit. Survolez ou touchez une heure pour lire les valeurs, la hauteur et l’azimut de Jupiter. La meilleure fenêtre est la plus longue suite d’heures avec au plus 30 % de nuages. Les phénomènes de la nuit s’ouvrent d’un clic. Les nuits suivantes restent résumées dans le panneau météo, sous la carte de la saison et le panneau des taches. En vue smartphone, le site d’observation et les filtres se replient sur une ligne : touchez « Modifier » pour les ouvrir.</li>
         <li data-h="m32"><b>Écran allumé pendant les animations</b> : sur smartphone et tablette, l’écran reste allumé tant qu’une animation tourne (phénomène de Jupiter ou de Mars, « Mars cette nuit ») ou qu’une vidéo est enregistrée ; dès la pause, la fin de l’animation ou la fermeture de la fenêtre, le téléphone reprend son réglage de mise en veille habituel. Cette fonction dépend du navigateur (Chrome, Safari 16.4+, Firefox récents) ; ailleurs, la page fonctionne normalement sans elle.</li>
-        <li data-h="m33"><b>Jupiter cette nuit</b> : globe de Jupiter en gros plan pour la nuit choisie (flèches ‹ › pour changer de nuit, ▶ lecture, ■ arrêt et retour au début ; l’animation s’arrête d’elle-même à la fin de la nuit). Les bandes nuageuses sont une carte fixe, mais la Grande Tache Rouge, l’ovale BA, les satellites et leurs ombres sont à leur position calculée. Par défaut, le globe est orienté comme dans le ciel (nord céleste en haut, est à gauche) : l’axe de Jupiter est incliné de l’angle de position de son pôle nord, calculé avec le pôle IAU, comme dans « Mars cette nuit ». La configuration générale garde l’équateur de Jupiter à l’horizontale. « Événements de la nuit » montre tous les phénomènes de la nuit, même ceux qui ne sont pas cochés dans les filtres ; un clic sur une ligne ouvre l’animation détaillée. Le bouton « 🔗 Lien » copie une adresse qui ouvre la page sur la même nuit et la même heure, pour la partager.</li>
+        <li data-h="m33"><b>Jupiter cette nuit</b> : globe de Jupiter en gros plan pour la nuit choisie (flèches ‹ › pour changer de nuit, ▶ lecture, ■ arrêt et retour au début ; l’animation s’arrête d’elle-même à la fin de la nuit). Les bandes nuageuses sont une carte fixe, mais la Grande Tache Rouge, l’ovale BA, les satellites et leurs ombres sont à leur position calculée. Par défaut, le globe est orienté comme dans le ciel (nord céleste en haut, est à gauche) : l’axe de Jupiter est incliné de l’angle de position de son pôle nord, calculé avec le pôle IAU, comme dans « Mars cette nuit ». La configuration générale garde l’équateur de Jupiter à l’horizontale. « Événements de la nuit » montre tous les phénomènes de la nuit, même ceux qui ne sont pas cochés dans les filtres ; un clic sur une ligne ouvre l’animation détaillée. Le bouton « 🔗 Lien » copie une adresse qui ouvre la page sur la même nuit et la même heure, pour la partager. Le réglage « Soleil sous » des Paramètres d’observation (0° Soleil couché, −6° ou −12°) fixe le début et la fin de l’observation : animations « Jupiter cette nuit » et « Mars cette nuit », heures « observable de … à … » et filtre de visibilité par défaut de la carte de la saison (Soleil couché → « Jupiter levé, même au crépuscule », −6° → « nuit ou crépuscule nautique », −12° → « de nuit »).</li>
         <li data-h="m14"><b>Schémas</b> : équateur de Jupiter horizontal, Nord en haut, Ouest à droite (vue « à l'œil nu » ; une lunette astronomique peut inverser l'image). Les tailles relatives des satellites sont respectées.</li>
         <li data-h="m15">Heures affichées dans le fuseau horaire du site (changements d’heure compris) ou en TU, au choix ; le TU est rappelé entre parenthèses. ΔT = TT − TU ≈ 69 s.</li>
         <li data-h="m16">Campagne d'observation PHEMU 2026-2027 de l'IMCCE : <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — campagne PHEMU</a> (envoi des observations : phemu.imcce@obspm.fr).</li>
@@ -648,8 +651,12 @@ const DAY = 86400000, NOW = Date.now();
 /* ---------- site & fuseau ---------- */
 const SITE_DEF={name:'Liège',cc:'BE',lat:50.6326,lon:5.5797,tz:'Europe/Brussels'};
 let SITE=Object.assign({},SITE_DEF), JMIN=10, TMODE='site';
-try{ const s=JSON.parse(localStorage.getItem('phemuSite')||'null'); if(s){ if(s.site) SITE=s.site; if(s.jmin) JMIN=s.jmin; if(s.tmode) TMODE=s.tmode; } }catch(_){}
-function saveSite(){ try{localStorage.setItem('phemuSite',JSON.stringify({site:SITE,jmin:JMIN,tmode:TMODE}));}catch(_){} }
+/* hauteur maximale du Soleil pour observer (0 = Soleil couché, −6, −12) : limite les animations de la nuit, « Conditions ce soir » et le filtre par défaut de la carte de la saison */
+let SUNMAX=0, SUN_SAVED=false;
+try{ const s=JSON.parse(localStorage.getItem('phemuSite')||'null'); if(s){ if(s.site) SITE=s.site; if(s.jmin) JMIN=s.jmin; if(s.tmode) TMODE=s.tmode; if([0,-6,-12].includes(s.sunmax)){ SUNMAX=s.sunmax; SUN_SAVED=true; } } }catch(_){}
+function saveSite(){ try{localStorage.setItem('phemuSite',JSON.stringify({site:SITE,jmin:JMIN,tmode:TMODE,sunmax:SUNMAX}));}catch(_){} }
+const sunLim=()=>SUNMAX===0?-0.833:SUNMAX; // Soleil couché : bord supérieur sous l'horizon, réfraction comprise
+const visFromSun=v=>v===0?'up':v===-6?'twil':'night';
 const tzCache=new Map(); let tzFmt=null, tzFmtZone=null;
 function tzOff(ts){
   if(TMODE==='ut') return 0;
@@ -698,7 +705,7 @@ function visOf(e){
   }
   if(j<0) return {c:'v-low',t:t('Jupiter couché'),night:false,up:false};
   if(j<JMIN) return {c:'v-low',t:t('Jupiter trop bas'),night:false,up:false};
-  if(s>-0.8) return {c:'v-day',t:t('Plein jour'),night:false,up:true};
+  if(s>-0.8) return {c:'v-day',t:t('Plein jour'),night:false,up:false};
   if(s>-6) return {c:'v-tw',t:t('Crépuscule civil'),night:false,up:true};
   if(s>-12) return {c:'v-tw',t:t('Crépuscule nautique'),night:false,up:true};
   return {c:'v-ok',t: s<-18?t('Nuit noire'):t('De nuit'),night:true,up:true};
@@ -802,6 +809,7 @@ if(PF){ try{ if(PF.types){ F.types.clear(); PF.types.forEach(v=>F.types.add(v));
   if(PF.vis) F.vis=PF.vis; if(typeof PF.future==='boolean') F.future=PF.future; if(PF.df!==undefined) F.df=+PF.df; }catch(_){} }
 function syncChips(id,set,conv){ document.querySelectorAll('#'+id+' .chip').forEach(ch=>ch.classList.toggle('on',set.has(conv(ch.dataset.v)))); }
 syncChips('fType',F.types,x=>x); syncChips('fDT',F.dt,x=>x); syncChips('fSat',F.sats,x=>+x);
+if(!SUN_SAVED) F.vis=visFromSun(SUNMAX); // tant que le réglage du Soleil n'a pas été choisi, le filtre suit sa valeur par défaut
 document.getElementById('fVis').value=F.vis; document.getElementById('fDf').value=String(F.df); document.getElementById('fFuture').classList.toggle('on',F.future);
 chipGroup('fType',F.types,x=>x); chipGroup('fDT',F.dt,x=>x); chipGroup('fSat',F.sats,x=>+x);
 document.getElementById('fVis').onchange=e=>{F.vis=e.target.value;refresh();};
@@ -1202,7 +1210,12 @@ addEventListener('keydown',ev=>{ if(ev.key==='Escape') closeDetail(); });
 function closeDetail(){ REC_CANCEL=true; dl.style.display='none'; stopPlay(); document.body.style.overflow=''; }
 function fact(l,v){ return `<div class="fact"><span>${l}</span><b>${v}</b></div>`; }
 let EXPORT_DPR=0; function DPR(){ return EXPORT_DPR||window.devicePixelRatio||1; }
-function fitCanvas(c,h){ const dpr=DPR(); const w=c.clientWidth||c.parentNode.clientWidth-16; c.width=w*dpr; c.height=h*dpr; c.style.height=h+'px'; const x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return {x,w,h}; }
+function fitCanvas(c,h){ const dpr=DPR(); const w=c.clientWidth||c.parentNode.clientWidth-16; c.width=w*dpr; c.height=h*dpr; c.style.height=h+'px'; c._cw=w; const x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return {x,w,h}; }
+/* redessin automatique quand la largeur réelle d'un dessin change (passage vue smartphone / ordinateur, rotation, nouvelle mise en page) :
+   sans cela, un dessin fait pour une autre largeur est étiré par le navigateur */
+// redessin immédiat, dans le même rafraîchissement d'écran (avant l'affichage) : aucune image étirée, même brièvement
+const CV_RO=(typeof ResizeObserver!=='undefined')?new ResizeObserver(ents=>{ const F=new Set(); for(const e of ents){ const c=e.target; if(c._cw!=null&&c.clientWidth>0&&Math.abs(c.clientWidth-c._cw)>2&&c._redraw) F.add(c._redraw); } F.forEach(f=>{ try{ f(); }catch(_){} }); }):null;
+function watchCv(ids,fn){ if(!CV_RO) return; ids.forEach(id=>{ const c=document.getElementById(id); if(c){ c._redraw=fn; CV_RO.observe(c); } }); }
 
 /* animation d'une nuit entière, ouverte par un clic sur une colonne du graphique */
 function openNight(A){
@@ -1248,8 +1261,8 @@ function openDetail(e,rangeOverride){
     fact(t('Bien placée (±1 h autour du méridien)'),`${fTime(e.tm-3600000)} → ${fTime(e.tm+3600000)}`),
     ...(e.nightwin?[fact(t('Visible de nuit depuis {0}',SITE.name),`${fTime(e.nightwin[0])} → ${fTime(e.nightwin[1])}`)]:[]),
     fact(t('Hauteur de Jupiter (apparition / méridien / disparition)'),e.jup.map(a=>nf(a,0)+'°').join(' / ')), fact(t('Hauteur du Soleil (apparition / méridien / disparition)'),e.sun.map(a=>nf(a,0)+'°').join(' / ')),
-    ...(e.f?[fact(t('Longitude ({0}) au passage',SYSN()),nf(lonOut(spotLon(e.f,e.tm),e.tm),1)+'°'), fact(t('Latitude'),nf(SPOTS[e.f].lat,1)+'°'), fact(t('Dérive'),nf(drOut(SPOTS[e.f].drift),2)+' °/'+t('mois')+' ('+SYSN()+')')]
-      :[fact(t('Longitude de la GTR ({0})',SYSN()),nf(lonOut(grsL(e.tm),e.tm),1)+'°')]), fact(t('Diamètre apparent de Jupiter'),nf(2*rjAt(e.tm),1)+'″'));
+    ...(e.f?[fact(t('Longitude ({0}) au passage',SYSN()),nf(lonOut(spotLon(e.f,e.tm),e.tm),0)+'°'), fact(t('Latitude'),nf(SPOTS[e.f].lat,1)+'°'), fact(t('Dérive'),nf(drOut(SPOTS[e.f].drift),2)+' °/'+t('mois')+' ('+SYSN()+')')]
+      :[fact(t('Longitude de la GTR ({0})',SYSN()),nf(lonOut(grsL(e.tm),e.tm),0)+'°')]), fact(t('Diamètre apparent de Jupiter'),nf(2*rjAt(e.tm),1)+'″'));
   else facts.push(fact(t('Hauteur de Jupiter (début / milieu / fin)'),e.jup.map(a=>nf(a,0)+'°').join(' / ')),
     fact(t('Hauteur du Soleil (début / milieu / fin)'),e.sun.map(a=>nf(a,0)+'°').join(' / ')),
     fact(t('Durée'),fDur(e.dur)));
@@ -1380,7 +1393,7 @@ function seqOf(e){ if(e._seq&&e._seqK===SITE.tz) return e._seq; e._seqK=SITE.tz;
   e._seq={a:Math.max(a,A0),b:Math.min(b,B0),list:[...S].sort((p,q)=>p.t1-q.t1)}; return e._seq; }
 function seqWorth(e){ const s=seqOf(e); return s.list.filter(q=>q.k!=='DT').length>=3; }
 // plage où Jupiter est observable cette nuit-là (Soleil sous −12°, ou −6° avec le filtre « crépuscule nautique », et Jupiter au-dessus de la hauteur minimale)
-function obsWin(e){ const A=nightStartOf(e.tm), B=A+DAY, sMax=F.vis==='twil'?-6:-12, st=5*60000; let best=null, cur0=null;
+function obsWin(e){ const A=nightStartOf(e.tm), B=A+DAY, sMax=sunLim(), st=5*60000; let best=null, cur0=null;
   for(let q=A;q<=B;q+=st){ const v=altAt(e,q), ok=v.s<sMax&&v.j>JMIN;
     if(ok&&cur0===null) cur0=q; if((!ok||q+st>B)&&cur0!==null){ const seg=[cur0,ok?q:q-st]; if(!best||(seg[1]-seg[0])>(best[1]-best[0])) best=seg; cur0=null; } }
   return best&&best[1]>best[0]?best:null; }
@@ -1453,8 +1466,8 @@ function drawDetail(){
   drawAlt(e,ts); const dn=document.getElementById('dispNow'); if(dn) dn.innerHTML=dispNowHTML(ts); const wn=document.getElementById('wxNow'); if(wn) wn.innerHTML=wxNowHTML(ts);
   if(G){
     const tr=grsTransit(ts);
-    if(e.f){ const tr2=spotTransit(e.f,ts); document.getElementById('grsInfo').innerHTML=`${t('Méridien central ({0}) :',SYSS())} <b>${nf(cmSys(ts,LSYS),1)}°</b> · ${escH(spotName(e.f))} : ${nf(lonOut(spotLon(e.f,ts),ts),1)}° · ${tr2<ts?t('passage au méridien central il y a {0}',fDur(Math.abs(tr2-ts)/60000)):t('passage au méridien central dans {0}',fDur(Math.abs(tr2-ts)/60000))} (<b>${fTime(tr2)}</b>)`; } else
-    document.getElementById('grsInfo').innerHTML=`${t('Méridien central ({0}) :',SYSS())} <b>${nf(cmSys(ts,LSYS),1)}°</b> · ${t('GTR à {0}°',nf(lonOut(grsL(ts),ts),1))} · ${tr<ts?t('passage de la GTR au méridien central il y a {0}',fDur(Math.abs(tr-ts)/60000)):t('passage de la GTR au méridien central dans {0}',fDur(Math.abs(tr-ts)/60000))} (<b>${fTime(tr)}</b>)`;
+    if(e.f){ const tr2=spotTransit(e.f,ts); document.getElementById('grsInfo').innerHTML=`${t('Méridien central ({0}) :',SYSS())} <b>${nf(cmSys(ts,LSYS),1)}°</b> · ${escH(spotName(e.f))} : ${nf(lonOut(spotLon(e.f,ts),ts),0)}° · ${tr2<ts?t('passage au méridien central il y a {0}',fDur(Math.abs(tr2-ts)/60000)):t('passage au méridien central dans {0}',fDur(Math.abs(tr2-ts)/60000))} (<b>${fTime(tr2)}</b>)`; } else
+    document.getElementById('grsInfo').innerHTML=`${t('Méridien central ({0}) :',SYSS())} <b>${nf(cmSys(ts,LSYS),1)}°</b> · ${t('GTR à {0}°',nf(lonOut(grsL(ts),ts),0))} · ${tr<ts?t('passage de la GTR au méridien central il y a {0}',fDur(Math.abs(tr-ts)/60000)):t('passage de la GTR au méridien central dans {0}',fDur(Math.abs(tr-ts)/60000))} (<b>${fTime(tr)}</b>)`;
     if(WIDE){ drawGlobeWide(e,ts); const mm=am||nextMut(ts);
       if(mm){ const v3=document.getElementById('v3t'); v3.textContent=(am?'':t('Prochain phénomène mutuel :')+' '+fTime(mm.t1)+' — ')+(mm.k==='OC'?t('Gros plan : {0} passe devant {1}',NAMES[mm.a],NAMES[mm.b]):t('Gros plan : l’ombre {0} sur {1}',NAMES_DE[mm.a],NAMES[mm.b]));
         drawClose(mm,Math.max(-mm.half,Math.min(mm.half,(ts-mm.tm)/60000)),cv3,MHc?MHc.c3:200);
@@ -1478,13 +1491,15 @@ function nextTransitTxt(f){ const now=Date.now(); let tr=spotTransit(f,now); if(
   return t('prochain passage au méridien central : {0} ({1})',fDate(tr)+' '+fTime(tr),tzLabel()); }
 function syncSpotUI(){
   const B=SPOTS.BA; $('baShow').checked=!!B.show; $('baL').value=lonOut(spotLon('BA',NOW),NOW).toFixed(1); $('baD').value=drOut(B.drift).toFixed(2);
-  $('baInfo').textContent=t('Latitude {0}° · {1}',nf(B.lat,1),nextTransitTxt('BA'));
+  $('baInfo').textContent=t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(spotLon('BA',NOW),NOW),0))+' · '+t('Latitude {0}° · {1}',nf(B.lat,1),nextTransitTxt('BA'));
+  { const now=Date.now(); let tr=grsTransit(now); if(tr<now-60000) tr=grsTransit(now+0.6*DAY);
+    $('grsSpotInfo').innerHTML=`<b>${t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(grsL(NOW),NOW),0))}</b> · ${t('Latitude {0}° · {1}',nf(-22,0),t('prochain passage au méridien central : {0} ({1})',fDate(tr)+' '+fTime(tr),tzLabel()))}<br><span style="color:var(--mut)">${t('Longitude et dérive réglables dans la fenêtre de détail d’un passage de la GTR.')}</span>`; }
   const O=SPOTS.OBJ; $('chipOBJtxt').textContent=O?t('Passages de {0}',O.name||t('l’objet')):t('Passages de l’objet');
   $('chipOBJ').title=O?'':t('Aucun objet défini : cliquez pour ouvrir le panneau « Taches et objets sur Jupiter ».');
   if(O){ $('obName').value=O.name||''; $('obLat').value=O.lat; $('obD').value=drOut(+O.drift).toFixed(2);
     document.querySelector(`input[name=obMode][value=${O.mode||'lon'}]`).checked=true; obModeUI();
     if(O.mode==='disk'){ $('obT2').value=dtVal2(O.tin); $('obX').value=O.x; } else { $('obLon').value=O.Lin; $('obSys').value=String(O.sys); $('obT').value=dtVal(O.tin); }
-    $('obInfo').innerHTML=t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(spotLon('OBJ',NOW),NOW),1))+' · '+nextTransitTxt('OBJ'); }
+    $('obInfo').innerHTML=t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(spotLon('OBJ',NOW),NOW),0))+' · '+nextTransitTxt('OBJ'); }
   else { if(!$('obT').value) $('obT').value=dtVal(Date.now()); if(!$('obT2').value) $('obT2').value=dtVal2(Date.now()); $('obInfo').textContent=''; }
 }
 function obModeUI(){ const m=document.querySelector('input[name=obMode]:checked').value; $('obLonRow').style.display=m==='lon'?'':'none'; $('obDiskRow').style.display=m==='disk'?'':'none'; }
@@ -1947,8 +1962,8 @@ function updMini(){
   const jm=document.getElementById('jmin'), tmo=document.getElementById('tmode');
   { const open=sp.classList.contains('open'), obsOk=document.getElementById('obsLine').style.display!=='none';
     sm.setAttribute('aria-expanded',open?'true':'false'); sm.title=open?t('Masquer les paramètres'):t('Afficher les paramètres');
-    sm.innerHTML= open ? `<span class="spT">${t('Paramètres d’observation')}<small>— ${t('lieu · heures affichées · hauteur minimale de Jupiter')}</small></span><span class="chev" aria-hidden="true">${CHEV}</span>`
-      : `<span class="spT">${t('Paramètres d’observation')}</span><span class="miniSep spT">│</span><span class="miniTxt"><span>📍 <b>${escH(SITE.name)}</b>${SITE.cc?', '+escH(ccName(SITE.cc)):''} <span class="small">${fmtCoord(SITE.lat,SITE.lon)}</span></span><span class="dot">·</span><span>🕒 ${escH(tmo.options[tmo.selectedIndex].text)}</span><span class="dot">·</span><span>${escH(t('Jupiter ≥ {0}°',jm.value))}</span>${obsOk?`<span class="dot">·</span><a href="#" class="miniObs">🌍 ${t('Carte des observateurs')}</a>`:''}</span><span class="chev" aria-hidden="true">${CHEV}</span>`;
+    sm.innerHTML= open ? `<span class="spT">${t('Paramètres d’observation')}<small>— ${t('lieu · heures affichées · hauteurs de Jupiter et du Soleil')}</small></span><span class="chev" aria-hidden="true">${CHEV}</span>`
+      : `<span class="spT">${t('Paramètres d’observation')}</span><span class="miniSep spT">│</span><span class="miniTxt"><span>📍 <b>${escH(SITE.name)}</b>${SITE.cc?', '+escH(ccName(SITE.cc)):''} <span class="small">${fmtCoord(SITE.lat,SITE.lon)}</span></span><span class="dot">·</span><span>🕒 ${escH(tmo.options[tmo.selectedIndex].text)}</span><span class="dot">·</span><span>${escH(t('Jupiter ≥ {0}°',jm.value))} · ${escH(SUNMAX===0?t('Soleil couché'):t('Soleil < {0}°',String(SUNMAX).replace('-','−')))}</span>${obsOk?`<span class="dot">·</span><a href="#" class="miniObs">🌍 ${t('Carte des observateurs')}</a>`:''}</span><span class="chev" aria-hidden="true">${CHEV}</span>`;
     const mo=sm.querySelector('.miniObs'); if(mo) mo.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); obsOpenMap(ev); }; }
   const vis=document.getElementById('fVis'), vt=vis.options[vis.selectedIndex]?vis.options[vis.selectedIndex].text:'';
   fm.innerHTML=`<span>⚙ <b>${t('Filtres')}</b> <span class="small">· ${escH(vt)}${F.future?' · '+t('À venir seulement'):''}</span></span><button class="btn">${fp.classList.contains('open')?t('Fermer'):t('Modifier')}</button>`;
@@ -2484,6 +2499,8 @@ document.getElementById('siteGeo').onclick=()=>{
   {enableHighAccuracy:false,timeout:15000,maximumAge:600000});
 };
 document.getElementById('jmin').onchange=ev=>{ JMIN=+ev.target.value; saveSite(); applySite(true); updMini(); };
+document.getElementById('sunmax').onchange=ev=>{ SUNMAX=+ev.target.value; SUN_SAVED=true; saveSite(); F.vis=visFromSun(SUNMAX); document.getElementById('fVis').value=F.vis; try{ saveF(); }catch(_){}
+  applySite(true); updMini(); try{ if(window.jnRefresh) window.jnRefresh(); if(window.mnRefresh) window.mnRefresh(); }catch(_){} };
 document.getElementById('tmode').onchange=ev=>{ TMODE=ev.target.value; saveSite(); applySite(true); updMini(); };
 function applySite(redraw){
   tzCache.clear(); computeDays();
@@ -2497,7 +2514,7 @@ function applySite(redraw){
   document.getElementById('optNight').textContent=t('Visibles de nuit (Soleil < −12°, Jupiter > {0}°)',JMIN);
   document.getElementById('optTwil').textContent=t('Visibles de nuit ou au crépuscule nautique (Soleil < −6°, Jupiter > {0}°)',JMIN);
   document.getElementById('optUp').textContent=t('Jupiter levé (> {0}°), même au crépuscule',JMIN);
-  document.getElementById('jmin').value=String(JMIN); document.getElementById('tmode').value=TMODE;
+  document.getElementById('jmin').value=String(JMIN); document.getElementById('tmode').value=TMODE; document.getElementById('sunmax').value=String(SUNMAX);
   document.title=jupTitle()+' — '+SITE.name; { const h=document.querySelector('header h1'); if(h) h.textContent=jupTitle(); }
   try{ document.getElementById('metaDesc').setAttribute('content',t('Phénomènes mutuels des satellites de Jupiter 2026-2027 (occultations et éclipses entre Io, Europe, Ganymède et Callisto), transits, ombres, Grande Tache Rouge et Ovale BA, avec animations, météo et seeing pour votre site. Gratuit, en 9 langues.')); }catch(_){}
   recomputeVis(); renderCards(); geom=null; shown=computeShown(); renderTable(); drawChart();
@@ -2608,7 +2625,7 @@ function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts)
     card(`${nf(196.94/d,1)}″ · ${nf(d,3)} ${t('ua')}`,t('diamètre équatorial · distance à la Terre')),
     card(`${nf(P,1)}°`,t('angle du pôle nord (orientation du globe dans le ciel)')),
     card(dp===null?'—':`${nf(dp,1)}″`,t('dispersion atmosphérique')+(dp===null?'':' · '+dispShort(dp))),
-    card(`${t('GTR')} ${nx(null)}`+(ba?` · ${t('BA')} ${nx('BA')}`:''),t('prochain passage au méridien central')),
+    card(`${t('GTR')} ${nx(null)}`+(ba?` · ${t('BA')} ${nx('BA')}`:''),t('prochain passage au méridien central')+` · ${t('GTR')} ${nf(lonOut(grsL(ts),ts),0)}°`+(ba?` · ${t('BA')} ${nf(lonOut(spotLon('BA',ts),ts),0)}°`:'')+` (${SYSN()})`),
     card(st.fr.length?st.fr.join(', '):'—',t('devant le disque')+(st.sh.length?' · '+st.sh.join(', '):'')),
     card(st.hid.length?st.hid.map(s=>s.split(' (')[0]).join(', '):'—',st.hid.length?st.hid.map(s=>'('+s.split(' (')[1]).join(' · ').replace(/[()]/g,''):t('aucun satellite caché ou éclipsé'))
   ].join(''); }
@@ -2640,6 +2657,7 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
   document.getElementById('jnEv').onmousemove=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)){ ev.currentTarget.title=''; return; } const [p1,p2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2]; ev.currentTarget.title=(q.k==='GTR'?jnEvName(q)+' · '+t('méridien central')+' '+fTime(q.tm):title(q)+' · '+fTime(p1)+(p2>p1?' → '+fTime(p2):'')); };
   let rz=null; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(jnDraw,150); });
   window.jnRefresh=()=>{ if(JN.A==null) return; const k=jnTs(); jnSet(JN.A,true); jnDraw(); };
+  watchCv(['jnCv','jnCfg','jnEv','jnAlt'],jnDraw);
   jnDraw(); setTimeout(jnDraw,800); }
 /* ---------- démarrage ---------- */
 let pref=null; try{pref=localStorage.getItem('phemuMobile');}catch(_){}
