@@ -3325,7 +3325,8 @@ const FITH={jn:null,mn:null}; let FITQ={};
 function pevFit(P,H0,redraw,evId){ if(FITQ[P]) return; FITQ[P]=1; requestAnimationFrame(()=>{ FITQ[P]=0; if(document.body.classList.contains('mobile')) return;
   const pan=document.getElementById(P+'Panel'); if(!pan||!pan.offsetHeight) return; let over=pan.offsetHeight-(innerHeight-16);
   if(evId){ const ev=document.getElementById(evId); if(ev) over+=(34+4*22)-ev.offsetHeight; }
-  const Hc=FITH[P]??H0, n=Math.max(330,Math.min(H0,Math.round(Hc-over))); if(Math.abs(n-Hc)>2){ FITH[P]=n; redraw(); } }); }
+  const rc=document.getElementById(P==='jn'?'jnRight':'mnInfo'), rH=rc&&rc.parentNode.classList.contains(P+'grid')?rc.offsetHeight+(parseFloat(getComputedStyle(rc).marginTop)||0):0; /* le globe peut au moins remplir la hauteur de la colonne voisine, sans rien abaisser */
+  const Hc=FITH[P]??H0, n=Math.max(330,Math.min(H0,Math.max(Math.round(Hc-over),Math.floor(rH)))); if(Math.abs(n-Hc)>2){ FITH[P]=n; redraw(); } }); }
 window.addEventListener('resize',()=>{ FITH.jn=FITH.mn=null; });
 function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.contains('mobile')); jnHead(); const ts=jnTs(), mob=document.body.classList.contains('mobile'), cv=document.getElementById('jnCv');
   document.getElementById('jnTime').textContent=`${fDate(ts)} ${fTime(ts)}`;
