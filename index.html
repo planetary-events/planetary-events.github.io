@@ -60,7 +60,7 @@ body.mobile .jngrid{gap:2px} body.mobile .jnvt{font-size:10.5px;margin:3px 0 1px
 .dnav{display:inline-flex;gap:4px;align-items:center}.dnav .btn{padding:5px 11px;font-size:16px;line-height:1}
 .jngrid{display:grid;grid-template-columns:minmax(260px,520px) 1fr;gap:16px;align-items:start}
 #jnCv,#jnCfg,#jnEv,#jnAlt{display:block;width:100%}
-.jnkv{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.jnkv{display:grid;grid-template-columns:1fr 1fr;gap:6px}body:not(.mobile) .jnkv{grid-template-columns:repeat(3,1fr)}#jnKv{margin-top:0}
 .jnkv div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:5px 9px;line-height:1.3}
 .jnkv b{display:block;font-size:15px}.jnkv span{font-size:11.5px;color:var(--mut)}
 .jnvt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 6px}
@@ -324,7 +324,7 @@ body.mobile #bullBox li{font-size:10.5px;padding:2px 3px;aspect-ratio:1}body.mob
 body.mobile .mngrid{grid-template-columns:1fr}
 .mngrid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}body.mobile .mngrid2{grid-template-columns:1fr}
 .mnvt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 4px}#mnTl,#mnPh,#mnAlt{display:block;width:100%;border-radius:8px}
-.mkv2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mkv2 div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:5px 9px;line-height:1.3}.mkv2 b{display:block;font-size:15px}.mkv2 span{font-size:11.5px;color:var(--mut)}
+.mkv2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mkv2 div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:5px 9px;line-height:1.3}.mkv2 b{display:block;font-size:15px}body:not(.mobile) #mnInfo .mkv2{grid-template-columns:repeat(3,1fr)}.mkv2 span{font-size:11.5px;color:var(--mut)}
 header h1,header .sub{visibility:hidden;animation:hdrShow 0s 2s forwards}
 html.hdrOk header h1,html.hdrOk header .sub{visibility:visible;animation:none}
 @keyframes hdrShow{to{visibility:visible}}
@@ -3253,7 +3253,7 @@ function jnRot(x,cx,cy,rot,draw){ const L=[], lab0=label; label=(c,tx,X,Y,col,f)
 // satellite : dans l'ombre de Jupiter, seul un cercle pointillé marque sa place
 function jnSat(x,X,Y,r,s,lit,txt,col){ if(lit>0) satBody(x,X,Y,r,s,lit); else { x.fillStyle='rgba(40,45,60,.55)'; x.beginPath(); x.arc(X,Y,r,0,7); x.fill(); } if(lit<0.5){ x.strokeStyle='rgba(207,216,227,.6)'; x.setLineDash([2,2]); x.beginPath(); x.arc(X,Y,r+2,0,7); x.stroke(); x.setLineDash([]); } label(x,txt,X,Y-r-6,lit<0.5?'#8f9bb8':col,'12px system-ui'); }
 function jnGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
-  const EXT=1.32, R=Math.min(w/2,h/2)/EXT, ML=moonsLow(ts), am=activeMut(ts), rot=JN.ori==='sky'?-jnPA(ts)*RD:0;
+  const EXT=1.32, R=Math.min(Math.min(w/2,239)/EXT,h/2-6) /* cadre réduit : Jupiter garde sa taille tant qu’il tient */, ML=moonsLow(ts), am=activeMut(ts), rot=JN.ori==='sky'?-jnPA(ts)*RD:0;
   jnRot(x,w/2,h/2,rot,()=>{ const cx=0, cy=0;
     const onDisc=s=>TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2);
     // satellites derrière le globe (partiellement visibles au bord)
@@ -3320,12 +3320,19 @@ function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts)
 // smartphone : globe, configuration, événements et hauteur l'un sous l'autre (un seul écran), cases d'information ensuite
 function jnLayout(mob){ const P=document.getElementById('jnPanel'), kv=document.getElementById('jnKv'), R=document.getElementById('jnRight'), lg=document.getElementById('jnLeg');
   if(mob&&kv.parentNode===R){ P.appendChild(kv); P.appendChild(lg); } else if(!mob&&kv.parentNode!==R){ R.insertBefore(kv,R.firstChild); P.insertBefore(lg,document.getElementById('jnEv').nextSibling); } }
+/* vue ordinateur : le cadre « … cette nuit » tient dans la fenêtre en réduisant le globe (min. 330 px) ; pour Jupiter, la liste des événements compte toujours pour 4 lignes */
+const FITH={jn:null,mn:null}; let FITQ={};
+function pevFit(P,H0,redraw,evId){ if(FITQ[P]) return; FITQ[P]=1; requestAnimationFrame(()=>{ FITQ[P]=0; if(document.body.classList.contains('mobile')) return;
+  const pan=document.getElementById(P+'Panel'); if(!pan||!pan.offsetHeight) return; let over=pan.offsetHeight-(innerHeight-16);
+  if(evId){ const ev=document.getElementById(evId); if(ev) over+=(34+4*22)-ev.offsetHeight; }
+  const Hc=FITH[P]??H0, n=Math.max(330,Math.min(H0,Math.round(Hc-over))); if(Math.abs(n-Hc)>2){ FITH[P]=n; redraw(); } }); }
+window.addEventListener('resize',()=>{ FITH.jn=FITH.mn=null; });
 function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.contains('mobile')); jnHead(); const ts=jnTs(), mob=document.body.classList.contains('mobile'), cv=document.getElementById('jnCv');
   document.getElementById('jnTime').textContent=`${fDate(ts)} ${fTime(ts)}`;
   let H, av=0, cfH=170, alH; if(mob){ const sh=document.querySelector('#jnPanel .jnslider').offsetHeight; av=Math.max(420,innerHeight-sh-12);
     cfH=Math.max(80,Math.round(av*0.12)); alH=Math.max(110,Math.round(av*0.17)); const evH=28+4*20, heads=3*17+6; /* place fixe pour 4 lignes d’événements : le globe garde la même taille d’une nuit à l’autre (au-delà, la page s’allonge) */
     H=Math.round(Math.max(200,Math.min(cv.clientWidth||340,av-evH-cfH-alH-heads))); } // le globe prend la place restante (au moins 200 px)
-  else { const top=cv.getBoundingClientRect().top-document.getElementById('jnPanel').getBoundingClientRect().top, av=innerHeight-top-14; /* position dans le cadre, pas dans la page : la taille ne dépend plus de la hauteur de l’encart Conditions */ H=Math.round(Math.min(Math.min(520,cv.clientWidth||480)*0.92,Math.max(380,av))); }
+  else { const top=cv.getBoundingClientRect().top-document.getElementById('jnPanel').getBoundingClientRect().top, av=innerHeight-top-14; /* position dans le cadre, pas dans la page : la taille ne dépend plus de la hauteur de l’encart Conditions */ const H0=Math.round(Math.min(Math.min(520,cv.clientWidth||480)*0.92,Math.max(380,av))); H=Math.min(H0,FITH.jn??H0); pevFit('jn',H0,jnDraw,'jnEv'); }
   jnGlobe(ts,H); jnKv(ts); jnCfg(ts,cfH); jnEvDraw(ts);
   try{ drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'jnAlt',[JN.A,JN.A+DAY],mob?alH:undefined); }catch(_){} // hauteur de Jupiter, nuages et jet-stream sur la nuit
  }
@@ -3386,7 +3393,7 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
     if(mob){ const sh=document.querySelector('#mnPanel .mnslider').offsetHeight, av=Math.max(420,innerHeight-sh-12), cw=mnCv.clientWidth||340;
       mGlobe(mnCv,ts,Math.round(Math.min(cw,av*0.37))); mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY],Math.round(av*0.21)); mPhase(document.getElementById('mnPh'),ts,Math.round(av*0.15),1); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY],Math.round(av*0.19)); }
     else { // ordinateur : le globe ne dépasse pas la hauteur de l’écran sous son bord supérieur (page en haut), minimum 380 px
-      const top=mnCv.getBoundingClientRect().top-document.getElementById('mnPanel').getBoundingClientRect().top, av=innerHeight-top-14; mGlobe(mnCv,ts,Math.round(Math.min(Math.min(520,mnCv.clientWidth||480)*0.92,Math.max(380,av))));
+      const top=mnCv.getBoundingClientRect().top-document.getElementById('mnPanel').getBoundingClientRect().top, av=innerHeight-top-14; { const H0=Math.round(Math.min(Math.min(520,mnCv.clientWidth||480)*0.92,Math.max(380,av))); mGlobe(mnCv,ts,Math.min(H0,FITH.mn??H0)); pevFit('mn',H0,mnDraw); }
     mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY]); mPhase(document.getElementById('mnPh'),ts,170); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY]); }
     document.getElementById('mnTime').textContent=`${fDate(ts)} ${fTime(ts)}`;
     document.getElementById('mnTitle').textContent='— '+M_('nuit du {0} · de {1} (Mars à {2}°) à {3} ({4})',fDate(mn.A+3600000),fTime(mn.w[0]),JMIN,fTime(mn.w[1]),mn.why||M_('lever du jour'));
