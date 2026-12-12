@@ -80,14 +80,27 @@ function drawAlertBand(x,g){ if(!MARS||!COMEA||!F.types.has('ALR')) return; cons
     if(d.c){ x.fillStyle='#111'; x.fillRect(X+0.5,PAD.t+1+h,Math.max(1,g.pxd-1),3); } } }
 /* bulletin redessiné : calendrier + carte du vent solaire (spirale) */
 let bullSel=null;
-function bullRender(){ const box=document.getElementById('bullBox'); if(!box) return; if(!COMEA||!COMEA.days){ box.innerHTML=`<div class="small" style="color:var(--muted)">${M_('Bulletin du COMEA indisponible pour le moment (connexion requise au premier chargement).')}</div>`; return; }
+/* petit globe de Mars (texture du grand globe, vue sur Valles Marineris et Tharsis) pour les boutons du bulletin */
+let MICON=null;
+function mIconURL(){ if(MICON||!TEX.m) return MICON; const T=TEX.m, n=48, c=document.createElement('canvas'); c.width=c.height=n; const x=c.getContext('2d'), im=x.createImageData(n,n);
+  for(let py=0;py<n;py++) for(let px=0;px<n;px++){ const u=(px+.5)/n*2-1, v=(py+.5)/n*2-1, r2=u*u+v*v; if(r2>1) continue; const z=Math.sqrt(1-r2), la=Math.asin(-v)/RD, lo=(110+Math.atan2(-u,z)/RD+720)%360;
+    const tu=Math.floor(((180-lo+720)%360)/360*T.w)%T.w, tv=Math.min(T.h-1,Math.floor((90-la)/180*T.h)), o=(tv*T.w+tu)*4, k=(py*n+px)*4, sh=(0.62+0.5*Math.pow(z,0.6))*1.25, a=Math.min(1,(1-Math.sqrt(r2))*n*0.6);
+    im.data[k]=Math.min(255,T.d[o]*sh*1.08); im.data[k+1]=Math.min(255,T.d[o+1]*sh); im.data[k+2]=Math.min(255,T.d[o+2]*sh); im.data[k+3]=255*a; }
+  x.putImageData(im,0,0); MICON=c.toDataURL(); return MICON; }
+function mIconImg(c){ const u=mIconURL(), k=c?` class="${c}"`:''; return u?`<img src="${u}" alt=""${k}>`:`<span class="mDot ${c||''}"></span>`; }
+// aperçu du bulletin dans la barre repliée : niveau du jour et 7 prochains jours
+function bullMiniUpd(){ const el=document.getElementById('bullMini'); if(!el) return; if(!COMEA||!COMEA.days){ el.innerHTML=''; return; }
+  const now=Date.now(), k0=cmDate(now+tzOff(now)*3600000), [y,m,d]=k0.split('-').map(Number), sq=[];
+  for(let i=0;i<7;i++){ const k=cmDate(Date.UTC(y,m-1,d+i,12)), v=COMEA.days[k]; sq.push(v?`<i class="${v.p?'p ':''}${v.c?'c':''}" style="background:${CMC[v.l]}" title="${k} · ${cmName(v.l)}"></i>`:'<i style="background:#2a3350" title="—"></i>'); }
+  const t0=COMEA.days[k0]; el.innerHTML=(t0?`${M_('aujourd’hui')} ${cmBadge(t0)} `:'')+`<span class="bsSq" title="${M_('7 prochains jours')}">${sq.join('')}</span>`; }
+function bullRender(){ try{ bullMiniUpd(); }catch(_){} const box=document.getElementById('bullBox'); if(!box) return; if(!COMEA||!COMEA.days){ box.innerHTML=`<div class="small" style="color:var(--muted)">${M_('Bulletin du COMEA indisponible pour le moment (connexion requise au premier chargement).')}</div>`; return; }
   const ks=Object.keys(COMEA.days).sort(), today=cmDate(Date.now()+tzOff(Date.now())*3600000); if(!bullSel||!COMEA.days[bullSel]) bullSel=COMEA.days[today]?today:ks[0];
   const nightKey=(window.mnSel&&window.mnSel())||null, fmt=k=>new Intl.DateTimeFormat(LANG==='pt'?'pt-BR':LANG,{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(k+'T12:00:00Z'));
-  const cells=ks.map(k=>{ const d=COMEA.days[k]; return `<li data-k="${k}" class="${k===bullSel?'sel':''} ${k===nightKey?'night':''}" style="background-color:${CMC[d.l]}" title="${fmt(k)} — ${cmName(d.l)} (${cmRange(d.l)})${d.p?' · '+M_('prévision d’après la rotation solaire précédente'):''}${d.c?' · '+M_('arrivée possible d’une CME (±24 h)'):''}"><span>${fmt(k)}</span>${d.p?'<i class="hz"></i>':''}${d.c?'<b>CME</b>':''}<a href="#" class="cmGo${d.c?' up':''}" title="${M_('Voir cette nuit dans « Mars cette nuit »')}" aria-label="${M_('Voir cette nuit dans « Mars cette nuit »')}">🌙</a></li>`; }).join('');
+  const cells=ks.map(k=>{ const d=COMEA.days[k]; return `<li data-k="${k}" class="${k===bullSel?'sel':''} ${k===nightKey?'night':''}" style="background-color:${CMC[d.l]}" title="${fmt(k)} — ${cmName(d.l)} (${cmRange(d.l)})${d.p?' · '+M_('prévision d’après la rotation solaire précédente'):''}${d.c?' · '+M_('arrivée possible d’une CME (±24 h)'):''}"><span>${fmt(k)}</span>${d.p?'<i class="hz"></i>':''}${d.c?'<b>CME</b>':''}<a href="#" class="cmGo${d.c?' up':''}" title="${M_('Voir cette nuit dans « Mars cette nuit »')}" aria-label="${M_('Voir cette nuit dans « Mars cette nuit »')}">${mIconImg()}</a></li>`; }).join('');
   const upd=COMEA.t?new Intl.DateTimeFormat(LANG==='pt'?'pt-BR':LANG,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(COMEA.t)):'';
   box.innerHTML=`<div class="bullWrap"><div class="bullCal"><ol>${cells}</ol>
     <div class="bullLeg small">${['calm','normal','active','high'].map(l=>`<span><i style="background:${CMC[l]}"></i>${cmName(l)} ${cmRange(l)}</span>`).join('')}<span><i class="hzL"></i>${M_('prévision d’après la rotation solaire précédente')}</span><span><i style="background:#111"></i>${M_('arrivée possible d’une CME (±24 h)')}</span></div>
-    <div class="small" style="color:var(--muted);margin-top:6px">${M_('Survolez un jour pour l’aperçu, cliquez pour le garder affiché, 🌙 pour ouvrir la nuit dans « Mars cette nuit ». Données : COMEA (Grenoble), mars.comea.space')}${upd?' · '+M_('mises à jour le {0}',upd):''}</div></div>
+    <div class="small" style="color:var(--muted);margin-top:6px">${M_('Survolez un jour pour l’aperçu, cliquez pour le garder affiché, 🌙 pour ouvrir la nuit dans « Mars cette nuit ». Données : COMEA (Grenoble), mars.comea.space').replace('🌙',mIconImg('mIn'))}${upd?' · '+M_('mises à jour le {0}',upd):''}</div></div>
     <div class="bullMap"><div class="small" id="bullTitle"></div><canvas id="bullCv"></canvas></div></div>`;
   /* survol = aperçu temporaire ; clic = jour gardé ; en quittant le calendrier, retour au jour gardé */
   const mark=k=>box.querySelectorAll('li[data-k]').forEach(q=>q.classList.toggle('sel',q.dataset.k===k));
@@ -96,7 +109,7 @@ function bullRender(){ const box=document.getElementById('bullBox'); if(!box) re
     const go=li.querySelector('.cmGo'); if(go) go.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); bullSel=li.dataset.k; mark(bullSel); bullMap(); if(window.mnGo) window.mnGo(cmNightTs(li.dataset.k)); }; });
   const ol=box.querySelector('.bullCal ol'); if(ol) ol.onmouseleave=()=>{ bullMap(); mark(bullSel); };
   bullMap(); }
-function bullMap(kk){ const cv=document.getElementById('bullCv'); if(!cv||!COMEA) return; const K=kk||bullSel, d=COMEA.days[K], bt=document.getElementById('bullTitle'); bt.innerHTML=d?`<b>${new Intl.DateTimeFormat(LANG==='pt'?'pt-BR':LANG,{weekday:'short',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(K+'T12:00:00Z'))}</b> · ${cmBadge(d,true)}<br><a href="#" class="bullGo">🌙 ${M_('Voir cette nuit dans « Mars cette nuit »')}</a>`:'';
+function bullMap(kk){ const cv=document.getElementById('bullCv'); if(!cv||!COMEA) return; const K=kk||bullSel, d=COMEA.days[K], bt=document.getElementById('bullTitle'); bt.innerHTML=d?`<b>${new Intl.DateTimeFormat(LANG==='pt'?'pt-BR':LANG,{weekday:'short',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(K+'T12:00:00Z'))}</b> · ${cmBadge(d,true)}<br><a href="#" class="bullGo">${mIconImg('mIn')} ${M_('Voir cette nuit dans « Mars cette nuit »')}</a>`:'';
   { const go=bt.querySelector('.bullGo'); if(go) go.onclick=ev=>{ ev.preventDefault(); if(window.mnGo) window.mnGo(cmNightTs(K)); }; }
   const M=COMEA.map, day=M&&M.days&&M.days[K]; if(!day){ cv.style.display='none'; return; } cv.style.display='';
   const S=Math.min(380,cv.parentNode.clientWidth||340), {x}=fitCanvas(cv,S), C=S/2, n=M.n_theta, nr=day.cells.length/n, sc=(C-6)/M.r_max, dr=(M.r_max-M.r_min)/(nr-1), st=2*Math.PI/n;

@@ -166,7 +166,7 @@ html.night{filter:url(#nightF)}
 #nightBtn.on{border-color:#ff6b6b}
 .wxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
 body.mobile .wxgrid{grid-template-columns:1fr 1fr;gap:6px}body.mobile .wxcard{font-size:12.5px;padding:6px 7px}
-.wxcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.wxcard{cursor:pointer}.wxcard:hover{border-color:#5a6a9a}.wxcard.wxSel{border-color:var(--acc,#ffd27a);box-shadow:0 0 0 1px var(--acc,#ffd27a) inset}.tonNoWx{margin:4px 0}.wxcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;font-size:14px}
 .wxh{font-weight:600;font-size:13.5px}
 .wxstrip{display:flex;height:9px;border-radius:3px;overflow:hidden;gap:1px;margin-top:3px}.wxstrip i{flex:1}.wxstrip.jet{height:5px;margin-top:1px}
 .wxev{margin-top:auto;padding-top:3px}
@@ -531,7 +531,7 @@ body.oldHost .newAddr{display:block}
         <li data-h="m27"><b>Application et hors connexion</b> : sur le site publié, la page peut s’installer comme une application (bouton « 📲 Installer » quand le navigateur le propose, ou menu « Ajouter à l’écran d’accueil » sur smartphone, « Partager → Sur l’écran d’accueil » sur iPhone). Elle reste alors utilisable sans connexion, avec la dernière version consultée. À chaque ouverture avec une connexion, la page est rechargée depuis le site : l’application suit donc automatiquement les mises à jour. Sans réseau, la météo, la recherche en ligne et la carte des observateurs ne sont pas disponibles.</li>
         <li data-h="m28"><b>Système de longitudes</b> : les longitudes joviennes peuvent s’exprimer en Système II (rotation moyenne des latitudes tempérées, longtemps la référence des observateurs) ou en Système III (rotation du champ magnétique mesurée en radio, désormais utilisé par les rapports de la BAA, de l’ALPO ou de WinJUPOS). Le menu « Longitudes en » (panneau « Taches et objets » et fiches de la GTR) choisit le système affiché et saisi pour la GTR, l’ovale BA, l’objet personnalisé et le méridien central ; le Système III est proposé par défaut et le choix est mémorisé. Les calculs restent faits en Système II puis convertis avec L3 − L2 = −118° le 10 décembre 2025 et une dérive relative de +8,0° par 30 jours (BAA) ; une dérive saisie en Système III vaut donc environ 8,1°/mois de plus qu’en Système II. Les valeurs déjà enregistrées sont conservées et simplement affichées dans le système choisi.</li>
         <li data-h="m30"><b>Positions des satellites dans les animations</b> : les instants des transits, éclipses et phénomènes mutuels viennent des éphémérides de l’IMCCE. Entre ces instants, la page place les satellites avec une théorie simplifiée (Meeus, ch. 44) corrigée par la théorie complète E5 (Lieske), tabulée toutes les 3 heures sur la saison : elle tient compte de l’inclinaison des orbites, qui décale les satellites jusqu’à 0,13 rayon jovien vers le nord ou le sud. Autour de chaque transit, la position est en plus recalée sur les instants d’entrée et de sortie de l’IMCCE, pour que le satellite entre et sorte du disque sans saut. L’écart restant avec l’IMCCE est d’environ une minute.</li>
-        <li data-h="m31"><b>Conditions ce soir</b> : l’encart en haut de page résume la nuit qui vient (ou la nuit en cours, jusqu’à la fin de la visibilité de Jupiter), du coucher au lever du Soleil. Les bandes ☁ donnent la couverture nuageuse de chaque couche heure par heure (plus la teinte est claire, plus le ciel est couvert ; hauts > 6 km, moyens 2–6 km, bas < 2 km), suivies de la vitesse du jet-stream en m/s dans des cases colorées (vert < 20 m/s, jaune 20–35 m/s, rouge > 35 m/s). Les nuages sont lus dans la direction de Jupiter : pour chaque heure, la page calcule où la ligne de visée traverse chaque couche (vers 1,5, 4 et 9 km d’altitude) et interroge la prévision en ce point, jusqu’à 90 km du site quand Jupiter est bas ; si ces données manquent, elle prend la verticale du site. La fenêtre où Jupiter est observable est soulignée en jaune ; les teintes gardent le même sens sur toute la nuit. Survolez ou touchez une heure pour lire les valeurs, la hauteur et l’azimut de Jupiter. La meilleure fenêtre est la plus longue suite d’heures avec au plus 30 % de nuages. Les phénomènes de la nuit s’ouvrent d’un clic. Les nuits suivantes restent résumées dans le panneau météo, sous la carte de la saison et le panneau des taches. En vue smartphone, le site d’observation et les filtres se replient sur une ligne : touchez « Modifier » pour les ouvrir.</li>
+        <li data-h="m31"><b>Conditions cette nuit</b> : l’encart en haut de page résume la nuit qui vient (ou la nuit en cours, jusqu’à la fin de la visibilité de Jupiter), du coucher au lever du Soleil. Les bandes ☁ donnent la couverture nuageuse de chaque couche heure par heure (plus la teinte est claire, plus le ciel est couvert ; hauts > 6 km, moyens 2–6 km, bas < 2 km), suivies de la vitesse du jet-stream en m/s dans des cases colorées (vert < 20 m/s, jaune 20–35 m/s, rouge > 35 m/s). Les nuages sont lus dans la direction de Jupiter : pour chaque heure, la page calcule où la ligne de visée traverse chaque couche (vers 1,5, 4 et 9 km d’altitude) et interroge la prévision en ce point, jusqu’à 90 km du site quand Jupiter est bas ; si ces données manquent, elle prend la verticale du site. La fenêtre où Jupiter est observable est soulignée en jaune ; les teintes gardent le même sens sur toute la nuit. Survolez ou touchez une heure pour lire les valeurs, la hauteur et l’azimut de Jupiter. La meilleure fenêtre est la plus longue suite d’heures avec au plus 30 % de nuages. Les phénomènes de la nuit s’ouvrent d’un clic. Les nuits suivantes restent résumées dans le panneau météo, sous la carte de la saison et le panneau des taches. En vue smartphone, le site d’observation et les filtres se replient sur une ligne : touchez « Modifier » pour les ouvrir. L’encart suit la nuit choisie dans « … cette nuit » : son titre devient « Conditions, soirée du … » ; au-delà de l’échéance des prévisions (environ 8 nuits) ou pour une nuit passée, il garde la fenêtre d’observation et les phénomènes et indique « Pas de prévision météo pour cette date ». Un clic sur une nuit du panneau météo l’affiche dans l’encart et dans « … cette nuit ».</li>
         <li data-h="m32"><b>Écran allumé pendant les animations</b> : sur smartphone et tablette, l’écran reste allumé tant qu’une animation tourne (phénomène de Jupiter ou de Mars, « Mars cette nuit ») ou qu’une vidéo est enregistrée ; dès la pause, la fin de l’animation ou la fermeture de la fenêtre, le téléphone reprend son réglage de mise en veille habituel. Cette fonction dépend du navigateur (Chrome, Safari 16.4+, Firefox récents) ; ailleurs, la page fonctionne normalement sans elle.</li>
         <li data-h="m33"><b>Jupiter cette nuit</b> : globe de Jupiter en gros plan pour la nuit choisie (flèches ‹ › pour changer de nuit, ▶ lecture, ■ arrêt et retour au début ; l’animation s’arrête d’elle-même à la fin de la nuit). Les bandes nuageuses sont une carte fixe, mais la Grande Tache Rouge, l’ovale BA, les satellites et leurs ombres sont à leur position calculée. Par défaut, le globe est orienté comme dans le ciel (nord céleste en haut, est à gauche) : l’axe de Jupiter est incliné de l’angle de position de son pôle nord, calculé avec le pôle IAU, comme dans « Mars cette nuit ». La configuration générale garde l’équateur de Jupiter à l’horizontale. « Événements de la nuit » montre tous les phénomènes de la nuit, même ceux qui ne sont pas cochés dans les filtres ; un clic sur une ligne ouvre l’animation détaillée. Le bouton « 🔗 Lien » copie une adresse qui ouvre la page sur la même nuit et la même heure, pour la partager. Le réglage « Soleil sous » des Paramètres d’observation (0° Soleil couché, −6° ou −12°) fixe le début et la fin de l’observation : animations « Jupiter cette nuit » et « Mars cette nuit », heures « observable de … à … » et filtre de visibilité par défaut de la carte de la saison (Soleil couché → « Jupiter levé, même au crépuscule », −6° → « nuit ou crépuscule nautique », −12° → « de nuit »). Quand une autre nuit est choisie, le titre devient « soirée du … » et le bouton « ↺ Cette nuit » ramène à la nuit en cours ; l’adresse de la page suit la nuit et l’heure affichées, si bien qu’une actualisation garde la date choisie.</li>
         <li data-h="m14"><b>Schémas</b> : équateur de Jupiter horizontal, Nord en haut, Ouest à droite (vue « à l'œil nu » ; une lunette astronomique peut inverser l'image). Les tailles relatives des satellites sont respectées.</li>
@@ -1864,6 +1864,11 @@ function wxStrips(ow,m,jet){ let a='',b=''; const hrs=Math.max(1,Math.round((ow[
   return `<div class="wxstrip">${a}</div>`+(jet?`<div class="wxstrip jet">${b}</div>`:''); }
 
 /* ---------- encart « Ce soir » : météo heure par heure de la nuit, événements, animation ---------- */
+/* nuit choisie dans « … cette nuit » (par planète) : l’encart Conditions la suit */
+window.PEV_NA={}; function tonPl(){ return (typeof MARS!=='undefined'&&MARS)?'mars':'jupiter'; }
+function tonA(){ const a=PEV_NA[tonPl()]; return a!=null?a:tonightStart(); }
+function tonNight(pl,A){ const ch=PEV_NA[pl]!==A; PEV_NA[pl]=A; if(ch&&pl===tonPl()){ clearTimeout(window._tonS); window._tonS=setTimeout(()=>{ try{ renderWx(); tonDirLoad(); }catch(_){} },0); } }
+function tonGo(A){ try{ if(tonPl()==='mars'){ if(window.mnGoQ) window.mnGoQ(A); } else if(window.jnGo) window.jnGo(A); }catch(_){} }
 function tonightStart(){ const n=Date.now(); let A=nightStartOf(n); const ow=obsWin({tm:A+DAY/2}); if(!ow||n>ow[1]) A+=DAY; return A; } // nuit terminée ou sans observation possible : nuit suivante
 // hauteur et azimut (depuis le nord, vers l'est) de Jupiter
 function jupAltAz(ts){ const g=gmst(ts)+SITE.lon, ra=ephI(EPH.jra,ts,1), de=ephI(EPH.jdec,ts), H=(g-ra)*RD, la=SITE.lat*RD, d=de*RD;
@@ -1883,7 +1888,7 @@ function dirPlan(A){ const hrs=tonHours(A), plan=[], pts=[], key=new Map();
     plan.push({q,alt,az,row}); }
   return {hrs,plan,pts}; }
 async function tonDirLoad(force){
-  if(WXDBUSY||!wxValid()) return; const A=tonightStart(), id=WXM[WXMOD].id, k=[SITE.lat,SITE.lon,A,id].join('|');
+  if(WXDBUSY||!wxValid()) return; const A=tonA(), id=WXM[WXMOD].id, k=[SITE.lat,SITE.lon,A,id].join('|');
   if(!force&&WXD&&WXD.k===k&&Date.now()-WXD.ft<3600000) return;
   const P=dirPlan(A); if(!P.pts.length){ WXD={k,ft:Date.now(),P,data:[]}; renderTonight(); return; }
   WXDBUSY=true;
@@ -1896,8 +1901,8 @@ function dirVal(D,pi,key,ts){ const o=D.data[pi]; if(!o||!o.t.length) return nul
   if(a==null) return b??null; if(b==null) return a; return a+(b-a)*u; }
 function renderTonight(loading){
   const el=document.getElementById('tonBody'); if(!el) return;
-  const A=tonightStart(), ow=obsWin({tm:A+DAY/2}), d1=A+3600000, d2=A+DAY-3600000, now=Date.now(), isNow=ow&&now>=ow[0]&&now<=ow[1];
-  let h=`<div class="tonHead"><div><b class="tonT">🌙 ${isNow?t('Conditions cette nuit'):t('Conditions ce soir')}</b> <span class="small">${t('nuit du {0} au {1}',fDay(d1),fDay(d2))} · ${ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1])):t('Jupiter n’est pas observable cette nuit-là depuis ce site.')}</span>%%SYN%%</div>
+  const A=tonA(), ow=obsWin({tm:A+DAY/2}), d1=A+3600000, d2=A+DAY-3600000, isTon=A===tonightStart();
+  let h=`<div class="tonHead"><div><b class="tonT">🌙 ${isTon?t('Conditions cette nuit'):t('Conditions, soirée du {0}',pevEveDate(A))}</b> <span class="small">${t('nuit du {0} au {1}',fDay(d1),fDay(d2))} · ${ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1])):t('Jupiter n’est pas observable cette nuit-là depuis ce site.')}</span>%%SYN%%</div>
     <button class="btn" id="tonAnim">▶ ${t('Animation de la nuit')}</button></div>`;
   let cols=[], dirOK=false;
   if(!wxValid()) h+=`<div class="small">${loading?t('Chargement des prévisions…'):WXERR||t('Prévisions indisponibles (pas de connexion ?)')}</div>`;
@@ -1915,7 +1920,8 @@ function renderTonight(loading){
       else { const mn=Math.min(...ob.map(o=>o.c)); const [v,c]=wxVerdict({c:mn}); syn=`<b style="color:${c}">☁ ${t('nuages au moins {0} % toute la nuit',f0(mn))}</b>`; }
       if(jm!=null) syn+=` · <span style="color:${jetCol(jm)}">${t('jet-stream {0} m/s',f0(jm))}</span>`; }
     h=h.replace('%%SYN%%',syn?` <span class="tonSyn">· ${syn}</span>`:''); // synthèse sur la ligne du titre (gain d’une ligne)
-    h+=`<canvas id="tonCv" class="tonCv"></canvas><div class="small tonTip" id="tonTip"></div>`;
+    if(cols.some(o=>o.c!=null||o.j!=null)) h+=`<canvas id="tonCv" class="tonCv"></canvas><div class="small tonTip" id="tonTip"></div>`;
+    else { cols=[]; h+=`<div class="small tonNoWx">☁ ${t('Pas de prévision météo pour cette date')}</div>`; }
   }
   if(ow){ if(EV.some(q=>q.k==='DT'&&!q.cats)) buildCats();
     const tk=q=>q.k==='GTR'?q.tm:q.t1, evs=EV.filter(q=>!q.f&&q.t2>ow[0]&&q.t1<ow[1]).sort((p,q)=>tk(p)-tk(q));
@@ -1996,7 +2002,7 @@ function renderWx(loading){
       const filled=FILL&&ow[0]>FILL; if(filled) body+=`<div class="small wxfill">${t('prévision ECMWF (au-delà de l’échéance du modèle régional)')}</div>`;
       if(cmp&&!(filled&&CE==='ecmwf')){ const s2=wxSummary(ow[0],ow[1],CE); body+=`<div class="small wxcmp">${wxName(CE)}</div>`+(wxValid(CE)?wxStrips(ow,CE,false):'')+
         `<div class="small">${s2?`☁ ${f0(s2.c)} % · ${t('jet {0} m/s',f0(s2.j))}`:t('pas de prévision à cette date')}</div>`+(s&&s2?`<div class="small">${wxAgree(s,s2)}</div>`:''); } }
-    cards.push(`<div class="wxcard" data-night="${A}"><div class="wxh">${fDay(d1)} → ${fDay(d2)}</div>${body}<div class="small wxev">${evn?t('{0} phénomène(s) à voir',evn):t('aucun phénomène majeur')} · <a href="#">▶ ${t('animation')}</a></div></div>`); }
+    cards.push(`<div class="wxcard${A===tonA()?' wxSel':''}" data-night="${A}" title="${t('Afficher cette nuit')}"><div class="wxh">${fDay(d1)} → ${fDay(d2)}</div>${body}<div class="small wxev">${evn?t('{0} phénomène(s) à voir',evn):t('aucun phénomène majeur')} · <a href="#">▶ ${t('animation')}</a></div></div>`); }
   const age=Math.round((Date.now()-WXM[WXMOD].ft)/60000), p3=WXM[WXMOD].p300||(cmp&&WXM[CE]&&WXM[CE].p300);
   const nw=Date.now(), w1=wxAt(nw), w2=cmp?wxAt(nw,CE):null;
   const nowTxt=(w,m)=>w?`<b>${wxName(m)}</b> : ☁ ${f0(w.c)} % <span class="small">(${t('bas {0} %',f0(w.cl))})</span>`:'';
@@ -2008,7 +2014,8 @@ function renderWx(loading){
     ` · <a href="https://www.ventusky.com/?p=${SITE.lat.toFixed(2)};${SITE.lon.toFixed(2)};7&l=wind-200hpa" target="_blank" rel="noopener">${t('Vent à 12 000 m (Ventusky)')} ↗</a>`+
     ` · <a href="${inB(SITE.lat,SITE.lon,34,72,-25,45)?'https://www.skippysky.com.au/Europe/':inB(SITE.lat,SITE.lon,-45,-10,110,155)?'https://www.skippysky.com.au/Australia/':'https://www.skippysky.com.au/'}" target="_blank" rel="noopener" title="${t('Choisir « seeing » dans la rangée des cartes')}">${t('Seeing (SkippySky)')} ↗</a>`+`</div>`;
   el.innerHTML=ctl+nowLine+links+`<div class="wxgrid">${cards.join('')}</div><div class="small" style="margin-top:6px">${t('Prévisions Open-Meteo pour {0}, mises à jour il y a {1} min.',SITE.name,age)} ${WXERR?'· '+WXERR:''} <a href="#" id="wxRef">↻ ${t('Actualiser')}</a> · ${t('Jet-stream (vent à ~10 km) : < 20 m/s favorable, 20–35 m/s moyen, > 35 m/s défavorable à la netteté planétaire.')}${p3?' '+t('Pour un modèle sans niveau 250 hPa, le vent à 300 hPa est utilisé.'):''} ${t('Au-delà de 5 à 7 jours, les prévisions de nuages ne sont qu’indicatives.')}</div>`;
-  el.querySelectorAll('.wxcard').forEach(c=>c.querySelector('a').onclick=ev=>{ ev.preventDefault(); openNight(+c.dataset.night); });
+  el.querySelectorAll('.wxcard').forEach(c=>{ c.querySelector('a').onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); openNight(+c.dataset.night); };
+    c.onclick=()=>{ tonGo(+c.dataset.night); const tp=document.getElementById('tonPanel'); if(tp) tp.scrollIntoView({behavior:'smooth',block:'start'}); }; });
   document.getElementById('wxRef').onclick=ev=>{ ev.preventDefault(); wxLoad(true); };
   wxBind();
 }
@@ -2550,7 +2557,7 @@ function jnPA(ts){ const T=(ts/86400000+2440587.5-2451545)/36525, a0=(268.056595
   return Math.atan2(Math.cos(d0)*Math.sin(a0-a),Math.sin(d0)*Math.cos(d)-Math.cos(d0)*Math.sin(d)*Math.cos(a0-a))/RD; }
 const jnIso=A=>{ const q=A+3600000, d=new Date(q+tzOff(q)*3600000); return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); };
 function jnTs(){ return JN.w[0]+(JN.w[1]-JN.w[0])*(+document.getElementById('jnSl').value)/1000; }
-function jnSet(A,keepNow){ JN.A=A; const ow=obsWin({tm:A+DAY/2}); JN.ow=ow; JN.w=ow?[ow[0],ow[1]]:[A+6*3600000,A+18*3600000];
+function jnSet(A,keepNow){ JN.A=A; tonNight('jupiter',A); const ow=obsWin({tm:A+DAY/2}); JN.ow=ow; JN.w=ow?[ow[0],ow[1]]:[A+6*3600000,A+18*3600000];
   document.getElementById('jnDate').value=jnIso(A); jnHead(); const now=Date.now(), sl=document.getElementById('jnSl');
   if(!keepNow) sl.value=(now>=JN.w[0]&&now<=JN.w[1])?Math.round((now-JN.w[0])/(JN.w[1]-JN.w[0])*1000):0;
   const d1=A+3600000, d2=A+DAY-3600000;
@@ -2667,6 +2674,7 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
   document.getElementById('jnEv').onclick=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), y=ev.clientY-r.top, i=Math.floor((y-g.y0)/g.rh); const q=JN.rows[i]; if(q&&i>=0) openDetail(q); };
   document.getElementById('jnEv').onmousemove=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)){ ev.currentTarget.title=''; return; } const [p1,p2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2]; ev.currentTarget.title=(q.k==='GTR'?jnEvName(q)+' · '+t('méridien central')+' '+fTime(q.tm):title(q)+' · '+fTime(p1)+(p2>p1?' → '+fTime(p2):'')); };
   let rz=null; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(jnDraw,150); });
+  window.jnGo=A=>{ jnStopPlay(); jnSet(A); jnDraw(); jnUrl(); };
   window.jnRefresh=()=>{ if(JN.A==null) return; const k=jnTs(); jnSet(JN.A,true); jnDraw(); };
   watchCv(['jnCv','jnCfg','jnEv','jnAlt'],jnDraw);
   jnDraw(); setTimeout(jnDraw,800); }
