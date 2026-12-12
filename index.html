@@ -3356,7 +3356,7 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
   jnDraw(); setTimeout(jnDraw,800); }
 
 /* ---------- Planetary Events : sélecteur, panneaux propres à Mars ---------- */
-(()=>{ const q=new URLSearchParams(location.search); for(const [id,p] of [['pJ','jupiter'],['pM','mars']]){ const a=document.getElementById(id); q.set('planet',p); a.href='?'+q.toString(); a.classList.toggle('on',PLANET===p); const PN={es:['Júpiter','Marte'],it:['Giove','Marte'],pt:['Júpiter','Marte'],ja:['木星','火星'],zh:['木星','火星']}[LANG]; if(PN) a.textContent=PN[p==='mars'?1:0]; }
+(()=>{ const q=new URLSearchParams(location.search); q.delete('t'); for(const [id,p] of [['pJ','jupiter'],['pM','mars']]){ const a=document.getElementById(id); q.set('planet',p); a.href='?'+q.toString(); a.onclick=ev=>{ /* adresse lue au moment du clic, sans la date (chaque planète ouvre sa nuit en cours) */ const u=new URLSearchParams(location.search); u.delete('t'); u.set('planet',p); ev.preventDefault(); location.href='?'+u.toString(); }; a.classList.toggle('on',PLANET===p); const PN={es:['Júpiter','Marte'],it:['Giove','Marte'],pt:['Júpiter','Marte'],ja:['木星','火星'],zh:['木星','火星']}[LANG]; if(PN) a.textContent=PN[p==='mars'?1:0]; }
   document.body.classList.toggle('mars',MARS);
   if(!MARS) return;
   document.getElementById('campPanel').style.display='';
