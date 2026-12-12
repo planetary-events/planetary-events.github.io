@@ -166,7 +166,7 @@ html.night{filter:url(#nightF)}
 #nightBtn.on{border-color:#ff6b6b}
 .wxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
 body.mobile .wxgrid{grid-template-columns:1fr 1fr;gap:6px}body.mobile .wxcard{font-size:12.5px;padding:6px 7px}
-.wxcard{cursor:pointer}.wxcard:hover{border-color:#5a6a9a}.wxcard.wxSel{border-color:var(--acc,#ffd27a);box-shadow:0 0 0 1px var(--acc,#ffd27a) inset}.tonNoWx{margin:4px 0}.wxcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.limMsg{color:var(--warn,#f2c94c);margin-left:8px}.btn:disabled{opacity:.35;cursor:default}.wxcard{cursor:pointer}.wxcard:hover{border-color:#5a6a9a}.wxcard.wxSel{border-color:var(--acc,#ffd27a);box-shadow:0 0 0 1px var(--acc,#ffd27a) inset}.tonNoWx{margin:4px 0}.wxcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;font-size:14px}
 .wxh{font-weight:600;font-size:13.5px}
 .wxstrip{display:flex;height:9px;border-radius:3px;overflow:hidden;gap:1px;margin-top:3px}.wxstrip i{flex:1}.wxstrip.jet{height:5px;margin-top:1px}
 .wxev{margin-top:auto;padding-top:3px}
@@ -609,6 +609,7 @@ body.oldHost .newAddr{display:block}
 <script id="i18n" type="application/json">/*I18N*/</script>
 <script id="tex" type="application/json">/*TEX*/</script>
 <script id="mcorr" type="application/json">/*MCORR*/</script>
+<script id="ltab" type="application/json">/*LTAB*/</script>
 <script id="world" type="application/json">/*WORLD*/</script>
 <script>
 "use strict";
@@ -689,7 +690,23 @@ const nf=(x,d=1)=>x.toLocaleString(LOCALE,{minimumFractionDigits:d,maximumFracti
 
 /* ---------- hauteurs (Soleil, Jupiter) pour le site ---------- */
 const EPH=D.eph;
-function ephI(arr,ts,isRA){ const k=(ts-EPH.t0)/EPH.step, i=Math.max(0,Math.min(arr.length-2,Math.floor(k))), u=k-i; let a=arr[i], b=arr[i+1];
+/* Tables longues (DE421, 1 point par jour, 31 déc. 2015 – 4 janv. 2036) : Soleil, Jupiter, Mars et aspect de Mars, hors de la saison */
+const LTAB=(()=>{ try{ const j=JSON.parse(document.getElementById('ltab').textContent), bin=atob(j.b), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+  const a=new Int32Array(u8.buffer), n=j.n, O={t0:j.t0,step:j.step,n}; j.keys.forEach((k,r)=>{ const f=new Float64Array(n); let c=0; for(let i=0;i<n;i++){ c+=a[r*n+i]; f[i]=c*1e-5; } O[k]=f; }); return O; }catch(_){ return null; } })();
+/* fenêtre de dates consultables (« … cette nuit », encart Conditions, liens) */
+const PEV_T0=Date.UTC(2016,0,1,12), PEV_T1=Date.UTC(2035,11,31,12);
+function pevWin(pl){ if(pl==='mars'||!D.meta) return [nightStartOf(PEV_T0),nightStartOf(PEV_T1)]; const a=D.meta.T0, b=a+D.meta.NDAYS*DAY; return [nightStartOf(a+DAY/2),nightStartOf(b-DAY/2)]; }
+function pevSeason(ts){ return !!D.meta&&ts>=D.meta.T0&&ts<=D.meta.T0+D.meta.NDAYS*DAY; }
+/* nuit ramenée dans la fenêtre ; bornes du calendrier, flèches et message */
+function pevClamp(pl,A,P){ const [a,b]=pevWin(pl), c=A<a?a:A>b?b:A, iso=q=>{ const r=q+3600000, d=new Date(r+tzOff(r)*3600000); return d.toISOString().slice(0,10); };
+  try{ const di=document.getElementById(P+'Date'), pv=document.getElementById(P+'Prev'), nx=document.getElementById(P+'Next'), msg=t('Dates disponibles : du {0} au {1}',fDate(a+3600000),fDate(b+3600000));
+    di.min=iso(a); di.max=iso(b); di.title=msg; pv.disabled=c<=a; nx.disabled=c>=b; pv.title=c<=a?msg:t('Nuit précédente'); nx.title=c>=b?msg:t('Nuit suivante');
+    if(c!==A){ let n=document.getElementById(P+'LimMsg'); if(!n){ n=document.createElement('span'); n.id=P+'LimMsg'; n.className='small limMsg'; di.parentNode.after(n); } n.textContent=msg; clearTimeout(n._t); n.style.display=''; n._t=setTimeout(()=>{ n.style.display='none'; },5000); } }catch(_){}
+  return c; }
+function ltI(k,ts){ const L=LTAB, x=(ts-L.t0)/L.step, i=Math.max(0,Math.min(L.n-2,Math.floor(x))), u=x-i, a=L[k][i], b=L[k][i+1]; return a+(b-a)*u; }
+function ephI(arr,ts,isRA){ if(LTAB&&(ts<EPH.t0||ts>EPH.t0+EPH.step*(arr.length-1))){ const mq=typeof MARS!=='undefined'&&MARS;
+    const k=arr===EPH.sra?'sra':arr===EPH.sdec?'sdec':arr===EPH.jra?(mq?'mra':'jra'):arr===EPH.jdec?(mq?'mdec':'jdec'):null;
+    if(k){ const v=ltI(k,ts); return isRA?((v%360)+360)%360:v; } } const k=(ts-EPH.t0)/EPH.step, i=Math.max(0,Math.min(arr.length-2,Math.floor(k))), u=k-i; let a=arr[i], b=arr[i+1];
   if(isRA){ if(b-a>180) b-=360; if(a-b>180) b+=360; } return a+(b-a)*u; }
 function gmst(ts){ const jd=ts/86400000+2440587.5, T=(jd-2451545)/36525; return ((280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T)%360+360)%360; }
 const RD=Math.PI/180;
@@ -1926,6 +1943,7 @@ function renderTonight(loading){
   if(ow){ if(EV.some(q=>q.k==='DT'&&!q.cats)) buildCats();
     const tk=q=>q.k==='GTR'?q.tm:q.t1, evs=EV.filter(q=>!q.f&&q.t2>ow[0]&&q.t1<ow[1]).sort((p,q)=>tk(p)-tk(q));
     const sh=q=>q.k==='GTR'?`<b>${fTime(q.tm)}</b> ${t('GTR')} <span class="small">(${t('méridien central')})</span>`:`<b>${fTime(q.t1)}</b> ${escH(title(q))}`;
+    if(!pevSeason(A+DAY/2)) h+=`<div class="tonEv"><span class="small">${t('Hors saison : phénomènes non listés')}</span></div>`; else
     h+=`<div class="tonEv">${evs.length?evs.map(q=>`<a href="#" data-i="${EV.indexOf(q)}">${sh(q)}</a>`).join(' <span class="tsep">·</span> '):`<span class="small">${t('aucun phénomène majeur')}</span>`}</div>`; }
   el.innerHTML=h.replace('%%SYN%%','');
   document.getElementById('tonAnim').onclick=()=>openNight(A);
@@ -2558,7 +2576,7 @@ function jnPA(ts){ const T=(ts/86400000+2440587.5-2451545)/36525, a0=(268.056595
   return Math.atan2(Math.cos(d0)*Math.sin(a0-a),Math.sin(d0)*Math.cos(d)-Math.cos(d0)*Math.sin(d)*Math.cos(a0-a))/RD; }
 const jnIso=A=>{ const q=A+3600000, d=new Date(q+tzOff(q)*3600000); return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); };
 function jnTs(){ return JN.w[0]+(JN.w[1]-JN.w[0])*(+document.getElementById('jnSl').value)/1000; }
-function jnSet(A,keepNow){ JN.A=A; tonNight('jupiter',A); const ow=obsWin({tm:A+DAY/2}); JN.ow=ow; JN.w=ow?[ow[0],ow[1]]:[A+6*3600000,A+18*3600000];
+function jnSet(A,keepNow){ A=pevClamp('jupiter',A,'jn'); JN.A=A; tonNight('jupiter',A); const ow=obsWin({tm:A+DAY/2}); JN.ow=ow; JN.w=ow?[ow[0],ow[1]]:[A+6*3600000,A+18*3600000];
   document.getElementById('jnDate').value=jnIso(A); jnHead(); const now=Date.now(), sl=document.getElementById('jnSl');
   if(!keepNow) sl.value=(now>=JN.w[0]&&now<=JN.w[1])?Math.round((now-JN.w[0])/(JN.w[1]-JN.w[0])*1000):0;
   const d1=A+3600000, d2=A+DAY-3600000;
@@ -2650,7 +2668,7 @@ function jnLayout(mob){ const P=document.getElementById('jnPanel'), kv=document.
 function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.contains('mobile')); jnHead(); const ts=jnTs(), mob=document.body.classList.contains('mobile'), cv=document.getElementById('jnCv');
   document.getElementById('jnTime').textContent=`${fDate(ts)} ${fTime(ts)}`;
   let H, av=0, cfH=170, alH; if(mob){ const sh=document.querySelector('#jnPanel .jnslider').offsetHeight; av=Math.max(420,innerHeight-sh-12);
-    cfH=Math.max(80,Math.round(av*0.12)); alH=Math.max(110,Math.round(av*0.17)); const evH=Math.max(56,28+JN.rows.length*20), heads=3*17+6;
+    cfH=Math.max(80,Math.round(av*0.12)); alH=Math.max(110,Math.round(av*0.17)); const evH=28+4*20, heads=3*17+6; /* place fixe pour 4 lignes d’événements : le globe garde la même taille d’une nuit à l’autre (au-delà, la page s’allonge) */
     H=Math.round(Math.max(200,Math.min(cv.clientWidth||340,av-evH-cfH-alH-heads))); } // le globe prend la place restante (au moins 200 px)
   else { const top=cv.getBoundingClientRect().top+scrollY, av=innerHeight-top-14; H=Math.round(Math.min(Math.min(520,cv.clientWidth||480)*0.92,Math.max(380,av))); }
   jnGlobe(ts,H); jnKv(ts); jnCfg(ts,cfH); jnEvDraw(ts);
