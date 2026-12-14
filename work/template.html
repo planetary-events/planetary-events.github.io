@@ -654,7 +654,7 @@ let RANGE='evt', SPEED=1, WIDE=null, WOBJS=[], WMUT=[], WJE=[], WEXT=2.6, WSATS=
 let WZ=null, ZMODE='auto'; try{ const z=localStorage.getItem('phemuZoomA'); if(z&&/^(fix|auto|all)$/.test(z)) ZMODE=z; }catch(_){}
 try{ const r=localStorage.getItem('phemuRange'); if(r&&/^(evt|h1|h2|seq|obs|night)$/.test(r)) RANGE=r; const s=parseFloat(localStorage.getItem('phemuSpeed')); if(s>0) SPEED=s; }catch(_){}
 const D = JSON.parse(document.getElementById('data').textContent);
-const EV = D.events; const NBASE=EV.length; let NTR=0; const TRL=[];
+const EV = D.events; splitDT(EV); const NBASE=EV.length; let NTR=0; const TRL=[];
 const NAMES = ({fr:{1:'Io',2:'Europe',3:'Ganymède',4:'Callisto'},en:{1:'Io',2:'Europa',3:'Ganymede',4:'Callisto'},nl:{1:'Io',2:'Europa',3:'Ganymedes',4:'Callisto'},de:{1:'Io',2:'Europa',3:'Ganymed',4:'Kallisto'},ja:{1:'イオ',2:'エウロパ',3:'ガニメデ',4:'カリスト'},es:{1:'Ío',2:'Europa',3:'Ganímedes',4:'Calisto'},it:{1:'Io',2:'Europa',3:'Ganimede',4:'Callisto'},pt:{1:'Io',2:'Europa',3:'Ganimedes',4:'Calisto'},zh:{1:'木卫一',2:'木卫二',3:'木卫三',4:'木卫四'}})[LANG];
 const NAMES_DE = LANG==='fr'? {1:"d'Io",2:"d'Europe",3:'de Ganymède',4:'de Callisto'} : NAMES;
 const RKM = {1:1821.6,2:1560.8,3:2631.2,4:2410.3};
@@ -769,8 +769,15 @@ function visEv(e){ {
 }
 
 /* doubles transits : un même épisode peut contenir plusieurs phases (ex. 2 ombres, puis 2 satellites) */
-function buildCats(){
-  for(const e of EV){ if(e.k!=='DT') continue;
+/* un double transit à plusieurs phases devient une ligne par phase (ex. « satellite + ombre » puis « deux satellites ») ; la 1re garde l'identifiant d'origine */
+function splitDT(EV){ buildCats(EV); const add=[];
+  for(let i=0;i<EV.length;i++){ const e=EV[i]; if(e.k!=='DT'||!e.cats||e.cats.length<2) continue;
+    const parts=e.cats.map(c=>{ const S=e.cseg[c], t1=S[0][0], t2=S[S.length-1][1], seg={triple:[],ombres:[],satellites:[],mixte:[]}; seg[c]=S;
+      const p={...e,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,cats:[c],cat:c,cseg:seg,_split:c,objs:e.objs.filter(o=>o.t2>t1&&o.t1<t2)}; delete p._seq; delete p._seqK; return p; }).sort((a,b)=>a.t1-b.t1);
+    EV[i]=Object.assign(parts[0],{id:e.id}); for(const q of parts.slice(1)) add.push(q); }
+  for(const q of add){ q.id=EV.length; EV.push(q); } }
+function buildCats(L){
+  for(const e of (L||EV)){ if(e.k!=='DT'||e._split) continue;
     const cuts=[...new Set([e.t1,e.t2,...e.objs.flatMap(o=>[o.t1,o.t2])].filter(x=>x>=e.t1&&x<=e.t2))].sort((a,b)=>a-b);
     const seg={triple:[],ombres:[],satellites:[],mixte:[]};
     for(let i=0;i<cuts.length-1;i++){ const u=cuts[i], v=cuts[i+1], m=(u+v)/2; if(v-u<60000) continue;
@@ -3376,7 +3383,7 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
   jnDraw(); setTimeout(jnDraw,800); }
 /* ---------- démarrage ---------- */
 let pref=null; try{pref=localStorage.getItem('phemuMobile');}catch(_){}
-buildCats(); buildTR(); buildJE(); buildGTR(); computeMutIn();
+buildCats(); buildTR(); buildJE(); buildGTR(); computeMutIn(); EV.forEach(e=>{ if(e._split) visEv(e); });
 if(PF&&PF.zoom&&/^(0|4|8|16)$/.test(PF.zoom)) document.getElementById('zoom').value=PF.zoom;
 applySite(false);
 try{ if(!localStorage.getItem('phemuSite')) document.getElementById('siteCur').insertAdjacentHTML('beforeend','<div style="color:var(--accent,#ffd27a);margin-top:2px">'+t('Première visite ? Cliquez sur « 📍 Ma position » ou cherchez votre localité.')+'</div>'); }catch(_){}
