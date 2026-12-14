@@ -14,9 +14,18 @@ if(MARS){
   D.meta.T0=Date.UTC(2026,9,1,12); D.meta.NDAYS=272;
   MD.e.dSC=MD.e.SSL.map((v,i)=>((v-MD.e.CM[i])%360+360)%360);
 }
-function mI(key,ts,ang){ const E=MD.e, k=(ts-E.t0)/E.step, i=Math.max(0,Math.min(E.n-2,Math.floor(k))), u=Math.max(0,Math.min(1,k-i)); let a=E[key][i], b=E[key][i+1];
+/* hors de la saison : tables longues (1 point par jour) */
+const mOut=ts=>{ const E=MD.e; return !!LTAB&&(ts<E.t0||ts>E.t0+E.step*(E.n-1)); };
+function mIL(key,ts,ang){ if(key==='q') return mIL('D',ts)*(1-mIL('k',ts)); if(key==='i') return Math.acos(Math.max(-1,Math.min(1,2*mIL('k',ts)-1)))/RD;
+  if(key==='LT') return (12+((mIL('dSC',ts,1)+540)%360-180)/15)%24;
+  if(key==='Ls'){ const dt=ts/86400000+2440587.5+69.2/86400-2451545.0, M=(19.3871+0.52402073*dt)*RD, a=270.3871+0.524038496*dt;
+    const nu=(10.691+3e-7*dt)*Math.sin(M)+0.623*Math.sin(2*M)+0.050*Math.sin(3*M)+0.005*Math.sin(4*M)+0.0005*Math.sin(5*M); return ((a+nu)%360+360)%360; }
+  const LK={ra:'mra',dec:'mdec',sra:'sra',sdec:'sdec'}, v=ltI(LK[key]||'m_'+key,ts); return ang?((v%360)+360)%360:v; }
+function mI(key,ts,ang){ if(mOut(ts)) return mIL(key,ts,ang); const E=MD.e, k=(ts-E.t0)/E.step, i=Math.max(0,Math.min(E.n-2,Math.floor(k))), u=Math.max(0,Math.min(1,k-i)); let a=E[key][i], b=E[key][i+1];
   if(ang){ if(b-a>180) b-=360; if(a-b>180) b+=360; return ((a+(b-a)*u)%360+360)%360; } return a+(b-a)*u; }
-function mCM(ts){ const E=MD.e, k=(ts-E.t0)/E.step, i=Math.max(0,Math.min(E.n-2,Math.floor(k))), u=k-i; const a=E.CM[i], b=E.CM[i+1], rot=MROT*E.step/DAY;
+function mCM(ts){ if(mOut(ts)){ const L=LTAB, x=(ts-L.t0)/L.step, i=Math.max(0,Math.min(L.n-2,Math.floor(x))), u=x-i, a=L.m_CM[i], b=L.m_CM[i+1], rot=MROT*L.step/DAY;
+    let d=((b-a)-rot)%360; if(d>180) d-=360; if(d<-180) d+=360; return (((a+(rot+d)*u)%360)+360)%360; }
+  const E=MD.e, k=(ts-E.t0)/E.step, i=Math.max(0,Math.min(E.n-2,Math.floor(k))), u=k-i; const a=E.CM[i], b=E.CM[i+1], rot=MROT*E.step/DAY;
   let d=((b-a)-rot)%360; if(d>180) d-=360; if(d<-180) d+=360; return ((a+(rot+d)*u)%360+360)%360; }
 function mGeo(ts){ const CM=mCM(ts); return {D:mI('D',ts),k:mI('k',ts),q:mI('q',ts),i:mI('i',ts),P:mI('P',ts,1),De:mI('De',ts),Ds:mI('Ds',ts),CM,SSL:(CM+mI('dSC',ts,1))%360,chi:mI('chi',ts,1),mag:mI('mag',ts),Ls:mI('Ls',ts,1),LT:mI('LT',ts),dist:mI('dist',ts)}; }
 const mvec=(lat,lonW)=>[Math.cos(lat*RD)*Math.cos(-lonW*RD),Math.cos(lat*RD)*Math.sin(-lonW*RD),Math.sin(lat*RD)];
@@ -187,7 +196,9 @@ function mGlobe(cv,ts,H){
       x.fillStyle='#8f9cc0'; x.font='9px system-ui'; x.textAlign='left'; x.fillText(M_('Phobos · Deimos'),ox+4,oy+S-4); }
   }
   x.fillStyle='#9aa7c7'; x.textAlign='right'; x.fillText(t('N ↑   E ←'),w-10,16); x.textAlign='left'; x.font='10.5px system-ui';
-  x.fillStyle='#78ffaa'; x.fillText(fitTxt(x,M_('vert : zone où chercher nuages d’altitude et aurores (100–140 km au-dessus du limbe nocturne, hauteur ×4)'),M_('vert : nuages d’altitude et aurores (100–140 km, ×4)'),w-14),8,h-20); if(MMAG){ x.fillStyle='#ffd27a'; x.fillText(fitTxt(x,M_('couleurs : magnétisme du sol (bleu / rouge = sens opposés, Mars Global Surveyor)'),M_('couleurs : magnétisme du sol (MGS)'),w-14),8,h-7); } else { x.fillStyle='#b49cff'; x.fillText(fitTxt(x,M_('violet : sol très magnétique (foncé : zone à aurores)'),M_('violet : sol très magnétique'),w-14),8,h-7); }
+  x.fillStyle='#78ffaa'; { const L1=M_('vert : zone où chercher nuages d’altitude et aurores (100–140 km au-dessus du limbe nocturne, échelle de la hauteur ×4)'), L2=M_('vert : zone où chercher nuages d’altitude et aurores (échelle de la hauteur ×4)');
+    if(x.measureText(L1).width<=w-14) x.fillText(L1,8,h-20); else if(x.measureText(L2).width<=w-14) x.fillText(L2,8,h-20);
+    else { const i=Math.max(L2.indexOf('('),L2.indexOf('（')); x.fillText(L2.slice(0,i).trim(),8,h-33); x.fillText(L2.slice(i),8,h-20); } /* trop long : sur deux lignes plutôt que coupé */ } if(MMAG){ x.fillStyle='#ffd27a'; x.fillText(fitTxt(x,M_('couleurs : magnétisme du sol (bleu / rouge = sens opposés, Mars Global Surveyor)'),M_('couleurs : magnétisme du sol (MGS)'),w-14),8,h-7); } else { x.fillStyle='#b49cff'; x.fillText(fitTxt(x,M_('violet : sol très magnétique (foncé : zone à aurores)'),M_('violet : sol très magnétique'),w-14),8,h-7); }
 }
 /* chronologie : méridien central des formations et zone à aurores côté nuit */
 function mTimeline(cv,ts,win,HH){
@@ -242,6 +253,6 @@ if(MARS){
   const ft=document.getElementById('fType'); if(ft) ft.innerHTML=['SYR','OLY','VAL','ELY','ACI','CRU','CRN','KEY','ALR'].map(f=>`<span class="chip" data-v="${f}"><span class="dot" style="background:${MF[f].c}"></span>${(f==='KEY'||f==='CRN'||f==='CRU'||f==='ALR')?MF[f].n:MF[f].n+' ('+M_('MC')+')'}</span>`).join('');
   for(const id of ['fDT','fSat','fDf']){ const el=document.getElementById(id); if(el&&el.closest('.fgroup')) el.closest('.fgroup').style.display='none'; }
   const sp=document.getElementById('spotPanel'); if(sp) sp.style.display='none';
-  const h1=document.querySelector('header h1'); if(h1) h1.textContent=M_('Mars 2026-2027 — phase, face nocturne, méridien central et campagne aurores et nuages');
+  setTimeout(()=>{ const h1=document.querySelector('header h1'); if(h1) h1.textContent=mOut(Date.now())&&Date.now()>MD.e.t0?M_('Mars {0} — phase, face nocturne et méridien central',seasonOf('mars',Date.now())):M_('Mars 2026-2027 — phase, face nocturne, méridien central et campagne aurores et nuages'); },0);
   const hs=document.querySelector('header .sub'); if(hs) hs.innerHTML=M_('Phase et face nocturne visible, méridien central, zone à aurores, saison martienne (Ls), météo dans la direction de Mars et bulletin d’alerte de la campagne')+' · '+M_('visibilité calculée pour')+' <b class="siteName"></b> (<span id="siteCoord"></span>) · '+M_('heures en')+' <b id="tzName"></b>';
 }
