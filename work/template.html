@@ -534,7 +534,7 @@ body.oldHost .newAddr{display:block}
         <li data-h="m11"><b>Site d’observation</b> : tapez une localité (et au besoin le pays, après une virgule). La liste intégrée (environ 20 000 localités, dont toutes les communes et la plupart des villages de Belgique et du Luxembourg) fonctionne hors ligne ; « Chercher en ligne » interroge OpenStreetMap (Nominatim) pour les autres lieux. Vous pouvez aussi saisir des coordonnées. Le choix est mémorisé dans votre navigateur.</li>
         <li data-h="m12"><b>Visibilité</b> : hauteurs du Soleil et de Jupiter calculées pour le site choisi (positions apparentes issues de l’éphéméride JPL DE421, sans réfraction, précision ≈ 0,1°) au début, au milieu et à la fin de chaque événement, et en continu dans les animations. « De nuit » signifie Soleil à plus de 12° sous l’horizon et Jupiter au-dessus de la hauteur minimale choisie au milieu de l’événement.</li>
         <li data-h="m13"><b>Sources</b> : les heures (début, fin), paramètres d’impact et chutes d’éclat des phénomènes mutuels proviennent du serveur <b>MULTI-SAT de l’IMCCE</b> (géocentre, TU ; 304 phénomènes du 11 mai 2026 au 10 août 2027). Quelques phénomènes ayant lieu <b>devant le disque de Jupiter</b>, que MULTI-SAT ne liste pas, viennent des éphémérides IMCCE 2026 ou, à défaut, de mon calcul. Les heures des transits de satellites et d’ombres proviennent des éphémérides de l’IMCCE pour 2026 et 2027 (TU). Mon propre calcul (théorie analytique E5 de Lieske, méthode « haute précision » de Meeus, <i>Astronomical Algorithms</i>, ch. 44) sert aux schémas et animations, et de <b>vérification</b> : chaque fiche affiche son heure et son écart avec l’IMCCE (colonne « Source »). Sur la saison, il retrouve 297 des 304 phénomènes MULTI-SAT avec un écart médian de +0,3 min sur l’heure de début (90 % des écarts sous 2,5 min ; davantage pour quelques phénomènes très lents ou rasants), et les 963 transits avec un écart médian de 0,5 min (maximum 3,8 min).</li>
-        <li data-h="m17"><b>Rendu réaliste</b> (bouton « ◐ » des fiches, mémorisé) : cartes de surface de Celestia pour Jupiter et ses quatre satellites, en 512 × 256 pour les petits globes (réduction soignée de la carte détaillée) et en 2048 × 1024 pour les grands, couleurs recalées : Jupiter, Askaniy Anpilogov, d’après Juno et Cassini (NASA/JPL/SwRI/MSSS, Björn Jónsson ; CC BY 3.0) ; Io, ItzImcool, d’après l’USGS et JunoCam (CC BY 4.0) ; Ganymède, Askaniy Anpilogov, d’après l’USGS et Juno (Brian Swift ; CC BY 3.0). Europe, John van Vliet ; Callisto, Askaniy Anpilogov d’après John van Vliet (CC BY-SA, licence habituelle de ces auteurs, pas encore indiquée sur ces deux fichiers dans Celestia). La carte de Jupiter tourne avec le méridien central calculé (Système II) et est décalée pour que sa Grande Tache Rouge soit à la longitude réglée : l’aspect des bandes est celui de l’époque Cassini (2000), seule la position de la GTR suit l’actualité. Les satellites montrent la face tournée vers la Terre (rotation synchrone), calculée d’après leur position sur l’orbite, avec la phase et un léger assombrissement centre-bord ; quand ils sont trop petits à l’écran (moins de 1,5 pixel de rayon), ils deviennent un point de la couleur moyenne de leur carte. Le bouton « ◐ Schéma » revient au dessin simplifié, plus lisible pour les ombres. <b>Zoom</b> dans les animations (molette ou pincement, glisser pour déplacer, ⤢ pour revenir ; boutons −, +, ⤢ et 🎯, qui cadre le phénomène et le suit pendant l’animation) : jusqu’à ×8 pour Jupiter, ×8 pour Mars. La carte la mieux adaptée est choisie selon la taille du globe à l’écran ; les cartes détaillées sont chargées en arrière-plan peu après l’ouverture de la page (au premier zoom ou plein écran si le mode économie de données est activé). Dans « Jupiter cette nuit » et « Mars cette nuit », le même zoom va de tout le système des satellites (jusqu’à Callisto, ou jusqu’à Deimos) à ×8 pour Jupiter et ×8 pour Mars ; la molette n’y agit qu’après un clic dans la fenêtre ou avec la touche Ctrl. Bouton ⛶ : chaque fenêtre en plein écran (sur téléphone Android, passage en paysage ; sur iPhone, la barre d’adresse de Safari reste visible, sauf si la page est ajoutée à l’écran d’accueil). Commandes de lecture : un clic sur l’image lance ou met en pause l’animation, un double-clic passe en plein écran ; en faisant glisser la barre de temps pendant la lecture, l’animation suit puis reprend au point choisi ; clavier : espace (lecture / pause), ← → (reculer / avancer dans les animations), F (plein écran). Dans « … cette nuit », sélecteur de vitesse (×½ à ×4) ; les animations avancent au rythme de l’écran, au plus 60 images par seconde (30 quand la batterie est faible).</li>
+        <li data-h="m17"><b>Rendu réaliste</b> (bouton « ◐ » des fiches, mémorisé) : cartes de surface de Celestia pour Jupiter et ses quatre satellites, en 512 × 256 pour les petits globes (réduction soignée de la carte détaillée) et en 2048 × 1024 pour les grands, couleurs recalées : Jupiter, Askaniy Anpilogov, d’après Juno et Cassini (NASA/JPL/SwRI/MSSS, Björn Jónsson ; CC BY 3.0) ; Io, ItzImcool, d’après l’USGS et JunoCam (CC BY 4.0) ; Ganymède, Askaniy Anpilogov, d’après l’USGS et Juno (Brian Swift ; CC BY 3.0). Europe, John van Vliet ; Callisto, Askaniy Anpilogov d’après John van Vliet (CC BY-SA, licence habituelle de ces auteurs, pas encore indiquée sur ces deux fichiers dans Celestia). La carte de Jupiter tourne avec le méridien central calculé (Système II) et est décalée pour que sa Grande Tache Rouge soit à la longitude réglée : l’aspect des bandes est celui de l’époque Cassini (2000), seule la position de la GTR suit l’actualité. Les satellites montrent la face tournée vers la Terre (rotation synchrone), calculée d’après leur position sur l’orbite, avec la phase et un léger assombrissement centre-bord ; quand ils sont trop petits à l’écran (moins de 1,5 pixel de rayon), ils deviennent un point de la couleur moyenne de leur carte. Le bouton « ◐ Schéma » revient au dessin simplifié, plus lisible pour les ombres. <b>Zoom</b> dans les animations (molette ou pincement, glisser pour déplacer, ⤢ pour revenir ; boutons −, +, ⤢ et 🎯, qui cadre le phénomène et le suit pendant l’animation) : jusqu’à ×8 pour Jupiter, ×8 pour Mars. La carte la mieux adaptée est choisie selon la taille du globe à l’écran ; les cartes détaillées sont chargées en arrière-plan peu après l’ouverture de la page (au premier zoom ou plein écran si le mode économie de données est activé). Dans « Jupiter cette nuit » et « Mars cette nuit », le même zoom va de tout le système des satellites (jusqu’à Callisto, ou jusqu’à Deimos) à ×8 pour Jupiter et ×8 pour Mars ; la molette n’y agit qu’après un clic dans la fenêtre ou avec la touche Ctrl. Bouton ⛶ : chaque fenêtre en plein écran (sur téléphone Android, passage en paysage ; sur iPhone, la barre d’adresse de Safari reste visible, sauf si la page est ajoutée à l’écran d’accueil). Commandes de lecture : un clic sur l’image lance ou met en pause l’animation, un double-clic passe en plein écran ; en faisant glisser la barre de temps pendant la lecture, l’animation suit puis reprend au point choisi ; clavier : espace (lecture / pause), ← → (reculer / avancer dans les animations), F (plein écran). Dans « … cette nuit », sélecteur de vitesse (×½ à ×4) ; les animations avancent au rythme de l’écran, au plus 60 images par seconde (30 quand la batterie est faible). Les satellites s’éteignent progressivement en entrant dans l’ombre de Jupiter : pour chaque point de leur surface, la page calcule la part du disque solaire masquée (mi-extinction à l’heure de l’IMCCE, à une minute près). Pendant la saison IMCCE, l’ombre d’un satellite sur un autre suit la géométrie de l’IMCCE ; hors saison, elle est calculée.</li>
         <li data-h="m18"><b>Carte des observateurs</b> : quand vous choisissez un site d’observation et que la case « Apparaître sur la carte des observateurs » reste cochée, la page envoie une seule fois ce lieu, arrondi à 0,1° (≈ 10 km), avec le nom de la localité et le pays, à un petit service hébergé chez Cloudflare. Aucune adresse IP ni aucun identifiant n’est enregistré. Le site par défaut (Liège) n’est envoyé que si vous le choisissez vous-même. Décochez la case pour ne rien envoyer.</li>
         <li data-h="m19"><b>Ovale BA et objet personnalisé</b> (panneau « Taches et objets sur Jupiter », boutons non cochés par défaut) : comme pour la GTR, la page calcule chaque passage au méridien central et la plage de visibilité, du bord est au bord ouest. Ovale BA : ajustement linéaire de 25 mesures en Système III sur les mêmes cartes (2 septembre – 5 décembre 2026 ; il ressort nettement sur les images au filtre méthane) : L3 = 140,0° le 1er décembre 2026, dérive −0,135° par jour (≈ −4,1° par mois en Système III, −12,2° en Système II), latitude 33,5° S (BAA). Il dérive nettement plus lentement qu’en 2024-25 (−16 à −18° par 30 jours en Système II). BA rattrape la GTR d’environ 0,45° par jour : les deux ovales devraient se trouver sur le même méridien vers le 21–26 avril 2027 (vers L3 ≈ 120°), et BA devrait passer au sud de la GTR de début avril à début mai 2027. Sa dérive peut changer brusquement : recalez-la dès que vous disposez d’une mesure récente. Les réglages GTR et BA enregistrés par une version antérieure sont remplacés une fois par ces valeurs (l’objet personnalisé est conservé). Objet personnalisé (impact, tache…) : donnez sa latitude, puis soit sa longitude dans le Système I, II ou III avec la date de la mesure, soit sa distance au méridien central sur une image à un instant donné (la page en déduit la longitude). La dérive est en Système II ; elle peut aussi se calculer depuis la vitesse du vent à cette latitude (Système III, DL3 = DL2 + 8,0°/30 j). Un débris d’impact flotte souvent plus haut que les nuages et dérive plus lentement que le vent mesuré sur ceux-ci : corrigez la dérive après les premières mesures.</li>
         <li data-h="m20"><b>Animations et plage</b> : chaque animation démarre 5 minutes avant le début du phénomène. Le menu de la barre de lecture élargit la plage : « ± 1 h » ou « ± 2 h » autour du phénomène, ou « Séquence », qui regroupe automatiquement tous les phénomènes de la nuit qui s’enchaînent avec celui-ci (phénomènes mutuels, transits et ombres, éclipses par Jupiter, doubles transits) tant qu’il n’y a pas plus de 45 minutes sans rien entre eux. Deux autres choix couvrent « Jupiter observable » (la partie de la nuit où Jupiter dépasse la hauteur minimale, Soleil sous −12°, ou −6° avec le filtre « crépuscule nautique ») et « Nuit entière » (de midi à midi, y compris ce qui se passe quand Jupiter est couché ou de jour). En plage élargie, le globe montre tous les satellites, leurs ombres, la GTR, l’ovale BA et l’objet personnalisé s’ils sont affichés ; le gros plan bascule sur le phénomène mutuel en cours dès que le curseur y entre ; la chronologie liste tout ce qui se passe (cliquez dessus pour vous y placer) ; la vitesse de lecture (×½, ×1, ×2) et la plage choisie sont mémorisées. Dans la liste, la mention « ▶ séquence de la nuit » ouvre directement l’animation complète. Sur le graphique de la saison zoomé, un clic sur une zone vide d’une nuit ouvre l’animation de toute cette nuit. Les satellites hors du disque y sont placés par une méthode simplifiée (≈ 0,1 rayon de Jupiter), les phénomènes mutuels gardent leur calcul précis dans le gros plan.</li>
@@ -580,7 +580,7 @@ body.oldHost .newAddr{display:block}
   <div class="box">
     <div class="dhead">
       <div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div>
-      <div class="dbtns" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" id="realBtn" title="Basculer entre le rendu réaliste (cartes de surface de Stellarium) et le schéma simplifié"></button><a class="btn" id="stelBtn" target="_blank" rel="noopener" title="Ouvre Stellarium Web dans un nouvel onglet : date et heure du curseur, site choisi, centré sur Jupiter avec ses satellites concernés">Stellarium ↗</a><button class="btn" id="icsBtn" title="Ajouter à mon agenda">Agenda (.ics)</button><button class="btn" id="closeBtn">Fermer ✕</button></div>
+      <div class="dbtns" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" id="realBtn" title="Basculer entre le rendu réaliste (cartes de surface de Celestia) et le schéma simplifié"></button><a class="btn" id="stelBtn" target="_blank" rel="noopener" title="Ouvre Stellarium Web dans un nouvel onglet : date et heure du curseur, site choisi, centré sur Jupiter avec ses satellites concernés">Stellarium ↗</a><button class="btn" id="icsBtn" title="Ajouter à mon agenda">Agenda (.ics)</button><button class="btn" id="closeBtn">Fermer ✕</button></div>
     </div>
     <div class="slider">
       <button class="btn" id="playBtn">▶ Lecture</button>
@@ -1504,7 +1504,8 @@ function drawGlobeWide(e,ts){
   ML.forEach((o,i)=>{ const s=i+1; if(o.z<=0){ const P=satXY(s,ts,o); o={...o,x:P[0],y:P[1]}; } if(Math.abs(o.x)>EXT) return; if(o.z>0 && o.x*o.x+(o.y*FLAT)**2<1) return; if(onDisc(s)) return;
     let lit=1, st='';
     if(WJE.some(r=>{ const [p,q]=jeInt(r); return r[0]===s&&p<=ts&&ts<=q; })){ lit=0.12; st=' '+t('(dans l’ombre)'); }
-    else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); lit=Math.max(0.15,1-l); if(l>0.02) st=' '+t('(éclipsé)'); }
+    else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); if(l>0.02) st=' '+t('(éclipsé)'); }
+    lit=satLight(s,ts);
     const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); satBody(x,X,Y,r,s,lit);
     if(lit<0.5){ x.strokeStyle='rgba(207,216,227,.6)'; x.lineWidth=1/ZS; x.setLineDash([2/ZS,2/ZS]); x.beginPath(); x.arc(X,Y,r+2/ZS,0,7); x.stroke(); x.setLineDash([]); x.lineWidth=1; }
     label(x,NAMES[s]+st,X,Y-r-6/ZS,WSATS.has(s)?SCOL[s]:'#c9d2ea',(WSATS.has(s)?'bold ':'')+'12px system-ui'); });
@@ -2133,10 +2134,22 @@ renderWx(); wxLoad(false);
 
 addEventListener('resize',()=>{ if(cur&&dl.style.display==='block'){ if(EXPORTING) return; MOBFIX=0; MHc=mobH(); fitMob(); } });
 
+/* éclairage des satellites : positions (rayons de Jupiter, x vers l'ouest, y vers le nord de Jupiter, z vers l'arrière) et direction du Soleil */
+function satOcc(s,ts){ try{ const ML=moonsLow(ts), o=ML[s-1], js=jupSunVec(ts); if(!js) return null; const n=Math.hypot(js[0],js[1],js[2]), SM=[js[0]/n,js[1]/n,-js[2]/n];
+  const rAU=(typeof LTAB!=='undefined'&&LTAB)?ltI('jr',ts):5.2, aS=696000/(rAU*1.496e8), Q=[];
+  const ins=pevSeason(ts); for(let k=1;k<=4;k++) if(k!==s){ const q=ML[k-1]; Q.push([q.x,q.y,q.z,ins?0:RKM[k]/RJ]); }
+  let M=null, ec=null; if(ins){ ec=EV.find(e=>e.k==='EC'&&e.b===s&&e.fr&&e.t1-120000<=ts&&ts<=e.t2+120000); if(ec){ const m=Math.max(-ec.half,Math.min(ec.half,(ts-ec.tm)/60000)), f=frameAt(ec,m); M=[f[0],f[1],RKM[s],ec.dz,RKM[ec.a]/ec.dz,ec.th]; } }
+  return {C:[o.x,o.y,o.z,RKM[s]/RJ],Q,SM,aS,M,ec}; }catch(_){ return null; } }
+function satLight(s,ts){ const g=satOcc(s,ts); if(!g) return 1; const P=g.C, SM=g.SM, aS=g.aS, dJ=Math.hypot(P[0],P[1],P[2]);
+  const toJ=[-P[0]/dJ,-P[1]/dJ,-P[2]/dJ], d=SM[0]*toJ[0]+SM[1]*toJ[1]+SM[2]*toJ[2], cr=Math.hypot(SM[1]*toJ[2]-SM[2]*toJ[1],SM[2]*toJ[0]-SM[0]*toJ[2],SM[0]*toJ[1]-SM[1]*toJ[0]);
+  const aJ=Math.asin(Math.min(1,1/dJ)), c=Math.max(-1,Math.min(1,(Math.atan2(cr,d)-aJ)/aS)); let v=1-(Math.acos(c)-c*Math.sqrt(1-c*c))/Math.PI;
+  if(g.ec) v*=1-lossAt(g.ec,Math.max(-g.ec.half,Math.min(g.ec.half,(ts-g.ec.tm)/60000)));
+  for(const Q of g.Q){ if(!(Q[3]>0)) continue; const D=[Q[0]-P[0],Q[1]-P[1],Q[2]-P[2]], al=D[0]*SM[0]+D[1]*SM[1]+D[2]*SM[2]; if(al<=0) continue; const sep=Math.hypot(D[0]-al*SM[0],D[1]-al*SM[1],D[2]-al*SM[2])/al, aT=Q[3]/Math.hypot(...D); v*=1-discOverlap(aS,aT,sep)/(Math.PI*aS*aS); }
+  return Math.max(0,Math.min(1,v)); }
 function satBody(x,cx,cy,r,s,lit=1){
   /* carte réelle dès 1,5 px de rayon (face visible selon la rotation synchrone, phase et assombrissement centre-bord) ; en dessous, point de la couleur moyenne de la carte */
   const sc=(()=>{ const m=x.getTransform(); return Math.hypot(m.a,m.b)/DPR(); })();   // taille réelle à l’écran (zoom compris)
-  if(REAL&&TEX[s]&&r*sc>=1.5){ const T=TEX[s]; texSphere(x,T,cx,cy,r,1,T.w/2-subLon(s,DRAW_TS)*T.w/360,lit,jupSunVec(DRAW_TS),1); return; }
+  if(REAL&&TEX[s]&&r*sc>=1.5){ const T=TEX[s]; if(glSphere(x,T,cx,cy,r,1,T.w/2-subLon(s,DRAW_TS)*T.w/360,1,jupSunVec(DRAW_TS),1,satOcc(s,DRAW_TS))) return; texSphere(x,T,cx,cy,r,1,T.w/2-subLon(s,DRAW_TS)*T.w/360,lit,jupSunVec(DRAW_TS),1); return; }
   if(REAL&&TEX[s]){ x.globalAlpha=lit; x.fillStyle=TEX[s].mc; x.beginPath(); x.arc(cx,cy,Math.max(r,0.8/sc),0,7); x.fill(); x.globalAlpha=1; return; }
   const g=x.createRadialGradient(cx-r*0.35,cy-r*0.35,r*0.1,cx,cy,r);
   g.addColorStop(0,'#fff'); g.addColorStop(0.25,SCOL[s]); g.addColorStop(1,shade(SCOL[s],0.45));
@@ -2261,7 +2274,7 @@ function zmBegin(w,h,cx,cy,R,tg,zmax,fl,zmin){ ZM.geo={w,h,cx,cy,R,fl:fl||FLAT};
   if(tg) ZM.auto=Math.max(2,Math.min(ZM.zmax,(Math.min(w,h)/2)/(R*(tg[2]*1.25+0.18))));
   ZM.z=Math.max(ZM.zmin,Math.min(ZM.zmax,ZM.z));
   if(ZM.z<=1.001){ if(ZM.z>0.999) ZM.z=1; ZM.u=0; ZM.v=0; } else if(ZM.follow&&tg){ ZM.u=tg[0]; ZM.v=tg[1]; }
-  ZM.u=Math.max(-2.6,Math.min(2.6,ZM.u)); ZM.v=Math.max(-2,Math.min(2,ZM.v));
+  ZM.u=Math.max(-30,Math.min(30,ZM.u)); ZM.v=Math.max(-30,Math.min(30,ZM.v));   /* tout le système des satellites (Callisto ≈ 26 rayons) */
   if(ZM.z>1&&!TEX_HI_ST) texHiLoad();
   return {z:ZM.z,X:cx+ZM.u*R,Y:cy-ZM.v*R}; }
 function zmApply(x,w,h,cx,cy,R,tg,zmax,fl,zmin){ const V=zmBegin(w,h,cx,cy,R,tg,zmax,fl,zmin); ZS=V.z; if(V.z!==1){ x.translate(w/2,h/2); x.scale(V.z,V.z); x.translate(-V.X,-V.Y); } return V; }
@@ -2371,7 +2384,14 @@ addEventListener('keydown',ev=>{ const tg=ev.target, tn=tg&&tg.tagName; if(ev.ct
   else if((ev.key==='f'||ev.key==='F')&&(det||FS.cv||pevVis(base))){ ev.preventDefault(); FS.cv?fsClose():fsOpen(det?cv1:base); } });
 /* cible du suivi automatique pour un phénomène de Jupiter : [u, v, étendue] en rayons de Jupiter */
 function jTarget(e,ts){ try{ const P=[], add=p=>{ if(p&&isFinite(p[0])&&isFinite(p[1])) P.push([p[0],p[1]]); };
-  if(WIDE||e.k==='NIGHT'){ const ML=moonsLow(ts); TRL.filter(o=>o.t1<=ts&&ts<=o.t2).forEach(o=>add(o.sh?trPos(o,ts):satXY(o.s,ts,ML[o.s-1]))); }
+  if(WIDE||e.k==='NIGHT'){ const ML=moonsLow(ts);
+    /* priorité : phénomène mutuel en cours, puis éclipse / occultation par Jupiter (± 15 min autour de l'entrée ou de la sortie), puis transits et ombres */
+    const mu=EV.find(m=>(m.k==='OC'||m.k==='EC')&&m.t1-120000<=ts&&ts<=m.t2+120000);
+    if(mu){ for(const k of (mu.k==='EC'?[mu.b]:[mu.a,mu.b])) add([ML[k-1].x,ML[k-1].y]); }
+    else { const JL=D.je.concat((typeof GEN!=='undefined'&&GEN&&GEN.je)||[]), W=15*60000;
+      const je=JL.find(r=>{ const t0=r[1]??r[2]; if(t0==null||Math.abs(t0-ts)>12*3600000) return false; const [p,q]=jeInt(r); return (ts>=p-W&&ts<=p+W)||(ts>=q-W&&ts<=q+W); });
+      if(je){ const o=ML[je[0]-1]; add([o.x,o.y]); }
+      else TRL.filter(o=>o.t1<=ts&&ts<=o.t2).forEach(o=>add(o.sh?trPos(o,ts):satXY(o.s,ts,ML[o.s-1]))); } }
   else if(e.k==='TR'){ add(trPos(e,ts)); }
   else if(e.k==='JE'){ const o=moonsLow(ts)[e.s-1]; add([o.x,o.y]); }
   else if(e.k==='DT'){ const S=interpScene(e,ts); for(const s of sats(e)){ const o=S[s-1]; if(!o) continue; if(!o.h) add([o.x,o.y]); if(o.sh) add(o.sh); } }
@@ -2400,6 +2420,13 @@ function glInit(){ if(GL.ok!==null) return GL.ok; GL.ok=false;
     const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
     const fs=`precision highp float;
 uniform sampler2D T; uniform vec2 O; uniform float HB; uniform vec3 MA; uniform vec3 MB; uniform vec4 G; uniform float UC; uniform vec4 L; uniform vec3 S; uniform float ED;
+uniform vec4 SC; uniform vec4 Q0; uniform vec4 Q1; uniform vec4 Q2; uniform vec3 SM; uniform vec2 SA; uniform vec4 MU0; uniform vec3 MU1;
+float ov(float r1,float r2,float d){ if(d>=r1+r2) return 0.; if(d<=abs(r1-r2)) return 3.14159265*min(r1,r2)*min(r1,r2);
+  float a=r1*r1*acos(clamp((d*d+r1*r1-r2*r2)/(2.*d*r1),-1.,1.)), b=r2*r2*acos(clamp((d*d+r2*r2-r1*r1)/(2.*d*r2),-1.,1.)), c=0.5*sqrt(max(0.,(-d+r1+r2)*(d+r1-r2)*(d-r1+r2)*(d+r1+r2))); return a+b-c; }
+float occS(vec3 P,vec4 Q){ if(Q.w<=0.) return 1.; vec3 D=Q.xyz-P; float al=dot(D,SM); if(al<=0.) return 1.; float sep=length(D-al*SM)/al, aT=Q.w/length(D); return 1.-ov(SA.x,aT,sep)/(3.14159265*SA.x*SA.x); }
+/* part du disque solaire visible depuis le point P (rayons de Jupiter) : Jupiter (bord droit : le Soleil est minuscule devant lui) puis les autres satellites */
+float sunVis(vec3 P){ float dJ=length(P); vec3 toJ=-P/dJ; float aJ=asin(min(1.,1./dJ)), sep=atan(length(cross(SM,toJ)),dot(SM,toJ)), c=clamp((sep-aJ)/SA.x,-1.,1.);
+  float v=1.-(acos(c)-c*sqrt(1.-c*c))/3.14159265; return v*occS(P,Q0)*occS(P,Q1)*occS(P,Q2); }
 void main(){ float X=O.x+gl_FragCoord.x, Y=O.y+(HB-gl_FragCoord.y);
   float lx=MA.x*X+MA.y*Y+MA.z, ly=MB.x*X+MB.y*Y+MB.z;
   float nx=(lx-G.x)/G.z, ny=-(ly-G.y)/G.w, r2=nx*nx+ny*ny; if(r2>=1.) discard;
@@ -2409,13 +2436,15 @@ void main(){ float X=O.x+gl_FragCoord.x, Y=O.y+(HB-gl_FragCoord.y);
     if(L.y>0.5){ float e=max(m0,0.); s=min(1.1,pow(e+1e-6,0.6)*pow(mu,-0.4)); }
     else { float e=max(m0+0.035,0.)/1.035; s=min(1.12,pow(e+1e-6,L.z)*pow(mu,L.z-1.))*L.w; } }
   else s=0.2+0.8*pow(z,0.6);
+  if(SA.y>0.5) s*=sunVis(SC.xyz+SC.w*vec3(nx,ny,-z));
+  if(MU1.z>0.5){ float rho=length(vec2(nx*MU0.z-MU0.x,ny*MU0.z-MU0.y))/MU0.w; s*=1.-ov(MU1.y,MU1.x,rho)/(3.14159265*MU1.y*MU1.y); }
   float a=clamp((1.-sqrt(r2))*ED,0.,1.);
   gl_FragColor=vec4(c*s*a,a); }`;
     const sh=(t,src)=>{ const o=g.createShader(t); g.shaderSource(o,src); g.compileShader(o); if(!g.getShaderParameter(o,g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o)); return o; };
     const pr=g.createProgram(); g.attachShader(pr,sh(g.VERTEX_SHADER,vs)); g.attachShader(pr,sh(g.FRAGMENT_SHADER,fs)); g.linkProgram(pr); if(!g.getProgramParameter(pr,g.LINK_STATUS)) throw new Error('link');
     g.useProgram(pr); const b=g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER,b); g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
     const loc=g.getAttribLocation(pr,'p'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc,2,g.FLOAT,false,0,0);
-    for(const k of ['T','O','HB','MA','MB','G','UC','L','S','ED']) GL.u[k]=g.getUniformLocation(pr,k);
+    for(const k of ['T','O','HB','MA','MB','G','UC','L','S','ED','SC','Q0','Q1','Q2','SM','SA','MU0','MU1']) GL.u[k]=g.getUniformLocation(pr,k);
     GL.pa=loc;
     /* ombres des satellites : pénombre = fraction du disque solaire masquée (petits angles calculés sans arccos, précis en simple précision) */
     const fs2=`precision highp float;
@@ -2485,14 +2514,16 @@ function glShadow(x,cx,cy,R,S,sv,aS,Rs,A0,BX,BY,BW,BH,Mi){ if(!glInit()) return 
     g.uniform3f(U.S,S[0],S[1],S[2]); g.uniform3f(U.SV,sv[0],sv[1],sv[2]); g.uniform3f(U.P,aS,Rs,A0); g.drawArrays(g.TRIANGLE_STRIP,0,4);
     x.save(); x.setTransform(1,0,0,1,0,0); x.globalAlpha=1; x.imageSmoothingEnabled=false; x.drawImage(GL.c,0,GL.H-BH,BW,BH,BX,BY,BW,BH); x.restore(); return true; }
   catch(e){ GL.ok=false; return false; } }
-function glSphere(x,T,cx,cy,R,flat,uc,lit,sun,sat){ if(!(GL.ok===true||glInit())) return false;
+function glSphere(x,T,cx,cy,R,flat,uc,lit,sun,sat,occ){ if(!(GL.ok===true||glInit())) return false;
   try{ glUse(GL.p,GL.pa); const g=GL.g, TT=T.hi||T, M=x.getTransform(), Mi=M.inverse(), sc=Math.hypot(M.a,M.b), C=M.transformPoint({x:cx,y:cy}), rd=R*sc*Math.max(1,1/flat)+2;
     const X0=Math.max(0,Math.floor(C.x-rd)), Y0=Math.max(0,Math.floor(C.y-rd)), X1=Math.min(x.canvas.width,Math.ceil(C.x+rd)), Y1=Math.min(x.canvas.height,Math.ceil(C.y+rd)); if(X1<=X0||Y1<=Y0) return true;
     const Wb=X1-X0, Hb=Y1-Y0; glReg(Wb,Hb);
     g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D,glTex(TT)); const U=GL.u;
     g.uniform1i(U.T,0); g.uniform2f(U.O,X0,Y0); g.uniform1f(U.HB,Hb); g.uniform3f(U.MA,Mi.a,Mi.c,Mi.e); g.uniform3f(U.MB,Mi.b,Mi.d,Mi.f);
     g.uniform4f(U.G,cx,cy,R,R/flat); g.uniform1f(U.UC,uc/T.w+(TT===T?0:(TT.du||0))/512); g.uniform4f(U.L,sun?1:0,sat?1:0,MNK,MNG);
-    g.uniform3f(U.S,sun?sun[0]:0,sun?sun[1]:0,sun?sun[2]:1); g.uniform1f(U.ED,R*sc); g.drawArrays(g.TRIANGLE_STRIP,0,4);
+    g.uniform3f(U.S,sun?sun[0]:0,sun?sun[1]:0,sun?sun[2]:1); g.uniform1f(U.ED,R*sc);
+    if(occ){ g.uniform4f(U.SC,...occ.C); g.uniform4f(U.Q0,...occ.Q[0]); g.uniform4f(U.Q1,...occ.Q[1]); g.uniform4f(U.Q2,...occ.Q[2]); g.uniform3f(U.SM,...occ.SM); g.uniform2f(U.SA,occ.aS,1); if(occ.M){ g.uniform4f(U.MU0,occ.M[0],occ.M[1],occ.M[2],occ.M[3]); g.uniform3f(U.MU1,occ.M[4],occ.M[5],1); } else g.uniform3f(U.MU1,0,0,0); } else { g.uniform2f(U.SA,0,0); g.uniform3f(U.MU1,0,0,0); }
+    g.drawArrays(g.TRIANGLE_STRIP,0,4);
     x.save(); x.setTransform(1,0,0,1,0,0); x.globalAlpha=lit===undefined?1:lit; x.imageSmoothingEnabled=false; x.drawImage(GL.c,0,GL.H-Hb,Wb,Hb,X0,Y0,Wb,Hb); x.restore(); return true; }
   catch(e){ GL.ok=false; return false; } }
 function texSphere(x,T,cx,cy,R,flat,uc,lit,sun,sat){
@@ -2550,7 +2581,7 @@ function drawMoon(x,o,s,cx,cy,R,inv){
   const X=cx+o.x*R, Y=cy-o.y*R; if(Math.abs(o.x)>3.2) return;
   const r=Math.max(2.5/ZS,RKM[s]/RJ*R);
   if(o.h) return; // caché derrière Jupiter
-  satBody(x,X,Y,r,s,o.e?0.15:1);
+  satBody(x,X,Y,r,s,satLight(s,DRAW_TS));
   if(o.z<=0 && o.x*o.x+(o.y*FLAT)**2<1){ x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; }
   label(x,NAMES[s]+(o.e?' '+t('(éclipsé)'):''),X,Y-r-6/ZS,inv.has(s)?SCOL[s]:'#8f9bb8',(inv.has(s)?'bold ':'')+'12px system-ui');
 }
@@ -3015,7 +3046,7 @@ function drawGlobePlain(e,ts){
   jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
   if(e.k==='JE'){ ML.forEach((o,i)=>{ const s=i+1; if(Math.abs(o.x)>ext) return; if(o.z>0 && o.x*o.x+(o.y*FLAT)**2<1) return; if(TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2)) return;
       let dark=false; if(s===e.s){ dark = (e.tD&&e.tR)? (ts>=e.tD&&ts<=e.tR) : e.tD? ts>=e.tD : ts<=e.tR; }
-      const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); satBody(x,X,Y,r,s,dark?0.12:1);
+      const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); satBody(x,X,Y,r,s,satLight(s,ts));
       if(dark){ x.strokeStyle='rgba(207,216,227,.6)'; x.lineWidth=1/ZS; x.setLineDash([2/ZS,2/ZS]); x.beginPath(); x.arc(X,Y,r+2/ZS,0,7); x.stroke(); x.setLineDash([]); x.lineWidth=1; }
       label(x,NAMES[s]+(dark?' '+t('(dans l’ombre)'):''),X,Y-r-6/ZS,s===e.s?SCOL[s]:'#c9d2ea',(s===e.s?'bold ':'')+'12px system-ui'); }); }
   const near=TRL.filter(o=>o.t1-25*60000<=ts && ts<=o.t2+25*60000);
@@ -3272,15 +3303,16 @@ function jnGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x
   jnRot(x,w/2,h/2,rot,()=>{ const cx=0, cy=0;
     const onDisc=s=>TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2);
     // satellites derrière le globe (partiellement visibles au bord)
-    ML.forEach((o,i)=>{ const s=i+1; if(o.z<=0||onDisc(s)) return; if(Math.abs(o.x)>EXT*1.5/Math.min(1,ZS)) return; if(o.x*o.x+(o.y*FLAT)**2<1) return;
-      const ecl=jnEcl(s,ts), X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,ecl?0:1,NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''),'#c9d2ea'); });
+    ML.forEach((o,i)=>{ const s=i+1; if(o.z<=0||onDisc(s)) return; if(ZS===1&&Math.abs(o.x)>EXT*1.5) return; if(o.x*o.x+(o.y*FLAT)**2<1) return;
+      const ecl=jnEcl(s,ts), X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,satLight(s,ts),NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''),'#c9d2ea'); });
     jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
     const near=TRL.filter(o=>o.t1<=ts&&ts<=o.t2);
     drawShadows(x,cx,cy,R,ts);
-    ML.forEach((o,i)=>{ const s=i+1; if(o.z>0||onDisc(s)) return; const P=satXY(s,ts,o), X=cx+P[0]*R, Y=cy-P[1]*R; if(Math.abs(P[0])>EXT*1.5/Math.min(1,ZS)) return;
+    ML.forEach((o,i)=>{ const s=i+1; if(o.z>0||onDisc(s)) return; const P=satXY(s,ts,o), X=cx+P[0]*R, Y=cy-P[1]*R; if(ZS===1&&Math.abs(P[0])>EXT*1.5) return;
       let lit=1, st=''; if(jnEcl(s,ts)){ lit=0.12; st=' '+t('(dans l’ombre)'); }
-      else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); lit=Math.max(0.15,1-l); if(l>0.02) st=' '+t('(éclipsé)'); }
-      const r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,lit<0.13?0:lit,NAMES[s]+st,'#c9d2ea'); });
+      else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); if(l>0.02) st=' '+t('(éclipsé)'); }
+      lit=satLight(s,ts);
+      const r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,lit<0.02?0:lit,NAMES[s]+st,'#c9d2ea'); });
     near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);
       satBody(x,X,Y,r,o.s); x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; label(x,NAMES[o.s],X,Y-r-6/ZS,SCOL[o.s],'bold 12px system-ui'); });
     near.filter(o=>o.sh).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,'#ffe9c9','11.5px system-ui'); }); });
