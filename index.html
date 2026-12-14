@@ -2762,7 +2762,7 @@ function jupSunVec(ts){ try{ const rd=RD, a=ephI(EPH.jra,ts,1)*rd, d=ephI(EPH.jd
   const dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2], sz=dot(u,zh), sN=dot(u,nh), sE=dot(u,eh), P=jnPA(ts)*rd;
   /* ciel : x = ouest (= −est), y = nord ; globe : axe y le long du pôle (angle de position P) */
   const sx=-sE, sy=sN, X=sx*Math.cos(P)+sy*Math.sin(P), Y=-sx*Math.sin(P)+sy*Math.cos(P); return [X,Y,sz]; }catch(_){ return null; } }
-let MNK=1.1, MNG=1.14; /* assombrissement centre-bord de Jupiter (Minnaert) et gain */
+let MNK=0.9, MNG=1.06; /* assombrissement centre-bord de Jupiter (Minnaert, k = 0,9 : calé sur une image C11 du 3 nov. 2024) et gain */
 /* ---------- rendu des globes texturés par la carte graphique (WebGL) ; repli automatique sur le calcul pixel par pixel ---------- */
 const GL={ok:null,c:null,g:null,p:null,tex:new WeakMap(),u:{},W:0,H:0};
 function glInit(){ if(GL.ok!==null) return GL.ok; GL.ok=false;
