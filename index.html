@@ -1832,12 +1832,12 @@ function drawGlobeWide(e,ts){
     let lit=1, st='';
     if(WJE.some(r=>{ const [p,q]=jeInt(r); return r[0]===s&&p<=ts&&ts<=q; })){ lit=0.12; st=' '+t('(dans l’ombre)'); }
     else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); lit=Math.max(0.15,1-l); if(l>0.02) st=' '+t('(éclipsé)'); }
-    const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5,RKM[s]/RJ*R); satBody(x,X,Y,r,s,lit);
+    const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); satBody(x,X,Y,r,s,lit);
     if(lit<0.5){ x.strokeStyle='rgba(207,216,227,.6)'; x.lineWidth=1/ZS; x.setLineDash([2/ZS,2/ZS]); x.beginPath(); x.arc(X,Y,r+2/ZS,0,7); x.stroke(); x.setLineDash([]); x.lineWidth=1; }
     label(x,NAMES[s]+st,X,Y-r-6/ZS,WSATS.has(s)?SCOL[s]:'#c9d2ea',(WSATS.has(s)?'bold ':'')+'12px system-ui'); });
   const near=TRL.filter(o=>o.t1<=ts && ts<=o.t2);
   drawShadows(x,cx,cy,R,ts);
-  near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5,RKM[o.s]/RJ*R);
+  near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);
     satBody(x,X,Y,r,o.s); x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; label(x,NAMES[o.s],X,Y-r-6/ZS,SCOL[o.s],'bold 12px system-ui'); });
   near.filter(o=>o.sh).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,'#ffe9c9','11.5px system-ui'); });
   zmEnd(x,w,h);
@@ -2585,7 +2585,7 @@ function zmApply(x,w,h,cx,cy,R,tg,zmax,fl){ const V=zmBegin(w,h,cx,cy,R,tg,zmax,
 function zmEnd(x,w,h){ x.setTransform(DPR(),0,0,DPR(),0,0); ZS=1; if(ZM.z>1) zmMini(x,w,h); }
 /* vignette : disque entier et zone affichée */
 function zmMini(x,w,h){ const G=ZM.geo; if(!G) return; const S=54, ox=w-S-8, oy=h-S-8, k=(S/2-4)/1.25, c0=ox+S/2, c1=oy+S/2;
-  x.save(); x.fillStyle='rgba(3,5,12,.82)'; x.fillRect(ox,oy,S,S); x.strokeStyle='rgba(154,167,199,.45)'; x.lineWidth=1; x.strokeRect(ox+.5,oy+.5,S-1,S-1);
+  x.save(); x.fillStyle='#03050c'; x.fillRect(ox,oy,S,S); x.strokeStyle='rgba(154,167,199,.45)'; x.lineWidth=1; x.strokeRect(ox+.5,oy+.5,S-1,S-1);
   x.beginPath(); x.rect(ox,oy,S,S); x.clip(); x.fillStyle=G.fl>1.01?'#c9b79a':'#c87a4a'; x.beginPath(); x.ellipse(c0,c1,k,k/G.fl,0,0,7); x.fill();
   const hw=G.w/2/(ZM.z*G.R)*k, hh=G.h/2/(ZM.z*G.R)*k; x.strokeStyle='#ffd27a'; x.lineWidth=1.5; x.strokeRect(c0+ZM.u*k-hw,c1-ZM.v*k-hh,2*hw,2*hh); x.restore();
   x.font='bold 12px system-ui'; x.textAlign='right'; label(x,'×'+nf(ZM.z,ZM.z<9.95?1:0),ox+S/2,oy-6,'#ffd27a','bold 12px system-ui'); x.textAlign='left'; }
@@ -2678,7 +2678,7 @@ function drawGlobe(e,ts){
   order.forEach(i=>{ const o=S[i]; if(o.z>0) drawMoon(x,o,i+1,cx,cy,R,inv); });
   jupiter(x,cx,cy,R);
   drawGRS(x,cx,cy,R,ts);
-  S.forEach((o,i)=>{ if(o.sh){ const tr=TRL.find(q=>q.sh&&q.s===i+1&&q.t1<=ts&&ts<=q.t2); if(!(tr&&shadowPhys(x,cx,cy,R,tr,ts))){ const r=Math.max(2,RKM[i+1]/RJ*R*1.15); x.fillStyle='rgba(0,0,0,.93)'; x.beginPath(); x.arc(cx+o.sh[0]*R,cy-o.sh[1]*R,r,0,7); x.fill(); }
+  S.forEach((o,i)=>{ if(o.sh){ const tr=TRL.find(q=>q.sh&&q.s===i+1&&q.t1<=ts&&ts<=q.t2); if(!(tr&&shadowPhys(x,cx,cy,R,tr,ts))){ const r=Math.max(2/ZS,RKM[i+1]/RJ*R*1.15); x.fillStyle='rgba(0,0,0,.93)'; x.beginPath(); x.arc(cx+o.sh[0]*R,cy-o.sh[1]*R,r,0,7); x.fill(); }
       if(inv.has(i+1)){ x.font='11.5px system-ui'; x.textAlign='center'; x.fillStyle='#111'; } } });
   order.forEach(i=>{ const o=S[i]; if(o.z<=0) drawMoon(x,o,i+1,cx,cy,R,inv); });
   // étiquettes des ombres
@@ -2688,7 +2688,7 @@ function drawGlobe(e,ts){
 }
 function drawMoon(x,o,s,cx,cy,R,inv){
   const X=cx+o.x*R, Y=cy-o.y*R; if(Math.abs(o.x)>3.2) return;
-  const r=Math.max(2.5,RKM[s]/RJ*R);
+  const r=Math.max(2.5/ZS,RKM[s]/RJ*R);
   if(o.h) return; // caché derrière Jupiter
   satBody(x,X,Y,r,s,o.e?0.15:1);
   if(o.z<=0 && o.x*o.x+(o.y*FLAT)**2<1){ x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; }
@@ -3143,7 +3143,7 @@ function shadowPhys(x,cx,cy,R,o,ts){ try{
     const f=discOverlap(aS,aT,sep)/A0, g=1-0.94*f, p=(j*BW+i)*4; d[p]*=g; d[p+1]*=g; d[p+2]*=g; }
   x.putImageData(img,BX,BY); return true; }catch(_){ return false; } }
 /* dessine les ombres proches de l’instant ts (pénombre comprise) ; repli sur le disque noir simple si le calcul est impossible */
-function drawShadows(x,cx,cy,R,ts,list){ (list||TRL.filter(o=>o.sh&&o.t1-12*60000<=ts&&ts<=o.t2+12*60000)).forEach(o=>{ if(shadowPhys(x,cx,cy,R,o,ts)) return; if(!(o.t1<=ts&&ts<=o.t2)) return; const [px,py]=trPos(o,ts), r=Math.max(2,RKM[o.s]/RJ*R*1.15);
+function drawShadows(x,cx,cy,R,ts,list){ (list||TRL.filter(o=>o.sh&&o.t1-12*60000<=ts&&ts<=o.t2+12*60000)).forEach(o=>{ if(shadowPhys(x,cx,cy,R,o,ts)) return; if(!(o.t1<=ts&&ts<=o.t2)) return; const [px,py]=trPos(o,ts), r=Math.max(2/ZS,RKM[o.s]/RJ*R*1.15);
   x.fillStyle='rgba(0,0,0,.93)'; x.beginPath(); x.arc(cx+px*R,cy-py*R,r,0,7); x.fill(); }); }
 function drawGlobePlain(e,ts){
   const H=MHc?MHc.c1:Math.min(380,Math.max(250,cv1.clientWidth*0.62));
@@ -3154,12 +3154,12 @@ function drawGlobePlain(e,ts){
   jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
   if(e.k==='JE'){ ML.forEach((o,i)=>{ const s=i+1; if(Math.abs(o.x)>ext) return; if(o.z>0 && o.x*o.x+(o.y*FLAT)**2<1) return; if(TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2)) return;
       let dark=false; if(s===e.s){ dark = (e.tD&&e.tR)? (ts>=e.tD&&ts<=e.tR) : e.tD? ts>=e.tD : ts<=e.tR; }
-      const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5,RKM[s]/RJ*R); satBody(x,X,Y,r,s,dark?0.12:1);
+      const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); satBody(x,X,Y,r,s,dark?0.12:1);
       if(dark){ x.strokeStyle='rgba(207,216,227,.6)'; x.lineWidth=1/ZS; x.setLineDash([2/ZS,2/ZS]); x.beginPath(); x.arc(X,Y,r+2/ZS,0,7); x.stroke(); x.setLineDash([]); x.lineWidth=1; }
       label(x,NAMES[s]+(dark?' '+t('(dans l’ombre)'):''),X,Y-r-6/ZS,s===e.s?SCOL[s]:'#c9d2ea',(s===e.s?'bold ':'')+'12px system-ui'); }); }
   const near=TRL.filter(o=>o.t1-25*60000<=ts && ts<=o.t2+25*60000);
   drawShadows(x,cx,cy,R,ts);
-  near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=trPos(o,ts); if(Math.abs(px)>2.5) return; const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5,RKM[o.s]/RJ*R);
+  near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=trPos(o,ts); if(Math.abs(px)>2.5) return; const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);
     satBody(x,X,Y,r,o.s); if(o.t1<=ts&&ts<=o.t2){ x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; }
     label(x,NAMES[o.s],X,Y-r-6/ZS,o===e?SCOL[o.s]:'#c9d2ea',(o===e?'bold ':'')+'12px system-ui'); });
   near.filter(o=>o.sh && o.t1<=ts && ts<=o.t2).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,o===e?'#ffe9c9':'#d8cbb8',(o===e?'bold ':'')+'11.5px system-ui'); });
@@ -3411,15 +3411,15 @@ function jnGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x
     const onDisc=s=>TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2);
     // satellites derrière le globe (partiellement visibles au bord)
     ML.forEach((o,i)=>{ const s=i+1; if(o.z<=0||onDisc(s)) return; if(Math.abs(o.x)>EXT*1.5) return; if(o.x*o.x+(o.y*FLAT)**2<1) return;
-      const ecl=jnEcl(s,ts), X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,ecl?0:1,NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''),'#c9d2ea'); });
+      const ecl=jnEcl(s,ts), X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,ecl?0:1,NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''),'#c9d2ea'); });
     jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
     const near=TRL.filter(o=>o.t1<=ts&&ts<=o.t2);
     drawShadows(x,cx,cy,R,ts);
     ML.forEach((o,i)=>{ const s=i+1; if(o.z>0||onDisc(s)) return; const P=satXY(s,ts,o), X=cx+P[0]*R, Y=cy-P[1]*R; if(Math.abs(P[0])>EXT*1.5) return;
       let lit=1, st=''; if(jnEcl(s,ts)){ lit=0.12; st=' '+t('(dans l’ombre)'); }
       else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); lit=Math.max(0.15,1-l); if(l>0.02) st=' '+t('(éclipsé)'); }
-      const r=Math.max(2.5,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,lit<0.13?0:lit,NAMES[s]+st,'#c9d2ea'); });
-    near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5,RKM[o.s]/RJ*R);
+      const r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,lit<0.13?0:lit,NAMES[s]+st,'#c9d2ea'); });
+    near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);
       satBody(x,X,Y,r,o.s); x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; label(x,NAMES[o.s],X,Y-r-6/ZS,SCOL[o.s],'bold 12px system-ui'); });
     near.filter(o=>o.sh).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,'#ffe9c9','11.5px system-ui'); }); });
   x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(JN.ori==='sky'?t('N ↑   E ←'):t('N ↑   O →'),w-10,16); }
