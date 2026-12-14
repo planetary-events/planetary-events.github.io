@@ -165,31 +165,37 @@ function mGlobe(cv,ts,H){
   const {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   const g=mGeo(ts), R=Math.min(w,h)*0.38, cx=w/2, cy=h/2, P=g.P*RD, nv=[-Math.sin(P),-Math.cos(P)], wv=[Math.cos(P),-Math.sin(P)], s=mvec(g.Ds,g.SSL), cD=Math.cos(g.De*RD), sD=Math.sin(g.De*RD);
   const proj=(la,lo)=>{ const dl=(lo-g.CM)*RD, c=Math.cos(la*RD), xw=-c*Math.sin(dl), yn=Math.sin(la*RD)*cD-c*sD*Math.cos(dl), z=Math.sin(la*RD)*sD+c*cD*Math.cos(dl); return {X:cx+R*(xw*wv[0]+yn*nv[0]),Y:cy+R*(xw*wv[1]+yn*nv[1]),z}; };
-  const dpr=DPR(), T=(MMAG&&TEX.mg)||TEX.m, W=Math.round(w*dpr), img=x.getImageData(0,0,W,Math.round(h*dpr)), d=img.data;
-  for(let py=Math.max(0,Math.floor((cy-R)*dpr));py<Math.min(h*dpr,(cy+R)*dpr);py++) for(let px=Math.max(0,Math.floor((cx-R)*dpr));px<Math.min(W,(cx+R)*dpr);px++){
-    const u=(px/dpr-cx)/R, v=(py/dpr-cy)/R, r2=u*u+v*v; if(r2>1) continue; const z=Math.sqrt(1-r2), xw=u*wv[0]+v*wv[1], yn=u*nv[0]+v*nv[1];
+  /* zoom : cible du suivi = milieu du limbe nocturne (là où chercher nuages d’altitude et aurores) */
+  let tA=null, tB=0; for(let a=0;a<360;a+=3){ const u=Math.cos((a+.5)*RD), v=Math.sin((a+.5)*RD), xw=u*wv[0]+v*wv[1], yn=u*nv[0]+v*nv[1], la=Math.asin(Math.max(-1,Math.min(1,yn*cD)))/RD, lo=g.CM+Math.atan2(-xw,-yn*sD)/RD, dn=-mdot(mvec(la,((lo%360)+360)%360),s); if(dn>tB){ tB=dn; tA=a; } }
+  const rr=1+60/MRM*4, ZMC=cv===cv1||cv.id==='mnCv', V=ZMC?(zmUse(cv),zmBegin(w,h,cx,cy,R,tA==null?null:[Math.cos((tA+.5)*RD)*rr,-Math.sin((tA+.5)*RD)*rr,0.3],8,1,cv===cv1?1:(Math.min(w,h)/2)/(R*7.4))):{z:1,X:cx,Y:cy}, Z=V.z, Sx=(cx-V.X)*Z+w/2, Sy=(cy-V.Y)*Z+h/2, SR=R*Z, bb=[0,0,0];
+  const dpr=DPR(), T0=(MMAG&&TEX.mg)||TEX.m, T=T0&&!MMAG?texPick(T0,SR*dpr):T0, BL=Z>1.2||T!==T0, W=Math.round(w*dpr), img=x.getImageData(0,0,W,Math.round(h*dpr)), d=img.data;
+  for(let py=Math.max(0,Math.floor((Sy-SR)*dpr));py<Math.min(h*dpr,(Sy+SR)*dpr);py++) for(let px=Math.max(0,Math.floor((Sx-SR)*dpr));px<Math.min(W,(Sx+SR)*dpr);px++){
+    const u=(px/dpr-Sx)/SR, v=(py/dpr-Sy)/SR, r2=u*u+v*v; if(r2>1) continue; const z=Math.sqrt(1-r2), xw=u*wv[0]+v*wv[1], yn=u*nv[0]+v*nv[1];
     const la=Math.asin(Math.max(-1,Math.min(1,yn*cD+z*sD)))/RD, lo=(((g.CM+Math.atan2(-xw,z*cD-yn*sD)/RD)%360)+360)%360, lit=mdot(mvec(la,lo),s), k=(py*W+px)*4;
-    let b=T||!TEX_SRC.m?[196,112,72]:[40,32,30]; if(T){ const tu=Math.floor(((180-lo+720)%360)/360*T.w)%T.w, tv=Math.min(T.h-1,Math.floor((90-la)/180*T.h)), o=(tv*T.w+tu)*4; b=[T.d[o],T.d[o+1],T.d[o+2]]; }
+    let b=T||!TEX_SRC.m?[196,112,72]:[40,32,30]; if(T){ if(BL){ texBil(T,((180-lo+720)%360)/360*T.w,(90-la)/180*T.h,bb); b=[bb[0],bb[1],bb[2]]; } else { const tu=Math.floor(((180-lo+720)%360)/360*T.w)%T.w, tv=Math.min(T.h-1,Math.floor((90-la)/180*T.h)), o=(tv*T.w+tu)*4; b=[T.d[o],T.d[o+1],T.d[o+2]]; } }
     let c=lit>0?b.map(q=>q*(0.45+0.6*Math.pow(lit,0.45))):[b[0]*0.13+10,b[1]*0.13+8,b[2]*0.13+14];
     if(!MMAG&&la<5){ const mz=magAt(la,lo); if(mz===2) c=lit>0?[c[0]*0.55+60,c[1]*0.45+20,c[2]*0.5+120]:[70,40,115]; else if(mz===1) c=lit>0?[c[0]*0.8+28,c[1]*0.75+10,c[2]*0.8+55]:[c[0]+18,c[1]+8,c[2]+38]; }
     d[k]=c[0]; d[k+1]=c[1]; d[k+2]=c[2]; d[k+3]=255; }
   x.putImageData(img,0,0);
-  x.lineWidth=0.6; x.strokeStyle='rgba(255,235,220,.22)';
+  ZS=Z; if(Z!==1){ x.translate(w/2,h/2); x.scale(Z,Z); x.translate(-V.X,-V.Y); }
+  x.lineWidth=0.6/Z; x.strokeStyle='rgba(255,235,220,.22)';
   for(let lo=0;lo<360;lo+=30){ x.beginPath(); let on=false; for(let la=-90;la<=90;la+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }
   for(let la=-60;la<=60;la+=30){ x.beginPath(); let on=false; for(let lo=0;lo<=360;lo+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }
-  x.strokeStyle='rgba(255,210,122,.6)'; x.setLineDash([4,3]); x.beginPath(); let on=false; for(let la=-90;la<=90;la+=3){ const p=proj(la,g.CM); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } } x.stroke(); x.setLineDash([]);
+  x.strokeStyle='rgba(255,210,122,.6)'; x.lineWidth=1/Z; x.setLineDash([4/Z,3/Z]); x.beginPath(); let on=false; for(let la=-90;la<=90;la+=3){ const p=proj(la,g.CM); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } } x.stroke(); x.setLineDash([]);
   const ex=4; /* deux repères au-delà du limbe nocturne, hauteur ×4 : nuages d’altitude ≈ 90 km (orange), aurores 140–160 km (vert) */
-  for(const [hk,wk,col] of [[90,6,'255,184,107'],[150,20,'120,255,170']]) { x.lineWidth=Math.max(hk<100?1.2:1.5,R*(wk/MRM)*ex);
+  for(const [hk,wk,col] of [[90,6,'255,184,107'],[150,20,'120,255,170']]) { x.lineWidth=Math.max((hk<100?1.2:1.5)/Z,R*(wk/MRM)*ex);
   for(let a=0;a<360;a++){ const u=Math.cos((a+.5)*RD), v=Math.sin((a+.5)*RD), xw=u*wv[0]+v*wv[1], yn=u*nv[0]+v*nv[1], la=Math.asin(Math.max(-1,Math.min(1,yn*cD)))/RD, lo=g.CM+Math.atan2(-xw,-yn*sD)/RD, dn=-mdot(mvec(la,((lo%360)+360)%360),s);
     if(dn<=0) continue; x.strokeStyle=`rgba(${col},${Math.min(0.9,0.12+dn*2.5).toFixed(2)})`; x.beginPath(); x.arc(cx,cy,R*(1+hk/MRM*ex),a*RD,(a+1.05)*RD); x.stroke(); } }
   x.lineWidth=1; x.font='11px system-ui'; x.textAlign='center';
   for(const [n,la,lo] of MFEAT){ const p=proj(la,lo); if(p.z>0.15) label(x,n,p.X,p.Y-5,'#ffe9c9','11px system-ui'); }
-  const pn=proj(90,0); if(pn.z>0){ x.fillStyle='#fff'; x.beginPath(); x.arc(pn.X,pn.Y,3,0,7); x.fill(); }
+  const pn=proj(90,0); if(pn.z>0){ x.fillStyle='#fff'; x.beginPath(); x.arc(pn.X,pn.Y,3/Z,0,7); x.fill(); }
   { // Phobos et Deimos : à l'échelle sur le globe quand ils sont dans le champ, et dans un petit encart (vue d'ensemble)
     const mo=mMoons(ts), sc=R/(g.D/2), rd=g.D/2;
     const dot=(X,Y,m,rr)=>{ const hid=m.far&&Math.hypot(m.e,m.n)<rd; if(hid) return; x.fillStyle=m.shadow?'#5a6178':'#f2f2f2'; x.beginPath(); x.arc(X,Y,rr,0,7); x.fill(); };
     x.font='10.5px system-ui'; x.textAlign='left';
-    for(const m of mo){ const X=cx-m.e*sc, Y=cy-m.n*sc; if(X>4&&X<w-4&&Y>4&&Y<h-30){ dot(X,Y,m,2.4); if(!(m.far&&Math.hypot(m.e,m.n)<rd)) label(x,M_(m.nm),X+5,Y-4,m.shadow?'#8d94ab':'#e8ecf7','10.5px system-ui'); } }
+    if(Z<0.95){ x.strokeStyle='rgba(154,167,199,.35)'; x.lineWidth=1/Z; for(const m of mo){ x.beginPath(); m.orb.forEach((o,j)=>{ const X=cx-o.e*sc, Y=cy-o.n*sc; j?x.lineTo(X,Y):x.moveTo(X,Y); }); x.closePath(); x.stroke(); } x.lineWidth=1; }
+    for(const m of mo){ const X=cx-m.e*sc, Y=cy-m.n*sc; if(Z<1||(X>4&&X<w-4&&Y>4&&Y<h-30)){ dot(X,Y,m,2.4/Z); if(!(m.far&&Math.hypot(m.e,m.n)<rd)) label(x,M_(m.nm),X+5,Y-4,m.shadow?'#8d94ab':'#e8ecf7','10.5px system-ui'); } }
+    if(ZMC){ zmEnd(x,w,h); zbarUpd(); } else ZS=1;
     if(mo.length){ const S=Math.round(Math.max(66,Math.min(150,Math.min(w,h)*0.24+Math.max(0,(w-h)/2)*0.6))), ox=6, oy=6, c0=ox+S/2, c1=oy+S/2, aD=Math.max(...mo[1].orb.map(o=>Math.hypot(o.e,o.n))), k=(S/2-6)/aD;
       x.fillStyle='rgba(3,5,12,.82)'; x.fillRect(ox,oy,S,S); x.strokeStyle='rgba(154,167,199,.35)'; x.lineWidth=1; x.strokeRect(ox+.5,oy+.5,S-1,S-1);
       x.strokeStyle='rgba(154,167,199,.35)'; for(const m of mo){ x.beginPath(); m.orb.forEach((o,j)=>{ const X=c0-o.e*k, Y=c1-o.n*k; j?x.lineTo(X,Y):x.moveTo(X,Y); }); x.stroke(); }
@@ -245,7 +251,7 @@ function drawDetailMars(){
   { const rb=document.getElementById('realBtn'); rb.style.display=''; rb.classList.add('magBtn'); rb.innerHTML=mMagLabel(); rb.onclick=mMagToggle; rb.title=M_('Alterner la carte réaliste et la carte du champ magnétique du sol'); }
   document.getElementById('v1t').textContent=M_('Mars au télescope (nord en haut, est à gauche)'); document.getElementById('v2t').textContent=M_('Méridien central des formations et zone à aurores côté nuit'); document.getElementById('v3t').textContent=M_('Phase et face nocturne');
   const H=MHc?MHc.c1:Math.min(420,Math.max(260,cv1.clientWidth*0.7));
-  mGlobe(cv1,ts,H); mTimeline(cv2,ts); mPhase(cv3,ts,MHc?MHc.c3:150,1);
+  mGlobe(cv1,ts,H); mTimeline(cv2,ts); mPhase(cv3,ts,MHc?MHc.c3:150,1); zbarUpd();
 }
 if(MARS){
   buildGTR=mBuild; syncSpotUI=()=>{};
