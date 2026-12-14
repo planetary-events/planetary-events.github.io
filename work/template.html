@@ -299,10 +299,18 @@ body.mobile #fltPanel.open>.fltMini{margin-bottom:8px}
 .newAddr a{color:var(--acc)}
 body.oldHost .newAddr{display:block}
 .tgl{display:inline-grid;text-align:center}.tgl>span{grid-area:1/1}.tgl>span.h{visibility:hidden}
-  .zbar{position:absolute;right:12px;display:none;gap:4px;z-index:3}
+  .zbar{position:absolute;right:50px;display:none;gap:4px;z-index:3}
   .zbar button{width:32px;height:30px;padding:0;border-radius:8px;background:rgba(10,14,28,.8);color:#dfe6f7;border:1px solid rgba(154,167,199,.45);font-size:16px;line-height:1;cursor:pointer}
   .zbar button:hover{border-color:#cfd6ea}
   .zbar button.on{border-color:#ffd27a;color:#ffd27a;background:rgba(60,46,14,.85)}
+  .fsw{position:relative}
+  .fsBtn{position:absolute;right:10px;top:4px;width:32px;height:30px;padding:0;border-radius:8px;background:rgba(10,14,28,.72);color:#dfe6f7;border:1px solid rgba(154,167,199,.45);font-size:17px;line-height:1;cursor:pointer;z-index:3;opacity:.85}
+  .fsBtn.hi{top:26px} .fsBtn:hover{opacity:1;border-color:#cfd6ea}
+  #fsBox{position:fixed;inset:0;z-index:100000;background:#03050c;display:none;flex-direction:column;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  #fsBox.on{display:flex} #fsArea{flex:1;min-height:0;position:relative;overflow:hidden} #fsArea .fsw{width:100%} #fsArea canvas{width:100%!important;display:block}
+  #fsBar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(10,14,28,.92);border-top:1px solid rgba(154,167,199,.25)}
+  #fsBar button{min-width:38px;height:34px;border-radius:8px;background:#141b30;color:#dfe6f7;border:1px solid rgba(154,167,199,.4);font-size:15px;cursor:pointer;padding:0 8px}
+  #fsBar input[type=range]{flex:1;min-width:60px} #fsTime{color:#cfd6ea;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38%}
 </style>
 </head>
 <body>
@@ -1250,7 +1258,7 @@ addEventListener('keydown',ev=>{ if(ev.key==='Escape') closeDetail(); });
 function closeDetail(){ REC_CANCEL=true; dl.style.display='none'; stopPlay(); document.body.style.overflow=''; }
 function fact(l,v){ return `<div class="fact"><span>${l}</span><b>${v}</b></div>`; }
 let EXPORT_DPR=0; function DPR(){ return EXPORT_DPR||window.devicePixelRatio||1; }
-function fitCanvas(c,h){ const dpr=DPR(); const w=c.clientWidth||c.parentNode.clientWidth-16; c.width=w*dpr; c.height=h*dpr; c.style.height=h+'px'; c._cw=w; const x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return {x,w,h}; }
+function fitCanvas(c,h){ if(c._fsH) h=c._fsH; const dpr=DPR(); const w=c.clientWidth||c.parentNode.clientWidth-16; c.width=w*dpr; c.height=h*dpr; c.style.height=h+'px'; c._cw=w; const x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return {x,w,h}; }
 /* redessin automatique quand la largeur réelle d'un dessin change (passage vue smartphone / ordinateur, rotation, nouvelle mise en page) :
    sans cela, un dessin fait pour une autre largeur est étiré par le navigateur */
 // redessin immédiat, dans le même rafraîchissement d'écran (avant l'affichage) : aucune image étirée, même brièvement
@@ -1260,7 +1268,7 @@ function watchCv(ids,fn){ if(!CV_RO) return; ids.forEach(id=>{ const c=document.
 /* animation d'une nuit entière, ouverte par un clic sur une colonne du graphique */
 function openNight(A){
   const e={id:-1,k:'NIGHT',t1:A,t2:A+DAY,tm:A+DAY/2,dur:1440};
-  cur=e; stopPlay(); zmReset(); dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
+  if(FS.cv) fsClose(); cur=e; stopPlay(); zmReset(); dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
   document.getElementById('rangeSel').style.display='none'; document.getElementById('icsBtn').style.display='none';
   document.getElementById('speedSel').value=String(SPEED);
   document.getElementById('zoomSel').style.display='';
@@ -1282,7 +1290,7 @@ function openNight(A){
   MOBFIX=0; requestAnimationFrame(fitMob);
 }
 function openDetail(e,rangeOverride){
-  cur=e; stopPlay(); zmReset(); dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
+  if(FS.cv) fsClose(); cur=e; stopPlay(); zmReset(); dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
   document.getElementById('rangeSel').style.display=''; document.getElementById('icsBtn').style.display='';
   if(rangeOverride){ RANGE=rangeOverride; try{ localStorage.setItem('phemuRange',RANGE); }catch(_){} }
   document.getElementById('rangeSel').value=RANGE; document.getElementById('speedSel').value=String(SPEED);
@@ -2225,7 +2233,7 @@ function texSphereDev(x,T,cx,cy,R,flat,uc,lit,sun,sat){
     d[o]=px[0]*s; d[o+1]=px[1]*s; d[o+2]=px[2]*s; d[o+3]=Math.min(255,(1-Math.sqrt(r2))*ed*255); } }
   O.g.putImageData(O.im,0,0); x.save(); x.setTransform(1,0,0,1,0,0); x.globalAlpha=lit===undefined?1:lit; x.imageSmoothingEnabled=true; x.drawImage(O.c,X0,Y0,Wb*st,Hb*st); x.restore(); }
 /* ---------- zoom des animations : molette, pincement, glisser, double-clic ; 🎯 cadre et suit le phénomène ---------- */
-const ZM={z:1,u:0,v:0,follow:true,on:false,geo:null,tg:null,zmax:8,auto:4}; let ZS=1;
+const ZM={z:1,u:0,v:0,follow:true,on:false,geo:null,tg:null,zmax:8,auto:4,cv:null,redraw:null}; let ZS=1;
 function zmReset(){ ZM.z=1; ZM.u=0; ZM.v=0; ZM.follow=true; }
 // (cx,cy,R) : globe en coordonnées du dessin ; tg = [u, v, étendue] en rayons (u vers la droite, v vers le haut) ou null
 function zmBegin(w,h,cx,cy,R,tg,zmax,fl){ ZM.geo={w,h,cx,cy,R,fl:fl||FLAT}; ZM.on=true; ZM.zmax=zmax||8; ZM.tg=tg||null;
@@ -2243,31 +2251,67 @@ function zmMini(x,w,h){ const G=ZM.geo; if(!G) return; const S=54, ox=w-S-8, oy=
   x.beginPath(); x.rect(ox,oy,S,S); x.clip(); x.fillStyle=G.fl>1.01?'#c9b79a':'#c87a4a'; x.beginPath(); x.ellipse(c0,c1,k,k/G.fl,0,0,7); x.fill();
   const hw=G.w/2/(ZM.z*G.R)*k, hh=G.h/2/(ZM.z*G.R)*k; x.strokeStyle='#ffd27a'; x.lineWidth=1.5; x.strokeRect(c0+ZM.u*k-hw,c1-ZM.v*k-hh,2*hw,2*hh); x.restore();
   x.font='bold 12px system-ui'; x.textAlign='right'; label(x,'×'+nf(ZM.z,ZM.z<9.95?1:0),ox+S/2,oy-6,'#ffd27a','bold 12px system-ui'); x.textAlign='left'; }
-let ZM_RAF=0; function zmRedraw(){ if(ZM_RAF) return; ZM_RAF=requestAnimationFrame(()=>{ ZM_RAF=0; try{ drawDetail(); }catch(_){} }); }
+let ZM_RAF=0; function zmRedraw(){ if(ZM_RAF) return; ZM_RAF=requestAnimationFrame(()=>{ ZM_RAF=0; try{ (ZM.redraw||drawDetail)(); }catch(_){} }); }
 function zmZoom(f,px,py){ if(!ZM.on||!ZM.geo) return; const G=ZM.geo, z0=ZM.z, z1=Math.max(1,Math.min(ZM.zmax,z0*f)); if(Math.abs(z1-z0)<1e-4) return;
   if(z1<=1.001){ zmReset(); zmRedraw(); return; }
   if(!(ZM.follow&&ZM.tg)&&px!=null){ const R=G.R, mx=(px-G.w/2)/z0+G.cx+ZM.u*R, my=(py-G.h/2)/z0+G.cy-ZM.v*R, nx=mx-(px-G.w/2)/z1, ny=my-(py-G.h/2)/z1; ZM.u=(nx-G.cx)/R; ZM.v=-(ny-G.cy)/R; }
   ZM.z=z1; zmRedraw(); }
+/* ---------- plein écran de chaque fenêtre de dessin (⛶) ---------- */
+const FS={cv:null,ph:null,real:false,hist:false,ctx:null,raf:0,ov:''}, FS_IDS=['cv1','cv2','cv3','cv4','jnCv','jnCfg','jnEv','jnAlt','mnCv','mnTl','mnPh','mnAlt'], FS_HI=new Set(['cv1','cv3','jnCv','jnCfg','mnCv']);
+for(const id of FS_IDS){ const c=document.getElementById(id); if(!c) continue; const w=document.createElement('div'); w.className='fsw'; c.parentNode.insertBefore(w,c); w.appendChild(c);
+  const b=document.createElement('button'); b.type='button'; b.className='fsBtn'+(FS_HI.has(id)?' hi':''); b.textContent='⛶'; b.title=t('Plein écran'); b.setAttribute('aria-label',b.title); b.onclick=ev=>{ ev.stopPropagation(); FS.cv===c?fsClose():fsOpen(c); }; w.appendChild(b); }
+const fsBox=document.createElement('div'); fsBox.id='fsBox'; fsBox.innerHTML='<div id="fsArea"></div><div id="fsBar"><button type="button" id="fsPlay">▶</button><button type="button" id="fsStop">■</button><input type="range" id="fsSl"><span id="fsTime"></span><button type="button" id="fsRot" style="display:none">↻</button><button type="button" id="fsClose">✕</button></div>'; document.body.appendChild(fsBox);
+function fsCtx(c){ const id=c.id, p=id.startsWith('jn')?'jn':id.startsWith('mn')?'mn':''; return p?{play:p+'Play',stop:p+'Stop',sl:p+'Sl',time:p+'Time'}:{play:'playBtn',stop:'stopBtn',sl:'slider',time:'tlabel'}; }
+function fsRedraw(){ const c=FS.cv; if(!c) return; const a=document.getElementById('fsArea'); c._fsH=Math.max(120,a.clientHeight); try{ (c._redraw||drawDetail)(); }catch(_){} }
+function fsSync(){ if(!FS.cv) return; const C=FS.ctx, o=document.getElementById(C.sl), f=document.getElementById('fsSl'), tm=document.getElementById(C.time), pb=document.getElementById(C.play);
+  if(o){ f.min=o.min; f.max=o.max; f.step=o.step||'any'; if(document.activeElement!==f) f.value=o.value; }
+  if(tm) document.getElementById('fsTime').textContent=tm.textContent.replace(/\s+/g,' ').trim(); if(pb) document.getElementById('fsPlay').textContent=/⏸|❚/.test(pb.textContent)?'⏸':'▶';
+  FS.raf=requestAnimationFrame(fsSync); }
+function fsOpen(c){ if(FS.cv) fsClose(true); FS.cv=c; FS.ctx=fsCtx(c); const w=c.parentNode; FS.ph=document.createComment('fs'); w.parentNode.insertBefore(FS.ph,w); document.getElementById('fsArea').appendChild(w);
+  w.querySelector('.fsBtn').textContent='✕'; w.querySelector('.fsBtn').title=t('Quitter le plein écran'); document.getElementById('fsClose').title=t('Quitter le plein écran'); document.getElementById('fsRot').title=t('Changer d’orientation'); fsBox.classList.add('on'); FS.ov=document.body.style.overflow; document.body.style.overflow='hidden';
+  if(c.id==='jnCv'||c.id==='mnCv'){ ZM.cv=c; zmReset(); ZM.redraw=c._redraw; w.appendChild(ZB); }
+  try{ history.pushState({pevFs:1},''); FS.hist=true; }catch(_){ FS.hist=false; }
+  const el=fsBox, rq=el.requestFullscreen||el.webkitRequestFullscreen; FS.real=false;
+  if(rq){ try{ const pr=rq.call(el,{navigationUI:'hide'}); FS.real=true; const lockL=()=>{ try{ if(matchMedia('(pointer:coarse)').matches&&screen.orientation&&screen.orientation.lock){ screen.orientation.lock('landscape').then(()=>{ document.getElementById('fsRot').style.display=''; }).catch(()=>{}); } }catch(_){} };
+    if(pr&&pr.then) pr.then(lockL).catch(()=>{ FS.real=false; }); else lockL(); }catch(_){ FS.real=false; } }
+  requestAnimationFrame(()=>{ fsRedraw(); requestAnimationFrame(fsRedraw); }); cancelAnimationFrame(FS.raf); fsSync(); }
+function fsClose(quiet){ const c=FS.cv; if(!c) return; FS.cv=null; cancelAnimationFrame(FS.raf); c._fsH=0; const w=c.parentNode; if(FS.ph&&FS.ph.parentNode){ FS.ph.parentNode.insertBefore(w,FS.ph); FS.ph.remove(); } FS.ph=null;
+  w.querySelector('.fsBtn').textContent='⛶'; w.querySelector('.fsBtn').title=t('Plein écran'); fsBox.classList.remove('on'); document.body.style.overflow=FS.ov; document.getElementById('fsRot').style.display='none';
+  if(ZM.cv!==cv1){ ZM.cv=cv1; zmReset(); ZM.on=false; ZM.redraw=null; cv1.parentNode.appendChild(ZB); zbarUpd(); c.style.cursor=''; c.style.touchAction=''; c.title=''; }
+  try{ if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock(); }catch(_){}
+  try{ const fe=document.fullscreenElement||document.webkitFullscreenElement; if(fe){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); } }catch(_){}
+  if(FS.hist&&!quiet){ FS.hist=false; try{ if(history.state&&history.state.pevFs) history.back(); }catch(_){} } FS.hist=false;
+  requestAnimationFrame(()=>{ try{ (c._redraw||drawDetail)(); }catch(_){} }); }
+document.getElementById('fsClose').onclick=()=>fsClose();
+document.getElementById('fsPlay').onclick=()=>{ const b=FS.ctx&&document.getElementById(FS.ctx.play); if(b) b.click(); };
+document.getElementById('fsStop').onclick=()=>{ const b=FS.ctx&&document.getElementById(FS.ctx.stop); if(b) b.click(); };
+document.getElementById('fsSl').addEventListener('input',ev=>{ const o=FS.ctx&&document.getElementById(FS.ctx.sl); if(!o) return; o.value=ev.target.value; o.dispatchEvent(new Event('input',{bubbles:true})); });
+document.getElementById('fsRot').onclick=()=>{ try{ const L=(screen.orientation.type||'').startsWith('landscape')?'portrait':'landscape'; screen.orientation.lock(L).catch(()=>{}); }catch(_){} };
+addEventListener('popstate',()=>{ if(FS.cv){ FS.hist=false; fsClose(true); } });
+addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&FS.cv){ ev.stopImmediatePropagation(); ev.preventDefault(); fsClose(); } },true);
+for(const evn of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(evn,()=>{ const fe=document.fullscreenElement||document.webkitFullscreenElement; if(!fe&&FS.cv&&FS.real) fsClose(); });
+addEventListener('resize',()=>{ if(FS.cv) requestAnimationFrame(fsRedraw); });
 const ZB=document.createElement('div'); ZB.className='zbar';
 ZB.innerHTML='<button type="button" data-z="out">−</button><button type="button" data-z="in">+</button><button type="button" data-z="fit">⤢</button><button type="button" data-z="tg">🎯</button>';
-cv1.parentNode.style.position='relative'; cv1.parentNode.appendChild(ZB);
+ZM.cv=cv1; cv1.parentNode.appendChild(ZB);
 ZB.addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return; const k=b.dataset.z;
   if(k==='out') zmZoom(1/1.6); else if(k==='in') zmZoom(1.6,ZM.geo?ZM.geo.w/2:null,ZM.geo?ZM.geo.h/2:null); else if(k==='fit'){ zmReset(); zmRedraw(); }
   else if(k==='tg'){ ZM.follow=true; ZM.z=ZM.tg?ZM.auto:Math.max(ZM.z,2); zmRedraw(); } });
-function zbarUpd(){ const on=ZM.on; ZB.style.display=on?'flex':'none'; if(!on){ cv1.style.touchAction=''; cv1.style.cursor=''; cv1.title=''; return; }
-  ZB.style.top=(cv1.offsetTop+26)+'px';
+function zbarUpd(){ const on=ZM.on, C=ZM.cv||cv1; ZB.style.display=on?'flex':'none'; if(!on){ C.style.touchAction=''; C.style.cursor=''; C.title=''; return; }
+  ZB.style.top='26px';
   const T={out:t('Zoom arrière'),in:t('Zoom avant'),fit:t('Vue entière'),tg:t('Cadrer et suivre le phénomène')}; ZB.querySelectorAll('button').forEach(b=>{ b.title=T[b.dataset.z]; b.setAttribute('aria-label',T[b.dataset.z]); });
   ZB.querySelector('[data-z=tg]').classList.toggle('on',ZM.follow&&ZM.z>1&&!!ZM.tg); ZB.querySelector('[data-z=tg]').style.display=ZM.tg?'':'none';
-  cv1.style.touchAction=ZM.z>1?'none':'pan-y'; cv1.style.cursor=ZM.z>1?'grab':'zoom-in'; cv1.title=t('Molette ou pincement : zoom · glisser : déplacer · double-clic : vue entière'); }
-{ const loc=ev=>{ const r=cv1.getBoundingClientRect(); return [ev.clientX-r.left,ev.clientY-r.top]; }, PT=new Map(); let pz=null;
-  cv1.addEventListener('wheel',ev=>{ if(!ZM.on) return; ev.preventDefault(); const [px,py]=loc(ev); zmZoom(Math.exp(-ev.deltaY*(ev.deltaMode===1?0.05:0.0016)),px,py); },{passive:false});
-  cv1.addEventListener('pointerdown',ev=>{ if(!ZM.on) return; PT.set(ev.pointerId,loc(ev)); if(PT.size===2){ const [a,b]=[...PT.values()]; pz={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:ZM.z}; } try{ cv1.setPointerCapture(ev.pointerId); }catch(_){} });
-  cv1.addEventListener('pointermove',ev=>{ if(!PT.has(ev.pointerId)||!ZM.on) return; const p=loc(ev), q=PT.get(ev.pointerId); PT.set(ev.pointerId,p);
+  C.style.touchAction=ZM.z>1?'none':'pan-y'; C.style.cursor=ZM.z>1?'grab':'zoom-in'; C.title=t('Molette ou pincement : zoom · glisser : déplacer · double-clic : vue entière'); }
+for(const C of [cv1,document.getElementById('jnCv'),document.getElementById('mnCv')]){ if(!C) continue;
+  const loc=ev=>{ const r=C.getBoundingClientRect(); return [ev.clientX-r.left,ev.clientY-r.top]; }, PT=new Map(), act=()=>ZM.on&&ZM.cv===C; let pz=null;
+  C.addEventListener('wheel',ev=>{ if(!act()) return; ev.preventDefault(); const [px,py]=loc(ev); zmZoom(Math.exp(-ev.deltaY*(ev.deltaMode===1?0.05:0.0016)),px,py); },{passive:false});
+  C.addEventListener('pointerdown',ev=>{ if(!act()) return; PT.set(ev.pointerId,loc(ev)); if(PT.size===2){ const [a,b]=[...PT.values()]; pz={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:ZM.z}; } try{ C.setPointerCapture(ev.pointerId); }catch(_){} });
+  C.addEventListener('pointermove',ev=>{ if(!PT.has(ev.pointerId)||!act()) return; const p=loc(ev), q=PT.get(ev.pointerId); PT.set(ev.pointerId,p);
     if(PT.size>=2&&pz){ const [a,b]=[...PT.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); zmZoom(pz.z*d/pz.d/ZM.z,(a[0]+b[0])/2,(a[1]+b[1])/2); return; }
-    if(ZM.z>1&&ZM.geo){ const dx=p[0]-q[0], dy=p[1]-q[1]; if(Math.abs(dx)+Math.abs(dy)<0.5) return; ZM.follow=false; ZM.u-=dx/(ZM.z*ZM.geo.R); ZM.v+=dy/(ZM.z*ZM.geo.R); cv1.style.cursor='grabbing'; zmRedraw(); } });
-  const up=ev=>{ PT.delete(ev.pointerId); if(PT.size<2) pz=null; if(ZM.on) cv1.style.cursor=ZM.z>1?'grab':'zoom-in'; };
-  cv1.addEventListener('pointerup',up); cv1.addEventListener('pointercancel',up);
-  cv1.addEventListener('dblclick',()=>{ if(!ZM.on) return; zmReset(); zmRedraw(); }); }
+    if(ZM.z>1&&ZM.geo){ const dx=p[0]-q[0], dy=p[1]-q[1]; if(Math.abs(dx)+Math.abs(dy)<0.5) return; ZM.follow=false; ZM.u-=dx/(ZM.z*ZM.geo.R); ZM.v+=dy/(ZM.z*ZM.geo.R); C.style.cursor='grabbing'; zmRedraw(); } });
+  const up=ev=>{ PT.delete(ev.pointerId); if(PT.size<2) pz=null; if(act()) C.style.cursor=ZM.z>1?'grab':'zoom-in'; };
+  C.addEventListener('pointerup',up); C.addEventListener('pointercancel',up);
+  C.addEventListener('dblclick',()=>{ if(!act()) return; zmReset(); zmRedraw(); }); }
 /* cible du suivi automatique pour un phénomène de Jupiter : [u, v, étendue] en rayons de Jupiter */
 function jTarget(e,ts){ try{ const P=[], add=p=>{ if(p&&isFinite(p[0])&&isFinite(p[1])) P.push([p[0],p[1]]); };
   if(WIDE||e.k==='NIGHT'){ const ML=moonsLow(ts); TRL.filter(o=>o.t1<=ts&&ts<=o.t2).forEach(o=>add(o.sh?trPos(o,ts):satXY(o.s,ts,ML[o.s-1]))); }
@@ -3060,7 +3104,8 @@ function jnRot(x,cx,cy,rot,draw){ const L=[], lab0=label; label=(c,tx,X,Y,col,f)
 // satellite : dans l'ombre de Jupiter, seul un cercle pointillé marque sa place
 function jnSat(x,X,Y,r,s,lit,txt,col){ if(lit>0) satBody(x,X,Y,r,s,lit); else { x.fillStyle='rgba(40,45,60,.55)'; x.beginPath(); x.arc(X,Y,r,0,7); x.fill(); } if(lit<0.5){ x.strokeStyle='rgba(207,216,227,.6)'; x.lineWidth=1/ZS; x.setLineDash([2/ZS,2/ZS]); x.beginPath(); x.arc(X,Y,r+2/ZS,0,7); x.stroke(); x.setLineDash([]); x.lineWidth=1; } label(x,txt,X,Y-r-6/ZS,lit<0.5?'#8f9bb8':col,'12px system-ui'); }
 function jnGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
-  const EXT=1.32, R=Math.min(Math.min(w/2,239)/EXT,h/2-6) /* cadre réduit : Jupiter garde sa taille tant qu’il tient */, ML=moonsLow(ts), am=activeMut(ts), rot=JN.ori==='sky'?-jnPA(ts)*RD:0;
+  const EXT=1.32, R=Math.min(Math.min(w/2,cv._fsH?1e9:239)/EXT,h/2-6) /* cadre réduit : Jupiter garde sa taille tant qu’il tient */, ML=moonsLow(ts), am=activeMut(ts), rot=JN.ori==='sky'?-jnPA(ts)*RD:0;
+  const ZF=FS.cv===cv&&ZM.cv===cv; if(ZF) zmApply(x,w,h,w/2,h/2,R,null);
   jnRot(x,w/2,h/2,rot,()=>{ const cx=0, cy=0;
     const onDisc=s=>TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2);
     // satellites derrière le globe (partiellement visibles au bord)
@@ -3076,6 +3121,7 @@ function jnGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x
     near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);
       satBody(x,X,Y,r,o.s); x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; label(x,NAMES[o.s],X,Y-r-6/ZS,SCOL[o.s],'bold 12px system-ui'); });
     near.filter(o=>o.sh).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,'#ffe9c9','11.5px system-ui'); }); });
+  if(ZF){ zmEnd(x,w,h); zbarUpd(); } else ZS=1;
   x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(JN.ori==='sky'?t('N ↑   E ←'):t('N ↑   O →'),w-10,16); }
 function jnCfg(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCfg'), {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   // vue d'ensemble toujours avec l'équateur de Jupiter à l'horizontale (plus compacte et plus lisible)
