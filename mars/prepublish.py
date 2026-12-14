@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Checklist automatique avant publication (Planetary Events).
+1. Date de version du pied de page = aujourd'hui (Bruxelles), 9 langues, Jupiter + Mars.
+2. Cache sw.js = pev-vAAAAMMJJ + lettre suivante.
+3. Rebuild i18n Jupiter + Mars + page.
+4. Copie pubsite, fichier proposition, zip.
+5. Contrôles : date présente dans les 9 langues, ancienne date absente, syntaxe JS, sw bumpé.
+Usage : python3 prepublish.py   (échoue bruyamment si un point n'est pas OK)
+"""
+import re, subprocess, sys, datetime, zoneinfo, os, glob
+W='/home/claude/work'; M='/home/claude/mars'
+d=datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Brussels')).date()
+D,Mo,Y=d.day,d.month,d.year
+fr=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
+en=['January','February','March','April','May','June','July','August','September','October','November','December']
+nl=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december']
+de=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
+es=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
+it=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre']
+pt=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']
+A=lambda L:'('+'|'.join(L)+')'
+rules=[ # (regex, remplacement)
+ (r'(version du )\d{1,2}(?:er)? '+A(fr)+r' \d{4}', lambda m:f'{m.group(1)}{"1er" if D==1 else D} {fr[Mo-1]} {Y}'),
+ (r'(version of )\d{1,2} '+A(en)+r' \d{4}', lambda m:f'{m.group(1)}{D} {en[Mo-1]} {Y}'),
+ (r'(versie van )\d{1,2} '+A(nl)+r' \d{4}', lambda m:f'{m.group(1)}{D} {nl[Mo-1]} {Y}'),
+ (r'(Version vom )\d{1,2}\. '+A(de)+r' \d{4}', lambda m:f'{m.group(1)}{D}. {de[Mo-1]} {Y}'),
+ (r'(versión del )\d{1,2} de '+A(es)+r' de \d{4}', lambda m:f'{m.group(1)}{D} de {es[Mo-1]} de {Y}'),
+ (r'(versione del )\d{1,2} '+A(it)+r' \d{4}', lambda m:f'{m.group(1)}{D} {it[Mo-1]} {Y}'),
+ (r'(versão de )\d{1,2} de '+A(pt)+r' de \d{4}', lambda m:f'{m.group(1)}{D} de {pt[Mo-1]} de {Y}'),
+ (r'\d{4}年\d{1,2}月\d{1,2}日版', lambda m:f'{Y}年{Mo}月{D}日版'),
+]
+files=[f'{W}/template.html']+glob.glob(f'{W}/i18n_html_*.py')+glob.glob(f'{M}/mars_tr*.py')+[f'{M}/proto_build.py',f'{W}/i18n_m30.py']
+for f in files:
+  s=open(f).read(); o=s
+  for r,fn in rules: s=re.sub(r,fn,s)
+  if s!=o: open(f,'w').write(s); print('date →',os.path.basename(f))
+run=lambda c,cwd: subprocess.run(c,shell=True,cwd=cwd,check=True,capture_output=True,text=True).stdout
+run('python3 make_i18n.py',W); run('python3 mk_mi18n.py',M); run('python3 proto_build.py',M)
+# sw.js
+sw=f'{M}/pubsite/sw.js'; s=open(sw).read(); cur=re.search(r'pev-v(\d{8})([a-z]?)',s)
+base=f'{Y}{Mo:02d}{D:02d}'
+nxt='a' if cur.group(1)!=base else chr(ord(cur.group(2) or '`')+1)
+s=s.replace(cur.group(0),f'pev-v{base}{nxt}'); open(sw,'w').write(s); print('sw →',f'pev-v{base}{nxt}')
+run('cp proto/index.html pubsite/index.html && cp proto/index.html planetary-events_proposition.html && rm -f Planetary-Events_site.zip && cd pubsite && zip -qr ../Planetary-Events_site.zip .',M)
+# contrôles
+h=open(f'{M}/pubsite/index.html').read(); bad=[]
+need=[f'version du {"1er" if D==1 else D} {fr[Mo-1]} {Y}',f'version of {D} {en[Mo-1]} {Y}',f'versie van {D} {nl[Mo-1]} {Y}',
+ f'Version vom {D}. {de[Mo-1]} {Y}',f'versión del {D} de {es[Mo-1]} de {Y}',f'versione del {D} {it[Mo-1]} {Y}',
+ f'versão de {D} de {pt[Mo-1]} de {Y}',f'{Y}年{Mo}月{D}日版']
+for n in need:
+  if n not in h: bad.append('date absente: '+n)
+for r,_ in rules:
+  for m in re.finditer(r,h):
+    if m.group(0) not in need: bad.append('ancienne date: '+m.group(0))
+js='\n;\n'.join(re.findall(r'<script>(.*?)</script>',h,re.S)); open('/tmp/pp.js','w').write(js)
+if subprocess.run('node --check /tmp/pp.js',shell=True).returncode: bad.append('erreur de syntaxe JS')
+# parité Jupiter ↔ Mars : les commandes communes de « … cette nuit » doivent exister des deux côtés
+COMMON=['Panel','Title','H','Now','Date','Prev','Next','Play','Stop','Sl','Time','Link','Cv','Alt']
+jn=set(re.findall(r'id="jn(\w+)"',h)); mn=set(re.findall(r'id="mn(\w+)"',h))
+for c in COMMON:
+  if c not in jn: bad.append(f'parité : jn{c} absent (Jupiter)')
+  if c not in mn: bad.append(f'parité : mn{c} absent (Mars)')
+new_j=sorted(jn-mn-{'Cfg','Ev','Kv','Leg','Right'}); new_m=sorted(mn-jn-{'Alert','Info','Mag','Ph','Tl'})
+if new_j or new_m: bad.append(f'parité : nouvelle commande d’un seul côté — Jupiter {new_j} / Mars {new_m} (à reporter, ou à déclarer propre à une planète)')
+# fonctions partagées appelées des deux côtés
+for fn in ['pevSetUrl(\'jupiter\'','pevSetUrl(\'mars\'','watchCv(']:
+  if fn not in h: bad.append('parité : appel manquant '+fn)
+print('''Rappel parité (à confirmer à chaque livraison) — sections communes Jupiter/Mars :
+ paramètres d’observation, en-tête/sélecteur, « … cette nuit » (titre, ↺, ‹ ›, ▶ ■, curseur, 🔗, adresse),
+ animations de détail (arrêt, ■), réglage Soleil, redimensionnement, mode smartphone, méthodes (9 langues), pied de page.''')
+# erreurs JavaScript à l'ouverture (Jupiter et Mars, 3 langues, ordinateur et smartphone)
+import asyncio
+from playwright.async_api import async_playwright
+async def _pe():
+  out=[]
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium-1243/chrome-linux64/chrome')
+    for pl in ['jupiter','mars']:
+      for L,mob in [('fr',False),('en',True),('ja',False)]:
+        ctx=await b.new_context(viewport={'width':390 if mob else 1400,'height':900},is_mobile=mob,has_touch=mob); pg=await ctx.new_page(); errs=[]
+        pg.on('pageerror',lambda e,errs=errs:errs.append(str(e)))
+        await pg.goto(f'file://{M}/pubsite/index.html?planet={pl}&lang={L}'); await pg.wait_for_timeout(3000)
+        for e in errs: out.append(f'erreur JS {pl}/{L}: {e}')
+        await ctx.close()
+    await b.close()
+  return out
+bad+=asyncio.run(_pe())
+if bad: print('ÉCHEC'); [print(' -',b) for b in bad]; sys.exit(1)
+print('CHECKLIST OK —',d.isoformat())
