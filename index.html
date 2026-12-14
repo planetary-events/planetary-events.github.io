@@ -3018,13 +3018,17 @@ function shadowPhys(x,cx,cy,R,o,ts){ try{
   const yF=o.y*FLAT, xl=Math.sqrt(Math.max(0,1-yF*yF)); shPos(o,ts,xl,yF,0); const k=o._k; if(k==null) return false;
   const m=moonsLow(ts)[o.s-1], n=Math.hypot(k,1), sv=[-k/n,0,-1/n], S=[m.x,o.y,m.z], Rs=RKM[o.s]/RJ;
   const rAU=(typeof LTAB!=='undefined'&&LTAB)?ltI('jr',ts):5.2, aS=696000/(rAU*1.496e8);   // rayon angulaire du Soleil vu de Jupiter (rad)
-  const dist=Math.abs(m.z)*n, rp=Rs+dist*aS, [px,py]=trPos(o,ts);
+  const dist=Math.abs(m.z)*n, rp=Rs+dist*aS;
+  /* centre de l’ombre : rayon solaire passant par le satellite, intersecté avec le globe aplati ; près du bord, l’ombre s’étire d’autant que la lumière arrive rasante */
+  const F2=FLAT*FLAT, qa=sv[0]*sv[0]+sv[2]*sv[2], qb=-2*(S[0]*sv[0]+S[2]*sv[2]), qc=S[0]*S[0]+S[1]*S[1]*F2+S[2]*S[2]-1, disc=qb*qb-4*qa*qc;
+  let tt=disc>=0?(-qb-Math.sqrt(disc))/(2*qa):-qb/(2*qa); let cu=S[0]-tt*sv[0], cz=S[2]-tt*sv[2], cv=S[1]; if(disc<0){ const nn=Math.sqrt(cu*cu+(cv*FLAT)**2+cz*cz)||1; cu/=nn; cv/=nn; cz/=nn; }
+  const nN=Math.hypot(cu,cv*F2,cz)||1, cosI=Math.abs((cu*sv[0]+cz*sv[2])/nN);
   /* transformation du canevas (échelle de l’écran, rotation éventuelle du globe) : on travaille en pixels réels puis on revient aux coordonnées du dessin */
-  const M=x.getTransform(), Mi=M.inverse(), sc=Math.hypot(M.a,M.b), C=M.transformPoint({x:cx+px*R,y:cy-py*R}), hw=Math.ceil(3.2*rp*R*sc)+3;
+  const M=x.getTransform(), Mi=M.inverse(), sc=Math.hypot(M.a,M.b), C=M.transformPoint({x:cx+cu*R,y:cy-cv*R}), hw=Math.ceil(Math.min(1.3*R*sc,3.2*rp*R*sc/Math.max(cosI,0.06)))+3;
   const BX=Math.max(0,Math.floor(C.x-hw)), BY=Math.max(0,Math.floor(C.y-hw)), BW=Math.min(x.canvas.width,Math.ceil(C.x+hw))-BX, BH=Math.min(x.canvas.height,Math.ceil(C.y+hw))-BY; if(BW<=0||BH<=0) return true;
   const img=x.getImageData(BX,BY,BW,BH), d=img.data, A0=Math.PI*aS*aS;
   for(let j=0;j<BH;j++) for(let i=0;i<BW;i++){ const L=Mi.transformPoint({x:BX+i+.5,y:BY+j+.5}), u=(L.x-cx)/R, v=-(L.y-cy)/R, q=1-u*u-(v*FLAT)**2; if(q<=0) continue;
-    const z=-Math.sqrt(q), nl=u*sv[0]+v*FLAT*FLAT*sv[1]+z*sv[2]; if(nl<=0) continue;   // point éclairé du globe, côté Terre
+    const z=-Math.sqrt(q);   // point visible du globe (côté Terre) ; le globe est dessiné entièrement éclairé, donc l’ombre va jusqu’au bord visible
     const Dx=S[0]-u, Dy=S[1]-v, Dz=S[2]-z, dl=Math.hypot(Dx,Dy,Dz), ca=(Dx*sv[0]+Dy*sv[1]+Dz*sv[2])/dl; if(ca<=0) continue;
     const sep=Math.acos(Math.min(1,ca)), aT=Rs/dl; if(sep>=aS+aT) continue;
     const f=discOverlap(aS,aT,sep)/A0, g=1-0.94*f, p=(j*BW+i)*4; d[p]*=g; d[p+1]*=g; d[p+2]*=g; }
