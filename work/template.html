@@ -2885,7 +2885,7 @@ if(/^xaviermeex\.github\.io$/i.test(location.hostname)){ document.body.classList
   const u='https://planetary-events.github.io/'+location.search;
   document.getElementById('newAddr').innerHTML=`📢 ${t('Nouvelle adresse de cette page : {0} — pensez à mettre vos favoris à jour.',`<a href="${u}">planetary-events.github.io</a>`)}`; }
 /* ---------- lien de partage : ouvre la page sur une nuit et une heure précises (?planet=…&t=AAAA-MM-JJTHH:MMZ) ---------- */
-const PEV_T=(()=>{ try{ const v=new URLSearchParams(location.search).get('t'); if(!v) return null; const q=Date.parse(v); return isFinite(q)?q:null; }catch(_){ return null; } })();
+const PEV_T=(()=>{ try{ const v=new URLSearchParams(location.search).get('t'); if(!v) return null; const q=Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(v)?v+'T20:00Z':v); /* date seule : soirée de cette date */ return isFinite(q)?q:null; }catch(_){ return null; } })();
 function pevShareUrl(planet,ts,extra){ const u=new URL(location.href); u.hash=''; const q=new URLSearchParams(); q.set('planet',planet); if(LANG!=='fr') q.set('lang',LANG);
   q.set('t',new Date(Math.round(ts/60000)*60000).toISOString().slice(0,16)+'Z'); for(const [k,v] of Object.entries(extra||{})) q.set(k,v); u.search=q.toString().replace(/%3A/g,':'); return u.toString(); }
 // l'adresse suit la nuit et l'heure affichées (sans nouvelle entrée dans l'historique) ; « Cette nuit » la remet sans date
