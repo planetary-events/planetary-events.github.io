@@ -105,10 +105,11 @@ function bullMiniUpd(){ const el=document.getElementById('bullMini'); if(!el) re
 function bullRender(){ try{ bullMiniUpd(); }catch(_){} const box=document.getElementById('bullBox'); if(!box) return; if(!COMEA||!COMEA.days){ box.innerHTML=`<div class="small" style="color:var(--muted)">${M_('Bulletin du COMEA indisponible pour le moment (connexion requise au premier chargement).')}</div>`; return; }
   const ks=Object.keys(COMEA.days).sort(), today=cmDate(Date.now()+tzOff(Date.now())*3600000); if(!bullSel||!COMEA.days[bullSel]) bullSel=COMEA.days[today]?today:ks[0];
   const nightKey=(window.mnSel&&window.mnSel())||null, fmt=k=>new Intl.DateTimeFormat(LANG==='pt'?'pt-BR':LANG,{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(k+'T12:00:00Z'));
-  const cells=ks.map(k=>{ const d=COMEA.days[k]; return `<li data-k="${k}" class="${k===bullSel?'sel':''} ${k===nightKey?'night':''}" style="background-color:${CMC[d.l]}" title="${fmt(k)} — ${cmName(d.l)} (${cmRange(d.l)})${d.p?' · '+M_('prévision d’après la rotation solaire précédente'):''}${d.c?' · '+M_('arrivée possible d’une CME (±24 h)'):''}"><span>${fmt(k)}</span>${d.p?'<i class="hz"></i>':''}${d.c?'<b>CME</b>':''}<a href="#" class="cmGo${d.c?' up':''}" title="${M_('Voir cette nuit dans « Mars cette nuit »')}" aria-label="${M_('Voir cette nuit dans « Mars cette nuit »')}">${mIconImg()}</a></li>`; }).join('');
+  const cells=ks.map(k=>{ const d=COMEA.days[k]; return `<li data-k="${k}" class="${k===bullSel?'sel':''} ${k===nightKey?'night':''}" style="background-color:${CMC[d.l]}" title="${fmt(k)} — ${cmName(d.l)} (${cmRange(d.l)})${d.l==='calm'?' · ☁ '+M_('favorable aux nuages'):(d.l==='high'||d.c)?' · ✦ '+M_('favorable aux aurores'):''}${d.p?' · '+M_('prévision d’après la rotation solaire précédente'):''}${d.c?' · '+M_('arrivée possible d’une CME (±24 h)'):''}"><span>${fmt(k)}</span>${d.l==='calm'?'<em class="bFav" title="'+M_('favorable aux nuages')+'">☁</em>':(d.l==='high'||d.c)?'<em class="bFav" title="'+M_('favorable aux aurores')+'">✦</em>':''}${d.p?'<i class="hz"></i>':''}${d.c?'<b>CME</b>':''}<a href="#" class="cmGo${d.c?' up':''}" title="${M_('Voir cette nuit dans « Mars cette nuit »')}" aria-label="${M_('Voir cette nuit dans « Mars cette nuit »')}">${mIconImg()}</a></li>`; }).join('');
   const upd=COMEA.t?new Intl.DateTimeFormat(LANG==='pt'?'pt-BR':LANG,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(COMEA.t)):'';
   box.innerHTML=`<div class="bullWrap"><div class="bullCal"><ol>${cells}</ol>
-    <div class="bullLeg small">${['calm','normal','active','high'].map(l=>`<span><i style="background:${CMC[l]}"></i>${cmName(l)} ${cmRange(l)}</span>`).join('')}<span><i class="hzL"></i>${M_('prévision d’après la rotation solaire précédente')}</span><span><i style="background:#111"></i>${M_('arrivée possible d’une CME (±24 h)')}</span></div>
+    <div class="bullLeg small">${['calm','normal','active','high'].map(l=>`<span><i style="background:${CMC[l]}"></i>${cmName(l)} ${cmRange(l)}</span>`).join('')}<span><i class="hzL"></i>${M_('prévision d’après la rotation solaire précédente')}</span><span><i style="background:#111"></i>${M_('arrivée possible d’une CME (±24 h)')}</span><span>☁ ${M_('favorable aux nuages')}</span><span>✦ ${M_('favorable aux aurores')}</span></div>
+    <div class="small" style="color:var(--muted);margin-top:4px">${M_('Mentions prudentes, d’après les hypothèses et prévisions de l’équipe : Soleil calme, davantage de rayons cosmiques atteignent Mars, ce qui pourrait favoriser les nuages d’altitude ; vent solaire fort ou CME vers Mars, conditions favorables aux aurores.')}</div>
     <div class="small" style="color:var(--muted);margin-top:6px">${M_('Survolez un jour pour l’aperçu, cliquez pour le garder affiché, 🌙 pour ouvrir la nuit dans « Mars cette nuit ». Données : COMEA (Grenoble), mars.comea.space').replace('🌙',mIconImg('mIn'))}${upd?' · '+M_('mises à jour le {0}',upd):''}</div></div>
     <div class="bullMap"><div class="small" id="bullTitle"></div><canvas id="bullCv"></canvas></div></div>`;
   /* survol = aperçu temporaire ; clic = jour gardé ; en quittant le calendrier, retour au jour gardé */
@@ -143,7 +144,7 @@ function mFacts(e){ const g=mGeo(e.tm), L=[];
   if(e.nightwin) L.push(fact(t('Visible de nuit depuis {0}',SITE.name),`${fTime(e.nightwin[0])} → ${fTime(e.nightwin[1])}`));
   L.push(fact(M_('Hauteur de Mars (début / milieu / fin)'),(e.jup||[]).map(a=>nf(a,0)+'°').join(' / ')),
     fact(M_('Diamètre · fraction éclairée'),`${nf(g.D,2)}″ · ${nf(g.k*100,1)} %`), fact(M_('Défaut d’éclairement (face nocturne)'),nf(g.q,2)+'″'),
-    fact(M_('Zone des nuages d’altitude et aurores (100–140 km au-delà du limbe nocturne)'),`${nf(100/MRM*g.D/2,2)}–${nf(140/MRM*g.D/2,2)}″`), fact(M_('Terminateur visible'),M_('{0} · limbe nocturne vers {1}°',ltTxt(g.LT),nf((g.chi+180)%360,0))),
+    fact(M_('Nuages d’altitude (≈ 90 km) · aurores (140–160 km) au-delà du limbe nocturne'),`${nf(90/MRM*g.D/2,2)}″ · ${nf(140/MRM*g.D/2,2)}–${nf(160/MRM*g.D/2,2)}″`), fact(M_('Terminateur visible'),M_('{0} · limbe nocturne vers {1}°',ltTxt(g.LT),nf((g.chi+180)%360,0))),
     fact(M_('Centre du disque'),M_('{0} · {1}° · pôle nord à {2}°',OW(nf(g.CM,1)),nf(g.De,1),nf(g.P,1))), fact(M_('Saison martienne'),`Ls ${nf(g.Ls,1)}°`));
   const fd=mFiltDisp((e.jup||[0,0])[1]); if(fd) L.push(fact(M_('Dispersion par filtre (écart à 557,7 nm, au milieu)'),fd.map(([l,v])=>`${l} nm ${v>=0?'+':''}${nf(v,2)}″`).join(' · ')));
   return L; }
@@ -177,9 +178,10 @@ function mGlobe(cv,ts,H){
   for(let lo=0;lo<360;lo+=30){ x.beginPath(); let on=false; for(let la=-90;la<=90;la+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }
   for(let la=-60;la<=60;la+=30){ x.beginPath(); let on=false; for(let lo=0;lo<=360;lo+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }
   x.strokeStyle='rgba(255,210,122,.6)'; x.setLineDash([4,3]); x.beginPath(); let on=false; for(let la=-90;la<=90;la+=3){ const p=proj(la,g.CM); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } } x.stroke(); x.setLineDash([]);
-  const ex=4; x.lineWidth=Math.max(1.5,R*(40/MRM)*ex);
+  const ex=4; /* deux repères au-delà du limbe nocturne, hauteur ×4 : nuages d’altitude ≈ 90 km (orange), aurores 140–160 km (vert) */
+  for(const [hk,wk,col] of [[90,6,'255,184,107'],[150,20,'120,255,170']]) { x.lineWidth=Math.max(hk<100?1.2:1.5,R*(wk/MRM)*ex);
   for(let a=0;a<360;a++){ const u=Math.cos((a+.5)*RD), v=Math.sin((a+.5)*RD), xw=u*wv[0]+v*wv[1], yn=u*nv[0]+v*nv[1], la=Math.asin(Math.max(-1,Math.min(1,yn*cD)))/RD, lo=g.CM+Math.atan2(-xw,-yn*sD)/RD, dn=-mdot(mvec(la,((lo%360)+360)%360),s);
-    if(dn<=0) continue; x.strokeStyle=`rgba(120,255,170,${Math.min(0.9,0.12+dn*2.5).toFixed(2)})`; x.beginPath(); x.arc(cx,cy,R*(1+120/MRM*ex),a*RD,(a+1.05)*RD); x.stroke(); }
+    if(dn<=0) continue; x.strokeStyle=`rgba(${col},${Math.min(0.9,0.12+dn*2.5).toFixed(2)})`; x.beginPath(); x.arc(cx,cy,R*(1+hk/MRM*ex),a*RD,(a+1.05)*RD); x.stroke(); } }
   x.lineWidth=1; x.font='11px system-ui'; x.textAlign='center';
   for(const [n,la,lo] of MFEAT){ const p=proj(la,lo); if(p.z>0.15) label(x,n,p.X,p.Y-5,'#ffe9c9','11px system-ui'); }
   const pn=proj(90,0); if(pn.z>0){ x.fillStyle='#fff'; x.beginPath(); x.arc(pn.X,pn.Y,3,0,7); x.fill(); }
@@ -196,9 +198,12 @@ function mGlobe(cv,ts,H){
       x.fillStyle='#8f9cc0'; x.font='9px system-ui'; x.textAlign='left'; x.fillText(M_('Phobos · Deimos'),ox+4,oy+S-4); }
   }
   x.fillStyle='#9aa7c7'; x.textAlign='right'; x.fillText(t('N ↑   E ←'),w-10,16); x.textAlign='left'; x.font='10.5px system-ui';
-  x.fillStyle='#78ffaa'; { const L1=M_('vert : zone où chercher nuages d’altitude et aurores (100–140 km au-dessus du limbe nocturne, échelle de la hauteur ×4)'), L2=M_('vert : zone où chercher nuages d’altitude et aurores (échelle de la hauteur ×4)');
-    if(x.measureText(L1).width<=w-14) x.fillText(L1,8,h-20); else if(x.measureText(L2).width<=w-14) x.fillText(L2,8,h-20);
-    else { const i=Math.max(L2.indexOf('('),L2.indexOf('（')); x.fillText(L2.slice(0,i).trim(),8,h-33); x.fillText(L2.slice(i),8,h-20); } /* trop long : sur deux lignes plutôt que coupé */ } if(MMAG){ x.fillStyle='#ffd27a'; x.fillText(fitTxt(x,M_('couleurs : magnétisme du sol (bleu / rouge = sens opposés, Mars Global Surveyor)'),M_('couleurs : magnétisme du sol (MGS)'),w-14),8,h-7); } else { x.fillStyle='#b49cff'; x.fillText(fitTxt(x,M_('violet : sol très magnétique (foncé : zone à aurores)'),M_('violet : sol très magnétique'),w-14),8,h-7); }
+  { /* légende : orange (nuages) au-dessus de vert (aurores) ; version courte si la ligne est trop longue */
+    const fit=(a,b)=>x.measureText(a).width<=w-14?a:b;
+    { const l1=fit(M_('orange : zone où chercher les nuages d’altitude (≈ 90 km) — échelle de la hauteur ×4'),M_('orange : nuages d’altitude (≈ 90 km) · échelle de la hauteur ×4')), l2=fit(M_('vert : zone où chercher les aurores (140 km bleu-vert, 160 km rouge) — échelle de la hauteur ×4'),M_('vert : aurores (140–160 km) · échelle de la hauteur ×4'));
+      x.fillStyle='rgba(3,5,12,.72)'; x.fillRect(4,h-44,Math.min(w-8,Math.max(x.measureText(l1).width,x.measureText(l2).width,x.measureText(M_('violet : sol très magnétique (violet vif : zone à aurores)')).width)+10),42); }
+    x.fillStyle='#ffb86b'; x.fillText(fit(M_('orange : zone où chercher les nuages d’altitude (≈ 90 km) — échelle de la hauteur ×4'),M_('orange : nuages d’altitude (≈ 90 km) · échelle de la hauteur ×4')),8,h-32);
+    x.fillStyle='#78ffaa'; x.fillText(fit(M_('vert : zone où chercher les aurores (140 km bleu-vert, 160 km rouge) — échelle de la hauteur ×4'),M_('vert : aurores (140–160 km) · échelle de la hauteur ×4')),8,h-20); } if(MMAG){ x.fillStyle='#ffd27a'; x.fillText(fitTxt(x,M_('couleurs : magnétisme du sol (bleu / rouge = sens opposés, Mars Global Surveyor)'),M_('couleurs : magnétisme du sol (MGS)'),w-14),8,h-7); } else { x.fillStyle='#b49cff'; x.fillText(fitTxt(x,M_('violet : sol très magnétique (violet vif : zone à aurores)'),M_('violet : sol très magnétique'),w-14),8,h-7); }
 }
 /* chronologie : méridien central des formations et zone à aurores côté nuit */
 function mTimeline(cv,ts,win,HH){
