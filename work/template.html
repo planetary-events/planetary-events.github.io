@@ -3257,6 +3257,11 @@ if(/^xaviermeex\.github\.io$/i.test(location.hostname)){ document.body.classList
   const u='https://planetary-events.github.io/'+location.search;
   document.getElementById('newAddr').innerHTML=`📢 ${t('Nouvelle adresse de cette page : {0} — pensez à mettre vos favoris à jour.',`<a href="${u}">planetary-events.github.io</a>`)}`; }
 /* ---------- lien de partage : ouvre la page sur une nuit et une heure précises (?planet=…&t=AAAA-MM-JJTHH:MMZ) ---------- */
+/* champ de date saisi au clavier : on applique après une courte pause, sur Entrée ou en quittant le champ, et la page ne réécrit pas le champ pendant la saisie */
+function pevDateField(el,apply){ let tm=0; const go=()=>{ clearTimeout(tm); tm=0; const v=el.value; if(!v) return; const [y,m,d]=v.split('-').map(Number); if(!(y>=1000)) return; apply(y,m,d); };
+  el.addEventListener('change',()=>{ clearTimeout(tm); tm=setTimeout(go,document.activeElement===el?1200:0); });
+  el.addEventListener('keydown',ev=>{ if(ev.key==='Enter') go(); }); el.addEventListener('blur',()=>{ if(tm) go(); }); }
+function pevDateSet(el,v){ if(document.activeElement!==el&&el.value!==v) el.value=v; }
 const PEV_SW=(()=>{ try{ return sessionStorage.getItem('pevSw')==='1'; }catch(_){ return false; } })();   // arrivée par le sélecteur de planète : pas de défilement automatique
 const PEV_T=(()=>{ try{ const v=new URLSearchParams(location.search).get('t'); if(!v) return null; const q=Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(v)?v+'T20:00Z':v); /* date seule : soirée de cette date */ return isFinite(q)?q:null; }catch(_){ return null; } })();
 function pevShareUrl(planet,ts,extra){ const u=new URL(location.href); u.hash=''; const q=new URLSearchParams(); q.set('planet',planet); if(LANG!=='fr') q.set('lang',LANG);
@@ -3280,7 +3285,7 @@ function jnPA(ts){ const T=(ts/86400000+2440587.5-2451545)/36525, a0=(268.056595
 const jnIso=A=>{ const q=A+3600000, d=new Date(q+tzOff(q)*3600000); return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); };
 function jnTs(){ return JN.w[0]+(JN.w[1]-JN.w[0])*(+document.getElementById('jnSl').value)/1000; }
 function jnSet(A,keepNow){ A=pevClamp('jupiter',A,'jn'); jnGen(A); JN.A=A; tonNight('jupiter',A); const ow=obsWin({tm:A+DAY/2}); JN.ow=ow; JN.w=ow?[ow[0],ow[1]]:[A+6*3600000,A+18*3600000];
-  document.getElementById('jnDate').value=jnIso(A); jnHead(); const now=Date.now(), sl=document.getElementById('jnSl');
+  pevDateSet(document.getElementById('jnDate'),jnIso(A)); jnHead(); const now=Date.now(), sl=document.getElementById('jnSl');
   if(!keepNow) sl.value=(now>=JN.w[0]&&now<=JN.w[1])?Math.round((now-JN.w[0])/(JN.w[1]-JN.w[0])*1000):0;
   const d1=A+3600000, d2=A+DAY-3600000;
   document.getElementById('jnTitle').textContent='— '+t('nuit du {0} au {1}',fDay(d1),fDay(d2))+' · '+(ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1])):t('Jupiter n’est pas observable cette nuit-là depuis ce site.'));
@@ -3399,7 +3404,8 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
   sl.oninput=()=>jnDraw(); sl.onchange=()=>pevSetUrl('jupiter',jnTs());
   const jnUrl=()=>pevSetUrl('jupiter',jnTs());
   document.getElementById('jnNow').onclick=()=>{ jnStopPlay(); jnSet(tonightStart()); jnDraw(); pevSetUrl('jupiter',null); };
-  document.getElementById('jnDate').onchange=ev=>{ const v=ev.target.value; if(!v) return; const [y,m,d]=v.split('-').map(Number); const q=Date.UTC(y,m-1,d,20)-tzOff(Date.UTC(y,m-1,d,20))*3600000; jnStopPlay(); jnSet(nightStartOf(q)); jnDraw(); jnUrl(); };
+  document.getElementById('jnDate').min='2016-01-01'; document.getElementById('jnDate').max='2035-12-31';
+    pevDateField(document.getElementById('jnDate'),(y,m,d)=>{ const q=Date.UTC(y,m-1,d,20)-tzOff(Date.UTC(y,m-1,d,20))*3600000; jnStopPlay(); jnSet(nightStartOf(q)); jnDraw(); jnUrl(); });
   document.getElementById('jnPrev').onclick=()=>{ jnStopPlay(); jnSet(JN.A-DAY); jnDraw(); jnUrl(); };
   document.getElementById('jnNext').onclick=()=>{ jnStopPlay(); jnSet(JN.A+DAY); jnDraw(); jnUrl(); };
   document.getElementById('jnPlay').onclick=()=>{ const b=document.getElementById('jnPlay'); if(JN.play){ jnStopPlay(); return; } if(+sl.value>=1000) sl.value=0; b.textContent='⏸'; b.title=t('Pause'); wlSet('jn',true);
