@@ -531,7 +531,7 @@ body.oldHost .newAddr{display:block}
         <li data-h="m11"><b>Site d’observation</b> : tapez une localité (et au besoin le pays, après une virgule). La liste intégrée (environ 20 000 localités, dont toutes les communes et la plupart des villages de Belgique et du Luxembourg) fonctionne hors ligne ; « Chercher en ligne » interroge OpenStreetMap (Nominatim) pour les autres lieux. Vous pouvez aussi saisir des coordonnées. Le choix est mémorisé dans votre navigateur.</li>
         <li data-h="m12"><b>Visibilité</b> : hauteurs du Soleil et de Jupiter calculées pour le site choisi (positions apparentes issues de l’éphéméride JPL DE421, sans réfraction, précision ≈ 0,1°) au début, au milieu et à la fin de chaque événement, et en continu dans les animations. « De nuit » signifie Soleil à plus de 12° sous l’horizon et Jupiter au-dessus de la hauteur minimale choisie au milieu de l’événement.</li>
         <li data-h="m13"><b>Sources</b> : les heures (début, fin), paramètres d’impact et chutes d’éclat des phénomènes mutuels proviennent du serveur <b>MULTI-SAT de l’IMCCE</b> (géocentre, TU ; 304 phénomènes du 11 mai 2026 au 10 août 2027). Quelques phénomènes ayant lieu <b>devant le disque de Jupiter</b>, que MULTI-SAT ne liste pas, viennent des éphémérides IMCCE 2026 ou, à défaut, de mon calcul. Les heures des transits de satellites et d’ombres proviennent des éphémérides de l’IMCCE pour 2026 et 2027 (TU). Mon propre calcul (théorie analytique E5 de Lieske, méthode « haute précision » de Meeus, <i>Astronomical Algorithms</i>, ch. 44) sert aux schémas et animations, et de <b>vérification</b> : chaque fiche affiche son heure et son écart avec l’IMCCE (colonne « Source »). Sur la saison, il retrouve 297 des 304 phénomènes MULTI-SAT avec un écart médian de +0,3 min sur l’heure de début (90 % des écarts sous 2,5 min ; davantage pour quelques phénomènes très lents ou rasants), et les 963 transits avec un écart médian de 0,5 min (maximum 3,8 min).</li>
-        <li data-h="m17"><b>Rendu réaliste</b> (bouton « ◐ » des fiches, mémorisé) : cartes de surface fournies avec Stellarium. Jupiter : James Hastings-Trew, d’après les données Cassini ; Io, Europe et Ganymède : Oleg Pluton (« Helleformer », CC BY 4.0) ; Callisto : John van Vliet, d’après les données PDS, modifiée par RVS (CC BY-SA). La carte de Jupiter tourne avec le méridien central calculé (Système II) et est décalée pour que sa Grande Tache Rouge soit à la longitude réglée : l’aspect des bandes est celui de l’époque Cassini (2000), seule la position de la GTR suit l’actualité. Les satellites montrent la face tournée vers la Terre (rotation synchrone), calculée d’après leur position sur l’orbite, avec la phase et un léger assombrissement centre-bord ; quand ils sont trop petits à l’écran (moins de 1,5 pixel de rayon), ils deviennent un point de la couleur moyenne de leur carte. Le bouton « ◐ Schéma » revient au dessin simplifié, plus lisible pour les ombres. <b>Zoom</b> dans les animations (molette ou pincement, glisser pour déplacer, double-clic pour revenir ; boutons −, +, ⤢ et 🎯, qui cadre le phénomène et le suit pendant l’animation) : jusqu’à ×8 pour Jupiter, ×4 pour Mars. Au zoom, Jupiter, Io et Ganymède utilisent des cartes détaillées de Celestia (2048 × 1024, couleurs recalées sur les cartes ci-dessus), chargées seulement au premier zoom : Jupiter, Askaniy Anpilogov d’après Juno et Cassini (NASA/JPL/SwRI/MSSS, Björn Jónsson ; CC BY 3.0) ; Io, ItzImcool d’après l’USGS et JunoCam (CC BY 4.0) ; Ganymède, Askaniy Anpilogov d’après l’USGS et Juno (Brian Swift ; CC BY 3.0).</li>
+        <li data-h="m17"><b>Rendu réaliste</b> (bouton « ◐ » des fiches, mémorisé) : cartes de surface de Celestia pour Jupiter, Io et Ganymède, en 512 × 256 pour les petits globes (réduction soignée de la carte détaillée) et en 2048 × 1024 pour les grands, couleurs recalées : Jupiter, Askaniy Anpilogov, d’après Juno et Cassini (NASA/JPL/SwRI/MSSS, Björn Jónsson ; CC BY 3.0) ; Io, ItzImcool, d’après l’USGS et JunoCam (CC BY 4.0) ; Ganymède, Askaniy Anpilogov, d’après l’USGS et Juno (Brian Swift ; CC BY 3.0). Europe et Callisto : cartes fournies avec Stellarium ; Europe, Oleg Pluton (« Helleformer », CC BY 4.0) ; Callisto, John van Vliet, d’après les données PDS, modifiée par RVS (CC BY-SA). La carte de Jupiter tourne avec le méridien central calculé (Système II) et est décalée pour que sa Grande Tache Rouge soit à la longitude réglée : l’aspect des bandes est celui de l’époque Cassini (2000), seule la position de la GTR suit l’actualité. Les satellites montrent la face tournée vers la Terre (rotation synchrone), calculée d’après leur position sur l’orbite, avec la phase et un léger assombrissement centre-bord ; quand ils sont trop petits à l’écran (moins de 1,5 pixel de rayon), ils deviennent un point de la couleur moyenne de leur carte. Le bouton « ◐ Schéma » revient au dessin simplifié, plus lisible pour les ombres. <b>Zoom</b> dans les animations (molette ou pincement, glisser pour déplacer, double-clic pour revenir ; boutons −, +, ⤢ et 🎯, qui cadre le phénomène et le suit pendant l’animation) : jusqu’à ×8 pour Jupiter, ×4 pour Mars. La carte la mieux adaptée est choisie selon la taille du globe à l’écran ; les cartes détaillées sont chargées en arrière-plan peu après l’ouverture de la page (au premier zoom ou plein écran si le mode économie de données est activé). Dans « Jupiter cette nuit » et « Mars cette nuit », le même zoom va de tout le système des satellites (jusqu’à Callisto, ou jusqu’à Deimos) à ×8 pour Jupiter et ×4 pour Mars ; la molette n’y agit qu’après un clic dans la fenêtre. Bouton ⛶ : chaque fenêtre en plein écran (sur téléphone Android, passage en paysage ; sur iPhone, la barre d’adresse de Safari reste visible, sauf si la page est ajoutée à l’écran d’accueil).</li>
         <li data-h="m18"><b>Carte des observateurs</b> : quand vous choisissez un site d’observation et que la case « Apparaître sur la carte des observateurs » reste cochée, la page envoie une seule fois ce lieu, arrondi à 0,1° (≈ 10 km), avec le nom de la localité et le pays, à un petit service hébergé chez Cloudflare. Aucune adresse IP ni aucun identifiant n’est enregistré. Le site par défaut (Liège) n’est envoyé que si vous le choisissez vous-même. Décochez la case pour ne rien envoyer.</li>
         <li data-h="m19"><b>Ovale BA et objet personnalisé</b> (panneau « Taches et objets sur Jupiter », boutons non cochés par défaut) : comme pour la GTR, la page calcule chaque passage au méridien central et la plage de visibilité, du bord est au bord ouest. Ovale BA : ajustement linéaire de 25 mesures en Système III sur les mêmes cartes (2 septembre – 5 décembre 2026 ; il ressort nettement sur les images au filtre méthane) : L3 = 140,0° le 1er décembre 2026, dérive −0,135° par jour (≈ −4,1° par mois en Système III, −12,2° en Système II), latitude 33,5° S (BAA). Il dérive nettement plus lentement qu’en 2024-25 (−16 à −18° par 30 jours en Système II). BA rattrape la GTR d’environ 0,45° par jour : les deux ovales devraient se trouver sur le même méridien vers le 21–26 avril 2027 (vers L3 ≈ 120°), et BA devrait passer au sud de la GTR de début avril à début mai 2027. Sa dérive peut changer brusquement : recalez-la dès que vous disposez d’une mesure récente. Les réglages GTR et BA enregistrés par une version antérieure sont remplacés une fois par ces valeurs (l’objet personnalisé est conservé). Objet personnalisé (impact, tache…) : donnez sa latitude, puis soit sa longitude dans le Système I, II ou III avec la date de la mesure, soit sa distance au méridien central sur une image à un instant donné (la page en déduit la longitude). La dérive est en Système II ; elle peut aussi se calculer depuis la vitesse du vent à cette latitude (Système III, DL3 = DL2 + 8,0°/30 j). Un débris d’impact flotte souvent plus haut que les nuages et dérive plus lentement que le vent mesuré sur ceux-ci : corrigez la dérive après les premières mesures.</li>
         <li data-h="m20"><b>Animations et plage</b> : chaque animation démarre 5 minutes avant le début du phénomène. Le menu de la barre de lecture élargit la plage : « ± 1 h » ou « ± 2 h » autour du phénomène, ou « Séquence », qui regroupe automatiquement tous les phénomènes de la nuit qui s’enchaînent avec celui-ci (phénomènes mutuels, transits et ombres, éclipses par Jupiter, doubles transits) tant qu’il n’y a pas plus de 45 minutes sans rien entre eux. Deux autres choix couvrent « Jupiter observable » (la partie de la nuit où Jupiter dépasse la hauteur minimale, Soleil sous −12°, ou −6° avec le filtre « crépuscule nautique ») et « Nuit entière » (de midi à midi, y compris ce qui se passe quand Jupiter est couché ou de jour). En plage élargie, le globe montre tous les satellites, leurs ombres, la GTR, l’ovale BA et l’objet personnalisé s’ils sont affichés ; le gros plan bascule sur le phénomène mutuel en cours dès que le curseur y entre ; la chronologie liste tout ce qui se passe (cliquez dessus pour vous y placer) ; la vitesse de lecture (×½, ×1, ×2) et la plage choisie sont mémorisées. Dans la liste, la mention « ▶ séquence de la nuit » ouvre directement l’animation complète. Sur le graphique de la saison zoomé, un clic sur une zone vide d’une nuit ouvre l’animation de toute cette nuit. Les satellites hors du disque y sont placés par une méthode simplifiée (≈ 0,1 rayon de Jupiter), les phénomènes mutuels gardent leur calcul précis dans le gros plan.</li>
@@ -567,7 +567,7 @@ body.oldHost .newAddr{display:block}
 </div>
 <footer class="foot">
   <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 14 décembre 2026<br>
-  Données : IMCCE / Observatoire de Paris (MULTI-SAT, éphémérides des phénomènes des satellites galiléens) · BAA / JUPOS (Grande Tache Rouge) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · théorie E5 (Lieske) et méthodes de J. Meeus · cartes de surface : Stellarium (J. Hastings-Trew ; O. Pluton, CC BY 4.0 ; J. van Vliet / RVS, CC BY-SA)</span><br>
+  Données : IMCCE / Observatoire de Paris (MULTI-SAT, éphémérides des phénomènes des satellites galiléens) · BAA / JUPOS (Grande Tache Rouge) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · théorie E5 (Lieske) et méthodes de J. Meeus · cartes de surface : Celestia (A. Anpilogov, CC BY 3.0 ; ItzImcool, CC BY 4.0) et Stellarium (O. Pluton, CC BY 4.0 ; J. van Vliet / RVS, CC BY-SA)</span><br>
   <a href="#" id="obsOpen2" style="display:none;margin-right:14px">🌍 Carte des observateurs</a><a href="#" id="resetAll">Réinitialiser tous les réglages mémorisés</a>
 </footer>
 
@@ -1513,7 +1513,7 @@ function stelUrl(e,ts){
   return `https://stellarium-web.org/skysource/Jupiter?date=${d}&lat=${SITE.lat.toFixed(4)}&lng=${SITE.lon.toFixed(4)}&fov=${fov.toFixed(3)}`;
 }
 function drawDetail(){
-  const e=cur; if(!e||dl.style.display!=='block') return; const m=+sl.value; const ts=sliderTime(); DRAW_TS=ts; ZM.on=false;
+  const e=cur; if(!e||dl.style.display!=='block') return; const m=+sl.value; const ts=sliderTime(); DRAW_TS=ts; zmUse(cv1); ZM.on=false;
   document.getElementById('stelBtn').href=stelUrl(e,ts);
   const G=isGlobe(e)||!!WIDE, rel = G ? (ts-e.tm)/60000 : m, am=WIDE?activeMut(ts):null;
   if(e.k==='NIGHT'){ const v=altAt(e,ts), c=v.j<0?'var(--bad)':v.j<JMIN?'var(--warn)':'var(--ok)';
@@ -2124,8 +2124,9 @@ addEventListener('resize',()=>{ if(cur&&dl.style.display==='block'){ if(EXPORTIN
 
 function satBody(x,cx,cy,r,s,lit=1){
   /* carte réelle dès 1,5 px de rayon (face visible selon la rotation synchrone, phase et assombrissement centre-bord) ; en dessous, point de la couleur moyenne de la carte */
-  if(REAL&&TEX[s]&&r>=1.5){ const T=TEX[s]; texSphere(x,T,cx,cy,r,1,T.w/2-subLon(s,DRAW_TS)*T.w/360,lit,jupSunVec(DRAW_TS),1); return; }
-  if(REAL&&TEX[s]){ x.globalAlpha=lit; x.fillStyle=TEX[s].mc; x.beginPath(); x.arc(cx,cy,Math.max(r,0.8),0,7); x.fill(); x.globalAlpha=1; return; }
+  const sc=(()=>{ const m=x.getTransform(); return Math.hypot(m.a,m.b)/DPR(); })();   // taille réelle à l’écran (zoom compris)
+  if(REAL&&TEX[s]&&r*sc>=1.5){ const T=TEX[s]; texSphere(x,T,cx,cy,r,1,T.w/2-subLon(s,DRAW_TS)*T.w/360,lit,jupSunVec(DRAW_TS),1); return; }
+  if(REAL&&TEX[s]){ x.globalAlpha=lit; x.fillStyle=TEX[s].mc; x.beginPath(); x.arc(cx,cy,Math.max(r,0.8/sc),0,7); x.fill(); x.globalAlpha=1; return; }
   const g=x.createRadialGradient(cx-r*0.35,cy-r*0.35,r*0.1,cx,cy,r);
   g.addColorStop(0,'#fff'); g.addColorStop(0.25,SCOL[s]); g.addColorStop(1,shade(SCOL[s],0.45));
   x.globalAlpha=lit; x.fillStyle=g; x.beginPath(); x.arc(cx,cy,r,0,7); x.fill(); x.globalAlpha=1;
@@ -2203,14 +2204,22 @@ function interpScene(e,ts){
 }
 /* ---------- rendu réaliste : cartes de surface de Stellarium projetées sur les globes ---------- */
 const TEX_SRC=JSON.parse(document.getElementById('tex').textContent), TEX={};
-const TEX_GRS_U=188; // colonne (sur 512) de la Grande Tache Rouge sur la carte de Jupiter de Stellarium
+const TEX_GRS_U=178.7; // colonne (sur 512) de la Grande Tache Rouge sur la carte de Jupiter (Celestia, réduite)
 for(const k of Object.keys(TEX_SRC)){ const im=new Image(); im.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const g=c.getContext('2d'); g.drawImage(im,0,0);
   TEX[k]={w:im.width,h:im.height,d:g.getImageData(0,0,im.width,im.height).data}; { const d=TEX[k].d; let r=0,gg=0,b=0,n=0; for(let i=0;i<d.length;i+=16){ r+=d[i]; gg+=d[i+1]; b+=d[i+2]; n++; } TEX[k].mc=`rgb(${r/n|0},${gg/n|0},${b/n|0})`; } if(cur&&dl.style.display==='block') drawDetail(); try{ if(window.jnRefresh) window.jnRefresh(); if(window.mnRedraw) window.mnRedraw(); }catch(_){} }catch(_){} }; im.src=TEX_SRC[k]; }
 const geoCache=new Map(), offCache=new Map();
 /* ---------- cartes détaillées (2048 × 1024, Celestia), chargées au premier zoom seulement ---------- */
-const TEX_HI_SRC=/*TEXHI*/{j:'tex/jupiter-2k.jpg','1':'tex/io-2k.jpg','3':'tex/ganymede-2k.jpg'}/*TEXHI*/, TEX_HI_DU={j:178.7-TEX_GRS_U}; let TEX_HI_ST=0;
+const TEX_HI_SRC=/*TEXHI*/{j:'tex/jupiter-2k.jpg','1':'tex/io-2k.jpg','3':'tex/ganymede-2k.jpg'}/*TEXHI*/, TEX_HI_DU={}; let TEX_HI_ST=0;
 function texHiLoad(){ if(TEX_HI_ST) return; TEX_HI_ST=1; for(const k of Object.keys(TEX_HI_SRC)){ const im=new Image(); im.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const g=c.getContext('2d'); g.drawImage(im,0,0);
-  const H={w:im.width,h:im.height,d:g.getImageData(0,0,im.width,im.height).data,du:TEX_HI_DU[k]||0}; const ap=()=>{ if(TEX[k]){ TEX[k].hi=H; zmRedraw(); } else setTimeout(ap,300); }; ap(); }catch(_){} }; im.src=TEX_HI_SRC[k]; } }
+  const H={w:im.width,h:im.height,d:g.getImageData(0,0,im.width,im.height).data,du:TEX_HI_DU[k]||0};
+  /* niveau intermédiaire (moitié) pour les globes moyens : évite le scintillement d’une carte trop fine réduite à l’écran */
+  const c2=document.createElement('canvas'); c2.width=im.width/2; c2.height=im.height/2; const g2=c2.getContext('2d'); g2.imageSmoothingEnabled=true; g2.imageSmoothingQuality='high'; g2.drawImage(im,0,0,c2.width,c2.height);
+  const Mi={w:c2.width,h:c2.height,d:g2.getImageData(0,0,c2.width,c2.height).data,du:H.du};
+  const ap=()=>{ if(TEX[k]){ TEX[k].hi=H; TEX[k].mid=Mi; try{ if(cur&&dl.style.display==='block') drawDetail(); if(window.jnRefresh) window.jnRefresh(); if(window.mnRedraw) window.mnRedraw(); }catch(_){} } else setTimeout(ap,300); }; ap(); }catch(_){} }; im.src=TEX_HI_SRC[k]; } }
+/* carte la mieux adaptée au rayon affiché (pixels réels) : 512, 1024 ou 2048 colonnes */
+function texPick(T,Rd){ let best=T; for(const c of [T,T.mid,T.hi]){ if(!c) continue; best=c; if(c.w/(2*Math.PI)>=0.85*Rd) break; } return best; }
+/* chargement en arrière-plan peu après l’ouverture (sauf mode économie de données : au premier zoom ou plein écran) */
+addEventListener('load',()=>setTimeout(()=>{ try{ if(navigator.connection&&navigator.connection.saveData) return; }catch(_){} texHiLoad(); },1200));
 /* échantillonnage bilinéaire d'une carte (fu, fv en pixels de la carte) */
 function texBil(T,fu,fv,out){ const W=T.w,H=T.h,d=T.d; fu-=0.5; fv-=0.5; let u0=Math.floor(fu); const v0=Math.floor(fv), a=fu-u0, b=fv-v0; u0=((u0%W)+W)%W; const u1=(u0+1)%W, va=Math.max(0,Math.min(H-1,v0)), vb=Math.max(0,Math.min(H-1,v0+1));
   const p00=(va*W+u0)*4,p10=(va*W+u1)*4,p01=(vb*W+u0)*4,p11=(vb*W+u1)*4;
@@ -2218,8 +2227,7 @@ function texBil(T,fu,fv,out){ const W=T.w,H=T.h,d=T.d; fu-=0.5; fv-=0.5; let u0=
 /* globe texturé calculé directement en pixels de l'écran (vue zoomée) : seule la partie visible est calculée, avec la carte détaillée si elle est chargée */
 const DEVC={c:null};
 function texSphereDev(x,T,cx,cy,R,flat,uc,lit,sun,sat){
-  const TT=T.hi||T; uc=(uc*512/T.w+(TT===T?0:(TT.du||0)))*TT.w/512;
-  const M=x.getTransform(), Mi=M.inverse(), sc=Math.hypot(M.a,M.b), C=M.transformPoint({x:cx,y:cy}), rd=R*sc+2;
+  const M=x.getTransform(), Mi=M.inverse(), sc=Math.hypot(M.a,M.b), TT=texPick(T,R*sc); uc=(uc*512/T.w+(TT===T?0:(TT.du||0)))*TT.w/512; const _u=0, C=M.transformPoint({x:cx,y:cy}), rd=R*sc+2;
   const X0=Math.max(0,Math.floor(C.x-rd)), Y0=Math.max(0,Math.floor(C.y-rd)), X1=Math.min(x.canvas.width,Math.ceil(C.x+rd)), Y1=Math.min(x.canvas.height,Math.ceil(C.y+rd)); if(X1<=X0||Y1<=Y0) return;
   const st=Math.max(1,Math.sqrt((X1-X0)*(Y1-Y0)/(play?3e5:8e5))), Wb=Math.ceil((X1-X0)/st), Hb=Math.ceil((Y1-Y0)/st);
   const O=DEVC; if(!O.c||O.c.width!==Wb||O.c.height!==Hb){ O.c=document.createElement('canvas'); O.c.width=Wb; O.c.height=Hb; O.g=O.c.getContext('2d'); O.im=O.g.createImageData(Wb,Hb); }
@@ -2233,27 +2241,30 @@ function texSphereDev(x,T,cx,cy,R,flat,uc,lit,sun,sat){
     d[o]=px[0]*s; d[o+1]=px[1]*s; d[o+2]=px[2]*s; d[o+3]=Math.min(255,(1-Math.sqrt(r2))*ed*255); } }
   O.g.putImageData(O.im,0,0); x.save(); x.setTransform(1,0,0,1,0,0); x.globalAlpha=lit===undefined?1:lit; x.imageSmoothingEnabled=true; x.drawImage(O.c,X0,Y0,Wb*st,Hb*st); x.restore(); }
 /* ---------- zoom des animations : molette, pincement, glisser, double-clic ; 🎯 cadre et suit le phénomène ---------- */
-const ZM={z:1,u:0,v:0,follow:true,on:false,geo:null,tg:null,zmax:8,auto:4,cv:null,redraw:null}; let ZS=1;
+const ZMS={}; let ZM=null, ZS=1;
+function zmNew(c,redraw){ const S={z:1,u:0,v:0,follow:true,on:false,geo:null,tg:null,zmax:8,zmin:1,auto:4,cv:c,redraw,bar:null,wa:false,raf:0}; ZMS[c.id]=S; return S; }
+function zmUse(c){ if(c&&ZMS[c.id]) ZM=ZMS[c.id]; return ZM; }
 function zmReset(){ ZM.z=1; ZM.u=0; ZM.v=0; ZM.follow=true; }
-// (cx,cy,R) : globe en coordonnées du dessin ; tg = [u, v, étendue] en rayons (u vers la droite, v vers le haut) ou null
-function zmBegin(w,h,cx,cy,R,tg,zmax,fl){ ZM.geo={w,h,cx,cy,R,fl:fl||FLAT}; ZM.on=true; ZM.zmax=zmax||8; ZM.tg=tg||null;
+// (cx,cy,R) : globe en coordonnées du dessin ; tg = [u, v, étendue] en rayons (u vers la droite, v vers le haut) ou null ; zmin < 1 : dézoom permis (système de satellites)
+function zmBegin(w,h,cx,cy,R,tg,zmax,fl,zmin){ ZM.geo={w,h,cx,cy,R,fl:fl||FLAT}; ZM.on=true; ZM.zmax=zmax||8; ZM.zmin=Math.min(1,zmin||1); ZM.tg=tg||null;
   if(tg) ZM.auto=Math.max(2,Math.min(ZM.zmax,(Math.min(w,h)/2)/(R*(tg[2]*1.25+0.18))));
-  if(ZM.z>ZM.zmax) ZM.z=ZM.zmax;
-  if(ZM.z<=1.001){ ZM.z=1; ZM.u=0; ZM.v=0; } else if(ZM.follow&&tg){ ZM.u=tg[0]; ZM.v=tg[1]; }
+  ZM.z=Math.max(ZM.zmin,Math.min(ZM.zmax,ZM.z));
+  if(ZM.z<=1.001){ if(ZM.z>0.999) ZM.z=1; ZM.u=0; ZM.v=0; } else if(ZM.follow&&tg){ ZM.u=tg[0]; ZM.v=tg[1]; }
   ZM.u=Math.max(-2.6,Math.min(2.6,ZM.u)); ZM.v=Math.max(-2,Math.min(2,ZM.v));
   if(ZM.z>1&&!TEX_HI_ST) texHiLoad();
   return {z:ZM.z,X:cx+ZM.u*R,Y:cy-ZM.v*R}; }
-function zmApply(x,w,h,cx,cy,R,tg,zmax,fl){ const V=zmBegin(w,h,cx,cy,R,tg,zmax,fl); ZS=V.z; if(V.z>1){ x.translate(w/2,h/2); x.scale(V.z,V.z); x.translate(-V.X,-V.Y); } return V; }
-function zmEnd(x,w,h){ x.setTransform(DPR(),0,0,DPR(),0,0); ZS=1; if(ZM.z>1) zmMini(x,w,h); }
+function zmApply(x,w,h,cx,cy,R,tg,zmax,fl,zmin){ const V=zmBegin(w,h,cx,cy,R,tg,zmax,fl,zmin); ZS=V.z; if(V.z!==1){ x.translate(w/2,h/2); x.scale(V.z,V.z); x.translate(-V.X,-V.Y); } return V; }
+function zmEnd(x,w,h){ x.setTransform(DPR(),0,0,DPR(),0,0); ZS=1; if(ZM.z>1) zmMini(x,w,h); else if(ZM.z<1){ x.textAlign='center'; label(x,'×'+nf(ZM.z,2),w-30,78,'#ffd27a','bold 12px system-ui'); x.textAlign='left'; } }
 /* vignette : disque entier et zone affichée */
 function zmMini(x,w,h){ const G=ZM.geo; if(!G) return; const S=54, ox=w-S-8, oy=h-S-8, k=(S/2-4)/1.25, c0=ox+S/2, c1=oy+S/2;
   x.save(); x.fillStyle='#03050c'; x.fillRect(ox,oy,S,S); x.strokeStyle='rgba(154,167,199,.45)'; x.lineWidth=1; x.strokeRect(ox+.5,oy+.5,S-1,S-1);
   x.beginPath(); x.rect(ox,oy,S,S); x.clip(); x.fillStyle=G.fl>1.01?'#c9b79a':'#c87a4a'; x.beginPath(); x.ellipse(c0,c1,k,k/G.fl,0,0,7); x.fill();
   const hw=G.w/2/(ZM.z*G.R)*k, hh=G.h/2/(ZM.z*G.R)*k; x.strokeStyle='#ffd27a'; x.lineWidth=1.5; x.strokeRect(c0+ZM.u*k-hw,c1-ZM.v*k-hh,2*hw,2*hh); x.restore();
   x.font='bold 12px system-ui'; x.textAlign='right'; label(x,'×'+nf(ZM.z,ZM.z<9.95?1:0),ox+S/2,oy-6,'#ffd27a','bold 12px system-ui'); x.textAlign='left'; }
-let ZM_RAF=0; function zmRedraw(){ if(ZM_RAF) return; ZM_RAF=requestAnimationFrame(()=>{ ZM_RAF=0; try{ (ZM.redraw||drawDetail)(); }catch(_){} }); }
-function zmZoom(f,px,py){ if(!ZM.on||!ZM.geo) return; const G=ZM.geo, z0=ZM.z, z1=Math.max(1,Math.min(ZM.zmax,z0*f)); if(Math.abs(z1-z0)<1e-4) return;
-  if(z1<=1.001){ zmReset(); zmRedraw(); return; }
+function zmRedraw(S){ S=S||ZM; if(!S||S.raf) return; S.raf=requestAnimationFrame(()=>{ S.raf=0; try{ (S.redraw||drawDetail)(); }catch(_){} }); }
+function zmZoom(f,px,py){ if(!ZM||!ZM.on||!ZM.geo) return; const G=ZM.geo, z0=ZM.z; let z1=Math.max(ZM.zmin,Math.min(ZM.zmax,z0*f)); if(Math.abs(z1-z0)<1e-4) return;
+  if((z0-1)*(z1-1)<0||Math.abs(z1-1)<0.03) z1=1;   // passage par la vue normale
+  if(z1<=1){ ZM.z=z1; ZM.u=0; ZM.v=0; if(z1===1) ZM.follow=true; zmRedraw(); return; }
   if(!(ZM.follow&&ZM.tg)&&px!=null){ const R=G.R, mx=(px-G.w/2)/z0+G.cx+ZM.u*R, my=(py-G.h/2)/z0+G.cy-ZM.v*R, nx=mx-(px-G.w/2)/z1, ny=my-(py-G.h/2)/z1; ZM.u=(nx-G.cx)/R; ZM.v=-(ny-G.cy)/R; }
   ZM.z=z1; zmRedraw(); }
 /* ---------- plein écran de chaque fenêtre de dessin (⛶) ---------- */
@@ -2267,9 +2278,8 @@ function fsSync(){ if(!FS.cv) return; const C=FS.ctx, o=document.getElementById(
   if(o){ f.min=o.min; f.max=o.max; f.step=o.step||'any'; if(document.activeElement!==f) f.value=o.value; }
   if(tm) document.getElementById('fsTime').textContent=tm.textContent.replace(/\s+/g,' ').trim(); if(pb) document.getElementById('fsPlay').textContent=/⏸|❚/.test(pb.textContent)?'⏸':'▶';
   FS.raf=requestAnimationFrame(fsSync); }
-function fsOpen(c){ if(FS.cv) fsClose(true); FS.cv=c; FS.ctx=fsCtx(c); const w=c.parentNode; FS.ph=document.createComment('fs'); w.parentNode.insertBefore(FS.ph,w); document.getElementById('fsArea').appendChild(w);
+function fsOpen(c){ if(FS.cv) fsClose(true); texHiLoad(); FS.cv=c; FS.ctx=fsCtx(c); const w=c.parentNode; FS.ph=document.createComment('fs'); w.parentNode.insertBefore(FS.ph,w); document.getElementById('fsArea').appendChild(w);
   w.querySelector('.fsBtn').textContent='✕'; w.querySelector('.fsBtn').title=t('Quitter le plein écran'); document.getElementById('fsClose').title=t('Quitter le plein écran'); document.getElementById('fsRot').title=t('Changer d’orientation'); fsBox.classList.add('on'); FS.ov=document.body.style.overflow; document.body.style.overflow='hidden';
-  if(c.id==='jnCv'||c.id==='mnCv'){ ZM.cv=c; zmReset(); ZM.redraw=c._redraw; w.appendChild(ZB); }
   try{ history.pushState({pevFs:1},''); FS.hist=true; }catch(_){ FS.hist=false; }
   const el=fsBox, rq=el.requestFullscreen||el.webkitRequestFullscreen; FS.real=false;
   if(rq){ try{ const pr=rq.call(el,{navigationUI:'hide'}); FS.real=true; const lockL=()=>{ try{ if(matchMedia('(pointer:coarse)').matches&&screen.orientation&&screen.orientation.lock){ screen.orientation.lock('landscape').then(()=>{ document.getElementById('fsRot').style.display=''; }).catch(()=>{}); } }catch(_){} };
@@ -2277,7 +2287,6 @@ function fsOpen(c){ if(FS.cv) fsClose(true); FS.cv=c; FS.ctx=fsCtx(c); const w=c
   requestAnimationFrame(()=>{ fsRedraw(); requestAnimationFrame(fsRedraw); }); cancelAnimationFrame(FS.raf); fsSync(); }
 function fsClose(quiet){ const c=FS.cv; if(!c) return; FS.cv=null; cancelAnimationFrame(FS.raf); c._fsH=0; const w=c.parentNode; if(FS.ph&&FS.ph.parentNode){ FS.ph.parentNode.insertBefore(w,FS.ph); FS.ph.remove(); } FS.ph=null;
   w.querySelector('.fsBtn').textContent='⛶'; w.querySelector('.fsBtn').title=t('Plein écran'); fsBox.classList.remove('on'); document.body.style.overflow=FS.ov; document.getElementById('fsRot').style.display='none';
-  if(ZM.cv!==cv1){ ZM.cv=cv1; zmReset(); ZM.on=false; ZM.redraw=null; cv1.parentNode.appendChild(ZB); zbarUpd(); c.style.cursor=''; c.style.touchAction=''; c.title=''; }
   try{ if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock(); }catch(_){}
   try{ const fe=document.fullscreenElement||document.webkitFullscreenElement; if(fe){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); } }catch(_){}
   if(FS.hist&&!quiet){ FS.hist=false; try{ if(history.state&&history.state.pevFs) history.back(); }catch(_){} } FS.hist=false;
@@ -2291,27 +2300,31 @@ addEventListener('popstate',()=>{ if(FS.cv){ FS.hist=false; fsClose(true); } });
 addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&FS.cv){ ev.stopImmediatePropagation(); ev.preventDefault(); fsClose(); } },true);
 for(const evn of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(evn,()=>{ const fe=document.fullscreenElement||document.webkitFullscreenElement; if(!fe&&FS.cv&&FS.real) fsClose(); });
 addEventListener('resize',()=>{ if(FS.cv) requestAnimationFrame(fsRedraw); });
-const ZB=document.createElement('div'); ZB.className='zbar';
-ZB.innerHTML='<button type="button" data-z="out">−</button><button type="button" data-z="in">+</button><button type="button" data-z="fit">⤢</button><button type="button" data-z="tg">🎯</button>';
-ZM.cv=cv1; cv1.parentNode.appendChild(ZB);
-ZB.addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return; const k=b.dataset.z;
-  if(k==='out') zmZoom(1/1.6); else if(k==='in') zmZoom(1.6,ZM.geo?ZM.geo.w/2:null,ZM.geo?ZM.geo.h/2:null); else if(k==='fit'){ zmReset(); zmRedraw(); }
-  else if(k==='tg'){ ZM.follow=true; ZM.z=ZM.tg?ZM.auto:Math.max(ZM.z,2); zmRedraw(); } });
-function zbarUpd(){ const on=ZM.on, C=ZM.cv||cv1; ZB.style.display=on?'flex':'none'; if(!on){ C.style.touchAction=''; C.style.cursor=''; C.title=''; return; }
-  ZB.style.top='26px';
-  const T={out:t('Zoom arrière'),in:t('Zoom avant'),fit:t('Vue entière'),tg:t('Cadrer et suivre le phénomène')}; ZB.querySelectorAll('button').forEach(b=>{ b.title=T[b.dataset.z]; b.setAttribute('aria-label',T[b.dataset.z]); });
-  ZB.querySelector('[data-z=tg]').classList.toggle('on',ZM.follow&&ZM.z>1&&!!ZM.tg); ZB.querySelector('[data-z=tg]').style.display=ZM.tg?'':'none';
-  C.style.touchAction=ZM.z>1?'none':'pan-y'; C.style.cursor=ZM.z>1?'grab':'zoom-in'; C.title=t('Molette ou pincement : zoom · glisser : déplacer · double-clic : vue entière'); }
-for(const C of [cv1,document.getElementById('jnCv'),document.getElementById('mnCv')]){ if(!C) continue;
-  const loc=ev=>{ const r=C.getBoundingClientRect(); return [ev.clientX-r.left,ev.clientY-r.top]; }, PT=new Map(), act=()=>ZM.on&&ZM.cv===C; let pz=null;
-  C.addEventListener('wheel',ev=>{ if(!act()) return; ev.preventDefault(); const [px,py]=loc(ev); zmZoom(Math.exp(-ev.deltaY*(ev.deltaMode===1?0.05:0.0016)),px,py); },{passive:false});
-  C.addEventListener('pointerdown',ev=>{ if(!act()) return; PT.set(ev.pointerId,loc(ev)); if(PT.size===2){ const [a,b]=[...PT.values()]; pz={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:ZM.z}; } try{ C.setPointerCapture(ev.pointerId); }catch(_){} });
-  C.addEventListener('pointermove',ev=>{ if(!PT.has(ev.pointerId)||!act()) return; const p=loc(ev), q=PT.get(ev.pointerId); PT.set(ev.pointerId,p);
-    if(PT.size>=2&&pz){ const [a,b]=[...PT.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); zmZoom(pz.z*d/pz.d/ZM.z,(a[0]+b[0])/2,(a[1]+b[1])/2); return; }
-    if(ZM.z>1&&ZM.geo){ const dx=p[0]-q[0], dy=p[1]-q[1]; if(Math.abs(dx)+Math.abs(dy)<0.5) return; ZM.follow=false; ZM.u-=dx/(ZM.z*ZM.geo.R); ZM.v+=dy/(ZM.z*ZM.geo.R); C.style.cursor='grabbing'; zmRedraw(); } });
-  const up=ev=>{ PT.delete(ev.pointerId); if(PT.size<2) pz=null; if(act()) C.style.cursor=ZM.z>1?'grab':'zoom-in'; };
-  C.addEventListener('pointerup',up); C.addEventListener('pointercancel',up);
-  C.addEventListener('dblclick',()=>{ if(!act()) return; zmReset(); zmRedraw(); }); }
+/* barre de zoom (une par fenêtre) et gestes : molette, pincement, glisser, double-clic */
+function zmBar(S){ const B=document.createElement('div'); B.className='zbar';
+  B.innerHTML='<button type="button" data-z="out">−</button><button type="button" data-z="in">+</button><button type="button" data-z="fit">⤢</button><button type="button" data-z="tg">🎯</button>';
+  S.cv.parentNode.appendChild(B); S.bar=B;
+  B.addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return; ev.stopPropagation(); ZM=S; S.wa=true; const k=b.dataset.z;
+    if(k==='out') zmZoom(1/1.6); else if(k==='in') zmZoom(1.6,S.geo?S.geo.w/2:null,S.geo?S.geo.h/2:null); else if(k==='fit'){ zmReset(); zmRedraw(); }
+    else if(k==='tg'){ S.follow=true; S.z=S.tg?S.auto:Math.max(S.z,2); zmRedraw(); } }); }
+function zbarUpd(){ const S=ZM; if(!S||!S.bar) return; const B=S.bar, C=S.cv; B.style.display=S.on?'flex':'none'; if(!S.on){ C.style.touchAction=''; C.style.cursor=''; C.title=''; return; }
+  B.style.top='26px';
+  const T={out:t('Zoom arrière'),in:t('Zoom avant'),fit:t('Vue entière'),tg:t('Cadrer et suivre le phénomène')}; B.querySelectorAll('button').forEach(b=>{ b.title=T[b.dataset.z]; b.setAttribute('aria-label',T[b.dataset.z]); });
+  B.querySelector('[data-z=tg]').classList.toggle('on',S.follow&&S.z>1&&!!S.tg); B.querySelector('[data-z=tg]').style.display=S.tg?'':'none';
+  B.querySelector('[data-z=out]').disabled=S.z<=S.zmin+1e-3; B.querySelector('[data-z=in]').disabled=S.z>=S.zmax-1e-3;
+  C.style.touchAction=S.z!==1?'none':'pan-y'; C.style.cursor=S.z>1?'grab':'zoom-in'; C.title=t('Molette ou pincement : zoom · glisser : déplacer · double-clic : vue entière'); }
+for(const C of [cv1,document.getElementById('jnCv'),document.getElementById('mnCv')]){ if(!C) continue; const rd=C===cv1?null:()=>{ if(C._redraw) C._redraw(); };
+  const S=zmNew(C,rd); zmBar(S); if(C===cv1) ZM=S;
+  /* dans la page (« … cette nuit »), la molette ne zoome qu’après un clic dans la fenêtre : le défilement de la page reste libre */
+  const loc=ev=>{ const r=C.getBoundingClientRect(); return [ev.clientX-r.left,ev.clientY-r.top]; }, PT=new Map(), act=()=>S.on&&(C===cv1||FS.cv===C||S.wa||S.z!==1); let pz=null;
+  C.addEventListener('wheel',ev=>{ if(!act()) return; ev.preventDefault(); ZM=S; const [px,py]=loc(ev); zmZoom(Math.exp(-ev.deltaY*(ev.deltaMode===1?0.05:0.0016)),px,py); },{passive:false});
+  C.addEventListener('pointerdown',ev=>{ if(!S.on) return; S.wa=true; ZM=S; PT.set(ev.pointerId,loc(ev)); if(PT.size===2){ const [a,b]=[...PT.values()]; pz={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:S.z}; } try{ C.setPointerCapture(ev.pointerId); }catch(_){} });
+  C.addEventListener('pointermove',ev=>{ if(!PT.has(ev.pointerId)||!S.on) return; ZM=S; const p=loc(ev), q=PT.get(ev.pointerId); PT.set(ev.pointerId,p);
+    if(PT.size>=2&&pz){ const [a,b]=[...PT.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); zmZoom(pz.z*d/pz.d/S.z,(a[0]+b[0])/2,(a[1]+b[1])/2); return; }
+    if(S.z>1&&S.geo){ const dx=p[0]-q[0], dy=p[1]-q[1]; if(Math.abs(dx)+Math.abs(dy)<0.5) return; S.follow=false; S.u-=dx/(S.z*S.geo.R); S.v+=dy/(S.z*S.geo.R); C.style.cursor='grabbing'; zmRedraw(S); } });
+  const up=ev=>{ PT.delete(ev.pointerId); if(PT.size<2) pz=null; if(S.on) C.style.cursor=S.z>1?'grab':'zoom-in'; };
+  C.addEventListener('pointerup',up); C.addEventListener('pointercancel',up); C.addEventListener('pointerleave',()=>{ if(C!==cv1&&FS.cv!==C&&S.z===1) S.wa=false; });
+  C.addEventListener('dblclick',ev=>{ if(!S.on) return; ZM=S; if(S.z===1){ const [px,py]=loc(ev); zmZoom(2,px,py); } else { zmReset(); zmRedraw(); } }); }
 /* cible du suivi automatique pour un phénomène de Jupiter : [u, v, étendue] en rayons de Jupiter */
 function jTarget(e,ts){ try{ const P=[], add=p=>{ if(p&&isFinite(p[0])&&isFinite(p[1])) P.push([p[0],p[1]]); };
   if(WIDE||e.k==='NIGHT'){ const ML=moonsLow(ts); TRL.filter(o=>o.t1<=ts&&ts<=o.t2).forEach(o=>add(o.sh?trPos(o,ts):satXY(o.s,ts,ML[o.s-1]))); }
@@ -2340,7 +2353,8 @@ function texSphere(x,T,cx,cy,R,flat,uc,lit,sun,sat){
   const q=Math.min(DPR(),EXPORT_DPR?4:2), N=Math.max(8,Math.min(900,Math.round(2*R*q))), Ny=Math.max(8,Math.round(N/flat));
   const G=sphereGeo(N,Ny); let O=offCache.get(N+'x'+Ny);
   if(!O){ const c=document.createElement('canvas'); c.width=N; c.height=Ny; O={c,g:c.getContext('2d'),im:null}; O.im=O.g.createImageData(N,Ny); if(offCache.size>16) offCache.clear(); offCache.set(N+'x'+Ny,O); }
-  const d=O.im.data, td=T.d, W=T.w, H=T.h;
+  const TT=texPick(T,N/2); if(TT!==T) uc=(uc*512/T.w+(TT.du||0))*TT.w/512;
+  const d=O.im.data, td=TT.d, W=TT.w, H=TT.h;
   for(let k=0;k<N*Ny;k++){ const o=k*4; if(!G.inA[k]){ d[o+3]=0; continue; }
     let u=Math.floor(uc+G.dlA[k]*W)%W; if(u<0) u+=W; let v=Math.floor(G.vA[k]*H); if(v>=H) v=H-1;
     const p=(v*W+u)*4; let s=G.shA[k];
@@ -3105,23 +3119,23 @@ function jnRot(x,cx,cy,rot,draw){ const L=[], lab0=label; label=(c,tx,X,Y,col,f)
 function jnSat(x,X,Y,r,s,lit,txt,col){ if(lit>0) satBody(x,X,Y,r,s,lit); else { x.fillStyle='rgba(40,45,60,.55)'; x.beginPath(); x.arc(X,Y,r,0,7); x.fill(); } if(lit<0.5){ x.strokeStyle='rgba(207,216,227,.6)'; x.lineWidth=1/ZS; x.setLineDash([2/ZS,2/ZS]); x.beginPath(); x.arc(X,Y,r+2/ZS,0,7); x.stroke(); x.setLineDash([]); x.lineWidth=1; } label(x,txt,X,Y-r-6/ZS,lit<0.5?'#8f9bb8':col,'12px system-ui'); }
 function jnGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   const EXT=1.32, R=Math.min(Math.min(w/2,cv._fsH?1e9:239)/EXT,h/2-6) /* cadre réduit : Jupiter garde sa taille tant qu’il tient */, ML=moonsLow(ts), am=activeMut(ts), rot=JN.ori==='sky'?-jnPA(ts)*RD:0;
-  const ZF=FS.cv===cv&&ZM.cv===cv; if(ZF) zmApply(x,w,h,w/2,h/2,R,null);
+  zmUse(cv); { const jt=jTarget({k:'NIGHT'},ts), cr=Math.cos(rot), sr=Math.sin(rot); zmApply(x,w,h,w/2,h/2,R,jt?[jt[0]*cr+jt[1]*sr,jt[1]*cr-jt[0]*sr,jt[2]]:null,8,FLAT,(w/2)/(R*27.5)); }
   jnRot(x,w/2,h/2,rot,()=>{ const cx=0, cy=0;
     const onDisc=s=>TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2);
     // satellites derrière le globe (partiellement visibles au bord)
-    ML.forEach((o,i)=>{ const s=i+1; if(o.z<=0||onDisc(s)) return; if(Math.abs(o.x)>EXT*1.5) return; if(o.x*o.x+(o.y*FLAT)**2<1) return;
+    ML.forEach((o,i)=>{ const s=i+1; if(o.z<=0||onDisc(s)) return; if(Math.abs(o.x)>EXT*1.5/Math.min(1,ZS)) return; if(o.x*o.x+(o.y*FLAT)**2<1) return;
       const ecl=jnEcl(s,ts), X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,ecl?0:1,NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''),'#c9d2ea'); });
     jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
     const near=TRL.filter(o=>o.t1<=ts&&ts<=o.t2);
     drawShadows(x,cx,cy,R,ts);
-    ML.forEach((o,i)=>{ const s=i+1; if(o.z>0||onDisc(s)) return; const P=satXY(s,ts,o), X=cx+P[0]*R, Y=cy-P[1]*R; if(Math.abs(P[0])>EXT*1.5) return;
+    ML.forEach((o,i)=>{ const s=i+1; if(o.z>0||onDisc(s)) return; const P=satXY(s,ts,o), X=cx+P[0]*R, Y=cy-P[1]*R; if(Math.abs(P[0])>EXT*1.5/Math.min(1,ZS)) return;
       let lit=1, st=''; if(jnEcl(s,ts)){ lit=0.12; st=' '+t('(dans l’ombre)'); }
       else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); lit=Math.max(0.15,1-l); if(l>0.02) st=' '+t('(éclipsé)'); }
       const r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,lit<0.13?0:lit,NAMES[s]+st,'#c9d2ea'); });
     near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);
       satBody(x,X,Y,r,o.s); x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; label(x,NAMES[o.s],X,Y-r-6/ZS,SCOL[o.s],'bold 12px system-ui'); });
     near.filter(o=>o.sh).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,'#ffe9c9','11.5px system-ui'); }); });
-  if(ZF){ zmEnd(x,w,h); zbarUpd(); } else ZS=1;
+  zmEnd(x,w,h); zbarUpd();
   x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(JN.ori==='sky'?t('N ↑   E ←'):t('N ↑   O →'),w-10,16); }
 function jnCfg(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCfg'), {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   // vue d'ensemble toujours avec l'équateur de Jupiter à l'horizontale (plus compacte et plus lisible)
