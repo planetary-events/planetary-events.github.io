@@ -6,8 +6,9 @@ Auteur de la page : Xavier Meex.
 
 ## Organisation
 
-- `work/` — page Jupiter : modèle `template.html` (HTML, CSS et JavaScript), traductions (`i18n_ui.txt`, `i18n_ui2.txt`, `tr_*.txt`, `i18n_html_*.py`, `i18n_m30.py`, assemblées par `make_i18n.py`), données calculées (`data2.json`, éphémérides et phénomènes IMCCE), cartes haute définition (`tex/`), scripts de calcul des données.
-- `mars/` — partie Mars et assemblage final : `proto_build.py` (greffe Mars sur le modèle et construit la page), `mars_layer.js`, traductions Mars (`mars_tr1/2/3.py`, assemblées par `mk_mi18n.py`), données Mars, cartes, `prepublish.py` (vérifications et préparation de la publication), `pubsite/` (fichiers fixes du site : icônes, manifeste, `sw.js`).
+- `i18n/` — **toutes les traductions** dans une table unique, `textes.txt` (une entrée « @ clé » puis une ligne par langue), assemblée par `build_i18n.py`, qui signale les clés en double, les traductions manquantes et les textes de la page sans traduction.
+- `work/` — page Jupiter : modèle `template.html` (HTML, CSS et JavaScript), données calculées (`data2.json`, éphémérides et phénomènes IMCCE), cartes haute définition (`tex/`), scripts de calcul des données.
+- `mars/` — partie Mars et assemblage final : `proto_build.py` (greffe Mars sur le modèle et construit la page), `mars_layer.js`, données Mars, cartes, `prepublish.py` (vérifications et préparation de la publication), `pubsite/` (fichiers fixes du site : icônes, manifeste, `sw.js`).
 - `long/` — tables longues (Grande Tache Rouge, etc.) et leurs générateurs.
 
 ## Construire

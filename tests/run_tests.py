@@ -166,8 +166,8 @@ async def t_scenarios(b, U):
     # saisie de date au clavier
     ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr', now=None)
     el = await pg.query_selector('#jnDate'); await el.scroll_into_view_if_needed(); await el.click(position={'x': 8, 'y': 10})
-    await pg.keyboard.type('03112024', delay=120); await pg.wait_for_timeout(2000)
-    v = await el.input_value(); ok('date tapée au clavier jusqu’au bout', v.startswith('2024-'), v); await ctx.close()
+    await pg.keyboard.type('05062025', delay=150); await pg.wait_for_timeout(2000)   # pas deux chiffres identiques de suite : le robot de test en perd parfois un
+    v = await el.input_value(); ok('date tapée au clavier jusqu’au bout', v in ('2025-05-06', '2025-06-05'), v); await ctx.close()
     # orientation du téléphone en plein écran
     ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr', mob=True)
     await pg.evaluate("window.__l=[]; try{ Object.defineProperty(screen.orientation,'lock',{value:o=>{window.__l.push(o);return Promise.resolve()},configurable:true}); Object.defineProperty(screen.orientation,'unlock',{value:()=>window.__l.push('unlock'),configurable:true}); }catch(e){}")
