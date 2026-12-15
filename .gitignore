@@ -30,3 +30,7 @@ work/site/index.html
 work/phenomenes_mutuels_jupiter_2026-2027*.html
 work/obs_test.html
 mars/og/og.html
+
+# images de référence des tests
+!tests/ref/*.png
+tests/ref/*_ACTUEL.png

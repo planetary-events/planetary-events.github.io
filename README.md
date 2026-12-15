@@ -16,7 +16,17 @@ Auteur de la page : Xavier Meex.
 cd mars && python3 prepublish.py
 ```
 
-Le script met à jour la date du pied de page (9 langues), incrémente la version de `sw.js`, reconstruit les traductions et la page, vérifie la syntaxe et la parité Jupiter/Mars, puis produit `pubsite/` (prêt à publier), la proposition autonome et l'archive zip.
+Le script met à jour la date du pied de page (9 langues), incrémente la version de `sw.js`, reconstruit les traductions et la page, vérifie la syntaxe et la parité Jupiter/Mars, produit `pubsite/` (prêt à publier), la proposition autonome et l'archive zip, puis lance la suite de tests : en cas d'échec, il s'arrête avec « TESTS EN ÉCHEC — ne pas publier ».
+
+## Tests
+
+`tests/run_tests.py` (environ 4 minutes) vérifie dans un vrai navigateur :
+1. Jupiter et Mars dans les 9 langues : aucune erreur JavaScript, aucun texte français oublié, pas de débordement sur téléphone (360 px) ;
+2. les calculs (événements de six nuits de 2020 à 2027, positions des satellites, géométrie de Mars, hauteurs) comparés à `tests/ref/calculs.json` ;
+3. le rendu des globes à des instants fixés, comparé aux images de `tests/ref/` ;
+4. les scénarios du lecteur : temps réel, heure à la seconde, plage 24 h et passage de midi, plein écran, zoom et déplacement, clic lecture/pause, date propre à chaque planète, saisie de date au clavier, orientation du téléphone.
+
+Options : `--rapide` (3 langues au lieu de 9 sur téléphone), `--nouvelle-ref` (réenregistre les références après un changement voulu des calculs ou du rendu). `prepublish.py --sans-tests` saute les tests.
 
 ## Publier
 

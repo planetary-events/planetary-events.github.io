@@ -98,3 +98,10 @@ async def _pe():
 bad+=asyncio.run(_pe())
 if bad: print('ÉCHEC'); [print(' -',b) for b in bad]; sys.exit(1)
 print('CHECKLIST OK —',d.isoformat())
+# suite de tests permanente (tests/run_tests.py) : publication bloquée en cas d’échec
+if '--sans-tests' not in sys.argv:
+    _t=subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','tests','run_tests.py')]+(['--rapide'] if '--rapide' in sys.argv else []),capture_output=True,text=True)
+    _l=[x for x in _t.stdout.splitlines() if x.startswith('  ✗') or 'tests réussis' in x]
+    print('\n'.join(_l))
+    if _t.returncode: print('TESTS EN ÉCHEC — ne pas publier'); sys.exit(1)
+    print('TESTS OK')

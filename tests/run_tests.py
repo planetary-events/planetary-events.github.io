@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Suite de tests permanente de Planetary Events.
+
+Teste la page construite (mars/pubsite) dans un vrai navigateur :
+  1. pages : Jupiter et Mars × 9 langues — erreurs JavaScript, textes français oubliés, débordement sur téléphone (360 px) ;
+  2. calculs : événements de plusieurs nuits, positions des satellites, géométrie de Mars, hauteurs — comparés à une référence enregistrée ;
+  3. images : globes de Jupiter et de Mars à des instants fixés (rendu CPU) — comparés à des images de référence ;
+  4. scénarios : temps réel, saisie de l'heure à la seconde, plage 24 h et passage de midi, plein écran, zoom et déplacement,
+     clic lecture/pause, mémoire de date par planète, saisie de date au clavier, orientation du téléphone.
+
+Usage :
+  python3 tests/run_tests.py                  lance tout ; code de sortie 1 en cas d'échec
+  python3 tests/run_tests.py --rapide         sans les 9 langues sur téléphone (seulement fr, en, ja)
+  python3 tests/run_tests.py --nouvelle-ref   réenregistre les références de calcul et d'images (après un changement voulu)
+"""
+import asyncio, json, os, sys, threading, functools, http.server, socketserver, io, re
+from playwright.async_api import async_playwright
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.join(ICI, '..', 'mars', 'pubsite')
+REF = os.path.join(ICI, 'ref')
+CHROME = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'
+GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+LANGS = ['fr', 'en', 'nl', 'de', 'es', 'it', 'pt', 'ja', 'zh']
+NOUVELLE_REF = '--nouvelle-ref' in sys.argv
+RAPIDE = '--rapide' in sys.argv
+NOW = '2026-12-15T06:10:00Z'   # « maintenant » simulé : Jupiter et Mars sont levées à Liers
+# textes français qui ne doivent pas apparaître dans les autres langues ('Campagne' est aussi le mot néerlandais)
+FR = re.compile(r"\b(zone à aurores|méridien central|côté nuit|éclairé|nuit du|lever du jour|hauteur de|Chargement|Afficher|Niveaux|Conseils|À définir|cette nuit|Phase et face|formation au|date clé|ligne verte|Éphémérides|Quadrature ouest|Opposition de Mars|saison martienne|du soir martien|du matin martien|Plus courte|Dates clés|temps réel|Soleil levé|sous l’horizon|Plage de lecture)\b", re.I)
+
+RES = []
+def ok(nom, cond, detail=''):
+    RES.append((nom, bool(cond), detail))
+    print(('  ✓ ' if cond else '  ✗ ') + nom + ('' if cond else f'  — {detail}'), flush=True)
+
+def serveur():
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    h = functools.partial(Q, directory=SITE)
+    class S(socketserver.ThreadingTCPServer): allow_reuse_address = True; daemon_threads = True
+    s = S(('127.0.0.1', 0), h); threading.Thread(target=s.serve_forever, daemon=True).start()
+    return s, f'http://127.0.0.1:{s.server_address[1]}/index.html'
+
+async def page(b, url, mob=False, w=1200, h=900, gl=True, now=NOW):
+    ctx = await b.new_context(viewport={'width': 360 if mob else w, 'height': 780 if mob else h}, is_mobile=mob, has_touch=mob,
+                              device_scale_factor=2 if mob else 1, locale='fr-BE', timezone_id='Europe/Brussels')
+    pg = await ctx.new_page(); pg.errs = []
+    pg.on('pageerror', lambda e: pg.errs.append(str(e)))
+    if now: await pg.clock.set_system_time(now)
+    await pg.goto(url); await pg.wait_for_timeout(4500)
+    return ctx, pg
+
+# ---------- 1. pages ----------
+async def t_pages(b, U):
+    print('1. Pages : erreurs, traductions, téléphone')
+    langs = ['fr', 'en', 'ja'] if RAPIDE else LANGS
+    for pl in ('jupiter', 'mars'):
+        for L in langs:
+            ctx, pg = await page(b, f'{U}?planet={pl}&lang={L}', mob=True)
+            try: await pg.evaluate("openDetail(shown[0])"); await pg.wait_for_timeout(600)
+            except Exception: pass
+            txt = await pg.evaluate("document.body.innerText")
+            fr = sorted({m.group(0) for m in FR.finditer(txt)}) if L != 'fr' else []
+            dep = await pg.evaluate("document.documentElement.scrollWidth-innerWidth")
+            ok(f'{pl} {L} : sans erreur', not pg.errs, pg.errs[:2])
+            ok(f'{pl} {L} : aucun texte français oublié', not fr, fr)
+            ok(f'{pl} {L} : pas de débordement à 360 px', dep <= 0, f'{dep} px')
+            await ctx.close()
+    for pl in ('jupiter', 'mars'):
+        ctx, pg = await page(b, f'{U}?planet={pl}&lang=fr')
+        ok(f'{pl} ordinateur : sans erreur', not pg.errs, pg.errs[:2]); await ctx.close()
+
+# ---------- 2. calculs ----------
+NUITS = ['2026-12-15', '2026-12-19', '2027-01-10', '2027-03-20', '2024-11-02', '2020-07-15']
+async def t_calculs(b, U):
+    print('2. Calculs : référence enregistrée')
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr')
+    J = await pg.evaluate("""N=>{ const r={}; const R=x=>x==null?null:Math.round(x/1000);
+      for(const d of N){ const A=nightStartOf(Date.parse(d+'T20:00:00Z'));
+        r['ev '+d]=jnEVs(A).map(q=>[q.k,q.s??null,q.sh?1:0,R(q.t1),R(q.t2),R(q.tm)]).sort((a,b)=>(a[3]??a[5])-(b[3]??b[5])||String(a).localeCompare(String(b)));
+        for(const h of [21,1,4]){ const ts=A+(h<12?h+12:h-12)*3600000; r['sat '+d+' '+h]=moonsLow(ts).map(o=>[+o.x.toFixed(4),+o.y.toFixed(4),+o.z.toFixed(4)]);
+          const v=altOf(ts); r['alt '+d+' '+h]=[+v.s.toFixed(2),+v.j.toFixed(2)]; } }
+      return r; }""", NUITS)
+    await ctx.close()
+    ctx, pg = await page(b, f'{U}?planet=mars&lang=fr')
+    M = await pg.evaluate("""N=>{ const r={};
+      for(const d of N){ const A=nightStartOf(Date.parse(d+'T20:00:00Z'));
+        for(const h of [21,1,4]){ const ts=A+(h<12?h+12:h-12)*3600000, g=mGeo(ts); r['mars '+d+' '+h]=[g.CM,g.LT,g.k,g.q,g.D].map(x=>+(+x).toFixed(3));
+          const v=altOf(ts); r['alt '+d+' '+h]=[+v.s.toFixed(2),+v.j.toFixed(2)]; } }
+      return r; }""", NUITS)
+    await ctx.close()
+    cur = {'jupiter': J, 'mars': M}; f = os.path.join(REF, 'calculs.json')
+    if NOUVELLE_REF or not os.path.exists(f):
+        json.dump(cur, open(f, 'w'), ensure_ascii=False, indent=0); ok('calculs : référence enregistrée', True); return
+    ref = json.load(open(f))
+    for pl in ('jupiter', 'mars'):
+        diff = [k for k in set(ref[pl]) | set(cur[pl]) if ref[pl].get(k) != cur[pl].get(k)]
+        ok(f'calculs {pl} : identiques à la référence ({len(cur[pl])} valeurs)', not diff, diff[:5])
+
+# ---------- 3. images ----------
+IMGS = [('jupiter', 'jnCv', '2026-12-15T18:10:00Z'), ('jupiter', 'jnCv', '2026-12-19T06:11:00Z'), ('mars', 'mnCv', '2027-01-05T00:30:00Z')]
+async def t_images(b, U):
+    print('3. Images : rendu des globes')
+    from PIL import Image, ImageChops, ImageStat
+    for pl, cv, t in IMGS:
+        ctx, pg = await page(b, f'{U}?planet={pl}&lang=fr&t={t}&nogl')
+        el = await pg.query_selector('#' + cv); await el.scroll_into_view_if_needed(); await pg.wait_for_timeout(1500)
+        im = Image.open(io.BytesIO(await el.screenshot())).convert('RGB'); await ctx.close()
+        f = os.path.join(REF, f'img_{pl}_{t[:13]}.png')
+        if NOUVELLE_REF or not os.path.exists(f):
+            im.save(f); ok(f'image {pl} {t} : référence enregistrée', True); continue
+        r = Image.open(f).convert('RGB')
+        if r.size != im.size: ok(f'image {pl} {t} : même taille', False, f'{im.size} au lieu de {r.size}'); continue
+        d = ImageChops.difference(r, im).convert('L'); moy = ImageStat.Stat(d).mean[0]
+        part = sum(1 for p in d.getdata() if p > 40) / (d.width * d.height)
+        ok(f'image {pl} {t} : identique à la référence', moy < 1.0 and part < 0.005, f'écart moyen {moy:.2f}, pixels très différents {part*100:.2f} %')
+        if not (moy < 1.0 and part < 0.005): im.save(f.replace('.png', '_ACTUEL.png'))
+
+# ---------- 4. scénarios ----------
+async def t_scenarios(b, U):
+    print('4. Scénarios')
+    for pl, P in (('jupiter', 'jn'), ('mars', 'mn')):
+        ctx, pg = await page(b, f'{U}?planet={pl}&lang=fr')
+        S = lambda: pg.evaluate(f"()=>({{spd:document.getElementById('{P}Spd').value,time:document.getElementById('{P}Time').textContent,play:document.getElementById('{P}Play').textContent,url:location.search,date:document.getElementById('{P}Date').value,rg:document.getElementById('{P}Rg').textContent}})")
+        s = await S(); ok(f'{pl} : temps réel au démarrage (planète levée)', s['spd'] == 'rt' and 'temps réel' in s['time'], s)
+        await pg.click(f'#{P}Play'); await pg.wait_for_timeout(500); s = await S()
+        ok(f'{pl} : pause → sortie du temps réel', s['spd'] != 'rt' and 'temps réel' not in s['time'] and s['play'] == '▶', s)
+        async def heure(v):
+            await pg.click(f'#{P}Time'); i = await pg.query_selector(f'#{P}Time input'); await i.evaluate(f"e=>{{e.value='{v}'}}"); await i.press('Enter'); await pg.wait_for_timeout(700)
+        await heure('2026-12-15T05:12:34'); s = await S()
+        ok(f'{pl} : heure à la seconde', '05h12:34' in s['time'] and 't=2026-12-15T04:12:34Z' in s['url'], s)
+        await heure('2026-12-15T10:30:00'); s = await S()
+        ok(f'{pl} : heure hors observation → plage 24 h', '10h30:00' in s['time'] and 'observable' in s['rg'].lower(), s)
+        await pg.click(f'#{P}Rg'); await pg.wait_for_timeout(400); s = await S(); ok(f'{pl} : bouton → période d’observation', '24 h' in s['rg'], s)
+        await pg.click(f'#{P}Rg'); await pg.wait_for_timeout(400)
+        await heure('2026-12-15T11:58:30'); await pg.select_option(f'#{P}Spd', '4'); await pg.click(f'#{P}Play'); await pg.wait_for_timeout(1500); s = await S()
+        ok(f'{pl} : lecture 24 h → passage à la nuit suivante à midi', s['date'] == '2026-12-15' and s['play'] == '⏸', s)
+        await pg.click(f'#{P}Play')
+        # plein écran
+        await pg.evaluate(f"fsOpen(document.getElementById('{P}Cv'))"); await pg.wait_for_timeout(900)
+        opts = await pg.evaluate("[...document.getElementById('fsSpd').options].map(o=>o.value).join(',')")
+        ok(f'{pl} plein écran : choix « Temps réel »', 'rt' in opts, opts)
+        await pg.click('#fsTime'); await pg.wait_for_timeout(300)
+        ok(f'{pl} plein écran : heure modifiable', bool(await pg.query_selector('#fsTime input')))
+        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
+        ok(f'{pl} plein écran : Échap dans le champ ne ferme pas le plein écran', await pg.evaluate("!!FS.cv"))
+        z0 = await pg.evaluate(f"(()=>{{const S=ZMS['{P}Cv'];return [S.follow,S.f0]}})()"); ok(f'{pl} : pas de suivi automatique', z0 == [False, False], z0)
+        bb = await (await pg.query_selector(f'#{P}Cv')).bounding_box(); cx, cy = bb['x'] + bb['width'] * 0.7, bb['y'] + bb['height'] * 0.4
+        await pg.mouse.move(cx, cy); await pg.mouse.wheel(0, -600); await pg.wait_for_timeout(500)
+        z = await pg.evaluate(f"(()=>{{const S=ZMS['{P}Cv'];return [S.z,S.u,S.v]}})()"); ok(f'{pl} : zoom vers le pointeur', z[0] > 2 and z[1] > 0.1, z)
+        await pg.mouse.wheel(0, 1500); await pg.wait_for_timeout(400); await pg.mouse.down(); await pg.mouse.move(cx - 60, cy + 30, steps=6); await pg.mouse.up(); await pg.wait_for_timeout(300)
+        z = await pg.evaluate(f"(()=>{{const S=ZMS['{P}Cv'];return [S.z,S.u,S.v]}})()"); ok(f'{pl} : déplacement en vue entière', z[0] <= 1 and z[1] != 0, z)
+        await pg.evaluate("fsClose()"); await pg.wait_for_timeout(300)
+        await pg.evaluate(f"fsOpen(document.getElementById('{P}Alt'))"); await pg.wait_for_timeout(600)
+        a = (await S())['play']; b2 = await (await pg.query_selector(f'#{P}Alt')).bounding_box()
+        await pg.mouse.click(b2['x'] + b2['width'] / 2, b2['y'] + b2['height'] / 2); await pg.wait_for_timeout(700)
+        ok(f'{pl} : clic sur la hauteur (plein écran) = lecture/pause', (await S())['play'] != a)
+        ok(f'{pl} scénarios : sans erreur', not pg.errs, pg.errs[:2]); await ctx.close()
+    # mémoire de date par planète
+    ctx, pg = await page(b, f'{U}?planet=jupiter&t=2027-01-01T20:00Z')
+    async def go(i):
+        await pg.click('#' + i); await pg.wait_for_load_state('load'); await pg.wait_for_timeout(2500); return pg.url.split('?')[1]
+    m1 = await go('pM'); await pg.evaluate("pevSetUrl('mars',Date.UTC(2026,11,28,21,0))"); j = await go('pJ'); m2 = await go('pM')
+    ok('changement de planète : chaque planète garde sa date', '&t=' not in m1 and '2027-01-01T20:00Z' in j and '2026-12-28T21:00Z' in m2, [m1, j, m2])
+    await ctx.close()
+    # saisie de date au clavier
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr', now=None)
+    el = await pg.query_selector('#jnDate'); await el.scroll_into_view_if_needed(); await el.click(position={'x': 8, 'y': 10})
+    await pg.keyboard.type('03112024', delay=120); await pg.wait_for_timeout(2000)
+    v = await el.input_value(); ok('date tapée au clavier jusqu’au bout', v.startswith('2024-'), v); await ctx.close()
+    # orientation du téléphone en plein écran
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr', mob=True)
+    await pg.evaluate("window.__l=[]; try{ Object.defineProperty(screen.orientation,'lock',{value:o=>{window.__l.push(o);return Promise.resolve()},configurable:true}); Object.defineProperty(screen.orientation,'unlock',{value:()=>window.__l.push('unlock'),configurable:true}); }catch(e){}")
+    await pg.evaluate("fsOpen(document.getElementById('jnCv'))"); await pg.wait_for_timeout(1000)
+    ok('plein écran téléphone : pas de verrouillage automatique en paysage', await pg.evaluate("window.__l.length===0"))
+    ok('plein écran téléphone : barre sans débordement', await pg.evaluate("(()=>{const b=document.getElementById('fsBar');return b.scrollWidth<=b.clientWidth})()"))
+    await ctx.close()
+
+async def main():
+    os.makedirs(REF, exist_ok=True)
+    srv, U = serveur()
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=CHROME, args=GL)
+        for t in (t_pages, t_calculs, t_images, t_scenarios):
+            try: await t(b, U)
+            except Exception as e: ok(f'{t.__name__} : exécution', False, repr(e)[:300])
+        await b.close()
+    srv.shutdown()
+    n = sum(1 for r in RES if not r[1])
+    print(f'\n{len(RES)-n}/{len(RES)} tests réussis' + ('' if not n else f' — {n} ÉCHEC(S) :'))
+    for r in RES:
+        if not r[1]: print('  ✗', r[0], '—', r[2])
+    sys.exit(1 if n else 0)
+
+if __name__ == '__main__':
+    asyncio.run(main())
