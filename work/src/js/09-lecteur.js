@@ -99,7 +99,7 @@ document.getElementById('fsSl').addEventListener('input',ev=>{ const o=FS.ctx&&d
 document.getElementById('fsRot').onclick=()=>{ const b=document.getElementById('fsRot'); const upd=()=>{ b.textContent=FS.lock?'🔒':'↻'; b.title=t(FS.lock?'Libérer l’orientation':'Verrouiller l’orientation'); };
   try{ if(FS.lock){ screen.orientation.unlock(); FS.lock=false; upd(); } else { const L=(screen.orientation.type||'').startsWith('landscape')?'landscape':'portrait'; screen.orientation.lock(L).then(()=>{ FS.lock=true; upd(); }).catch(()=>{}); } }catch(_){} };
 addEventListener('popstate',()=>{ if(FS.cv){ FS.hist=false; fsClose(true); } });
-addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&FS.cv&&!(ev.target&&ev.target.classList&&ev.target.classList.contains('pevDT'))){ ev.stopImmediatePropagation(); ev.preventDefault(); fsClose(); } },true);
+addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&FS.cv&&!(ev.target&&ev.target.closest&&ev.target.closest('.pevDT'))){ ev.stopImmediatePropagation(); ev.preventDefault(); fsClose(); } },true);
 for(const evn of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(evn,()=>{ const fe=document.fullscreenElement||document.webkitFullscreenElement; if(!fe&&FS.cv&&FS.real) fsClose(); });
 addEventListener('resize',()=>{ if(FS.cv) requestAnimationFrame(fsRedraw); });
 /* barre de zoom (une par fenêtre) et gestes : molette, pincement, glisser, double-clic */
@@ -147,14 +147,43 @@ function pevNightFlash(P){ for(const id of [P+'Date',P+'Time','fsTime']){ const 
 const PEV_TE={};
 function pevGoTs(o,ts){ o.stopPlay(); let A=o.getA(); const B=nightStartOf(ts); if(B!==A){ o.set(B); A=o.getA(); } let w=o.getW(); if(ts<w[0]||ts>w[1]){ o.wide(); w=o.getW(); }   /* heure hors de la plage d’observation : plage 24 h */
   o.sl.value=Math.max(0,Math.min(1000,(ts-w[0])/(w[1]-w[0])*1000)); o.draw(); try{ o.url(ts); }catch(_){} }
-function pevTimeEdit(lab,o){ if(!lab||lab.dataset.edit) return; const ts=o.ts(), {d}=loc(ts), v=`${d.getUTCFullYear()}-${p2(d.getUTCMonth()+1)}-${p2(d.getUTCDate())}T${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:${p2(d.getUTCSeconds())}`;
-  const inp=document.createElement('input'); inp.type='datetime-local'; inp.step='1'; inp.min='2016-01-01T00:00'; inp.max='2035-12-31T23:59'; inp.value=v; inp.className='pevDT'; inp.title=t('Date et heure exactes (à la seconde)');
-  lab.dataset.edit='1'; lab.textContent=''; lab.appendChild(inp); inp.focus(); let done=false;
-  const fin=ok=>{ if(done) return; done=true; const val=inp.value; delete lab.dataset.edit; inp.remove(); const m=ok&&val&&val.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)(?::(\d\d))?/);
-    if(m&&+m[1]>=2016){ const u=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)); let q=u-tzOff(u)*3600000; q=u-tzOff(q)*3600000; pevGoTs(o,q); } else o.draw(); };
-  inp.addEventListener('keydown',ev=>{ ev.stopPropagation(); if(ev.key==='Enter'){ ev.preventDefault(); fin(true); } else if(ev.key==='Escape'){ ev.preventDefault(); fin(false); } });
-  inp.addEventListener('change',()=>{ if(matchMedia('(pointer:coarse)').matches) fin(true); });   /* téléphone : validation du sélecteur */
-  inp.addEventListener('blur',()=>setTimeout(()=>fin(true),0)); ['pointerdown','click','dblclick'].forEach(e=>inp.addEventListener(e,ev=>ev.stopPropagation())); }
+function pevTimeEdit(lab,o){ if(!lab||lab.dataset.edit) return;
+  /* éditeur en six cases (jour, mois, année, heure, minute, seconde) : ▲ ▼ et ↑ ↓ appliquent tout de suite ; les chiffres tapés attendent Entrée */
+  const {d}=loc(o.ts()); let F={a:d.getUTCFullYear(),m:d.getUTCMonth()+1,j:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes(),s:d.getUTCSeconds()};
+  const ORD=(LANG==='ja'||LANG==='zh')?['a','m','j','h','mi','s']:['j','m','a','h','mi','s'], NM={j:'jour',m:'mois',a:'année',h:'heure',mi:'minute',s:'seconde'}, W={a:4};
+  const ed=document.createElement('span'); ed.className='pevDT'; ed.title=t('Date et heure exactes (à la seconde)');
+  let h=''; ORD.forEach((k,i)=>{ if(i===3) h+='<span class="pevDS"> </span>'; else if(i) h+=`<span class="pevDS">${i<3?((LANG==='ja'||LANG==='zh')?'-':'/'):':'}</span>`;
+    h+=`<span class="pevDC"><button type="button" tabindex="-1" data-k="${k}" data-d="1" aria-label="${t(NM[k])} +1">▲</button><span class="pevDV" tabindex="0" data-v="${k}" role="spinbutton" aria-label="${t(NM[k])}"></span><button type="button" tabindex="-1" data-k="${k}" data-d="-1" aria-label="${t(NM[k])} −1">▼</button></span>`; });
+  h+=`<button type="button" class="pevDOk" tabindex="-1" title="${t('Valider (Entrée)')}">✓</button>`; ed.innerHTML=h;
+  let buf={}, done=false, raf=0;
+  const P=(k,v)=>String(v).padStart(W[k]||2,'0'), show=()=>{ for(const el of ed.querySelectorAll('.pevDV')){ const k=el.dataset.v; el.textContent=buf[k]!=null?buf[k].padEnd(W[k]||2,'·'):P(k,F[k]); el.classList.toggle('pevDT2',buf[k]!=null); } };
+  const toTs=G=>{ const u=Date.UTC(G.a,G.m-1,G.j,G.h,G.mi,G.s); let q=u-tzOff(u)*3600000; return u-tzOff(q)*3600000; };
+  const typed=()=>{ const G=Object.assign({},F); for(const k in buf){ const v=parseInt(buf[k],10); if(!isNaN(v)) G[k]=v; } buf={};
+    const dm=new Date(Date.UTC(G.a,G.m,0)).getUTCDate(); if(G.a<2016||G.a>2035||G.m<1||G.m>12||G.j<1||G.j>dm||G.h>23||G.mi>59||G.s>59) return false; F=G; return true; };
+  const apply=()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ raf=0; pevGoTs(o,toTs(F)); show(); }); };   /* au plus un calcul d’image par trame, même flèche maintenue */
+  const step=(k,dd)=>{ if(Object.keys(buf).length) typed(); const G=Object.assign({},F);
+    if(k==='a'||k==='m'){ let y=G.a, mo=G.m+(k==='m'?dd:0); y+=(k==='a'?dd:0)+Math.floor((mo-1)/12); mo=((mo-1)%12+12)%12+1; G.a=y; G.m=mo; G.j=Math.min(G.j,new Date(Date.UTC(y,mo,0)).getUTCDate()); }
+    else { const u=Date.UTC(G.a,G.m-1,G.j,G.h,G.mi,G.s)+dd*{j:86400000,h:3600000,mi:60000,s:1000}[k], x=new Date(u); Object.assign(G,{a:x.getUTCFullYear(),m:x.getUTCMonth()+1,j:x.getUTCDate(),h:x.getUTCHours(),mi:x.getUTCMinutes(),s:x.getUTCSeconds()}); }
+    if(G.a<2016||G.a>2035) return; F=G; show(); apply(); };
+  const fin=ok=>{ if(done) return; done=true; cancelAnimationFrame(raf); clearTimeout(rep); clearInterval(rep2); const go=ok&&Object.keys(buf).length&&typed(); delete lab.dataset.edit; ed.remove(); if(go) pevGoTs(o,toTs(F)); else o.draw(); };
+  lab.dataset.edit='1'; lab.textContent=''; lab.appendChild(ed); show();
+  const cells=()=>[...ed.querySelectorAll('.pevDV')], fc=k=>ed.querySelector(`.pevDV[data-v="${k}"]`);
+  fc('h').focus();
+  ed.addEventListener('keydown',ev=>{ ev.stopPropagation(); const c=ev.target.closest('.pevDV'), k=c&&c.dataset.v, L=cells(), i=c?L.indexOf(c):-1;
+    if(ev.key==='Enter'){ ev.preventDefault(); fin(true); }
+    else if(ev.key==='Escape'){ ev.preventDefault(); buf={}; fin(false); }
+    else if(!k) return;
+    else if(ev.key==='ArrowUp'||ev.key==='ArrowDown'){ ev.preventDefault(); step(k,ev.key==='ArrowUp'?1:-1); }
+    else if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ ev.preventDefault(); const n=L[i+(ev.key==='ArrowRight'?1:-1)]; if(n) n.focus(); }
+    else if(/^\d$/.test(ev.key)){ ev.preventDefault(); const b=(buf[k]||'')+ev.key; buf[k]=b; show(); if(b.length>=(W[k]||2)&&L[i+1]) L[i+1].focus(); }
+    else if(ev.key==='Backspace'){ ev.preventDefault(); if(buf[k]) buf[k]=buf[k].slice(0,-1); if(!buf[k]) delete buf[k]; show(); } });
+  /* flèche maintenue : répétition après 0,4 s */
+  let rep=0, rep2=0; const stopRep=()=>{ clearTimeout(rep); clearInterval(rep2); rep=rep2=0; };
+  ed.addEventListener('pointerdown',ev=>{ ev.stopPropagation(); const b=ev.target.closest('button[data-k]'); if(b){ ev.preventDefault(); const k=b.dataset.k, dd=+b.dataset.d; step(k,dd); fc(k).focus(); stopRep(); rep=setTimeout(()=>{ rep2=setInterval(()=>step(k,dd),110); },400); }
+    else if(ev.target.closest('.pevDOk')){ ev.preventDefault(); fin(true); } });
+  for(const e of ['pointerup','pointercancel','pointerleave']) ed.addEventListener(e,stopRep);
+  ['click','dblclick'].forEach(e=>ed.addEventListener(e,ev=>ev.stopPropagation())); ed.addEventListener('contextmenu',ev=>ev.preventDefault());   /* appui long au doigt : pas de menu, la flèche défile */
+  ed.addEventListener('focusout',ev=>{ if(!ed.contains(ev.relatedTarget)) setTimeout(()=>{ if(!ed.contains(document.activeElement)) fin(true); },0); }); }
 function pevTimeLab(id,o){ PEV_TE[id]=o; const lab=document.getElementById(id); if(!lab) return; lab.classList.add('pevTL'); lab.title=t('Cliquer pour choisir la date et l’heure exactes (à la seconde)'); lab.addEventListener('click',()=>pevTimeEdit(lab,o)); }
 /* ---------- temps réel : l’animation suit l’horloge, à toute heure (la fenêtre s’étend à l’heure actuelle) ; démarre seule si la planète est levée à l’ouverture ou se lève pendant la visite ---------- */
 function pevRt(o){ const R={on:false,touched:false,iv:0};
