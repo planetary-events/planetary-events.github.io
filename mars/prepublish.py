@@ -73,7 +73,7 @@ for c in COMMON:
 new_j=sorted(jn-mn-{'Cfg','Ev','Kv','Leg','Right'}); new_m=sorted(mn-jn-{'Alert','Info','Mag','Ph','Tl'})
 if new_j or new_m: bad.append(f'parité : nouvelle commande d’un seul côté — Jupiter {new_j} / Mars {new_m} (à reporter, ou à déclarer propre à une planète)')
 # fonctions partagées appelées des deux côtés
-for fn in ['pevSetUrl(\'jupiter\'','pevSetUrl(\'mars\'','watchCv(']:
+for fn in ['pevNight({P:\'jn\',pl:\'jupiter\'','pevNight({P:\'mn\',pl:\'mars\'','watchCv(']:   # lecteur commun des deux planètes
   if fn not in h: bad.append('parité : appel manquant '+fn)
 print('''Rappel parité (à confirmer à chaque livraison) — sections communes Jupiter/Mars :
  paramètres d’observation, en-tête/sélecteur, « … cette nuit » (titre, ↺, ‹ ›, ▶ ■, curseur, 🔗, adresse),
