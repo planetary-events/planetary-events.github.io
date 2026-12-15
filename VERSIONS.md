@@ -5,4 +5,4 @@ Pour retrouver l'état d'un jour : sur GitHub, branche `sources`, « Commits »,
 
 | Jour | Version des sources | Site publié | Contenu |
 |---|---|---|---|
-| 2026-12-15 | e984de9 | pev-v20261215i | Carte Hubble OPAL, latitude planétographique, temps réel, date et heure à la seconde, plage 24 h, bouton ◐ 24 h / observable ; mise en place de l'historique des sources ; restructuration des sources : tests permanents, traductions en une table, modules, lecteur commun Jupiter/Mars |
+| 2026-12-15 | 0b6c461 | pev-v20261215t | Carte Hubble OPAL, latitude planétographique, temps réel, date et heure à la seconde, plage 24 h, bouton ◐ 24 h / observable ; mise en place de l'historique des sources ; restructuration des sources : tests permanents, traductions en une table, modules, lecteur commun Jupiter/Mars, méthodes en une source |
