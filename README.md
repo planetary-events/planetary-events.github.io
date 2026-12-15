@@ -24,4 +24,4 @@ Copier `mars/pubsite/index.html`, `mars/pubsite/sw.js` et `mars/pubsite/tex/*.jp
 
 ## Historique
 
-Chaque modification est enregistrée ici avec un message ; une étiquette `src-AAAA-MM-JJ` marque l'état des sources à la fin de chaque journée de travail. Les premières versions (30 novembre – 15 décembre 2026) ont été reconstituées à partir des copies de sauvegarde ; leur arbre est partiel.
+Chaque modification est enregistrée ici avec un message ; le fichier `VERSIONS.md` donne un repère par journée de travail (dernière version des sources ce jour-là). Les premières versions (30 novembre – 15 décembre 2026) ont été reconstituées à partir des copies de sauvegarde ; leur arbre est partiel.
