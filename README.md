@@ -7,8 +7,9 @@ Auteur de la page : Xavier Meex.
 ## Organisation
 
 - `i18n/` — **toutes les traductions** dans une table unique, `textes.txt` (une entrée « @ clé » puis une ligne par langue), assemblée par `build_i18n.py`, qui signale les clés en double, les traductions manquantes et les textes de la page sans traduction.
-- `work/` — page Jupiter : modèle `template.html` (HTML, CSS et JavaScript), données calculées (`data2.json`, éphémérides et phénomènes IMCCE), cartes haute définition (`tex/`), scripts de calcul des données.
-- `mars/` — partie Mars et assemblage final : `proto_build.py` (greffe Mars sur le modèle et construit la page), `mars_layer.js`, données Mars, cartes, `prepublish.py` (vérifications et préparation de la publication), `pubsite/` (fichiers fixes du site : icônes, manifeste, `sw.js`).
+- `work/src/` — **code de la page**, en modules : `entete.html`, `style.css`, `corps.html` (HTML de la page), `js/01-base.js` … `js/12-cette-nuit-demarrage.js` (un module par thème : base et langues, liste, carte de la saison, taches, fiche détaillée, export vidéo, météo et « Ce soir », application hors ligne, lecteur — zoom, plein écran, temps réel, plage 24 h —, rendu des globes, site et observateurs, « … cette nuit »), `fin.html` ; ordre dans `ORDRE.txt`. `work/assemble.py` les réunit en `work/template.html` (fichier produit, ne pas le modifier).
+- `work/` — données calculées (`data2.json`, éphémérides et phénomènes IMCCE), cartes haute définition (`tex/`), scripts de calcul des données.
+- `mars/` — partie Mars et assemblage final : `proto_build.py` (insère la partie Mars aux quatre repères du modèle et construit la page), `mars_layer.js` (calculs et dessin de Mars), `src/` (panneau « Mars cette nuit », campagne, légende, méthodes, fin du script Mars), données Mars, cartes, `prepublish.py` (vérifications et préparation de la publication), `pubsite/` (fichiers fixes du site : icônes, manifeste, `sw.js`).
 - `long/` — tables longues (Grande Tache Rouge, etc.) et leurs générateurs.
 
 ## Construire

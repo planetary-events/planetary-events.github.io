@@ -34,3 +34,6 @@ mars/og/og.html
 # images de référence des tests
 !tests/ref/*.png
 tests/ref/*_ACTUEL.png
+
+# modèle commun : produit par work/assemble.py à partir de work/src/
+work/template.html

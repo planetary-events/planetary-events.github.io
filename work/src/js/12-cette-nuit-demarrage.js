@@ -1,0 +1,197 @@
+/* ---------- lien de partage : ouvre la page sur une nuit et une heure précises (?planet=…&t=AAAA-MM-JJTHH:MMZ) ---------- */
+/* champ de date saisi au clavier : on applique après une courte pause, sur Entrée ou en quittant le champ, et la page ne réécrit pas le champ pendant la saisie */
+function pevDateField(el,apply){ let tm=0; const go=()=>{ clearTimeout(tm); tm=0; const v=el.value; if(!v) return; const [y,m,d]=v.split('-').map(Number); if(!(y>=1000)) return; apply(y,m,d); };
+  el.addEventListener('change',()=>{ clearTimeout(tm); tm=setTimeout(go,document.activeElement===el?1200:0); });
+  el.addEventListener('keydown',ev=>{ if(ev.key==='Enter') go(); }); el.addEventListener('blur',()=>{ if(tm) go(); }); }
+function pevDateSet(el,v){ if(document.activeElement!==el&&el.value!==v) el.value=v; }
+const PEV_SW=(()=>{ try{ return sessionStorage.getItem('pevSw')==='1'; }catch(_){ return false; } })();   // arrivée par le sélecteur de planète : pas de défilement automatique
+const PEV_T=(()=>{ try{ const v=new URLSearchParams(location.search).get('t'); if(!v) return null; const q=Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(v)?v+'T20:00Z':v); /* date seule : soirée de cette date */ return isFinite(q)?q:null; }catch(_){ return null; } })();
+function pevShareUrl(planet,ts,extra){ const u=new URL(location.href); u.hash=''; const q=new URLSearchParams(); q.set('planet',planet); if(LANG!=='fr') q.set('lang',LANG);
+  { const r=Math.round(ts/1000)*1000, iso=new Date(r).toISOString(); q.set('t',(r%60000?iso.slice(0,19):iso.slice(0,16))+'Z'); }   /* à la seconde si l’heure a été choisie à la seconde */ for(const [k,v] of Object.entries(extra||{})) q.set(k,v); u.search=q.toString().replace(/%3A/g,':'); return u.toString(); }
+// l'adresse suit la nuit et l'heure affichées (sans nouvelle entrée dans l'historique) ; « Cette nuit » la remet sans date
+function pevSetUrl(planet,ts){ try{ history.replaceState(history.state,'',ts==null?(()=>{ const u=new URL(location.href); u.searchParams.delete('t'); return u.toString().replace(/%3A/g,':'); })():pevShareUrl(planet,ts)); }catch(_){} }
+// date de la soirée (date locale du site au début de la nuit) : longue sur ordinateur, courte et sans ambiguïté sur smartphone
+function pevEveDate(A){ const q=A+3600000, d=new Date(q+tzOff(q)*3600000), loc=LANG==='pt'?'pt-BR':LANG==='en'?'en-GB':LANG, mob=document.body.classList.contains('mobile');
+  const o=!mob?{day:'numeric',month:'long',year:'numeric'}:LANG==='en'?{day:'numeric',month:'short',year:'2-digit'}:(LANG==='ja'||LANG==='zh')?{year:'numeric',month:'numeric',day:'numeric'}:{day:'2-digit',month:'2-digit',year:'2-digit'};
+  return new Intl.DateTimeFormat(loc,Object.assign({timeZone:'UTC'},o)).format(d); }
+async function pevCopy(url,btn){ let ok=false; try{ await navigator.clipboard.writeText(url); ok=true; }catch(_){}
+  if(!ok){ try{ const ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove(); }catch(_){} }
+  if(btn){ const old=btn.innerHTML; btn.innerHTML=ok?'✓ '+t('Lien copié'):t('Copie impossible'); btn.title=url; setTimeout(()=>{ btn.innerHTML=old; },2200); } return ok; }
+/* ---------- « Jupiter cette nuit » : globe en gros plan orienté comme dans le ciel, configuration générale et événements de la nuit ---------- */
+const JN={A:null,w:null,play:null,ori:'sky',rows:[],geo:null,range:pevRgGet('jupiter')};
+// angle de position du pôle nord de Jupiter (compté du nord vers l'est), pôle IAU : α0 = 268,057°, δ0 = 64,495°
+// satellite dans l'ombre de Jupiter (table IMCCE des éclipses, durée réelle via jeInt)
+function jnEcl(s,ts){ return D.je.some(r=>r[0]===s&&Math.abs((r[1]??r[2])-ts)<6*3600000&&(()=>{ const [p,q]=jeInt(r); return p<=ts&&ts<=q; })()); }
+function jnPA(ts){ const T=(ts/86400000+2440587.5-2451545)/36525, a0=(268.056595-0.006499*T)*RD, d0=(64.495303+0.002413*T)*RD, a=ephI(EPH.jra,ts,1)*RD, d=ephI(EPH.jdec,ts)*RD;
+  return Math.atan2(Math.cos(d0)*Math.sin(a0-a),Math.sin(d0)*Math.cos(d)-Math.cos(d0)*Math.sin(d)*Math.cos(a0-a))/RD; }
+const jnIso=A=>{ const q=A+3600000, d=new Date(q+tzOff(q)*3600000); return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); };
+function jnTs(){ return JN.w[0]+(JN.w[1]-JN.w[0])*(+document.getElementById('jnSl').value)/1000; }
+function jnSet(A,keepNow){ A=pevClamp('jupiter',A,'jn'); jnGen(A); JN.A=A; tonNight('jupiter',A); const ow=obsWin({tm:A+DAY/2}); JN.ow=ow; JN.w=JN.range==='24'?[A,A+DAY]:(ow?[ow[0],ow[1]]:[A+6*3600000,A+18*3600000]);
+  pevDateSet(document.getElementById('jnDate'),jnIso(A)); jnHead(); const now=Date.now(), sl=document.getElementById('jnSl');
+  if(!keepNow) sl.value=(now>=JN.w[0]&&now<=JN.w[1])?Math.round((now-JN.w[0])/(JN.w[1]-JN.w[0])*1000):0;
+  const d1=A+3600000, d2=A+DAY-3600000;
+  document.getElementById('jnTitle').textContent='— '+t('nuit du {0} au {1}',fDay(d1),fDay(d2))+' · '+(ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1])):t('Jupiter n’est pas observable cette nuit-là depuis ce site.'));
+  // événements de la nuit : tous les types, même non cochés
+  const a=JN.w[0]-90*60000, b=JN.w[1]+60*60000, tk=q=>q.k==='GTR'?q.tm:q.t1;
+  JN.rows=jnEVs(A).filter(q=>q.k==='GTR'?(q.tm>=a&&q.tm<=b):(q.t2>=a&&q.t1<=b&&q.k!=='NIGHT')).sort((p,q)=>tk(p)-tk(q)); JN.ev=[a,b]; }
+function jnStatus(ts){ const ML=moonsLow(ts), fr=[], sh=[], hid=[];
+  for(let s=1;s<=4;s++){ const o=ML[s-1];
+    if(TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2)) fr.push(NAMES[s]);
+    if(TRL.some(q=>q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2)) sh.push(t('ombre {0}',NAMES_DE[s]));
+    if(o.z>0&&o.x*o.x+(o.y*FLAT)**2<1) hid.push(NAMES[s]+' ('+t('derrière Jupiter')+')');
+    else if(jnEcl(s,ts)) hid.push(NAMES[s]+' ('+t('dans l’ombre de Jupiter')+')'); }
+  return {fr,sh,hid}; }
+// dessin avec rotation : les étiquettes restent horizontales
+function jnRot(x,cx,cy,rot,draw){ const L=[], lab0=label; label=(c,tx,X,Y,col,f)=>L.push([tx,X,Y,col,f]);
+  try{ x.save(); x.translate(cx,cy); x.rotate(rot); draw(); } finally{ x.restore(); label=lab0; }
+  const cr=Math.cos(rot), sr=Math.sin(rot); for(const [tx,X,Y,col,f] of L) label(x,tx,cx+X*cr-Y*sr,cy+X*sr+Y*cr,col,f); }
+// satellite : dans l'ombre de Jupiter, seul un cercle pointillé marque sa place
+function jnSat(x,X,Y,r,s,lit,txt,col){ if(lit>0) satBody(x,X,Y,r,s,lit); else { x.fillStyle='rgba(40,45,60,.55)'; x.beginPath(); x.arc(X,Y,r,0,7); x.fill(); } if(lit<0.5){ x.strokeStyle='rgba(207,216,227,.6)'; x.lineWidth=1/ZS; x.setLineDash([2/ZS,2/ZS]); x.beginPath(); x.arc(X,Y,r+2/ZS,0,7); x.stroke(); x.setLineDash([]); x.lineWidth=1; } label(x,txt,X,Y-r-6/ZS,lit<0.5?'#8f9bb8':col,'12px system-ui'); }
+function jnGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
+  const EXT=1.32, R=Math.min(Math.min(w/2,cv._fsH?1e9:239)/EXT,h/2-6) /* cadre réduit : Jupiter garde sa taille tant qu’il tient */, ML=moonsLow(ts), am=activeMut(ts), rot=JN.ori==='sky'?-jnPA(ts)*RD:0;
+  zmUse(cv); { const jt=jTarget({k:'NIGHT'},ts), cr=Math.cos(rot), sr=Math.sin(rot); zmApply(x,w,h,w/2,h/2,R,jt?[jt[0]*cr+jt[1]*sr,jt[1]*cr-jt[0]*sr,jt[2]]:null,8,FLAT,(w/2)/(R*27.5)); }
+  jnRot(x,w/2,h/2,rot,()=>{ const cx=0, cy=0;
+    const onDisc=s=>TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2);
+    // satellites derrière le globe (partiellement visibles au bord)
+    ML.forEach((o,i)=>{ const s=i+1; if(o.z<=0||onDisc(s)) return; if(ZS===1&&Math.abs(o.x)>EXT*1.5) return; if(o.x*o.x+(o.y*FLAT)**2<1) return;
+      const ecl=jnEcl(s,ts), X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,satLight(s,ts),NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''),'#c9d2ea'); });
+    jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
+    const near=TRL.filter(o=>o.t1<=ts&&ts<=o.t2);
+    drawShadows(x,cx,cy,R,ts);
+    ML.forEach((o,i)=>{ const s=i+1; if(o.z>0||onDisc(s)) return; const P=satXY(s,ts,o), X=cx+P[0]*R, Y=cy-P[1]*R; if(ZS===1&&Math.abs(P[0])>EXT*1.5) return;
+      let lit=1, st=''; if(jnEcl(s,ts)){ lit=0.12; st=' '+t('(dans l’ombre)'); }
+      else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); if(l>0.02) st=' '+t('(éclipsé)'); }
+      lit=satLight(s,ts);
+      const r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,lit<0.02?0:lit,NAMES[s]+st,'#c9d2ea'); });
+    near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);
+      satBody(x,X,Y,r,o.s); x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; label(x,NAMES[o.s],X,Y-r-6/ZS,SCOL[o.s],'bold 12px system-ui'); });
+    near.filter(o=>o.sh).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,'#ffe9c9','11.5px system-ui'); }); });
+  zmEnd(x,w,h); zbarUpd();
+  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(JN.ori==='sky'?t('N ↑   E ←'):t('N ↑   O →'),w-10,16); }
+function jnCfg(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCfg'), {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
+  // vue d'ensemble toujours avec l'équateur de Jupiter à l'horizontale (plus compacte et plus lisible)
+  const S=sceneLow(ts), maxX=Math.max(...S.map(o=>Math.abs(o.x)))+1.5, R=Math.min((w/2-12)/maxX,h/2/2.4), cx=w/2, cy=h/2;
+  jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
+  S.forEach(o=>{ if(o.sh){ x.fillStyle='#000'; x.beginPath(); x.arc(cx+o.sh[0]*R,cy-o.sh[1]*R,Math.max(1.5,R*0.05),0,7); x.fill(); } });
+  const LB=[];
+  S.forEach((o,i)=>{ const s=i+1; if(o.h) return; if(o.z>0&&o.x*o.x+(o.y*FLAT)**2<1) return; const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(4,RKM[s]/RJ*R*1.6);
+    const ecl=jnEcl(s,ts);
+    if(ecl){ x.strokeStyle='rgba(207,216,227,.6)'; x.setLineDash([2,2]); x.beginPath(); x.arc(X,Y,r+1,0,7); x.stroke(); x.setLineDash([]); } else satBody(x,X,Y,r,s,o.e?0.2:1);
+    if(R<30&&Math.hypot(o.x,o.y)<1.8) return; const tx=NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''); x.font='11.5px system-ui'; const tw=x.measureText(tx).width;
+    const up=LB.some(q=>!q.up&&Math.abs(q.X-X)<(q.w+tw)/2+6); LB.push({X,w:tw,up}); label(x,tx,X,Y+(up?-r-6:r+14),ecl?'#8f9bb8':SCOL[s],'11.5px system-ui'); });
+  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-8,14); }
+function jnEvName(q){ if(q.k==='GTR') return q.f==='BA'?t('Ovale BA'):q.f==='OBJ'?title(q):t('GTR'); if(q.k==='JE') return t('Éclipse {0} par Jupiter',NAMES_DE[q.s]); return title(q); }
+// éclipse par Jupiter : durée réelle dans l'ombre (de la disparition jusqu'à la réapparition, ou jusqu'au passage derrière le globe)
+function jnJEInt(q){ const r=D.je.find(r=>r[0]===q.s&&(r[1]??null)===(q.tD??null)&&(r[2]??null)===(q.tR??null)); return r?jeInt(r):[q.t1,q.t2]; }
+function jnEvCol(q){ return q.k==='OC'?'#5aa9ff':q.k==='EC'?'#ffa24a':q.k==='DT'?'#c58cff':q.k==='JE'?'#cfd8e3':q.k==='TR'?(q.sh?'#2a9d92':'#4fd1c5'):q.f==='BA'?'#e8c39e':q.f==='OBJ'?'#5ad1ff':'#e07a5f'; }
+function jnEvDraw(ts){ const cv=document.getElementById('jnEv'), rows=JN.rows, mob=document.body.classList.contains('mobile'), rh=mob?20:22;
+  const {x,w,h}=fitCanvas(cv,Math.max(mob?56:70,(mob?28:34)+rows.length*rh)); x.fillStyle='#03050c'; x.fillRect(0,0,w,h); x.font='12.5px system-ui';
+  const [a,b]=JN.ev, pl=Math.min(mob?w*0.42:w*0.3,Math.max(90,...rows.map(q=>x.measureText(jnEvName(q)).width))+16), pr=12, X=q=>pl+(Math.max(a,Math.min(b,q))-a)/(b-a)*(w-pl-pr);
+  JN.geo={pl,rh,y0:10,a,b,w};
+  if(JN.ow){ x.fillStyle='#0f1a36'; x.fillRect(X(JN.ow[0]),4,X(JN.ow[1])-X(JN.ow[0]),h-26); }
+  x.textAlign='center'; x.font='11px system-ui';
+  for(let q=Math.ceil(a/3600000)*3600000;q<=b;q+=3600000){ const xx=X(q); x.strokeStyle='#1c2747'; x.beginPath(); x.moveTo(xx,4); x.lineTo(xx,h-24); x.stroke(); if(!mob||((q/3600000)%2===0)){ x.fillStyle='#9aa7c7'; x.fillText(fTime(q),xx,h-8); } }
+  if(!rows.length){ x.fillStyle='#9aa7c7'; x.textAlign='left'; x.font='12.5px system-ui'; x.fillText(t('aucun phénomène majeur'),12,24); }
+  const fit=(tx,mw)=>{ if(x.measureText(tx).width<=mw) return tx; while(tx.length>3&&x.measureText(tx+'…').width>mw) tx=tx.slice(0,-1); return tx+'…'; };
+  rows.forEach((q,i)=>{ const y=10+i*rh+rh/2, c=jnEvCol(q); x.textAlign='left'; x.font=(mob?'11.5px':'12.5px')+' system-ui'; x.fillStyle=(ts>=q.t1&&ts<=q.t2)?'#ffffff':'#d7deee'; x.fillText(fit(jnEvName(q),pl-14),8,y+4);
+    const [q1,q2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2], x1=X(q1), x2=Math.max(X(q2),x1+4);
+    if(q.k==='GTR'){ x.globalAlpha=.3; x.fillStyle=c; x.fillRect(x1,y-6,x2-x1,12); x.globalAlpha=1; x.fillStyle=c; x.fillRect(X(q.tm)-1.5,y-9,3,18); }
+    else if(q.k==='JE'){ x.fillStyle='#4a5370'; x.fillRect(x1,y-6,x2-x1,12); x.strokeStyle=c; x.strokeRect(x1+.5,y-5.5,x2-x1-1,11); } // satellite dans l'ombre : barre sombre
+    else { x.globalAlpha=.85; x.fillStyle=c; x.fillRect(x1,y-6,x2-x1,12); x.globalAlpha=1; }
+    x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; const tx=fTime(q.k==='GTR'?q.tm:q1); if(x1-6>pl+30) x.fillText(tx,x1-5,y+4);
+    if(q.k==='JE'){ const oc=jeOccOf(q), et=fTime(q2)+(q.tR==null?' ('+t('derrière Jupiter')+')'+(oc.em?' · '+t('émersion {0}',fTime(oc.em)):''):q.tD==null&&oc.im?' · '+t('immersion {0}',fTime(oc.im)):''); x.textAlign='left'; if(x2+6+x.measureText(et).width<w-4) x.fillText(et,x2+5,y+4); else { x.textAlign='right'; if(x1-60>pl) {} } } });
+  const xn=X(ts); x.strokeStyle='#ffd27a'; x.lineWidth=2; x.beginPath(); x.moveTo(xn,3); x.lineTo(xn,h-22); x.stroke(); x.lineWidth=1; }
+function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts), st=jnStatus(ts), dp=dispAt(aa.alt);
+  const nx=f=>{ const q=jnEVs(JN.A).filter(e=>e.k==='GTR'&&(f?e.f===f:!e.f)&&e.tm>=ts).sort((p,q)=>p.tm-q.tm)[0]; return q?fTime(q.tm):'—'; };
+  const ba=jnEVs(JN.A).some(e=>e.k==='GTR'&&e.f==='BA');
+  const card=(b,s)=>`<div><b>${b}</b><span>${s}</span></div>`;
+  document.getElementById('jnKv').innerHTML=[
+    card(`${nf(aa.alt,0)}°`,t('hauteur de Jupiter (azimut {0}°) · Soleil {1}°',nf(aa.az,0),nf(v.s,0))),
+    card(`${nf(cmSys(ts,1),1)}° · ${nf(cmSys(ts,2),1)}° · ${nf(cmSys(ts,3),1)}°`,t('méridien central (systèmes I · II · III)')),
+    card(`${nf(196.94/d,1)}″ · ${nf(d,3)} ${t('ua')}`,t('diamètre équatorial · distance à la Terre')),
+    card(`${nf(P,1)}°`,t('angle du pôle nord (orientation du globe dans le ciel)')),
+    card(dp===null?'—':`${nf(dp,1)}″`,t('dispersion atmosphérique')+(dp===null?'':' · '+dispShort(dp))),
+    card(`${t('GTR')} ${nx(null)}`+(ba?` · ${t('BA')} ${nx('BA')}`:''),t('prochain passage au méridien central')+` · ${t('GTR')} ${nf(lonOut(grsL(ts),ts),0)}°`+(ba?` · ${t('BA')} ${nf(lonOut(spotLon('BA',ts),ts),0)}°`:'')+` (${SYSN()})`),
+    card(st.fr.length?st.fr.join(', '):'—',t('devant le disque')+(st.sh.length?' · '+st.sh.join(', '):'')),
+    card(st.hid.length?st.hid.map(s=>s.split(' (')[0]).join(', '):'—',st.hid.length?st.hid.map(s=>'('+s.split(' (')[1]).join(' · ').replace(/[()]/g,''):t('aucun satellite caché ou éclipsé'))
+  ].join(''); }
+// smartphone : globe, configuration, événements et hauteur l'un sous l'autre (un seul écran), cases d'information ensuite
+function jnLayout(mob){ const P=document.getElementById('jnPanel'), kv=document.getElementById('jnKv'), R=document.getElementById('jnRight'), lg=document.getElementById('jnLeg');
+  if(mob&&kv.parentNode===R){ P.appendChild(kv); P.appendChild(lg); } else if(!mob&&kv.parentNode!==R){ R.insertBefore(kv,R.firstChild); P.insertBefore(lg,document.getElementById('jnEv').nextSibling); } }
+/* vue ordinateur : le cadre « … cette nuit » tient dans la fenêtre en réduisant le globe (min. 330 px) ; pour Jupiter, la liste des événements compte toujours pour 4 lignes */
+const FITH={jn:null,mn:null}; let FITQ={};
+function pevFit(P,H0,redraw,evId){ if(FITQ[P]) return; FITQ[P]=1; requestAnimationFrame(()=>{ FITQ[P]=0; if(document.body.classList.contains('mobile')) return;
+  const pan=document.getElementById(P+'Panel'); if(!pan||!pan.offsetHeight) return; let over=pan.offsetHeight-(innerHeight-16);
+  if(evId){ const ev=document.getElementById(evId); if(ev) over+=(34+4*22)-ev.offsetHeight; }
+  const rc=document.getElementById(P==='jn'?'jnRight':'mnInfo'), rH=rc&&rc.parentNode.classList.contains(P+'grid')?rc.offsetHeight+(parseFloat(getComputedStyle(rc).marginTop)||0):0; /* le globe peut au moins remplir la hauteur de la colonne voisine, sans rien abaisser */
+  const Hc=FITH[P]??H0, n=Math.max(330,Math.min(H0,Math.max(Math.round(Hc-over),Math.floor(rH)))); if(Math.abs(n-Hc)>2){ FITH[P]=n; redraw(); } }); }
+window.addEventListener('resize',()=>{ FITH.jn=FITH.mn=null; });
+function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.contains('mobile')); jnHead(); const ts=jnTs(), mob=document.body.classList.contains('mobile'), cv=document.getElementById('jnCv');
+  { const L=document.getElementById('jnTime'); if(!L.dataset.edit) L.textContent=`${fDate(ts)} ${fTime(ts,!JN.play&&!(JN.rt&&JN.rt.on))}`+(JN.rt?JN.rt.badge(ts):''); }
+  let H, av=0, cfH=170, alH; if(mob){ const sh=document.querySelector('#jnPanel .jnslider').offsetHeight; av=Math.max(420,innerHeight-sh-12);
+    cfH=Math.max(80,Math.round(av*0.12)); alH=Math.max(110,Math.round(av*0.17)); const evH=28+4*20, heads=3*17+6; /* place fixe pour 4 lignes d’événements : le globe garde la même taille d’une nuit à l’autre (au-delà, la page s’allonge) */
+    H=Math.round(Math.max(200,Math.min(cv.clientWidth||340,av-evH-cfH-alH-heads))); } // le globe prend la place restante (au moins 200 px)
+  else { const top=cv.getBoundingClientRect().top-document.getElementById('jnPanel').getBoundingClientRect().top, av=innerHeight-top-14; /* position dans le cadre, pas dans la page : la taille ne dépend plus de la hauteur de l’encart Conditions */ const H0=Math.round(Math.min(Math.min(520,cv.clientWidth||480)*0.92,Math.max(380,av))); H=Math.min(H0,FITH.jn??H0); pevFit('jn',H0,jnDraw,'jnEv'); }
+  pevBand(document.getElementById('jnSl'),JN.w); pevRgBtn('jnRg',JN.range); jnGlobe(ts,H); jnKv(ts); jnCfg(ts,cfH); jnEvDraw(ts);
+  try{ drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'jnAlt',[JN.A,JN.A+DAY],mob?alH:undefined); }catch(_){} // hauteur de Jupiter, nuages et jet-stream sur la nuit
+ }
+function jnHead(){ if(JN.A==null) return;
+  { const o=document.getElementById('jnOut'), m=JN.A+DAY/2, out=!pevSeason(m); o.style.display=out?'':'none';
+    o.textContent=out?t('Saison {0} — hors de la saison 2026-2027 : passages, ombres, éclipses par Jupiter et Grande Tache Rouge calculés par la page (à 2 ou 3 minutes près) ; phénomènes mutuels et passages multiples non listés.',seasonOf('jupiter',m))+(m<BA_FROM?' '+t('Ovale BA non affiché avant septembre 2026.'):''):''; } const tn=JN.A===tonightStart(), b=document.getElementById('jnNow');
+  document.getElementById('jnH').textContent=tn?t('Jupiter cette nuit'):t('Jupiter, soirée du {0}',pevEveDate(JN.A)); b.style.display=''; b.style.visibility=tn?'hidden':''; b.textContent='↺ '+t('Cette nuit'); b.title=t('Revenir à la nuit en cours'); }
+const JN_SIM=0.05/1000*12*3600000;   /* ms simulées par ms à ×1 : 36 min par seconde (l’ancienne vitesse sur une plage de 12 h) */
+function jnStopPlay(keepRt){ if(!keepRt&&JN.rt){ JN.rt.stop(); JN.rt.touched=true; } if(JN.play){ cancelAnimationFrame(JN.play); JN.play=null; try{ pevSetUrl('jupiter',jnTs()); }catch(_){} } const b=document.getElementById('jnPlay'); b.textContent='▶'; b.title=t('Lecture'); wlSet('jn',false); }
+function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.getElementById('jnPanel'); if(!P) return; P.style.display='';
+  const sl=document.getElementById('jnSl'); jnSet(tonightStart());
+  if(PEV_T){ jnSet(nightStartOf(PEV_T)); if(PEV_T<JN.w[0]||PEV_T>JN.w[1]){ JN.range='24'; pevRgSave('jupiter','24'); jnSet(JN.A,true); } sl.value=Math.max(0,Math.min(1000,(PEV_T-JN.w[0])/(JN.w[1]-JN.w[0])*1000)); if(!PEV_SW) setTimeout(()=>P.scrollIntoView({block:'start'}),700); }
+  sl.oninput=()=>{ if(JN.rt&&JN.rt.on){ JN.rt.stop(); } if(JN.rt) JN.rt.touched=true; jnDraw(); }; sl.onchange=()=>pevSetUrl('jupiter',jnTs());
+  const jnUrl=()=>pevSetUrl('jupiter',jnTs());
+  document.getElementById('jnNow').onclick=()=>{ jnStopPlay(); if(JN.range==='24'){ JN.range='obs'; pevRgSave('jupiter','obs'); pevRgBtn('jnRg','obs'); } jnSet(tonightStart()); jnDraw(); pevSetUrl('jupiter',null); };
+  document.getElementById('jnDate').min='2016-01-01'; document.getElementById('jnDate').max='2035-12-31';
+    pevDateField(document.getElementById('jnDate'),(y,m,d)=>{ const q=Date.UTC(y,m-1,d,20)-tzOff(Date.UTC(y,m-1,d,20))*3600000; jnStopPlay(); jnSet(nightStartOf(q)); jnDraw(); jnUrl(); });
+  document.getElementById('jnPrev').onclick=()=>{ jnStopPlay(); jnSet(JN.A-DAY); jnDraw(); jnUrl(); };
+  document.getElementById('jnNext').onclick=()=>{ jnStopPlay(); jnSet(JN.A+DAY); jnDraw(); jnUrl(); };
+  document.getElementById('jnPlay').onclick=()=>{ const b=document.getElementById('jnPlay'); if(JN.rt&&JN.rt.on){ jnStopPlay(); try{ pevSetUrl('jupiter',jnTs()); }catch(_){} return; } if(JN.rt) JN.rt.touched=true; if(JN.play){ jnStopPlay(); return; } if(+sl.value>=1000) sl.value=0; b.textContent='⏸'; b.title=t('Pause'); wlSet('jn',true);
+    let last=performance.now(); const step=tm=>{ if(!JN.play) return; JN.play=requestAnimationFrame(step); if(tm-last<PEV_MINDT) return; const dt=Math.min(100,tm-last); last=tm;
+      const W=JN.w[1]-JN.w[0], v=+sl.value+dt*JN_SIM*pevSpdVal('jnSpd')/W*1000;   /* vitesse en temps simulé : la même quelle que soit la plage */
+      if(v>=1000){ if(JN.range==='24'){ const A0=JN.A, over=(v-1000)/1000*W; jnSet(JN.A+DAY,true); if(JN.A===A0){ sl.value=1000; jnDraw(); jnStopPlay(); return; } sl.value=Math.min(1000,over/(JN.w[1]-JN.w[0])*1000); pevNightFlash('jn'); jnDraw(); return; }   /* plage 24 h : on passe à midi sur la nuit suivante */
+        sl.value=1000; jnDraw(); jnStopPlay(); return; }
+      sl.value=v; jnDraw(); };
+    JN.play=requestAnimationFrame(step); };
+  const jnRange=r=>{ const ts=jnTs(); JN.range=r; pevRgSave('jupiter',r); jnSet(JN.A,true); sl.value=Math.max(0,Math.min(1000,(ts-JN.w[0])/(JN.w[1]-JN.w[0])*1000)); pevRgBtn('jnRg',r); jnDraw(); };
+  pevRgBtn('jnRg',JN.range); document.getElementById('jnRg').onclick=()=>jnRange(JN.range==='24'?'obs':'24');
+  pevTimeLab('jnTime',{ts:jnTs,getA:()=>JN.A,set:A=>jnSet(A),getW:()=>JN.w,wide:()=>jnRange('24'),sl,draw:jnDraw,stopPlay:()=>jnStopPlay(),url:q=>pevSetUrl('jupiter',q)});
+  JN.rt=pevRt({P:'jn',pl:'jupiter',sl,spd:'jnSpd',play:'jnPlay',getA:()=>JN.A,set:A=>jnSet(A),getW:()=>JN.w,wide:()=>jnRange('24'),draw:jnDraw,stopPlay:k=>jnStopPlay(k),below:t('Jupiter sous l’horizon')}); pevSpeed('jnSpd',JN.rt);
+  document.getElementById('jnStop').onclick=()=>{ jnStopPlay(); sl.value=0; jnDraw(); jnUrl(); };
+  document.getElementById('jnLink').onclick=ev=>pevCopy(pevShareUrl('jupiter',jnTs()),ev.currentTarget);
+  document.getElementById('jnEv').onclick=ev=>{ if(FS.cv===ev.currentTarget) return; const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), y=ev.clientY-r.top, i=Math.floor((y-g.y0)/g.rh); const q=JN.rows[i]; if(q&&i>=0) openDetail(q); };
+  document.getElementById('jnEv').onmousemove=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)){ ev.currentTarget.title=''; return; } const [p1,p2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2]; ev.currentTarget.title=(q.k==='GTR'?jnEvName(q)+' · '+t('méridien central')+' '+fTime(q.tm):title(q)+' · '+fTime(p1)+(p2>p1?' → '+fTime(p2):'')); };
+  let rz=null; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(jnDraw,150); });
+  window.jnGo=A=>{ jnStopPlay(); jnSet(A); jnDraw(); jnUrl(); };
+  window.jnRefresh=()=>{ if(JN.A==null) return; const k=jnTs(); jnSet(JN.A,true); jnDraw(); };
+  watchCv(['jnCv','jnCfg','jnEv','jnAlt'],jnDraw);
+  jnDraw(); setTimeout(jnDraw,800); JN.rt.auto(); }
+/*@JS_END@*//* ---------- démarrage ---------- */
+let pref=null; try{pref=localStorage.getItem('phemuMobile');}catch(_){}
+buildCats(); buildTR(); buildJE(); buildGTR(); computeMutIn(); EV.forEach(e=>{ if(e._split) visEv(e); });
+if(PF&&PF.zoom&&/^(0|4|8|16)$/.test(PF.zoom)) document.getElementById('zoom').value=PF.zoom;
+applySite(false);
+try{ if(!localStorage.getItem('phemuSite')) document.getElementById('siteCur').insertAdjacentHTML('beforeend','<div style="color:var(--accent,#ffd27a);margin-top:2px">'+t('Première visite ? Cliquez sur « 📍 Ma position » ou cherchez votre localité.')+'</div>'); }catch(_){}
+setTimeout(obsSend,1500);
+/* vue zoomée mémorisée : « Aujourd'hui + 2 nuits » et les vues de N nuits repartent de la nuit en cours ; les dates choisies sont reprises telles quelles */
+if(PF&&PF.focus){ try{ const f=PF.focus, END=T0+NDAYS*DAY;
+  if(f.today) setFocus(Object.assign(focusRange(),{zv:'w3'}),true);
+  else if(f.next||f.zv==='w1') setFocus(nextNightRange(),true);
+  else if(/^w\d+$/.test(f.zv)){ const n=+f.zv.slice(1); let a=nightStartOf(NOW); if(a<T0||a>=END) a=T0; a=Math.min(a,T0+(NDAYS-n)*DAY); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:f.zv},true); }
+  else if(f.a>=T0&&f.b<=END&&f.b>f.a) setFocus({a:f.a,b:f.b,nd:f.nd,today:false},true);
+}catch(_){} }
+const langSel=document.getElementById('langSel'); langSel.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}"${k===LANG?' selected':''}>${v}</option>`).join('');
+langSel.onchange=()=>{ const v=langSel.value; try{ localStorage.setItem('phemuLang',v); }catch(_){} const u=new URL(location.href);
+  if(v==='fr') u.searchParams.delete('lang'); else u.searchParams.set('lang',v); location.href=u.toString(); };
+// l'adresse affichée reflète toujours la langue de la page (?lang=en…), pour qu'un lien copié l'ouvre dans la même langue
+try{ const u=new URL(location.href), q=u.searchParams.get('lang'); if(LANG!=='fr'&&q!==LANG){ u.searchParams.set('lang',LANG); history.replaceState(history.state,'',u.toString()); } }catch(_){}
+document.getElementById('resetAll').onclick=ev=>{ ev.preventDefault(); if(!confirm(t('Effacer tous les réglages mémorisés (site, filtres, langue, Grande Tache Rouge, affichage) et revenir aux valeurs par défaut ?'))) return;
+  try{ Object.keys(localStorage).filter(k=>k.startsWith('phemu')).forEach(k=>localStorage.removeItem(k)); }catch(_){} const u=new URL(location.href); u.searchParams.delete('lang'); location.href=u.toString(); };
+setMobile(pref!==null? pref==='1' : innerWidth<700, false);
+try{ jnInit(); }catch(e){ console.error(e); }
+requestAnimationFrame(()=>document.documentElement.classList.remove('pevBoot'));

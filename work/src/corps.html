@@ -1,0 +1,315 @@
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nightF" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.33 0.50 0.12 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter></svg>
+<header>
+  <div>
+    <h1>Phénomènes mutuels des satellites galiléens et événements du système jovien — saison 2026-2027</h1>
+    <div class="sub" data-h="hsub">Occultations et éclipses entre Io, Europe, Ganymède et Callisto, doubles transits sur le globe de Jupiter · visibilité calculée pour <b class="siteName">Liège</b> (<span id="siteCoord"></span>) · heures en <b id="tzName"></b></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <span class="pswitch"><a href="?planet=jupiter" id="pJ">Jupiter</a><a href="?planet=mars" id="pM">Mars</a></span>
+    <select id="langSel" title="Langue / Language" aria-label="Langue / Language"></select>
+    <button class="btn" id="nightBtn" title="Vision nocturne : toute la page en rouge sombre pour préserver l’adaptation à l’obscurité">🔴 Vision nocturne</button>
+    <button class="btn" id="mobileBtn" title="Basculer la mise en page pour petit écran">Vue smartphone</button>
+    <button class="btn" id="csvBtn" title="Exporter la liste filtrée">Exporter la liste (CSV)</button>
+    <button class="btn" id="icsAllBtn" title="Un seul fichier agenda avec tous les phénomènes à venir de la liste filtrée">Agenda de la liste (.ics)</button>
+    <button class="btn" id="instBtn" style="display:none" title="Installer la page comme une application, utilisable hors connexion">📲 Installer</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="newAddr" id="newAddr"></div>
+  <div class="panel" id="sitePanel">
+    <div class="siteMini" id="siteMini" role="button" tabindex="0" aria-controls="spBody"></div>
+    <div class="filters spBody" id="spBody">
+      <div class="spCol spLieu"><div class="spH">Lieu</div>
+        <div class="spRow" style="position:relative">
+          <input type="search" id="siteQ" placeholder="Ex. : Liège, Belgique — Arlon — Genève, Suisse" autocomplete="off" style="flex:1;min-width:200px">
+          <button class="btn" id="siteGeo" title="Utiliser la position de cet appareil (le navigateur demande votre accord)">📍 Ma position</button>
+          <button class="btn" id="siteOnline" title="Recherche via OpenStreetMap (connexion internet requise)">Chercher en ligne</button>
+          <div id="siteSug" class="sug"></div>
+        </div>
+        <div class="spRow"><span class="spLbl">Coordonnées manuelles</span>
+          <input type="number" id="mLat" step="0.001" placeholder="lat. (N+)" style="width:112px">
+          <input type="number" id="mLon" step="0.001" placeholder="long. (E+)" style="width:112px">
+          <button class="btn" id="mApply">Appliquer</button></div>
+        <div class="small" id="siteCur"></div>
+        <div class="small obsline" id="obsLine" style="margin-top:6px;display:none">
+          <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--muted)"><input type="checkbox" id="obsShare" checked> <span>Apparaître sur la carte des observateurs</span> <span>(lieu arrondi à ~10 km, anonyme)</span></label>
+          <a href="#" id="obsOpen" style="margin-left:10px;white-space:nowrap">🌍 Carte des observateurs</a>
+        </div>
+      </div>
+      <div class="spCol spAff"><div class="spH">Affichage</div>
+        <div class="spAffRow">
+          <div class="fgroup fgJmin"><label style="white-space:normal">Hauteur min. de Jupiter</label>
+            <select id="jmin"><option value="5">5°</option><option value="10">10°</option><option value="15">15°</option><option value="20">20°</option><option value="25">25°</option></select></div>
+          <div class="fgroup fgSun"><label>Soleil sous</label>
+            <select id="sunmax"><option value="0">0° (Soleil couché)</option><option value="-6">−6° (fin du crépuscule civil)</option><option value="-12">−12° (fin du crépuscule nautique)</option></select></div>
+          <div class="fgroup fgTmode"><label>Heures affichées</label>
+            <select id="tmode"><option value="site">Heure locale du site</option><option value="ut">Temps universel (TU)</option></select></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="tonPanel"><div id="tonBody"></div></div>
+<!--@MNPANEL@-->  <div class="panel" id="jnPanel" style="display:none">
+    <h2 style="margin-top:0"><span id="jnH">Jupiter cette nuit</span> <br class="mbr"><button class="btn nowPill" id="jnNow" style="display:none"></button> <span class="small" id="jnTitle"></span></h2>
+    <div class="small" id="jnOut" style="display:none;color:var(--warn,#f2c94c);margin:-4px 0 6px"></div>
+    <div class="jnslider"><span class="dnav"><button class="btn" id="jnPrev" title="Nuit précédente">‹</button><input type="date" id="jnDate"><button class="btn" id="jnNext" title="Nuit suivante">›</button></span><button class="btn" id="jnPlay" title="Lecture">▶</button><button class="btn" id="jnStop" title="Arrêter et revenir au début">■</button><select class="btn pevSpd" id="jnSpd"><option value="0.5">×½</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select><button class="btn rgBtn" id="jnRg">24 h</button><button class="btn lnkBtn" id="jnLink" title="Copier un lien vers cette nuit et cette heure">🔗<span class="lnkTxt"> <span>Lien</span></span></button><input type="range" id="jnSl" min="0" max="1000" step="any" value="0"><span class="small" id="jnTime"></span></div>
+    <div class="jngrid"><div class="jnglobe"><canvas id="jnCv"></canvas></div>
+      <div id="jnRight"><div class="jnkv" id="jnKv"></div><div class="jnvt">Configuration générale</div><canvas id="jnCfg"></canvas></div></div>
+    <div class="jnvt">Événements de la nuit <span class="jnsub">— tous les phénomènes, même non cochés dans les filtres · cliquez sur une ligne pour ouvrir l’animation détaillée</span></div>
+    <canvas id="jnEv"></canvas>
+    <div class="small jnleg" id="jnLeg">barre = durée du phénomène · trait épais = passage au méridien central (GTR, ovale BA) · fond plus clair = Jupiter observable · trait jaune = heure affichée sur le globe</div>
+    <div class="jnvt">Hauteur de Jupiter au-dessus de l’horizon, nuages et jet-stream</div>
+    <canvas id="jnAlt"></canvas>
+  </div>
+
+  <div class="panel" id="spotPanel">
+    <details id="spotDet"><summary><b>🔴 Taches et objets sur Jupiter</b> <span class="small">— GTR, ovale BA, objet personnalisé (outbreak, impact…)</span><span class="sbtn">Ouvrir</span></summary>
+    <div class="lsysrow"><label class="nowrap">Longitudes en <select class="lsysSel"><option value="3">Système III</option><option value="2">Système II</option></select></label> <span class="small">— Système III : rotation du champ magnétique (radio), référence actuelle ; Système II : ancienne référence des latitudes tempérées</span></div>
+    <div class="spotgrid">
+      <div class="spotbox"><h4>Grande Tache Rouge</h4><div class="small" id="grsSpotInfo"></div></div>
+      <div class="spotbox"><h4>Ovale BA</h4>
+        <label class="nowrap"><input type="checkbox" id="baShow"> Afficher sur les globes</label>
+        <label class="nowrap"><span class="lsysLab">Longitude (Système II) aujourd’hui :</span> <input type="number" id="baL" step="0.5" min="0" max="360" style="width:78px"> °</label>
+        <label class="nowrap">dérive : <input type="number" id="baD" step="0.1" style="width:72px"> °/mois <span class="small lsysD">(Système II)</span></label>
+        <button class="btn" id="baReset">Valeurs par défaut</button>
+        <div class="small" id="baInfo"></div>
+      </div>
+      <div class="spotbox"><h4>Objet personnalisé</h4>
+        <label class="nowrap">Nom : <input type="text" id="obName" maxlength="40" placeholder="ex. Impact du 12 décembre" style="width:200px"></label>
+        <label class="nowrap">Latitude (planétographique) : <input type="number" id="obLat" step="0.1" min="-89" max="89" style="width:72px"> ° <span class="small">(Nord +)</span></label>
+        <div class="obmode"><span>Position connue par :</span>
+          <label class="nowrap"><input type="radio" name="obMode" value="lon" checked> sa longitude</label>
+          <label class="nowrap"><input type="radio" name="obMode" value="disk"> sa position sur le disque à un instant donné</label></div>
+        <div id="obLonRow"><label class="nowrap">Longitude : <input type="number" id="obLon" step="0.1" min="0" max="360" style="width:78px"> °</label>
+          <label class="nowrap">en <select id="obSys"><option value="1">Système I</option><option value="2" selected>Système II</option><option value="3">Système III</option></select></label>
+          <label class="nowrap">mesurée le <input type="datetime-local" id="obT" step="60"> <span class="small">TU</span></label></div>
+        <div id="obDiskRow" style="display:none"><label class="nowrap">Instant : <input type="datetime-local" id="obT2" step="1"> <span class="small">TU</span></label>
+          <label class="nowrap">Distance au méridien central : <input type="number" id="obX" step="0.01" min="-1" max="1" style="width:72px"> <span class="small">× rayon équatorial, + vers le bord ouest</span></label></div>
+        <label class="nowrap">dérive : <input type="number" id="obD" step="0.1" style="width:72px" value="0"> °/mois <span class="small lsysD">(Système II)</span></label>
+        <label class="nowrap">ou vitesse du vent : <input type="number" id="obU" step="1" style="width:72px"> m/s <span class="small">(Système III, est +)</span> <button class="btn" id="obUconv">→ dérive</button></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="obApply">Calculer les passages</button><button class="btn" id="obClear">Effacer</button></div>
+        <div class="small" id="obInfo"></div>
+      </div>
+    </div></details>
+  </div>
+  <div class="panel" id="fltPanel">
+    <div class="fltMini mobOnly" id="fltMini"></div>
+    <div class="filters">
+      <div class="fgroup"><label>Phénomènes</label>
+        <div class="chips" id="fType">
+          <span class="chip on" data-v="OC"><span class="dot" style="background:var(--occ)"></span>Occultations</span>
+          <span class="chip on" data-v="EC"><span class="dot" style="background:var(--ecl)"></span>Éclipses</span>
+          <span class="chip on" data-v="DT"><span class="dot" style="background:var(--dt)"></span>Doubles transits</span>
+          <span class="chip" data-v="JE"><span class="dot" style="background:#cfd8e3"></span>Éclipses par Jupiter</span>
+          <span class="chip" data-v="TR"><span class="dot" style="background:#4fd1c5"></span>Transits simples</span>
+          <span class="chip" data-v="GTR"><span class="dot" style="background:#e07a5f"></span>Passages de la GTR</span>
+          <span class="chip" data-v="BA"><span class="dot" style="background:#e8c39e"></span>Passages de l’ovale BA</span>
+          <span class="chip" data-v="OBJ" id="chipOBJ"><span class="dot" style="background:#5ad1ff"></span><span id="chipOBJtxt">Passages de l’objet</span></span>
+        </div>
+      </div>
+      <div class="fgroup"><label>Doubles transits</label>
+        <div class="chips" id="fDT">
+          <span class="chip on" data-v="ombres">2 ombres</span>
+          <span class="chip on" data-v="satellites">2 satellites</span>
+          <span class="chip on" data-v="mixte">satellite + ombre</span>
+          <span class="chip on" data-v="triple">triples</span>
+        </div>
+      </div>
+      <div class="fgroup"><label>Satellites</label>
+        <div class="chips" id="fSat">
+          <span class="chip on" data-v="1"><span class="dot" style="background:var(--io)"></span>Io</span>
+          <span class="chip on" data-v="2"><span class="dot" style="background:var(--eu)"></span>Europe</span>
+          <span class="chip on" data-v="3"><span class="dot" style="background:var(--ga)"></span>Ganymède</span>
+          <span class="chip on" data-v="4"><span class="dot" style="background:var(--ca)"></span>Callisto</span>
+        </div>
+      </div>
+      <div class="fgroup"><label>Visibilité depuis <span class="siteName">Liège</span></label>
+        <select id="fVis">
+          <option value="all">Tous les événements</option>
+          <option value="night" selected id="optNight">Visibles de nuit</option>
+          <option value="twil" id="optTwil">Visibles de nuit ou au crépuscule nautique</option>
+          <option value="up" id="optUp">Jupiter levé, même au crépuscule</option>
+        </select>
+      </div>
+      <div class="fgroup"><label>Période</label>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <select id="fFrom"></select> <span class="small">→</span> <select id="fTo"></select>
+          <span class="chip on" id="fFuture">À venir seulement</span>
+        </div>
+      </div>
+      <div class="fgroup"><label>Chute d'éclat min.</label>
+        <select id="fDf"><option value="0">toutes</option><option value="5">≥ 5 %</option><option value="15">≥ 15 %</option><option value="30">≥ 30 %</option><option value="50">≥ 50 %</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <h2 style="margin:0">Carte de la saison <span class="small">— chaque colonne est une nuit, de midi à midi (heure locale)</span></h2>
+      <div class="zrow" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%"><span class="small">Zoom</span>
+        <button class="btn" id="zPrev" title="Période précédente" style="display:none">◀</button>
+        <select id="zoom"><option value="0">Saison entière</option><option value="4">×4</option><option value="8">×8</option><option value="16">×16</option>
+          <option value="w30">30 nuits</option><option value="w14">14 nuits</option><option value="w7">7 nuits</option><option value="w3">3 nuits</option><option value="w1">1 nuit</option><option value="custom" disabled>Dates choisies</option></select>
+        <button class="btn" id="zNext" title="Période suivante" style="display:none">▶</button>
+        <button class="btn" id="nextBtn" title="Zoom sur une nuit, de midi à midi : celle qui commence aujourd’hui à midi">Prochaine nuit</button>
+        <button class="btn" id="todayBtn" title="Zoom sur la nuit en cours et les deux suivantes">3 nuits</button></div>
+    </div>
+    <div class="rangebar">
+      <span class="small">Nuits du</span> <input type="date" id="dFrom"> <span class="small">au</span> <input type="date" id="dTo">
+      <button class="btn" id="rangeBtn">Afficher ces nuits</button>
+      <button class="btn on" id="seasonBtn" style="display:none">↩ Toute la saison</button>
+      <span class="small" id="rangeInfo"></span>
+    </div>
+    <div style="position:relative"><div id="chartWrap"><canvas id="chart"></canvas></div><canvas id="yax" style="position:absolute;left:1px;top:1px;pointer-events:none"></canvas><button class="btn chartNav" id="cPrev" title="Période précédente">◀</button><button class="btn chartNav" id="cNext" title="Période suivante">▶</button></div>
+    <div class="legend">
+      <span><i style="background:#060a18"></i>Nuit (Soleil &lt; −12°)</span>
+      <span><i style="background:#22305a"></i>Crépuscule</span>
+      <span><i style="background:#4a5a86"></i>Jour</span>
+      <span><i style="background:#c99a2e;opacity:.75"></i>Jupiter à plus de <span class="jminTxt">10</span>° de hauteur</span>
+      <span><span class="dot" style="background:var(--occ)"></span> occultation</span>
+      <span><span class="dot" style="background:var(--ecl);border-radius:2px;transform:rotate(45deg)"></span> éclipse</span>
+      <span><i style="background:var(--dt);width:4px;height:12px"></i> double transit</span>
+      <span><i style="background:#4fd1c5;width:3px;height:12px"></i> transit simple (si coché)</span>
+      <span>▼▲ éclipse par Jupiter : disparition / réapparition (si coché)</span>
+      <span><i style="background:#e07a5f;opacity:.6;width:3px;height:12px"></i><i style="background:#ff9d80;width:10px;height:3px;margin-left:-9px"></i> GTR visible, trait = méridien central (si coché)</span>
+      <span>Symbole creux : occultation ou éclipse au crépuscule nautique (hors filtre « de nuit ») ou pendant un transit affiché</span>
+      <span>Taille du symbole ∝ chute d'éclat · ligne verte = maintenant</span>
+    </div>
+  </div>
+
+  <div class="panel" id="wxPanel">
+    <details id="wxDet" open><summary><b>☁ Météo et seeing des prochaines nuits</b> <span class="small">— nuages et jet-stream pendant la visibilité de Jupiter (Open-Meteo)</span><span class="sbtn">Ouvrir</span></summary>
+    <div id="wxBody" style="margin-top:8px"></div></details>
+  </div>
+
+  <div class="panel">
+    <h2>Liste des événements<span id="count"></span></h2>
+    <div class="tablewrap">
+      <table id="tbl">
+        <thead><tr>
+          <th data-s="t1" id="thT1">Date &amp; heure</th><th data-s="k">Phénomène</th><th data-s="dur">Durée</th>
+          <th data-s="df">Chute d'éclat</th><th data-s="imp">Impact</th><th data-s="dc">Distance à Jupiter</th>
+          <th data-s="vis">Visibilité</th><th data-s="src">Source</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cards" style="margin-bottom:14px" id="cards"></div>
+
+  <div class="panel methods">
+    <details>
+      <summary>Comment lire cette page — méthodes et sources</summary>
+      <ul>
+        <li data-h="m1"><b>Phénomènes mutuels</b> : autour de l'équinoxe de Jupiter (16 décembre 2026), la Terre et le Soleil passent dans le plan des orbites des satellites galiléens. Un satellite peut alors passer devant un autre (<b>occultation</b>) ou projeter son ombre sur un autre (<b>éclipse</b>). Codes : T = totale, A = annulaire, P = partielle, p = par la pénombre seulement.</li>
+        <li data-h="m2"><b>Phénomènes masqués par Jupiter</b> : les phénomènes mutuels pendant lesquels le satellite occulté ou éclipsé est caché derrière le globe de Jupiter ou plongé dans son ombre, ou pendant lesquels le satellite éclipsant est lui-même dans l’ombre de Jupiter (il ne projette alors pas d’ombre), ont été retirés lorsque ce masquage couvre au moins la moitié du phénomène (24 cas sur la saison, dont 3 dans la nuit du 2 au 3 décembre 2026). Les 5 cas masqués en partie sont conservés avec un avertissement. Ce contrôle utilise la géométrie calculée, qui reproduit à moins de 2 min les entrées et sorties d’ombre et de globe publiées par l’IMCCE.</li>
+        <li data-h="m3"><b>Chute d’éclat</b> : perte de lumière des deux satellites mesurés ensemble (Δm en magnitudes, selon MULTI-SAT), convertie en pourcentage. La courbe de lumière d’une éclipse montre en revanche le seul satellite éclipsé.</li>
+        <li data-h="m4"><b>Impact</b> : 0 = passage central, 1 = rasant.</li>
+        <li data-h="m5"><b>Distance à Jupiter</b> : distance angulaire du satellite occulté ou éclipsé au centre de Jupiter, puis au limbe (bord du disque). Une valeur négative au limbe signifie que le satellite est devant le disque de Jupiter, donc difficile à mesurer.</li>
+        <li data-h="m6"><b>Doubles transits</b> : moments où au moins deux satellites différents ont leur disque et/ou leur ombre sur le globe de Jupiter. « 2 ombres » = deux ombres simultanées, « 2 satellites » = deux satellites devant le disque, « satellite + ombre » = un satellite et l'ombre d'un autre, « triples » = trois satellites concernés.</li>
+        <li data-h="m7"><b>Transits simples et passages de la GTR</b> (boutons non cochés par défaut) : chaque passage d’un satellite ou de son ombre devant Jupiter (calcul E5), et chaque passage de la Grande Tache Rouge au méridien central (calculé dans la page à partir de la longitude réglable de la GTR). Dans leurs animations, les satellites sur le disque sont placés par interpolation entre l’entrée et la sortie ; les ombres sont calculées comme la projection du satellite sur le globe dans la direction du Soleil (décalage plus faible au centre du disque qu’aux bords), calée sur les instants d’entrée et de sortie.</li>
+        <li data-h="m8"><b>Lien Stellarium</b> : le bouton « Stellarium ↗ » de chaque fiche ouvre Stellarium Web dans un nouvel onglet, à la date et à l’heure indiquées par le curseur, pour le site choisi, centré sur Jupiter. Le champ est calculé pour montrer le globe entier et les satellites concernés (entre 3′ et 30′) ; le zoom reste ensuite réglable dans Stellarium.</li>
+        <li data-h="m9"><b>Éclipses par Jupiter</b> (bouton non coché par défaut) : entrée (disparition) et sortie (réapparition) de chaque satellite dans l’ombre de Jupiter, selon les éphémérides de l’IMCCE. Souvent, une seule des deux est observable, l’autre ayant lieu derrière le globe de la planète : la page l’indique.</li>
+        <li data-h="m10"><b>Grande Tache Rouge (GTR)</b> : sa position découle du méridien central de Jupiter (Meeus, ch. 43) et d’un ajustement linéaire de 35 mesures faites en Système III sur les cartes cylindriques ALPO-Japan (S. Mizumoto) et WinJUPOS du 2 septembre au 5 décembre 2026 : L3 = 75,0° le 1er décembre 2026, dérive +0,31° par jour (≈ +9,4° par mois en Système III, +1,3° en Système II), écart moyen 0,75° ; la GTR oscille aussi de ±1° sur environ 90 jours : corrigez la longitude dans la fenêtre de détail dès que vous disposez d’une mesure récente (réglage mémorisé dans votre navigateur). Latitude retenue : 22° S ; taille : environ 11,5° de longitude sur 8° de latitude. Avec le bouton « Passages de la GTR », chaque période de visibilité (du bord est au bord ouest, environ 5 h) est indiquée, avec l’heure du passage au méridien central.</li>
+        <li data-h="m11"><b>Site d’observation</b> : tapez une localité (et au besoin le pays, après une virgule). La liste intégrée (environ 20 000 localités, dont toutes les communes et la plupart des villages de Belgique et du Luxembourg) fonctionne hors ligne ; « Chercher en ligne » interroge OpenStreetMap (Nominatim) pour les autres lieux. Vous pouvez aussi saisir des coordonnées. Le choix est mémorisé dans votre navigateur.</li>
+        <li data-h="m12"><b>Visibilité</b> : hauteurs du Soleil et de Jupiter calculées pour le site choisi (positions apparentes issues de l’éphéméride JPL DE421, sans réfraction, précision ≈ 0,1°) au début, au milieu et à la fin de chaque événement, et en continu dans les animations. « De nuit » signifie Soleil à plus de 12° sous l’horizon et Jupiter au-dessus de la hauteur minimale choisie au milieu de l’événement.</li>
+        <li data-h="m13"><b>Sources</b> : les heures (début, fin), paramètres d’impact et chutes d’éclat des phénomènes mutuels proviennent du serveur <b>MULTI-SAT de l’IMCCE</b> (géocentre, TU ; 304 phénomènes du 11 mai 2026 au 10 août 2027). Quelques phénomènes ayant lieu <b>devant le disque de Jupiter</b>, que MULTI-SAT ne liste pas, viennent des éphémérides IMCCE 2026 ou, à défaut, de mon calcul. Les heures des transits de satellites et d’ombres proviennent des éphémérides de l’IMCCE pour 2026 et 2027 (TU). Mon propre calcul (théorie analytique E5 de Lieske, méthode « haute précision » de Meeus, <i>Astronomical Algorithms</i>, ch. 44) sert aux schémas et animations, et de <b>vérification</b> : chaque fiche affiche son heure et son écart avec l’IMCCE (colonne « Source »). Sur la saison, il retrouve 297 des 304 phénomènes MULTI-SAT avec un écart médian de +0,3 min sur l’heure de début (90 % des écarts sous 2,5 min ; davantage pour quelques phénomènes très lents ou rasants), et les 963 transits avec un écart médian de 0,5 min (maximum 3,8 min).</li>
+        <li data-h="m17"><b>Rendu réaliste</b> (bouton « ◐ » des fiches, mémorisé) : cartes de surface pour Jupiter et ses quatre satellites, en 512 × 256 pour les petits globes (réduction soignée de la carte détaillée) et en 2048 × 1024 pour les grands, couleurs recalées : Jupiter, carte Hubble OPAL de fin 2025 (NASA/ESA/STScI, A. Simon, M. H. Wong et l’équipe OPAL), couleurs ramenées vers celles de la carte Celestia d’Askaniy Anpilogov (d’après Juno et Cassini, NASA/JPL/SwRI/MSSS, Björn Jónsson ; CC BY 3.0), qui complète aussi les pôles ; Io, ItzImcool, d’après l’USGS et JunoCam (CC BY 4.0) ; Ganymède, Askaniy Anpilogov, d’après l’USGS et Juno (Brian Swift ; CC BY 3.0). Europe, John van Vliet ; Callisto, Askaniy Anpilogov d’après John van Vliet (CC BY-SA, licence habituelle de ces auteurs, pas encore indiquée sur ces deux fichiers dans Celestia). La carte de Jupiter tourne avec le méridien central calculé (Système II) et est décalée pour que sa Grande Tache Rouge soit à la longitude réglée : les bandes sont celles photographiées par Hubble fin 2025 (programme OPAL) ; leur aspect évolue au fil des mois, mais la position de la GTR suit l’actualité. Les satellites montrent la face tournée vers la Terre (rotation synchrone), calculée d’après leur position sur l’orbite, avec la phase et un léger assombrissement centre-bord ; quand ils sont trop petits à l’écran (moins de 1,5 pixel de rayon), ils deviennent un point de la couleur moyenne de leur carte. Le bouton « ◐ Schéma » revient au dessin simplifié, plus lisible pour les ombres. <b>Zoom</b> dans les animations (molette ou pincement, glisser pour déplacer, ⤢ pour revenir ; boutons −, +, ⤢ et 🎯, qui cadre le phénomène et le suit pendant l’animation) : jusqu’à ×8 pour Jupiter, ×8 pour Mars. La carte la mieux adaptée est choisie selon la taille du globe à l’écran ; les cartes détaillées sont chargées en arrière-plan peu après l’ouverture de la page (au premier zoom ou plein écran si le mode économie de données est activé). Dans « Jupiter cette nuit » et « Mars cette nuit », le même zoom va de tout le système des satellites (jusqu’à Callisto, ou jusqu’à Deimos) à ×8 pour Jupiter et ×8 pour Mars ; la molette n’y agit qu’après un clic dans la fenêtre ou avec la touche Ctrl. L’image zoomée se déplace librement (à tout zoom, en fenêtre comme en plein écran) : le zoom se fait vers le point visé, l’image reste où on la place, et le suivi du phénomène ne démarre qu’avec 🎯 (glisser l’image l’arrête). Le clic qui lance ou met en pause l’animation vaut pour toutes les fenêtres animées (globe, configuration, hauteur, phases, chronologie ; en plein écran, aussi la liste des événements de la nuit). Dans le sélecteur de vitesse, « Temps réel » cale l’animation sur l’horloge, à toute heure, de jour comme de nuit : la barre de temps s’étend jusqu’à l’heure actuelle et l’heure affichée signale le Soleil levé ou la planète sous l’horizon ; il démarre seul quand la planète est levée à l’ouverture de la page ou se lève pendant la visite (sauf si une date a été choisie), et s’arrête dès qu’on met en pause, déplace la barre de temps ou change de nuit. Un clic sur la date et l’heure, à droite de la barre de temps (aussi en plein écran), permet de choisir la date et l’heure exactes, à la seconde. Le bouton « 24 h » fait passer la barre de temps de la période d’observation (par défaut) aux 24 heures de midi à midi ; il s’active de lui-même quand l’heure choisie ou le temps réel sort de la période d’observation, et « ↺ Cette nuit » revient à la période d’observation. Sur la barre, la couleur indique la planète observable (jaune), levée mais trop basse ou de jour (gris) ou sous l’horizon (sombre). La vitesse de lecture est en temps simulé, la même quelle que soit la plage (×1 : 36 minutes par seconde pour Jupiter, 48 pour Mars) ; en plage 24 h, la lecture continue à midi sur la nuit suivante, dont la date s’illumine brièvement. Bouton ⛶ : chaque fenêtre en plein écran (l’image suit l’orientation du téléphone, et sur Android le bouton ↻ la verrouille ou la libère ; sur iPhone, la barre d’adresse de Safari reste visible, sauf si la page est ajoutée à l’écran d’accueil). Commandes de lecture : un clic sur l’image lance ou met en pause l’animation, un double-clic passe en plein écran ; en faisant glisser la barre de temps pendant la lecture, l’animation suit puis reprend au point choisi ; clavier : espace (lecture / pause), ← → (reculer / avancer dans les animations), F (plein écran). Dans « … cette nuit », sélecteur de vitesse (×½ à ×4) ; les animations avancent au rythme de l’écran, au plus 60 images par seconde (30 quand la batterie est faible). Les satellites s’éteignent progressivement en entrant dans l’ombre de Jupiter : pour chaque point de leur surface, la page calcule la part du disque solaire masquée (mi-extinction à l’heure de l’IMCCE, à une minute près). Pendant la saison IMCCE, l’ombre d’un satellite sur un autre suit la géométrie de l’IMCCE ; hors saison, elle est calculée.</li>
+        <li data-h="m18"><b>Carte des observateurs</b> : quand vous choisissez un site d’observation et que la case « Apparaître sur la carte des observateurs » reste cochée, la page envoie une seule fois ce lieu, arrondi à 0,1° (≈ 10 km), avec le nom de la localité et le pays, à un petit service hébergé chez Cloudflare. Aucune adresse IP ni aucun identifiant n’est enregistré. Le site par défaut (Liège) n’est envoyé que si vous le choisissez vous-même. Décochez la case pour ne rien envoyer.</li>
+        <li data-h="m19"><b>Ovale BA et objet personnalisé</b> (panneau « Taches et objets sur Jupiter », boutons non cochés par défaut) : comme pour la GTR, la page calcule chaque passage au méridien central et la plage de visibilité, du bord est au bord ouest. Ovale BA : ajustement linéaire de 25 mesures en Système III sur les mêmes cartes (2 septembre – 5 décembre 2026 ; il ressort nettement sur les images au filtre méthane) : L3 = 140,0° le 1er décembre 2026, dérive −0,135° par jour (≈ −4,1° par mois en Système III, −12,2° en Système II), latitude 33,5° S (BAA). Il dérive nettement plus lentement qu’en 2024-25 (−16 à −18° par 30 jours en Système II). BA rattrape la GTR d’environ 0,45° par jour : les deux ovales devraient se trouver sur le même méridien vers le 21–26 avril 2027 (vers L3 ≈ 120°), et BA devrait passer au sud de la GTR de début avril à début mai 2027. Sa dérive peut changer brusquement : recalez-la dès que vous disposez d’une mesure récente. Les réglages GTR et BA enregistrés par une version antérieure sont remplacés une fois par ces valeurs (l’objet personnalisé est conservé). Objet personnalisé (impact, tache…) : donnez sa latitude, puis soit sa longitude dans le Système I, II ou III avec la date de la mesure, soit sa distance au méridien central sur une image à un instant donné (la page en déduit la longitude). La dérive est en Système II ; elle peut aussi se calculer depuis la vitesse du vent à cette latitude (Système III, DL3 = DL2 + 8,0°/30 j). Un débris d’impact flotte souvent plus haut que les nuages et dérive plus lentement que le vent mesuré sur ceux-ci : corrigez la dérive après les premières mesures.</li>
+        <li data-h="m20"><b>Animations et plage</b> : chaque animation démarre 5 minutes avant le début du phénomène. Le menu de la barre de lecture élargit la plage : « ± 1 h » ou « ± 2 h » autour du phénomène, ou « Séquence », qui regroupe automatiquement tous les phénomènes de la nuit qui s’enchaînent avec celui-ci (phénomènes mutuels, transits et ombres, éclipses par Jupiter, doubles transits) tant qu’il n’y a pas plus de 45 minutes sans rien entre eux. Deux autres choix couvrent « Jupiter observable » (la partie de la nuit où Jupiter dépasse la hauteur minimale, Soleil sous −12°, ou −6° avec le filtre « crépuscule nautique ») et « Nuit entière » (de midi à midi, y compris ce qui se passe quand Jupiter est couché ou de jour). En plage élargie, le globe montre tous les satellites, leurs ombres, la GTR, l’ovale BA et l’objet personnalisé s’ils sont affichés ; le gros plan bascule sur le phénomène mutuel en cours dès que le curseur y entre ; la chronologie liste tout ce qui se passe (cliquez dessus pour vous y placer) ; la vitesse de lecture (×½, ×1, ×2) et la plage choisie sont mémorisées. Dans la liste, la mention « ▶ séquence de la nuit » ouvre directement l’animation complète. Sur le graphique de la saison zoomé, un clic sur une zone vide d’une nuit ouvre l’animation de toute cette nuit. Les satellites hors du disque y sont placés par une méthode simplifiée (≈ 0,1 rayon de Jupiter), les phénomènes mutuels gardent leur calcul précis dans le gros plan.</li>
+        <li data-h="m21"><b>Exporter l’animation</b> : le bouton « ⏺ Exporter » de la barre de lecture enregistre l’animation avec la plage, la vitesse et le zoom choisis, soit en vidéo MP4 (H.264, 25 images/s, jusqu’à 1920 px de large, le format le plus net et le plus léger), soit en GIF animé (jusqu’à 15 images/s et 1040 px de large ; chaque image reçoit sa propre palette de couleurs, sans tramage, et seuls les pixels qui changent sont réécrits). Les graphiques sont redessinés en haute résolution pendant l’export ; le site choisi, ses coordonnées et le fuseau horaire figurent en bas de l’image. On peut garder tous les graphiques avec le titre, la date et l’heure, ou seulement la vue principale (le grand cadre de gauche). Le calcul se fait dans le navigateur, image par image, sans rien envoyer en ligne ; la vidéo MP4 demande un navigateur récent (Chrome, Edge, Safari, Firefox récents), sinon la page enregistre en temps réel au format WebM.</li>
+        <li data-h="m22"><b>Zoom automatique</b> : en plage élargie, le menu de zoom de la barre de lecture adapte en continu le cadrage de la vue d’ensemble. « Zoom auto » cadre les satellites concernés par les phénomènes de la plage, « Zoom auto (4 satellites) » garde les quatre satellites dans le champ, « Zoom fixe » conserve un cadrage unique calculé sur toute la plage. Le cadrage anticipe d’environ 20 minutes pour qu’un satellite ne sorte pas du champ, puis évolue en douceur ; il est identique en lecture, en déplacement du curseur et dans les exports.</li>
+        <li data-h="m23"><b>Vision nocturne</b> : le bouton « 🔴 Vision nocturne » transforme toute la page (graphiques et animations compris) en rouge sombre, ce qui préserve l’adaptation de l’œil à l’obscurité au télescope. Le choix est mémorisé.</li>
+        <li data-h="m24"><b>Dispersion atmosphérique</b> : l’atmosphère étale l’image d’une planète en un petit spectre vertical, d’autant plus que la planète est basse. La page calcule l’écart entre 450 nm (bleu) et 650 nm (rouge) avec l’indice de l’air d’Edlén (15 °C, 1013 hPa ; environ 10 % de moins à 1000 m d’altitude), multiplié par la tangente de la distance zénithale. Repères : moins de 0,5″ négligeable, de 0,5″ à 1,5″ un correcteur de dispersion (ADC) est utile, au-delà il est recommandé. Le conseil vaut pour toutes les techniques, en couleur comme en monochrome avec filtres (R, V, B, infrarouge, méthane), car l’image s’étale aussi à l’intérieur de chaque filtre ; la dispersion est plus faible en infrarouge mais reste sensible quand Jupiter est bas. Le conseil suit le curseur : dans la barre de lecture et dans la fiche, il est recalculé à chaque instant de l’animation, et la fiche indique aussi la valeur la plus faible et la plus forte pendant la partie observable de la plage, avec leur heure.</li>
+        <li data-h="m25"><b>Météo et seeing</b> : le panneau « Météo et seeing des prochaines nuits » interroge Open-Meteo (gratuit, sans compte) pour le site choisi : couverture nuageuse totale, basse, moyenne et haute, et vent à 250 hPa (environ 10 km, le jet-stream), heure par heure sur 7 à 8 jours. Les valeurs sont moyennées sur la plage où Jupiter est observable. Le jet-stream est un bon indicateur de la turbulence d’altitude qui dégrade les images planétaires : moins de 20 m/s favorable, 20 à 35 m/s moyen, au-delà défavorable. La turbulence locale (sol, bâtiments, tube) n’est pas prise en compte. Les deux bandes en haut du graphique de hauteur montrent les nuages (gris) et le jet-stream (vert, jaune, rouge) ; la fiche reprend les moyennes. Les prévisions sont gardées une heure dans le navigateur et se mettent à jour quand on change de site. Le menu « Modèle » permet de choisir le modèle de prévision : automatique (Open-Meteo prend pour chaque heure le modèle le plus fin disponible sur le lieu, par exemple KNMI HARMONIE et ICON en Belgique, AROME en France), Météo-France AROME/ARPEGE, DWD ICON, KNMI HARMONIE, ECMWF IFS ou UK Met Office. « Comparer avec » ajoute un second modèle sur chaque nuit et dans la fiche, avec un indicateur d’accord : quand deux modèles indépendants donnent des nuages proches, la prévision est plus fiable. Les modèles régionaux ne couvrent que quelques jours ; au-delà, la nuit indique « pas de prévision à cette date ». Pour un modèle sans niveau 250 hPa (KNMI), le vent à 300 hPa est utilisé. Pendant l’animation, le graphique de hauteur montre heure par heure les nuages hauts, moyens et bas (sur smartphone, la nébulosité totale) et le jet-stream ; dans la fiche, la ligne « à … » suit le curseur avec le détail des trois couches. Par défaut, la page choisit le meilleur modèle régional selon le lieu : AROME (Météo-France, 1,3 km) en France, en Belgique, au Luxembourg, en Suisse et alentours, le Met Office au Royaume-Uni et en Irlande, MET Norway en Scandinavie, ICON ailleurs en Europe, HRRR/GFS aux États-Unis, GEM au Canada, JMA au Japon et ECMWF partout ailleurs ; elle le compare d’office avec ECMWF, modèle mondial indépendant (ou ICON là où ECMWF est déjà le modèle principal). Les nuages bas d’hiver (stratus sous inversion) sont le point faible de tous les modèles : la ligne « Maintenant », l’indicateur d’accord entre modèles et les liens vers l’image satellite et la carte AROME des couches nuageuses permettent de vérifier la situation réelle. Quand le modèle régional s’arrête (environ 2 à 4 jours pour AROME), la page prolonge automatiquement avec ECMWF jusqu’à 8 nuits ; ces nuits portent la mention « prévision ECMWF », et au-delà de 5 à 7 jours la nébulosité prévue n’est qu’indicative. Sous le panneau, des liens ouvrent l’image satellite (Zoom Earth), la carte AROME des couches nuageuses (Meteociel, pour la France et le Benelux), la carte du vent à 12 000 m (200 hPa, le jet-stream) de Ventusky centrée sur le site et les prévisions de SkippySky (choisir « seeing » dans la rangée des cartes).</li>
+        <li data-h="m26"><b>Agenda et mesures PHEMU</b> : « Agenda de la liste (.ics) » crée un seul fichier avec tous les phénomènes à venir de la liste filtrée, à importer dans Google Agenda, Outlook ou Apple Calendrier. Pour chaque occultation ou éclipse mutuelle, la fiche donne une aide à la mesure photométrique pour la campagne PHEMU de l’IMCCE : plage d’enregistrement (avec une marge de 10 à 30 minutes avant et après pour mesurer le niveau de référence), cadence, satellite de référence le plus proche qui n’est ni impliqué, ni devant ou derrière Jupiter, ni dans son ombre, conseils d’horodatage, et le lien vers la campagne (identifiant d’observateur et envoi des mesures à phemu@imcce.fr).</li>
+        <li data-h="m27"><b>Application et hors connexion</b> : sur le site publié, la page peut s’installer comme une application (bouton « 📲 Installer » quand le navigateur le propose, ou menu « Ajouter à l’écran d’accueil » sur smartphone, « Partager → Sur l’écran d’accueil » sur iPhone). Elle reste alors utilisable sans connexion, avec la dernière version consultée. À chaque ouverture avec une connexion, la page est rechargée depuis le site : l’application suit donc automatiquement les mises à jour. Sans réseau, la météo, la recherche en ligne et la carte des observateurs ne sont pas disponibles.</li>
+        <li data-h="m28"><b>Système de longitudes</b> : les longitudes joviennes peuvent s’exprimer en Système II (rotation moyenne des latitudes tempérées, longtemps la référence des observateurs) ou en Système III (rotation du champ magnétique mesurée en radio, désormais utilisé par les rapports de la BAA, de l’ALPO ou de WinJUPOS). Le menu « Longitudes en » (panneau « Taches et objets » et fiches de la GTR) choisit le système affiché et saisi pour la GTR, l’ovale BA, l’objet personnalisé et le méridien central ; le Système III est proposé par défaut et le choix est mémorisé. Les calculs restent faits en Système II puis convertis avec L3 − L2 = −118° le 10 décembre 2025 et une dérive relative de +8,0° par 30 jours (BAA) ; une dérive saisie en Système III vaut donc environ 8,1°/mois de plus qu’en Système II. Les valeurs déjà enregistrées sont conservées et simplement affichées dans le système choisi.</li>
+        <li data-h="m30"><b>Positions des satellites dans les animations</b> : les instants des transits, éclipses et phénomènes mutuels viennent des éphémérides de l’IMCCE. Entre ces instants, la page place les satellites avec une théorie simplifiée (Meeus, ch. 44) corrigée par la théorie complète E5 (Lieske), tabulée toutes les 3 heures sur la saison : elle tient compte de l’inclinaison des orbites, qui décale les satellites jusqu’à 0,13 rayon jovien vers le nord ou le sud. Autour de chaque transit, la position est en plus recalée sur les instants d’entrée et de sortie de l’IMCCE, pour que le satellite entre et sorte du disque sans saut. L’écart restant avec l’IMCCE est d’environ une minute.</li>
+        <li data-h="m31"><b>Conditions cette nuit</b> : l’encart en haut de page résume la nuit qui vient (ou la nuit en cours, jusqu’à la fin de la visibilité de Jupiter), du coucher au lever du Soleil. Les bandes ☁ donnent la couverture nuageuse de chaque couche heure par heure (plus la teinte est claire, plus le ciel est couvert ; hauts > 6 km, moyens 2–6 km, bas < 2 km), suivies de la vitesse du jet-stream en m/s dans des cases colorées (vert < 20 m/s, jaune 20–35 m/s, rouge > 35 m/s). Les nuages sont lus dans la direction de Jupiter : pour chaque heure, la page calcule où la ligne de visée traverse chaque couche (vers 1,5, 4 et 9 km d’altitude) et interroge la prévision en ce point, jusqu’à 90 km du site quand Jupiter est bas ; si ces données manquent, elle prend la verticale du site. La fenêtre où Jupiter est observable est soulignée en jaune ; les teintes gardent le même sens sur toute la nuit. Survolez ou touchez une heure pour lire les valeurs, la hauteur et l’azimut de Jupiter. La meilleure fenêtre est la plus longue suite d’heures avec au plus 30 % de nuages. Les phénomènes de la nuit s’ouvrent d’un clic. Les nuits suivantes restent résumées dans le panneau météo, sous la carte de la saison et le panneau des taches. En vue smartphone, le site d’observation et les filtres se replient sur une ligne : touchez « Modifier » pour les ouvrir. L’encart suit la nuit choisie dans « … cette nuit » : son titre devient « Conditions, soirée du … » ; au-delà de l’échéance des prévisions (environ 8 nuits) ou pour une nuit passée, il garde la fenêtre d’observation et les phénomènes et indique « Pas de prévision météo pour cette date ». Un clic sur une nuit du panneau météo l’affiche dans l’encart et dans « … cette nuit ».</li>
+        <li data-h="m32"><b>Écran allumé pendant les animations</b> : sur smartphone et tablette, l’écran reste allumé tant qu’une animation tourne (phénomène de Jupiter ou de Mars, « Mars cette nuit ») ou qu’une vidéo est enregistrée ; dès la pause, la fin de l’animation ou la fermeture de la fenêtre, le téléphone reprend son réglage de mise en veille habituel. Cette fonction dépend du navigateur (Chrome, Safari 16.4+, Firefox récents) ; ailleurs, la page fonctionne normalement sans elle.</li>
+        <li data-h="m33"><b>Jupiter cette nuit</b> : globe de Jupiter en gros plan pour la nuit choisie (flèches ‹ › pour changer de nuit, ▶ lecture, ■ arrêt et retour au début ; l’animation s’arrête d’elle-même à la fin de la nuit). Les bandes nuageuses sont une carte fixe, mais la Grande Tache Rouge, l’ovale BA, les satellites et leurs ombres sont à leur position calculée. Par défaut, le globe est orienté comme dans le ciel (nord céleste en haut, est à gauche) : l’axe de Jupiter est incliné de l’angle de position de son pôle nord, calculé avec le pôle IAU, comme dans « Mars cette nuit ». La configuration générale garde l’équateur de Jupiter à l’horizontale. « Événements de la nuit » montre tous les phénomènes de la nuit, même ceux qui ne sont pas cochés dans les filtres ; un clic sur une ligne ouvre l’animation détaillée. Le bouton « 🔗 Lien » copie une adresse qui ouvre la page sur la même nuit et la même heure, pour la partager. Le réglage « Soleil sous » des Paramètres d’observation (0° Soleil couché, −6° ou −12°) fixe le début et la fin de l’observation : animations « Jupiter cette nuit » et « Mars cette nuit », heures « observable de … à … » et filtre de visibilité par défaut de la carte de la saison (Soleil couché → « Jupiter levé, même au crépuscule », −6° → « nuit ou crépuscule nautique », −12° → « de nuit »). Quand une autre nuit est choisie, le titre devient « soirée du … » et le bouton « ↺ Cette nuit » ramène à la nuit en cours ; l’adresse de la page suit la nuit et l’heure affichées, si bien qu’une actualisation garde la date choisie. En passant de Jupiter à Mars et inversement, chaque planète retrouve la nuit et l’heure qu’on y avait laissées ; une nouvelle ouverture de la page repart de la nuit en cours. Dates consultables du 1er janvier 2016 au 31 décembre 2035. Hors de la saison 2026-2027, le Soleil et Jupiter viennent de tables DE421 (un point par jour) ; les satellites sont placés avec la théorie E5 complète (Lieske ; Meeus, ch. 44) et leurs passages, ombres et éclipses par Jupiter sont calculés dans la page : sur la saison 2026-2027, ce calcul retrouve les heures de l’IMCCE à 0,2 min près en médiane, 3 min au plus. Dans le passé, la Grande Tache Rouge suit les longitudes mesurées par JUPOS (fichier grs_lon.txt de Guide, Project Pluto), raccordées à l’ajustement de la page ; dans le futur, elle suit la dérive actuelle, à recaler avec de nouvelles mesures. L’ovale BA n’est affiché qu’à partir de septembre 2026 ; les phénomènes mutuels et les passages multiples ne sont listés que pour la saison 2026-2027. Les ombres des satellites sur Jupiter, ici comme dans les animations détaillées, sont calculées comme des cônes d’ombre et de pénombre (le Soleil mesure environ 6′ vu de Jupiter) projetés sur le globe aplati : chaque point est assombri selon la part du disque solaire masquée par le satellite. L’ombre s’étire et s’aplatit près du bord du disque, et plus le satellite est loin, plus le cœur sombre est petit et la pénombre large (Callisto). Le globe de Jupiter montre aussi sa phase : la mince bande nocturne visible depuis la Terre (angle de phase jusqu’à 11° environ, nul à l’opposition du 11 février 2027), avec un terminateur flou dû à l’atmosphère ; l’ombre d’un satellite s’y fond près du bord.</li>
+        <li data-h="m14"><b>Schémas</b> : équateur de Jupiter horizontal, Nord en haut, Ouest à droite (vue « à l'œil nu » ; une lunette astronomique peut inverser l'image). Les tailles relatives des satellites sont respectées.</li>
+        <li data-h="m15">Heures affichées dans le fuseau horaire du site (changements d’heure compris) ou en TU, au choix ; le TU est rappelé entre parenthèses. ΔT = TT − TU ≈ 69 s.</li>
+        <li data-h="m16">Campagne d'observation PHEMU 2026-2027 de l'IMCCE : <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — campagne PHEMU</a> (envoi des observations : phemu.imcce@obspm.fr).</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<div id="obsMap" role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="dhead" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div><h2 style="margin:0">Carte des observateurs</h2><div class="small" id="obsCount"></div></div>
+      <button class="btn" id="obsClose">Fermer ✕</button>
+    </div>
+    <div id="obsLeaflet"></div>
+    <p class="small" style="margin:8px 0 0">Chaque point est un site d’observation choisi sur cette page par un visiteur qui a laissé cochée la case « Apparaître sur la carte des observateurs ». Seuls le lieu arrondi à ~10 km, le nom de la localité et le pays sont enregistrés : aucune adresse IP ni aucun identifiant. Fond de carte : Natural Earth.</p>
+  </div>
+</div>
+<footer class="foot">
+  <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 15 décembre 2026<br>
+  Données : IMCCE / Observatoire de Paris (MULTI-SAT, éphémérides des phénomènes des satellites galiléens) · BAA / JUPOS (Grande Tache Rouge) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · théorie E5 (Lieske) et méthodes de J. Meeus · cartes de surface : Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong ; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0 ; ItzImcool, CC BY 4.0 ; J. van Vliet, CC BY-SA ; FarGetaNik, CC BY-NC-SA)</span><br>
+  <a href="#" id="obsOpen2" style="display:none;margin-right:14px">🌍 Carte des observateurs</a><a href="#" id="resetAll">Réinitialiser tous les réglages mémorisés</a>
+</footer>
+
+<div id="tip"></div>
+
+<div id="detail">
+  <div class="box">
+    <div class="dhead">
+      <div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div>
+      <div class="dbtns" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" id="realBtn" title="Basculer entre le rendu réaliste (cartes de surface Hubble et Celestia) et le schéma simplifié"></button><a class="btn" id="stelBtn" target="_blank" rel="noopener" title="Ouvre Stellarium Web dans un nouvel onglet : date et heure du curseur, site choisi, centré sur Jupiter avec ses satellites concernés">Stellarium ↗</a><button class="btn" id="icsBtn" title="Ajouter à mon agenda">Agenda (.ics)</button><button class="btn" id="closeBtn">Fermer ✕</button></div>
+    </div>
+    <div class="slider">
+      <button class="btn" id="playBtn">▶ Lecture</button>
+      <button class="btn" id="stopBtn" title="Arrêter et revenir au début">■</button>
+      <select id="rangeSel" title="Plage de l’animation"><option value="evt">Phénomène</option><option value="h1">± 1 h</option><option value="h2">± 2 h</option><option value="seq">Séquence</option><option value="obs">Jupiter observable</option><option value="night">Nuit entière</option></select>
+      <select id="speedSel" title="Vitesse de lecture"><option value="0.5">×½</option><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option></select>
+      <select id="zoomSel" title="Zoom de la vue d’ensemble en plage élargie"><option value="auto">Zoom auto</option><option value="all">Zoom auto (4 satellites)</option><option value="fix">Zoom fixe</option></select>
+      <button class="btn" id="closeBtn2" title="Fermer">✕</button>
+      <button class="btn" id="recBtn" title="Enregistrer l’animation en vidéo (MP4) ou en GIF animé">⏺ Exporter</button>
+      <input type="range" id="slider" min="-15" max="15" step="any" value="0">
+      <span id="tlabel"></span>
+      <div id="recBar" class="recbar" style="display:none">
+        <label class="nowrap">Format <select id="recFmt"><option value="mp4">Vidéo (MP4)</option><option value="gif">GIF animé</option></select></label>
+        <label class="nowrap">Contenu <select id="recWhat"><option value="all">Tous les graphiques</option><option value="close">Vue principale seule</option></select></label>
+        <button class="btn" id="recGo">Enregistrer</button><button class="btn" id="recCancel" style="display:none">Annuler</button>
+        <span id="recProg" class="small"></span>
+      </div>
+    </div>
+    <div class="dgrid">
+      <div class="viz"><h3 id="v1t">Gros plan</h3><canvas id="cv1" width="640" height="420"></canvas></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="viz"><h3 id="v2t">Courbe de lumière</h3><canvas id="cv2" width="560" height="200"></canvas></div>
+        <div class="viz"><h3 id="v3t">Le système de Jupiter</h3><canvas id="cv3" width="560" height="200"></canvas></div>
+      </div>
+    </div>
+    <div class="viz" style="margin-top:12px"><h3 id="v4t">Hauteur de Jupiter au-dessus de l’horizon — <span class="siteName">Liège</span></h3><canvas id="cv4" width="900" height="130"></canvas></div>
+    <div class="facts" style="margin-top:12px" id="dFacts"></div>
+    <div class="grsrow" id="grsRow">
+      <label class="nowrap"><input type="checkbox" id="grsShow"> Grande Tache Rouge (GTR)</label>
+      <label class="nowrap"><span class="lsysLab">Longitude (Système II) aujourd’hui :</span> <input type="number" id="grsL" step="0.5" min="0" max="360" style="width:78px"> °</label>
+      <label class="nowrap">dérive : <input type="number" id="grsD" step="0.05" style="width:66px"> °/mois <span class="small lsysD">(Système II)</span></label>
+      <label class="nowrap">Longitudes en <select class="lsysSel"><option value="3">Système III</option><option value="2">Système II</option></select></label>
+      <button class="btn" id="grsReset">Valeurs par défaut</button>
+      <span class="small" id="grsInfo"></span>
+    </div>
+    <div class="note" id="dNote"></div>
+  </div>
+</div>
+
+<script id="data" type="application/json">/*DATA*/</script><!--@MDATA@-->
+<script id="gaz" type="application/json">/*GAZ*/</script>
+<script id="i18n" type="application/json">/*I18N*/</script>
+<script id="tex" type="application/json">/*TEX*/</script>
+<script id="mcorr" type="application/json">/*MCORR*/</script>
+<script id="ltab" type="application/json">/*LTAB*/</script>
+<script id="world" type="application/json">/*WORLD*/</script>
+<script>

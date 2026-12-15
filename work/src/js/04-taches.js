@@ -1,0 +1,115 @@
+/* ---------- géométrie : recouvrement de disques ---------- */
+function overlap(r1,r2,d){ if(d>=r1+r2) return 0; if(d<=Math.abs(r1-r2)) return Math.PI*Math.min(r1,r2)**2;
+  const a=r1*r1*Math.acos((d*d+r1*r1-r2*r2)/(2*d*r1)), b=r2*r2*Math.acos((d*d+r2*r2-r1*r1)/(2*d*r2));
+  const c=0.5*Math.sqrt((-d+r1+r2)*(d+r1-r2)*(d-r1+r2)*(d+r1+r2)); return a+b-c; }
+function ffrac(i,j){ const fi=10**(-0.4*VMAG[i]), fj=10**(-0.4*VMAG[j]); return fj/(fi+fj); }
+function frameAt(e,m){ // m minutes depuis le milieu (géométrie)
+  const f=e.fr, k=m+e.half, i=Math.max(0,Math.min(f.length-2,Math.floor(k))), u=Math.max(0,Math.min(1,k-i));
+  return [f[i][0]+(f[i+1][0]-f[i][0])*u, f[i][1]+(f[i+1][1]-f[i][1])*u];
+}
+function lossAt(e,m){
+  const [dx,dy]=frameAt(e,m), d=Math.hypot(dx,dy);
+  if(e.k==='OC') return overlap(RKM[e.a],RKM[e.b],d)/(Math.PI*RKM[e.b]**2)*ffrac(e.a,e.b);
+  // éclipse : intégration sur le disque de la cible
+  const rt=RKM[e.b], rs=RKM[e.a], th=e.th, al=rs/e.dz, sa=Math.PI*th*th; const n=22; let tot=0,lost=0;
+  if(d>rt+e.rp) return 0;
+  for(let ix=0;ix<n;ix++)for(let iy=0;iy<n;iy++){ const x=-rt+(ix+.5)*2*rt/n, y=-rt+(iy+.5)*2*rt/n; if(x*x+y*y>rt*rt) continue; tot++;
+    const rho=Math.hypot(x-dx,y-dy); lost+=overlap(th,al,rho/e.dz)/sa; }
+  return lost/tot;
+}
+
+/* ---------- Grande Tache Rouge ---------- */
+function cm2(jd){ const r=Math.PI/180, d=jd-2451545.0;
+ const V=172.74+0.00111588*d, M=357.529+0.9856003*d, N=20.020+0.0830853*d+0.329*Math.sin(V*r), J=66.115+0.9025179*d-0.329*Math.sin(V*r);
+ const A=1.915*Math.sin(M*r)+0.020*Math.sin(2*M*r), B=5.555*Math.sin(N*r)+0.168*Math.sin(2*N*r), K=J+A-B;
+ const R=1.00014-0.01671*Math.cos(M*r)-0.00014*Math.cos(2*M*r), rr=5.20872-0.25208*Math.cos(N*r)-0.00611*Math.cos(2*N*r);
+ const D=Math.sqrt(rr*rr+R*R-2*rr*R*Math.cos(K*r)), psi=Math.asin(R/D*Math.sin(K*r))/r;
+ let w1=210.98+877.8169088*(d-D/173)+psi-B; let w2=187.23+870.1869088*(d-D/173)+psi-B;
+  let C=57.2958*(2*rr*D+R*R-rr*rr-D*D)/(4*rr*D); if(Math.sin(K*r)>0) C=-C; w1+=C; w2+=C;
+ return [((w1%360)+360)%360, ((w2%360)+360)%360];
+}
+
+function cmII(ts){ return cm2(ts/86400000+2440587.5+69.2/86400)[1]; }
+// Valeurs par défaut saisies en Système III (mesures sur cartes ALPO-Japan / WinJUPOS, 2 sept. – 5 déc. 2026), converties en Système II
+// avec la même relation que cmSys() : L3 − L2 = −118° le 10 déc. 2025, +0,26667°/jour ; DL2 = DL3 − 8,0°/30 j
+const DEFV=20261208;
+function fromL3(L3,DL3,t0,extra){ const d=-118+0.26667*((t0-Date.UTC(2025,11,10,12))/86400000);
+  return Object.assign({L0:((L3-d)%360+360)%360,t0:t0,drift:DL3-8.0*30.4375/30,v:DEFV},extra); }
+// GTR : L3 = 75,0° le 1er déc. 2026 (0 h TU), +0,310°/jour en L3 (35 mesures)
+const GRS_DEF=fromL3(75.0,0.310*30.4375,Date.UTC(2026,11,1),{show:true});
+let GRS=Object.assign({},GRS_DEF);
+try{ const s=JSON.parse(localStorage.getItem('phemuGRS2')||'null'); if(s&&s.v===DEFV) GRS=Object.assign(GRS,s); else if(s&&typeof s.show==='boolean') GRS.show=s.show; }catch(_){}
+function saveGRS(){ try{localStorage.setItem('phemuGRS2',JSON.stringify(GRS));}catch(_){} }
+/* Passé : longitudes mesurées (JUPOS, via le fichier grs_lon.txt de Guide / Project Pluto ; Système II, non ramenées à 0–360°), interpolées ;
+   entre la dernière mesure de la table (1er déc. 2025) et le début de l’ajustement de la page (2 sept. 2026), raccord linéaire. */
+const GRS_TAB=[[2015,1,1,226],[2015,5,1,227],[2015,12,1,236],[2016,4,1,244],[2016,9,1,253],[2016,12,1,258],[2017,8,1,276],[2017,10,1,280],[2018,4,1,288],[2018,6,1,288],[2018,11,1,296],[2019,1,1,300],[2019,5,1,309],[2019,7,1,313],[2019,9,1,315],[2019,11,1,320],[2020,4,1,330],[2020,8,1,339],[2020,12,1,347],[2021,4,1,357],[2021,9,1,362],[2021,12,1,365],[2022,5,1,374],[2022,11,1,386],[2024,1,1,410],[2024,10,1,421],[2025,12,1,439]].map(r=>[Date.UTC(r[0],r[1]-1,r[2]),r[3]]);
+const GRS_FIT0=Date.UTC(2026,8,2), BA_FROM=Date.UTC(2026,8,1);
+function grsModel(ts){ return GRS.L0+GRS.drift*(ts-GRS.t0)/(30.4375*DAY); }
+function grsL(ts){ let v;
+  if(ts>=GRS_FIT0) v=grsModel(ts);
+  else { const T=GRS_TAB, n=T.length; let pts=T.concat([[GRS_FIT0,null]]); const mF=grsModel(GRS_FIT0), last=T[n-1][1], kF=last+((((mF-last)%360)+540)%360-180);
+    pts[n]=[GRS_FIT0,kF]; if(ts<=pts[0][0]) v=pts[0][1]; else { let i=0; while(i<pts.length-2&&ts>pts[i+1][0]) i++; const [a,va]=pts[i],[b,vb]=pts[i+1]; v=va+(vb-va)*(ts-a)/(b-a); } }
+  return ((v%360)+360)%360; }
+const wrap180=a=>((a+540)%360)-180;
+function grsTransit(ts){ // passage au méridien central le plus proche
+  const dl=wrap180(grsL(ts)-cmII(ts)); return ts+dl/870.27*DAY; }
+/* ---------- ovale BA et objet personnalisé ---------- */
+// Ovale BA : L3 = 140,0° le 1er déc. 2026, −0,135°/jour en L3 (25 mesures, cartes ALPO-Japan / WinJUPOS), latitude 33,5° S (BAA)
+const BA_DEF=fromL3(140.0,-0.135*30.4375,Date.UTC(2026,11,1),{lat:-33.5,show:true});
+let SPOTS={BA:Object.assign({},BA_DEF),OBJ:null};
+try{ const s=JSON.parse(localStorage.getItem('phemuSpots')||'null'); if(s){ if(s.BA&&s.BA.v===DEFV) SPOTS.BA=Object.assign(SPOTS.BA,s.BA); else if(s.BA&&typeof s.BA.show==='boolean') SPOTS.BA.show=s.BA.show; if(s.OBJ) SPOTS.OBJ=s.OBJ; } }catch(_){}
+function saveSpots(){ try{ localStorage.setItem('phemuSpots',JSON.stringify(SPOTS)); }catch(_){} }
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function spotName(f){ return f==='BA'?t('Ovale BA'):(SPOTS.OBJ&&SPOTS.OBJ.name)||t('Objet'); }
+function spotLon(f,ts){ const S=SPOTS[f]; return ((S.L0+S.drift*(ts-S.t0)/(30.4375*DAY))%360+360)%360; }
+function spotTransit(f,ts){ const dl=wrap180(spotLon(f,ts)-cmII(ts)); return ts+dl/870.27*DAY; }
+// Système de longitudes affiché/saisi (calculs internes en Système II) : III par défaut
+let LSYS=3; try{ const v=localStorage.getItem('phemuLsys'); if(v==='2'||v==='3') LSYS=+v; }catch(_){}
+const D3M=8.0*30.4375/30;                       // DL3 − DL2 en °/mois
+const d23=ts=>cmSys(ts,3)-cmII(ts);
+const nrm=v=>((v%360)+360)%360;
+function lonOut(L2,ts){ return LSYS===3?nrm(L2+d23(ts)):L2; }
+function lonIn(L,ts){ return LSYS===3?nrm(L-d23(ts)):L; }
+function drOut(d2){ return LSYS===3?d2+D3M:d2; }
+function drIn(d){ return LSYS===3?d-D3M:d; }
+const SYSN=()=>LSYS===3?t('Système III'):t('Système II'), SYSS=()=>LSYS===3?t('Syst. III'):t('Syst. II'), LTAG=()=>LSYS===3?'L3':'L2';
+// méridiens centraux des Systèmes I et III à partir du Système II
+function cmSys(ts,sys){ const d=ts/86400000+2440587.5+69.2/86400-2451545, c2=cmII(ts);
+  if(sys===1) return ((c2+23.75+7.63*d)%360+360)%360;          // Meeus, ch. 43 : ω1 − ω2
+  if(sys===3) return ((c2-118+0.26667*((ts-Date.UTC(2025,11,10,12))/DAY))%360+360)%360; // BAA : L3 − L2 = −118° le 10 déc. 2025, DL3 = DL2 + 8,0°/30 j
+  return c2; }
+// vent zonal (m/s, Système III, vers l'est +) → dérive en Système II (°/mois)
+function windToDrift(u,lat){ const re=71492e3, rp=66854e3, tg=Math.tan(lat*Math.PI/180), rho=re/Math.sqrt(1+(rp*rp)/(re*re)*tg*tg);
+  const dl3=-u*86400*30/rho*180/Math.PI; return (dl3-8.0)*30.4375/30; }
+function drawGRS(x,cx,cy,R,ts){
+  drawGRS0(x,cx,cy,R,ts);
+  const force=cur&&cur.f;
+  for(const f of ['BA','OBJ']){ const S=SPOTS[f]; if(!S||!(S.show||force===f)) continue; if(f==='BA'&&ts<BA_FROM) continue; /* pas de mesures de BA avant sept. 2026 dans la page */
+    const st=f==='BA'?{a:3.6,b:2.6,fill:'rgba(236,196,170,.9)',str:'rgba(150,80,60,.85)',lab:'BA',col:'#f5dcc0',dash:'rgba(255,225,200,.95)'}
+                      :{a:2.2,b:2.0,fill:'rgba(15,15,20,.92)',str:'rgba(90,209,255,.95)',lab:S.name||t('Objet'),col:'#9fe6ff',dash:'rgba(90,209,255,.95)'};
+    drawSpotShape(x,cx,cy,R,ts,spotLon(f,ts),S.lat,st); }
+}
+function drawSpotShape(x,cx,cy,R,ts,L,lat,st){
+  const w=cmII(ts), r=Math.PI/180; if(Math.cos((w-L)*r)<-0.15) return;
+  const P=(lon,la)=>{ let dl=wrap180(w-lon); if(dl>90) dl=90; if(dl<-90) dl=-90; const b=Math.atan(Math.tan(la*r)/FLAT); return [cx+Math.cos(b)*Math.sin(dl*r)*R, cy-Math.sin(b)/FLAT*R]; };
+  x.save(); x.beginPath(); x.ellipse(cx,cy,R,R/FLAT,0,0,7); x.clip(); x.beginPath();
+  for(let k=0;k<=48;k++){ const th=k/48*2*Math.PI; const [X,Y]=P(L+st.a*Math.cos(th),lat+st.b*Math.sin(th)); k?x.lineTo(X,Y):x.moveTo(X,Y); }
+  x.closePath(); if(REAL&&TEX.j){ x.setLineDash([3/ZS,2/ZS]); x.strokeStyle=st.dash; x.lineWidth=1.3/ZS; x.stroke(); x.setLineDash([]); }
+  else { x.fillStyle=st.fill; x.fill(); x.strokeStyle=st.str; x.lineWidth=1.2/ZS; x.stroke(); } x.lineWidth=1; x.restore();
+  if(Math.cos((w-L)*r)>0.05){ const [X,Y]=P(L,lat); label(x,st.lab,X,Y+(lat<0?1:-1)*R*0.12,st.col,'bold 11px system-ui'); }
+}
+function drawGRS0(x,cx,cy,R,ts){
+  if(!GRS.show) return;
+  const w=cmII(ts), L=grsL(ts), r=Math.PI/180;
+  if(Math.cos((w-L)*r)<-0.15) return;
+  const P=(lon,lat)=>{ let dl=wrap180(w-lon); if(dl>90) dl=90; if(dl<-90) dl=-90;
+    const b=Math.atan(Math.tan(lat*r)/FLAT); return [cx+Math.cos(b)*Math.sin(dl*r)*R, cy-Math.sin(b)/FLAT*R]; };
+  x.save(); x.beginPath(); x.ellipse(cx,cy,R,R/FLAT,0,0,7); x.clip();
+  x.beginPath();
+  for(let k=0;k<=56;k++){ const th=k/56*2*Math.PI; const [X,Y]=P(L+5.8*Math.cos(th),-22+4.2*Math.sin(th)); k?x.lineTo(X,Y):x.moveTo(X,Y); }
+  x.closePath(); if(REAL&&TEX.j){ x.setLineDash([3/ZS,2/ZS]); x.strokeStyle='rgba(255,170,140,.9)'; x.lineWidth=1.2/ZS; x.stroke(); x.setLineDash([]); x.lineWidth=1; }
+  else { x.fillStyle='rgba(196,96,64,.82)'; x.fill(); x.strokeStyle='rgba(110,40,28,.75)'; x.lineWidth=1.2/ZS; x.stroke(); x.lineWidth=1; }
+  x.restore();
+  if(Math.cos((w-L)*r)>0.05){ const [X,Y]=P(L,-22); label(x,t('GTR'),X,Y+R*0.16,'#ffb39c','bold 11.5px system-ui'); }
+}
+

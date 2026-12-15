@@ -29,13 +29,13 @@ rules=[ # (regex, remplacement)
  (r'(versão de )\d{1,2} de '+A(pt)+r' de \d{4}', lambda m:f'{m.group(1)}{D} de {pt[Mo-1]} de {Y}'),
  (r'\d{4}年\d{1,2}月\d{1,2}日版', lambda m:f'{Y}年{Mo}月{D}日版'),
 ]
-files=[f'{W}/template.html',f'{M}/proto_build.py',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','i18n','textes.txt')]   # le pied de page en 9 langues
+files=glob.glob(f'{W}/src/*.html')+glob.glob(f'{M}/src/*')+[os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','i18n','textes.txt')]   # le pied de page en 9 langues (sources, pas les fichiers produits)
 for f in files:
   s=open(f).read(); o=s
   for r,fn in rules: s=re.sub(r,fn,s)
   if s!=o: open(f,'w').write(s); print('date →',os.path.basename(f))
 run=lambda c,cwd: subprocess.run(c,shell=True,cwd=cwd,check=True,capture_output=True,text=True).stdout
-print(run('python3 ../i18n/build_i18n.py',M).strip()); run('python3 proto_build.py',M)   # traductions : table unique i18n/textes.txt
+print(run('python3 assemble.py',W).strip()); print(run('python3 ../i18n/build_i18n.py',M).strip());   # modèle assemblé à partir de work/src/ run('python3 proto_build.py',M)   # traductions : table unique i18n/textes.txt
 # sw.js
 sw=f'{M}/pubsite/sw.js'; s=open(sw).read(); cur=re.search(r'pev-v(\d{8})([a-z]*)',s)
 base=f'{Y}{Mo:02d}{D:02d}'
