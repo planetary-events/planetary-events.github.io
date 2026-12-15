@@ -313,6 +313,7 @@ body.oldHost .newAddr{display:block}
   #fsBar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(10,14,28,.92);border-top:1px solid rgba(154,167,199,.25)}
   #fsBar button{min-width:38px;height:34px;border-radius:8px;background:#141b30;color:#dfe6f7;border:1px solid rgba(154,167,199,.4);font-size:15px;cursor:pointer;padding:0 8px}
   #fsBar #fsMag{font-size:13px;white-space:nowrap}
+  .pevTL{cursor:pointer;text-decoration:underline dotted rgba(154,167,199,.6);text-underline-offset:3px} .pevDT{font:inherit;font-size:13px;padding:2px 4px;max-width:100%;color-scheme:dark}
   #fsBar #fsSpd{min-width:58px;padding:0 2px 0 6px;flex:none}
   @media (max-width:560px){ #fsBar{flex-wrap:wrap;row-gap:6px} #fsBar #fsSl{order:9;flex:1 1 55%} #fsBar #fsTime{order:10;max-width:45%} #fsBar button,#fsBar select{flex:none} #fsBar{gap:6px;padding:6px 8px} #fsBar button{min-width:34px;padding:0 6px} #fsBar #fsMag{font-size:12px;padding:0 6px} #fsBar #fsSpd{min-width:52px} #fsBar #fsTime{font-size:12px} }
   #fsBar input[type=range]{flex:1;min-width:60px} #fsBar select{height:34px;border-radius:8px;background:#141b30;color:#dfe6f7;border:1px solid rgba(154,167,199,.4);font-size:15px} #fsTime{color:#cfd6ea;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38%}
@@ -572,7 +573,7 @@ body.oldHost .newAddr{display:block}
   </div>
 </div>
 <footer class="foot">
-  <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 14 décembre 2026<br>
+  <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 15 décembre 2026<br>
   Données : IMCCE / Observatoire de Paris (MULTI-SAT, éphémérides des phénomènes des satellites galiléens) · BAA / JUPOS (Grande Tache Rouge) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · théorie E5 (Lieske) et méthodes de J. Meeus · cartes de surface : Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong ; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0 ; ItzImcool, CC BY 4.0 ; J. van Vliet, CC BY-SA ; FarGetaNik, CC BY-NC-SA)</span><br>
   <a href="#" id="obsOpen2" style="display:none;margin-right:14px">🌍 Carte des observateurs</a><a href="#" id="resetAll">Réinitialiser tous les réglages mémorisés</a>
 </footer>
@@ -2269,14 +2270,14 @@ function texSphereDev(x,T,cx,cy,R,flat,uc,lit,sun,sat){
   O.g.putImageData(O.im,0,0); x.save(); x.setTransform(1,0,0,1,0,0); x.globalAlpha=lit===undefined?1:lit; x.imageSmoothingEnabled=true; x.drawImage(O.c,X0,Y0,Wb*st,Hb*st); x.restore(); }
 /* ---------- zoom des animations : molette, pincement, glisser, double-clic ; 🎯 cadre et suit le phénomène ---------- */
 const ZMS={}; let ZM=null, ZS=1;
-function zmNew(c,redraw){ const S={z:1,u:0,v:0,follow:true,on:false,geo:null,tg:null,zmax:8,zmin:1,auto:4,cv:c,redraw,bar:null,wa:false,raf:0}; ZMS[c.id]=S; return S; }
+function zmNew(c,redraw){ const f0=c.id==='cv1'; /* « cette nuit » : pas de suivi automatique (🎯 à la demande) ; animation d’un phénomène : suivi par défaut */ const S={f0,z:1,u:0,v:0,follow:f0,on:false,geo:null,tg:null,zmax:8,zmin:1,auto:4,cv:c,redraw,bar:null,wa:false,raf:0}; ZMS[c.id]=S; return S; }
 function zmUse(c){ if(c&&ZMS[c.id]) ZM=ZMS[c.id]; return ZM; }
-function zmReset(){ ZM.z=1; ZM.u=0; ZM.v=0; ZM.follow=true; }
+function zmReset(){ ZM.z=1; ZM.u=0; ZM.v=0; ZM.follow=!!ZM.f0; }
 // (cx,cy,R) : globe en coordonnées du dessin ; tg = [u, v, étendue] en rayons (u vers la droite, v vers le haut) ou null ; zmin < 1 : dézoom permis (système de satellites)
 function zmBegin(w,h,cx,cy,R,tg,zmax,fl,zmin){ ZM.geo={w,h,cx,cy,R,fl:fl||FLAT}; ZM.on=true; ZM.zmax=zmax||8; ZM.zmin=Math.min(1,zmin||1); ZM.tg=tg||null;
   if(tg) ZM.auto=Math.max(2,Math.min(ZM.zmax,(Math.min(w,h)/2)/(R*(tg[2]*1.25+0.18))));
   ZM.z=Math.max(ZM.zmin,Math.min(ZM.zmax,ZM.z));
-  if(ZM.z<=1.001){ if(ZM.z>0.999) ZM.z=1; ZM.u=0; ZM.v=0; } else if(ZM.follow&&tg){ ZM.u=tg[0]; ZM.v=tg[1]; }
+  if(Math.abs(ZM.z-1)<0.001) ZM.z=1; if(ZM.z>1.001&&ZM.follow&&tg){ ZM.u=tg[0]; ZM.v=tg[1]; }   /* l’image reste où on l’a placée (⤢ : vue entière centrée) */
   ZM.u=Math.max(-30,Math.min(30,ZM.u)); ZM.v=Math.max(-30,Math.min(30,ZM.v));   /* tout le système des satellites (Callisto ≈ 26 rayons) */
   if(ZM.z>1&&!TEX_HI_ST) texHiLoad();
   return {z:ZM.z,X:cx+ZM.u*R,Y:cy-ZM.v*R}; }
@@ -2291,8 +2292,7 @@ function zmMini(x,w,h){ const G=ZM.geo; if(!G) return; const S=54, ox=w-S-8, oy=
 function zmRedraw(S){ S=S||ZM; if(!S||S.raf) return; S.raf=requestAnimationFrame(()=>{ S.raf=0; try{ (S.redraw||drawDetail)(); }catch(_){} }); }
 function zmZoom(f,px,py){ if(!ZM||!ZM.on||!ZM.geo) return; const G=ZM.geo, z0=ZM.z; let z1=Math.max(ZM.zmin,Math.min(ZM.zmax,z0*f)); if(Math.abs(z1-z0)<1e-4) return;
   if((z0-1)*(z1-1)<0||Math.abs(z1-1)<0.03) z1=1;   // passage par la vue normale
-  if(z1<=1){ ZM.z=z1; ZM.u=0; ZM.v=0; if(z1===1) ZM.follow=true; zmRedraw(); return; }
-  if(!(ZM.follow&&ZM.tg)&&px!=null){ const R=G.R, mx=(px-G.w/2)/z0+G.cx+ZM.u*R, my=(py-G.h/2)/z0+G.cy-ZM.v*R, nx=mx-(px-G.w/2)/z1, ny=my-(py-G.h/2)/z1; ZM.u=(nx-G.cx)/R; ZM.v=-(ny-G.cy)/R; }
+  if(!(ZM.follow&&ZM.tg&&z1>1)&&px!=null){ const R=G.R, mx=(px-G.w/2)/z0+G.cx+ZM.u*R, my=(py-G.h/2)/z0+G.cy-ZM.v*R, nx=mx-(px-G.w/2)/z1, ny=my-(py-G.h/2)/z1; ZM.u=(nx-G.cx)/R; ZM.v=-(ny-G.cy)/R; }
   ZM.z=z1; zmRedraw(); }
 /* ---------- plein écran de chaque fenêtre de dessin (⛶) ---------- */
 var FS={cv:null,ph:null,real:false,hist:false,ctx:null,raf:0,ov:''}, FS_IDS=['cv1','cv2','cv3','cv4','jnCv','jnCfg','jnEv','jnAlt','mnCv','mnTl','mnPh','mnAlt'], FS_HI=new Set(['cv1','cv3','jnCv','jnCfg','mnCv']);
@@ -2304,9 +2304,10 @@ function fsRedraw(){ const c=FS.cv; if(!c) return; const a=document.getElementBy
 function fsSync(){ if(!FS.cv) return; { const mb=document.getElementById('fsMag'); if(mb){ const on=['mnCv','cv1'].includes(FS.cv.id); if((mb.style.display==='none')===on) mb.style.display=on?'':'none'; } } const C=FS.ctx, o=document.getElementById(C.sl), f=document.getElementById('fsSl'), tm=document.getElementById(C.time), pb=document.getElementById(C.play);
   if(o){ f.min=o.min; f.max=o.max; f.step=o.step||'any'; if(document.activeElement!==f) f.value=o.value; }
   { const os=document.getElementById(C.spd), fs=document.getElementById('fsSpd'); if(os&&document.activeElement!==fs&&fs.value!==os.value) fs.value=os.value; }
-  if(tm) document.getElementById('fsTime').textContent=tm.textContent.replace(/\s+/g,' ').trim(); if(pb) document.getElementById('fsPlay').textContent=/⏸|❚/.test(pb.textContent)?'⏸':'▶';
+  { const ft=document.getElementById('fsTime'); if(tm&&!tm.dataset.edit&&!ft.dataset.edit) ft.textContent=tm.textContent.replace(/\s+/g,' ').trim(); } if(pb) document.getElementById('fsPlay').textContent=/⏸|❚/.test(pb.textContent)?'⏸':'▶';
   FS.raf=requestAnimationFrame(fsSync); }
-function fsOpen(c){ if(FS.cv) fsClose(true); texHiLoad(); FS.cv=c; FS.ctx=fsCtx(c); const w=c.parentNode; FS.ph=document.createComment('fs'); w.parentNode.insertBefore(FS.ph,w); document.getElementById('fsArea').appendChild(w);
+function fsOpen(c){ if(FS.cv) fsClose(true); texHiLoad(); FS.cv=c; FS.ctx=fsCtx(c); if(ZMS[c.id]){ c.style.touchAction='none'; c.style.cursor='grab'; }
+  { const fs=document.getElementById('fsSpd'), want=/^(jn|mn)Spd$/.test(FS.ctx.spd), has=fs.querySelector('option[value=rt]'); if(want&&!has) fs.add(new Option(t('Temps réel'),'rt')); if(!want&&has) has.remove(); } const w=c.parentNode; FS.ph=document.createComment('fs'); w.parentNode.insertBefore(FS.ph,w); document.getElementById('fsArea').appendChild(w);
   w.querySelector('.fsBtn').textContent='✕'; w.querySelector('.fsBtn').title=t('Quitter le plein écran'); document.getElementById('fsClose').title=t('Quitter le plein écran'); { const fr=document.getElementById('fsRot'); FS.lock=false; fr.textContent='↻'; fr.title=t('Verrouiller l’orientation'); } document.getElementById('fsSpd').title=t('Vitesse de lecture'); fsBox.classList.add('on'); FS.ov=document.body.style.overflow; document.body.style.overflow='hidden';
   try{ history.pushState({pevFs:1},''); FS.hist=true; }catch(_){ FS.hist=false; }
   const el=fsBox, rq=el.requestFullscreen||el.webkitRequestFullscreen; FS.real=false;
@@ -2320,6 +2321,7 @@ function fsClose(quiet){ const c=FS.cv; if(!c) return; FS.cv=null; cancelAnimati
   if(FS.hist&&!quiet){ FS.hist=false; try{ if(history.state&&history.state.pevFs) history.back(); }catch(_){} } FS.hist=false;
   requestAnimationFrame(()=>{ try{ (c._redraw||drawDetail)(); }catch(_){} }); }
 document.getElementById('fsClose').onclick=()=>fsClose();
+{ const ft=document.getElementById('fsTime'); ft.classList.add('pevTL'); ft.addEventListener('click',()=>{ const o=FS.ctx&&PEV_TE[FS.ctx.time]; if(o){ ft.title=''; pevTimeEdit(ft,o); } }); }
 document.getElementById('fsSpd').onchange=ev=>{ const os=FS.ctx&&document.getElementById(FS.ctx.spd); if(os){ os.value=ev.target.value; os.dispatchEvent(new Event('change',{bubbles:true})); } };
 document.getElementById('fsPlay').onclick=()=>{ const b=FS.ctx&&document.getElementById(FS.ctx.play); if(b) b.click(); };
 document.getElementById('fsStop').onclick=()=>{ const b=FS.ctx&&document.getElementById(FS.ctx.stop); if(b) b.click(); };
@@ -2327,7 +2329,7 @@ document.getElementById('fsSl').addEventListener('input',ev=>{ const o=FS.ctx&&d
 document.getElementById('fsRot').onclick=()=>{ const b=document.getElementById('fsRot'); const upd=()=>{ b.textContent=FS.lock?'🔒':'↻'; b.title=t(FS.lock?'Libérer l’orientation':'Verrouiller l’orientation'); };
   try{ if(FS.lock){ screen.orientation.unlock(); FS.lock=false; upd(); } else { const L=(screen.orientation.type||'').startsWith('landscape')?'landscape':'portrait'; screen.orientation.lock(L).then(()=>{ FS.lock=true; upd(); }).catch(()=>{}); } }catch(_){} };
 addEventListener('popstate',()=>{ if(FS.cv){ FS.hist=false; fsClose(true); } });
-addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&FS.cv){ ev.stopImmediatePropagation(); ev.preventDefault(); fsClose(); } },true);
+addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&FS.cv&&!(ev.target&&ev.target.classList&&ev.target.classList.contains('pevDT'))){ ev.stopImmediatePropagation(); ev.preventDefault(); fsClose(); } },true);
 for(const evn of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(evn,()=>{ const fe=document.fullscreenElement||document.webkitFullscreenElement; if(!fe&&FS.cv&&FS.real) fsClose(); });
 addEventListener('resize',()=>{ if(FS.cv) requestAnimationFrame(fsRedraw); });
 /* barre de zoom (une par fenêtre) et gestes : molette, pincement, glisser, double-clic */
@@ -2342,7 +2344,7 @@ function zbarUpd(){ const S=ZM; if(!S||!S.bar) return; const B=S.bar, C=S.cv; B.
   const T={out:t('Zoom arrière'),in:t('Zoom avant'),fit:t('Vue entière'),tg:t('Cadrer et suivre le phénomène')}; B.querySelectorAll('button').forEach(b=>{ b.title=T[b.dataset.z]; b.setAttribute('aria-label',T[b.dataset.z]); });
   B.querySelector('[data-z=tg]').classList.toggle('on',S.follow&&S.z>1&&!!S.tg); B.querySelector('[data-z=tg]').style.display=S.tg?'':'none';
   B.querySelector('[data-z=out]').disabled=S.z<=S.zmin+1e-3; B.querySelector('[data-z=in]').disabled=S.z>=S.zmax-1e-3;
-  C.style.touchAction=S.z!==1?'none':'pan-y'; C.style.cursor=S.z>1?'grab':'pointer'; C.title=t('Clic : lecture / pause · double-clic : plein écran · molette ou pincement : zoom · glisser : déplacer'); }
+  C.style.touchAction=(S.z!==1||FS.cv===C)?'none':'pan-y'; C.style.cursor=(S.z!==1||FS.cv===C)?'grab':'pointer'; C.title=t('Clic : lecture / pause · double-clic : plein écran · molette ou pincement : zoom · glisser : déplacer'); }
 for(const C of [cv1,document.getElementById('jnCv'),document.getElementById('mnCv')]){ if(!C) continue; const rd=C===cv1?null:()=>{ if(C._redraw) C._redraw(); };
   const S=zmNew(C,rd); zmBar(S); if(C===cv1) ZM=S;
   /* dans la page (« … cette nuit »), la molette ne zoome qu’après un clic dans la fenêtre : le défilement de la page reste libre */
@@ -2351,25 +2353,50 @@ for(const C of [cv1,document.getElementById('jnCv'),document.getElementById('mnC
   C.addEventListener('pointerdown',ev=>{ if(!S.on) return; S.wa=true; ZM=S; PT.set(ev.pointerId,loc(ev)); if(PT.size===2){ const [a,b]=[...PT.values()]; pz={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:S.z}; } try{ C.setPointerCapture(ev.pointerId); }catch(_){} });
   C.addEventListener('pointermove',ev=>{ if(!PT.has(ev.pointerId)||!S.on) return; ZM=S; const p=loc(ev), q=PT.get(ev.pointerId); PT.set(ev.pointerId,p);
     if(PT.size>=2&&pz){ const [a,b]=[...PT.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); zmZoom(pz.z*d/pz.d/S.z,(a[0]+b[0])/2,(a[1]+b[1])/2); return; }
-    if(S.z>1&&S.geo){ const dx=p[0]-q[0], dy=p[1]-q[1]; if(Math.abs(dx)+Math.abs(dy)<0.5) return; S.follow=false; S.u-=dx/(S.z*S.geo.R); S.v+=dy/(S.z*S.geo.R); C.style.cursor='grabbing'; zmRedraw(S); } });
-  const up=ev=>{ PT.delete(ev.pointerId); if(PT.size<2) pz=null; if(S.on) C.style.cursor=S.z>1?'grab':'pointer'; };
+    if(S.geo&&(S.z!==1||FS.cv===C||S.u||S.v)){ const dx=p[0]-q[0], dy=p[1]-q[1]; if(Math.abs(dx)+Math.abs(dy)<0.5) return; S.follow=false; S.u-=dx/(S.z*S.geo.R); S.v+=dy/(S.z*S.geo.R); C.style.cursor='grabbing'; zmRedraw(S); } });
+  const up=ev=>{ PT.delete(ev.pointerId); if(PT.size<2) pz=null; if(S.on) C.style.cursor=(S.z!==1||FS.cv===C)?'grab':'pointer'; };
   C.addEventListener('pointerup',up); C.addEventListener('pointercancel',up); C.addEventListener('pointerleave',()=>{ if(C!==cv1&&FS.cv!==C&&S.z===1) S.wa=false; });
   }
 /* ---------- rythme des animations : au plus 60 images/s (30 si la batterie est faible et ne charge pas), avancement selon le temps réellement écoulé ---------- */
 let PEV_MINDT=15.5;
 try{ if(navigator.getBattery) navigator.getBattery().then(b=>{ const u=()=>{ PEV_MINDT=(!b.charging&&b.level<=0.2)?32:15.5; }; u(); b.addEventListener('levelchange',u); b.addEventListener('chargingchange',u); }).catch(()=>{}); }catch(_){}
-function pevSpeed(id){ let v=1; try{ v=parseFloat(localStorage.getItem('pevNightSpeed'))||1; }catch(_){} const el=document.getElementById(id); if(el){ el.value=String(v); el.title=t('Vitesse de lecture'); el.onchange=()=>{ try{ localStorage.setItem('pevNightSpeed',el.value); }catch(_){} document.querySelectorAll('select.pevSpd').forEach(o=>{ if(o!==el) o.value=el.value; }); }; } }
+function pevSpeed(id,rt){ let v=1; try{ v=parseFloat(localStorage.getItem('pevNightSpeed'))||1; }catch(_){} const el=document.getElementById(id); if(el){ if(rt&&!el.querySelector('option[value=rt]')) el.add(new Option(t('Temps réel'),'rt')); el.value=String(v); el.title=t('Vitesse de lecture'); el._rt=rt||null;
+  el.onchange=()=>{ if(el.value==='rt'){ if(el._rt) el._rt.start(true); return; } try{ localStorage.setItem('pevNightSpeed',el.value); }catch(_){} document.querySelectorAll('select.pevSpd').forEach(o=>{ if(o!==el&&o.value!=='rt') o.value=el.value; }); if(el._rt&&el._rt.on){ el._rt.stop(); el._rt.play(); } }; } }
+function pevSpdStored(){ let v=1; try{ v=parseFloat(localStorage.getItem('pevNightSpeed'))||1; }catch(_){} return String(v); }
+/* ---------- date et heure exactes : clic sur l’heure à droite de la barre de temps (aussi en plein écran) ---------- */
+const PEV_TE={};
+function pevGoTs(o,ts){ o.stopPlay(); let A=o.getA(); const B=nightStartOf(ts); if(B!==A){ o.set(B); A=o.getA(); } let w=o.getW(); const a=Math.max(A,Math.min(w[0],ts)), b=Math.min(A+DAY,Math.max(w[1],ts)); if(a!==w[0]||b!==w[1]){ o.setW([a,b]); w=o.getW(); } o.sl.value=Math.max(0,Math.min(1000,(ts-w[0])/(w[1]-w[0])*1000)); o.draw(); try{ o.url(ts); }catch(_){} }
+function pevTimeEdit(lab,o){ if(!lab||lab.dataset.edit) return; const ts=o.ts(), {d}=loc(ts), v=`${d.getUTCFullYear()}-${p2(d.getUTCMonth()+1)}-${p2(d.getUTCDate())}T${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:${p2(d.getUTCSeconds())}`;
+  const inp=document.createElement('input'); inp.type='datetime-local'; inp.step='1'; inp.min='2016-01-01T00:00'; inp.max='2035-12-31T23:59'; inp.value=v; inp.className='pevDT'; inp.title=t('Date et heure exactes (à la seconde)');
+  lab.dataset.edit='1'; lab.textContent=''; lab.appendChild(inp); inp.focus(); let done=false;
+  const fin=ok=>{ if(done) return; done=true; const val=inp.value; delete lab.dataset.edit; inp.remove(); const m=ok&&val&&val.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)(?::(\d\d))?/);
+    if(m&&+m[1]>=2016){ const u=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)); let q=u-tzOff(u)*3600000; q=u-tzOff(q)*3600000; pevGoTs(o,q); } else o.draw(); };
+  inp.addEventListener('keydown',ev=>{ ev.stopPropagation(); if(ev.key==='Enter'){ ev.preventDefault(); fin(true); } else if(ev.key==='Escape'){ ev.preventDefault(); fin(false); } });
+  inp.addEventListener('change',()=>{ if(matchMedia('(pointer:coarse)').matches) fin(true); });   /* téléphone : validation du sélecteur */
+  inp.addEventListener('blur',()=>setTimeout(()=>fin(true),0)); ['pointerdown','click','dblclick'].forEach(e=>inp.addEventListener(e,ev=>ev.stopPropagation())); }
+function pevTimeLab(id,o){ PEV_TE[id]=o; const lab=document.getElementById(id); if(!lab) return; lab.classList.add('pevTL'); lab.title=t('Cliquer pour choisir la date et l’heure exactes (à la seconde)'); lab.addEventListener('click',()=>pevTimeEdit(lab,o)); }
+/* ---------- temps réel : l’animation suit l’horloge, à toute heure (la fenêtre s’étend à l’heure actuelle) ; démarre seule si la planète est levée à l’ouverture ou se lève pendant la visite ---------- */
+function pevRt(o){ const R={on:false,touched:false,iv:0};
+  const sync=()=>{ const now=Date.now(); let A=o.getA(); if(A==null||now<A||now>=A+DAY){ o.set(nightStartOf(now)); A=o.getA(); } let w=o.getW(); const a=Math.max(A,Math.min(w[0],now-20*60000)), b=Math.min(A+DAY,Math.max(w[1],now+20*60000)); if(a!==w[0]||b!==w[1]){ o.setW([a,b]); w=o.getW(); }
+    o.sl.value=Math.max(0,Math.min(1000,(now-w[0])/(w[1]-w[0])*1000)); o.draw(); };
+  R.start=user=>{ if(user) R.touched=true; o.stopPlay(true); R.on=true; const sp=document.getElementById(o.spd); if(sp) sp.value='rt'; const b=document.getElementById(o.play); b.textContent='⏸'; b.title=t('Pause'); wlSet(o.P,true); try{ pevSetUrl(o.pl,null); }catch(_){} sync(); clearInterval(R.iv); R.iv=setInterval(()=>{ if(R.on&&!document.hidden) sync(); },3000); };
+  R.stop=()=>{ if(!R.on) return; R.on=false; clearInterval(R.iv); R.iv=0; const sp=document.getElementById(o.spd); if(sp&&sp.value==='rt') sp.value=pevSpdStored(); const b=document.getElementById(o.play); b.textContent='▶'; b.title=t('Lecture'); wlSet(o.P,false); try{ o.draw(); }catch(_){} };
+  R.play=()=>{ const b=document.getElementById(o.play); if(b&&!pevPlaying({play:o.play})) b.click(); };
+  R.up=()=>{ try{ return altOf(Date.now()).j>0; }catch(_){ return false; } };
+  R.badge=ts=>{ let h=''; if(R.on) h+=' · ● '+t('temps réel'); try{ const v=altOf(ts); if(v.j<0) h+=' · '+o.below; else if(v.s>-0.8) h+=' · '+t('Soleil levé ({0}°)',nf(v.s,0)); }catch(_){} return h; };
+  R.auto=()=>{ if(!PEV_T&&R.up()) R.start(false); setInterval(()=>{ if(!R.on&&!R.touched&&!PEV_T&&!pevPlaying({play:o.play})&&!document.hidden&&R.up()) R.start(false); },60000); };
+  return R; }
 function pevSpdVal(id){ const el=document.getElementById(id); return el?parseFloat(el.value)||1:1; }
 /* ---------- commandes façon lecteur vidéo : clic = lecture / pause, double-clic = plein écran, barre de temps qui reprend la lecture, clavier ---------- */
 function pevCtl(c){ const id=(c&&c.id)||'', p=id.startsWith('jn')?'jn':id.startsWith('mn')?'mn':''; return p?{play:p+'Play',stop:p+'Stop',sl:p+'Sl',cv:p+'Cv'}:{play:'playBtn',stop:'stopBtn',sl:'slider',cv:'cv1'}; }
 function pevPlaying(C){ const b=document.getElementById(C.play); return !!b&&/⏸|❚/.test(b.textContent); }
 function pevToggle(C,wrap){ const b=document.getElementById(C.play); if(!b) return; b.click(); if(wrap){ let f=wrap.querySelector('.pevFlash'); if(!f){ f=document.createElement('div'); f.className='pevFlash'; wrap.appendChild(f); }
   f.textContent=pevPlaying(C)?'▶':'❚❚'; f.classList.add('on'); requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('on'))); } }
-for(const id of ['cv1','cv3','jnCv','jnCfg','mnCv','mnPh']){ const c=document.getElementById(id); if(!c) continue; let d=null, tm=0;
-  if(!ZMS[id]){ c.style.cursor='pointer'; c.title=t('Clic : lecture / pause · double-clic : plein écran'); }
+for(const id of ['cv1','cv3','cv4','jnCv','jnCfg','jnEv','jnAlt','mnCv','mnPh','mnTl','mnAlt']){ const c=document.getElementById(id); if(!c) continue; let d=null, tm=0; const fsOnly=id==='jnEv'; /* « Événements de la nuit » : hors plein écran, un clic ouvre la fiche */
+  if(!ZMS[id]&&!fsOnly){ c.style.cursor='pointer'; c.title=t('Clic : lecture / pause · double-clic : plein écran'); }
   c.addEventListener('pointerdown',ev=>{ d={x:ev.clientX,y:ev.clientY,t:performance.now(),n:ev.isPrimary?1:2}; });
   c.addEventListener('pointerup',ev=>{ if(!d) return; const moved=Math.hypot(ev.clientX-d.x,ev.clientY-d.y), dur=performance.now()-d.t, multi=d.n>1; d=null;
-    if(moved>6||dur>450||multi||ev.button>0) return; if(id==='cv1'&&!(cur&&dl.style.display==='block')) return;
+    if(moved>6||dur>450||multi||ev.button>0) return; if(id==='cv1'&&!(cur&&dl.style.display==='block')) return; if(fsOnly&&FS.cv!==c) return;
     if(tm){ clearTimeout(tm); tm=0; FS.cv===c?fsClose():fsOpen(c); return; }   // double clic / double toucher : plein écran
     tm=setTimeout(()=>{ tm=0; pevToggle(pevCtl(c),c.parentNode); },260); });
   c.addEventListener('dblclick',ev=>ev.preventDefault()); }
@@ -3268,7 +3295,7 @@ function pevDateSet(el,v){ if(document.activeElement!==el&&el.value!==v) el.valu
 const PEV_SW=(()=>{ try{ return sessionStorage.getItem('pevSw')==='1'; }catch(_){ return false; } })();   // arrivée par le sélecteur de planète : pas de défilement automatique
 const PEV_T=(()=>{ try{ const v=new URLSearchParams(location.search).get('t'); if(!v) return null; const q=Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(v)?v+'T20:00Z':v); /* date seule : soirée de cette date */ return isFinite(q)?q:null; }catch(_){ return null; } })();
 function pevShareUrl(planet,ts,extra){ const u=new URL(location.href); u.hash=''; const q=new URLSearchParams(); q.set('planet',planet); if(LANG!=='fr') q.set('lang',LANG);
-  q.set('t',new Date(Math.round(ts/60000)*60000).toISOString().slice(0,16)+'Z'); for(const [k,v] of Object.entries(extra||{})) q.set(k,v); u.search=q.toString().replace(/%3A/g,':'); return u.toString(); }
+  { const r=Math.round(ts/1000)*1000, iso=new Date(r).toISOString(); q.set('t',(r%60000?iso.slice(0,19):iso.slice(0,16))+'Z'); }   /* à la seconde si l’heure a été choisie à la seconde */ for(const [k,v] of Object.entries(extra||{})) q.set(k,v); u.search=q.toString().replace(/%3A/g,':'); return u.toString(); }
 // l'adresse suit la nuit et l'heure affichées (sans nouvelle entrée dans l'historique) ; « Cette nuit » la remet sans date
 function pevSetUrl(planet,ts){ try{ history.replaceState(history.state,'',ts==null?(()=>{ const u=new URL(location.href); u.searchParams.delete('t'); return u.toString().replace(/%3A/g,':'); })():pevShareUrl(planet,ts)); }catch(_){} }
 // date de la soirée (date locale du site au début de la nuit) : longue sur ordinateur, courte et sans ambiguïté sur smartphone
@@ -3287,7 +3314,7 @@ function jnPA(ts){ const T=(ts/86400000+2440587.5-2451545)/36525, a0=(268.056595
   return Math.atan2(Math.cos(d0)*Math.sin(a0-a),Math.sin(d0)*Math.cos(d)-Math.cos(d0)*Math.sin(d)*Math.cos(a0-a))/RD; }
 const jnIso=A=>{ const q=A+3600000, d=new Date(q+tzOff(q)*3600000); return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); };
 function jnTs(){ return JN.w[0]+(JN.w[1]-JN.w[0])*(+document.getElementById('jnSl').value)/1000; }
-function jnSet(A,keepNow){ A=pevClamp('jupiter',A,'jn'); jnGen(A); JN.A=A; tonNight('jupiter',A); const ow=obsWin({tm:A+DAY/2}); JN.ow=ow; JN.w=ow?[ow[0],ow[1]]:[A+6*3600000,A+18*3600000];
+function jnSet(A,keepNow){ A=pevClamp('jupiter',A,'jn'); jnGen(A); JN.A=A; tonNight('jupiter',A); const ow=obsWin({tm:A+DAY/2}); JN.ow=ow; JN.w=ow?[ow[0],ow[1]]:[A+6*3600000,A+18*3600000]; if(JN.ext&&JN.ext.A===A) JN.w=[Math.min(JN.w[0],JN.ext.w[0]),Math.max(JN.w[1],JN.ext.w[1])];   /* heure choisie ou temps réel hors de la fenêtre d’observation */
   pevDateSet(document.getElementById('jnDate'),jnIso(A)); jnHead(); const now=Date.now(), sl=document.getElementById('jnSl');
   if(!keepNow) sl.value=(now>=JN.w[0]&&now<=JN.w[1])?Math.round((now-JN.w[0])/(JN.w[1]-JN.w[0])*1000):0;
   const d1=A+3600000, d2=A+DAY-3600000;
@@ -3388,7 +3415,7 @@ function pevFit(P,H0,redraw,evId){ if(FITQ[P]) return; FITQ[P]=1; requestAnimati
   const Hc=FITH[P]??H0, n=Math.max(330,Math.min(H0,Math.max(Math.round(Hc-over),Math.floor(rH)))); if(Math.abs(n-Hc)>2){ FITH[P]=n; redraw(); } }); }
 window.addEventListener('resize',()=>{ FITH.jn=FITH.mn=null; });
 function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.contains('mobile')); jnHead(); const ts=jnTs(), mob=document.body.classList.contains('mobile'), cv=document.getElementById('jnCv');
-  document.getElementById('jnTime').textContent=`${fDate(ts)} ${fTime(ts)}`;
+  { const L=document.getElementById('jnTime'); if(!L.dataset.edit) L.textContent=`${fDate(ts)} ${fTime(ts,!JN.play&&!(JN.rt&&JN.rt.on))}`+(JN.rt?JN.rt.badge(ts):''); }
   let H, av=0, cfH=170, alH; if(mob){ const sh=document.querySelector('#jnPanel .jnslider').offsetHeight; av=Math.max(420,innerHeight-sh-12);
     cfH=Math.max(80,Math.round(av*0.12)); alH=Math.max(110,Math.round(av*0.17)); const evH=28+4*20, heads=3*17+6; /* place fixe pour 4 lignes d’événements : le globe garde la même taille d’une nuit à l’autre (au-delà, la page s’allonge) */
     H=Math.round(Math.max(200,Math.min(cv.clientWidth||340,av-evH-cfH-alH-heads))); } // le globe prend la place restante (au moins 200 px)
@@ -3400,31 +3427,32 @@ function jnHead(){ if(JN.A==null) return;
   { const o=document.getElementById('jnOut'), m=JN.A+DAY/2, out=!pevSeason(m); o.style.display=out?'':'none';
     o.textContent=out?t('Saison {0} — hors de la saison 2026-2027 : passages, ombres, éclipses par Jupiter et Grande Tache Rouge calculés par la page (à 2 ou 3 minutes près) ; phénomènes mutuels et passages multiples non listés.',seasonOf('jupiter',m))+(m<BA_FROM?' '+t('Ovale BA non affiché avant septembre 2026.'):''):''; } const tn=JN.A===tonightStart(), b=document.getElementById('jnNow');
   document.getElementById('jnH').textContent=tn?t('Jupiter cette nuit'):t('Jupiter, soirée du {0}',pevEveDate(JN.A)); b.style.display=''; b.style.visibility=tn?'hidden':''; b.textContent='↺ '+t('Cette nuit'); b.title=t('Revenir à la nuit en cours'); }
-function jnStopPlay(){ if(JN.play){ cancelAnimationFrame(JN.play); JN.play=null; try{ pevSetUrl('jupiter',jnTs()); }catch(_){} } const b=document.getElementById('jnPlay'); b.textContent='▶'; b.title=t('Lecture'); wlSet('jn',false); }
+function jnStopPlay(keepRt){ if(!keepRt&&JN.rt){ JN.rt.stop(); JN.rt.touched=true; } if(JN.play){ cancelAnimationFrame(JN.play); JN.play=null; try{ pevSetUrl('jupiter',jnTs()); }catch(_){} } const b=document.getElementById('jnPlay'); b.textContent='▶'; b.title=t('Lecture'); wlSet('jn',false); }
 function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.getElementById('jnPanel'); if(!P) return; P.style.display='';
   const sl=document.getElementById('jnSl'); jnSet(tonightStart());
-  if(PEV_T){ jnSet(nightStartOf(PEV_T)); sl.value=Math.max(0,Math.min(1000,Math.round((PEV_T-JN.w[0])/(JN.w[1]-JN.w[0])*1000))); if(!PEV_SW) setTimeout(()=>P.scrollIntoView({block:'start'}),700); }
-  sl.oninput=()=>jnDraw(); sl.onchange=()=>pevSetUrl('jupiter',jnTs());
+  if(PEV_T){ jnSet(nightStartOf(PEV_T)); JN.w=[Math.max(JN.A,Math.min(JN.w[0],PEV_T)),Math.min(JN.A+DAY,Math.max(JN.w[1],PEV_T))]; sl.value=Math.max(0,Math.min(1000,(PEV_T-JN.w[0])/(JN.w[1]-JN.w[0])*1000)); if(!PEV_SW) setTimeout(()=>P.scrollIntoView({block:'start'}),700); }
+  sl.oninput=()=>{ if(JN.rt&&JN.rt.on){ JN.rt.stop(); } if(JN.rt) JN.rt.touched=true; jnDraw(); }; sl.onchange=()=>pevSetUrl('jupiter',jnTs());
   const jnUrl=()=>pevSetUrl('jupiter',jnTs());
   document.getElementById('jnNow').onclick=()=>{ jnStopPlay(); jnSet(tonightStart()); jnDraw(); pevSetUrl('jupiter',null); };
   document.getElementById('jnDate').min='2016-01-01'; document.getElementById('jnDate').max='2035-12-31';
     pevDateField(document.getElementById('jnDate'),(y,m,d)=>{ const q=Date.UTC(y,m-1,d,20)-tzOff(Date.UTC(y,m-1,d,20))*3600000; jnStopPlay(); jnSet(nightStartOf(q)); jnDraw(); jnUrl(); });
   document.getElementById('jnPrev').onclick=()=>{ jnStopPlay(); jnSet(JN.A-DAY); jnDraw(); jnUrl(); };
   document.getElementById('jnNext').onclick=()=>{ jnStopPlay(); jnSet(JN.A+DAY); jnDraw(); jnUrl(); };
-  document.getElementById('jnPlay').onclick=()=>{ const b=document.getElementById('jnPlay'); if(JN.play){ jnStopPlay(); return; } if(+sl.value>=1000) sl.value=0; b.textContent='⏸'; b.title=t('Pause'); wlSet('jn',true);
+  document.getElementById('jnPlay').onclick=()=>{ const b=document.getElementById('jnPlay'); if(JN.rt&&JN.rt.on){ jnStopPlay(); try{ pevSetUrl('jupiter',jnTs()); }catch(_){} return; } if(JN.rt) JN.rt.touched=true; if(JN.play){ jnStopPlay(); return; } if(+sl.value>=1000) sl.value=0; b.textContent='⏸'; b.title=t('Pause'); wlSet('jn',true);
     let last=performance.now(); const step=tm=>{ if(!JN.play) return; JN.play=requestAnimationFrame(step); if(tm-last<PEV_MINDT) return; const dt=Math.min(100,tm-last); last=tm;
       const v=Math.min(1000,+sl.value+dt*0.05*pevSpdVal('jnSpd')); sl.value=v; jnDraw(); if(v>=1000) jnStopPlay(); };   /* même vitesse qu'avant (3/1000 de nuit toutes les 60 ms), en pas plus fins */
     JN.play=requestAnimationFrame(step); };
-  pevSpeed('jnSpd');
+  pevTimeLab('jnTime',{ts:jnTs,getA:()=>JN.A,set:A=>jnSet(A),getW:()=>JN.w,setW:w=>{ JN.w=w; JN.ext={A:JN.A,w:w.slice()}; },sl,draw:jnDraw,stopPlay:()=>jnStopPlay(),url:q=>pevSetUrl('jupiter',q)});
+  JN.rt=pevRt({P:'jn',pl:'jupiter',sl,spd:'jnSpd',play:'jnPlay',getA:()=>JN.A,set:A=>jnSet(A),getW:()=>JN.w,setW:w=>{ JN.w=w; JN.ext={A:JN.A,w:w.slice()}; },draw:jnDraw,stopPlay:k=>jnStopPlay(k),below:t('Jupiter sous l’horizon')}); pevSpeed('jnSpd',JN.rt);
   document.getElementById('jnStop').onclick=()=>{ jnStopPlay(); sl.value=0; jnDraw(); jnUrl(); };
   document.getElementById('jnLink').onclick=ev=>pevCopy(pevShareUrl('jupiter',jnTs()),ev.currentTarget);
-  document.getElementById('jnEv').onclick=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), y=ev.clientY-r.top, i=Math.floor((y-g.y0)/g.rh); const q=JN.rows[i]; if(q&&i>=0) openDetail(q); };
+  document.getElementById('jnEv').onclick=ev=>{ if(FS.cv===ev.currentTarget) return; const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), y=ev.clientY-r.top, i=Math.floor((y-g.y0)/g.rh); const q=JN.rows[i]; if(q&&i>=0) openDetail(q); };
   document.getElementById('jnEv').onmousemove=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)){ ev.currentTarget.title=''; return; } const [p1,p2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2]; ev.currentTarget.title=(q.k==='GTR'?jnEvName(q)+' · '+t('méridien central')+' '+fTime(q.tm):title(q)+' · '+fTime(p1)+(p2>p1?' → '+fTime(p2):'')); };
   let rz=null; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(jnDraw,150); });
   window.jnGo=A=>{ jnStopPlay(); jnSet(A); jnDraw(); jnUrl(); };
   window.jnRefresh=()=>{ if(JN.A==null) return; const k=jnTs(); jnSet(JN.A,true); jnDraw(); };
   watchCv(['jnCv','jnCfg','jnEv','jnAlt'],jnDraw);
-  jnDraw(); setTimeout(jnDraw,800); }
+  jnDraw(); setTimeout(jnDraw,800); JN.rt.auto(); }
 /* ---------- démarrage ---------- */
 let pref=null; try{pref=localStorage.getItem('phemuMobile');}catch(_){}
 buildCats(); buildTR(); buildJE(); buildGTR(); computeMutIn(); EV.forEach(e=>{ if(e._split) visEv(e); });
