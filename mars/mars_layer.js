@@ -168,7 +168,9 @@ function mGlobe(cv,ts,H){
   /* zoom : cible du suivi = milieu du limbe nocturne (là où chercher nuages d’altitude et aurores) */
   let tA=null, tB=0; for(let a=0;a<360;a+=3){ const u=Math.cos((a+.5)*RD), v=Math.sin((a+.5)*RD), xw=u*wv[0]+v*wv[1], yn=u*nv[0]+v*nv[1], la=Math.asin(Math.max(-1,Math.min(1,yn*cD)))/RD, lo=g.CM+Math.atan2(-xw,-yn*sD)/RD, dn=-mdot(mvec(la,((lo%360)+360)%360),s); if(dn>tB){ tB=dn; tA=a; } }
   const rr=1+60/MRM*4, ZMC=cv===cv1||cv.id==='mnCv', V=ZMC?(zmUse(cv),zmBegin(w,h,cx,cy,R,tA==null?null:[Math.cos((tA+.5)*RD)*rr,-Math.sin((tA+.5)*RD)*rr,0.3],8,1,cv===cv1?1:(Math.min(w,h)/2)/(R*7.4))):{z:1,X:cx,Y:cy}, Z=V.z, Sx=(cx-V.X)*Z+w/2, Sy=(cy-V.Y)*Z+h/2, SR=R*Z, bb=[0,0,0];
-  const dpr=DPR(), T0=(MMAG&&TEX.mg)||TEX.m, T=T0&&!MMAG?texPick(T0,SR*dpr):T0, BL=Z>1.2||T!==T0, W=Math.round(w*dpr), img=x.getImageData(0,0,W,Math.round(h*dpr)), d=img.data;
+  const dpr=DPR(), T0=(MMAG&&TEX.mg)||TEX.m, T=T0&&!MMAG?texPick(T0,SR*dpr):T0, BL=Z>1.2||T!==T0, W=Math.round(w*dpr);
+  const GX0=Math.max(0,Math.floor((Sx-SR)*dpr)), GY0=Math.max(0,Math.floor((Sy-SR)*dpr)), GX1=Math.min(W,Math.ceil((Sx+SR)*dpr)), GY1=Math.min(Math.round(h*dpr),Math.ceil((Sy+SR)*dpr));
+  if(!glMars(x,T0,magAt,GX0,GY0,GX1-GX0,GY1-GY0,dpr,Sx,Sy,SR,wv,nv,cD,sD,g.CM,s,MMAG,!T0&&!!TEX_SRC.m)){ const img=x.getImageData(0,0,W,Math.round(h*dpr)), d=img.data;
   for(let py=Math.max(0,Math.floor((Sy-SR)*dpr));py<Math.min(h*dpr,(Sy+SR)*dpr);py++) for(let px=Math.max(0,Math.floor((Sx-SR)*dpr));px<Math.min(W,(Sx+SR)*dpr);px++){
     const u=(px/dpr-Sx)/SR, v=(py/dpr-Sy)/SR, r2=u*u+v*v; if(r2>1) continue; const z=Math.sqrt(1-r2), xw=u*wv[0]+v*wv[1], yn=u*nv[0]+v*nv[1];
     const la=Math.asin(Math.max(-1,Math.min(1,yn*cD+z*sD)))/RD, lo=(((g.CM+Math.atan2(-xw,z*cD-yn*sD)/RD)%360)+360)%360, lit=mdot(mvec(la,lo),s), k=(py*W+px)*4;
@@ -176,7 +178,7 @@ function mGlobe(cv,ts,H){
     let c=lit>0?b.map(q=>q*(0.45+0.6*Math.pow(lit,0.45))):[b[0]*0.13+10,b[1]*0.13+8,b[2]*0.13+14];
     if(!MMAG&&la<5){ const mz=magAt(la,lo); if(mz===2) c=lit>0?[c[0]*0.55+60,c[1]*0.45+20,c[2]*0.5+120]:[70,40,115]; else if(mz===1) c=lit>0?[c[0]*0.8+28,c[1]*0.75+10,c[2]*0.8+55]:[c[0]+18,c[1]+8,c[2]+38]; }
     d[k]=c[0]; d[k+1]=c[1]; d[k+2]=c[2]; d[k+3]=255; }
-  x.putImageData(img,0,0);
+  x.putImageData(img,0,0); }
   ZS=Z; if(Z!==1){ x.translate(w/2,h/2); x.scale(Z,Z); x.translate(-V.X,-V.Y); }
   x.lineWidth=0.6/Z; x.strokeStyle='rgba(255,235,220,.22)';
   for(let lo=0;lo<360;lo+=30){ x.beginPath(); let on=false; for(let la=-90;la<=90;la+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }

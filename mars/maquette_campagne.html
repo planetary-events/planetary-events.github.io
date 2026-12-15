@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Maquette — informations de la campagne (Mars)</title>
+<style>
+body{background:#0b1020;color:#dfe6ff;font:14px system-ui,sans-serif;margin:0;padding:24px;max-width:1100px}
+h1{font-size:20px;margin:0 0 4px} h2{font-size:15px;color:#9fb3ff;margin:26px 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.note{color:#8f9bbd;font-size:12.5px;margin:2px 0 10px}
+.row{display:flex;gap:18px;flex-wrap:wrap}
+.box{background:#121a33;border:1px solid #26335f;border-radius:10px;padding:12px 14px;flex:1;min-width:300px}
+.card{background:#162043;border:1px solid #2b3a6e;border-radius:8px;padding:8px 10px;margin:6px 0}
+.card b{display:block;font-size:15px} .card span{color:#9aa7c7;font-size:12px}
+.old{opacity:.55;text-decoration:line-through} .new{color:#8dffb6}
+.tag{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11.5px;margin-left:4px}
+.cap{font-size:12px;color:#9aa7c7;margin-top:6px}
+.leg{font-size:11.5px;margin-top:4px} .g{color:#78ffaa} .o{color:#ffb86b} .v{color:#c89bff}
+.day{display:inline-block;width:92px;border-radius:8px;padding:6px;margin:3px;text-align:center;font-size:12px;border:1px solid #2b3a6e}
+a{color:#8fb8ff}
+.hl{background:rgba(141,255,182,.08);border-left:3px solid #8dffb6;padding:6px 10px;border-radius:4px}
+</style></head><body>
+<h1>Maquette : informations de la campagne aurores et nuages (partie Mars)</h1>
+<div class="note">Proposition visuelle seulement : rien n’est modifié sur la page. En vert : ce qui est nouveau ou changé. Exemple : nuit du 14 décembre 2026, diamètre 8,7″.</div>
+
+<h2>1. Correction des altitudes : variante B (deux repères)</h2>
+<div class="row"><div class="box">
+  <svg viewBox="0 0 300 260" width="100%" style="max-width:320px;display:block;margin:8px auto">
+   <defs><radialGradient id="m" cx="40%" cy="38%"><stop offset="0" stop-color="#d98a55"/><stop offset="1" stop-color="#7a3b1e"/></radialGradient></defs>
+   <circle cx="140" cy="130" r="100" fill="url(#m)"/>
+   <path d="M 226 60 A 112 112 0 0 1 226 200" stroke="#ffb86b" stroke-width="4" fill="none"/>
+   <path d="M 238 50 A 128 128 0 0 1 238 210" stroke="#78ffaa" stroke-width="7" fill="none" opacity=".85"/>
+  </svg>
+  <div class="leg"><span class="o">orange : zone où chercher les nuages d’altitude (≈ 90 km)</span> · <span class="g">vert : zone où chercher les aurores (140 km bleu-vert, 160 km rouge)</span> — échelle de la hauteur ×4</div>
+  <div class="card"><b><span class="old">0,13–0,18″</span> <span class="new">0,12″ · 0,18–0,21″</span></b><span class="new">nuages d’altitude (≈ 90 km) · aurores (140–160 km) au-delà du limbe nocturne</span></div>
+</div></div>
+<div class="note">La fiche, la légende et les méthodes passent de « 100–140 km » à ces valeurs, d’après le message de l’équipe : nuage observé vers 92 km, aurores modélisées vers 140 km pour le bleu et le vert, vers 160 km pour le rouge.</div>
+
+<h2>2. Côté soir ou côté matin (fiche « limite jour-nuit »)</h2>
+<div class="row">
+ <div class="box"><b>Aujourd’hui (avant l’opposition)</b>
+  <div class="card"><b>Coucher du Soleil · <span class="new">côté soir</span></b><span>limite jour-nuit visible sur Mars (heure martienne au centre du disque : 14,4 h)<span class="new"> · côté matin visible après l’opposition du 19 février 2027</span></span></div></div>
+ <div class="box"><b>Après l’opposition</b>
+  <div class="card"><b>Lever du Soleil · <span class="new">côté matin ☁</span></b><span>limite jour-nuit visible sur Mars (heure martienne au centre du disque : 9,6 h)<span class="new"> · côté où l’équipe s’attend à plus de nuages d’altitude</span></span></div></div>
+</div>
+
+<h2>3. Bulletin COMEA : jours calmes</h2>
+<div class="box">
+ <div><span class="day" style="background:#16324a">lun. 14<br><b>Calme</b><br><span class="new">☁ favorable aux nuages</span></span><span class="day" style="background:#1d3a2c">mar. 15<br><b>Normal</b></span><span class="day" style="background:#4a3a14">mer. 16<br><b>Actif</b></span><span class="day" style="background:#4a1c1c">jeu. 17<br><b>Fort</b><br><span class="new">✦ favorable aux aurores</span></span></div>
+ <div class="cap new">Mentions prudentes (« favorable à… »), car ce sont des hypothèses et des prévisions, pas des certitudes. Soleil calme : davantage de rayons cosmiques atteignent Mars, ce qui pourrait favoriser les nuages d’altitude (hypothèse de l’équipe). Vent solaire fort ou CME vers Mars : conditions favorables aux aurores. Les jours « Normal » et « Actif » restent sans mention.</div>
+</div>
+
+<h2>4. Cadre de la campagne : filtres, signalement et alertes</h2>
+<div class="box hl">
+ <div><b>🎯 Filtres conseillés</b> : caméra monochrome, images LRVB, plus si possible des filtres à bande étroite sur les raies recherchées (412 et 434 nm bleu, 557,7 nm vert, 630 nm rouge<span class="new"> ; pour le bleu, par exemple le filtre <a href="https://www.edmundoptics.fr/p/425nm-cwl-25mm-dia-hard-coated-od-4-50nm-bandpass-filter/29361/"><b>Edmund Optics 425 nm</b> (bande passante 50 nm, Ø 25 mm) ↗</a>, conseillé lors de la campagne précédente, à adapter aux coulants astronomiques et à alterner avec un filtre bleu large</span>) ; caméra couleur, simples images RVB, utiles surtout pour les nuages.</div>
+ <div style="margin-top:6px"><b>✉ Vous avez vu quelque chose ?</b> Répondez au message de la campagne en indiquant l’heure de l’observation en temps universel (TU) et les filtres utilisés.</div>
+ <div style="margin-top:6px"><b>🔔 Alertes sur smartphone (ntfy)</b> <span class="new">— au lieu du lien actuel, qui ne fonctionne pas bien :</span>
+  <ol style="margin:4px 0 0 18px;padding:0" class="new"><li>installez l’application ntfy (Android ou iPhone) ;</li><li>appuyez sur +, sujet <b>mars-aurora</b> ;</li><li>choisissez « utiliser un autre serveur » et entrez <b>https://ntfy.comea.space</b>, puis autorisez les notifications.</li></ol>
+  <div class="cap new">Variante : un simple lien vers le message du forum qui donne ces instructions, dès qu’il existe (le forum n’en contient pas encore).</div></div>
+</div>
+<div class="note">Les liens vers le bulletin COMEA et le forum restent tels quels ; seul le lien ntfy est remplacé.</div>
+
+<h2>5. Méthodes (partie Mars) : références</h2>
+<div class="box"><b>Références de la campagne</b> : <span class="new">nuage d’altitude observé vers 92 km lors de la campagne précédente (<a href="https://lirias.kuleuven.be/3692662">Lirias, KU Leuven</a>) · raie verte de l’oxygène à 557,7 nm détectée depuis le sol de Mars par le rover Perseverance (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12077521/">Knutsen et al., 2025</a>).</span></div>
+
+<h2>6. Détail technique (invisible)</h2>
+<div class="box">Un lien qui ne contient qu’une date, par exemple <code>?planet=mars&amp;t=2026-12-20</code>, ouvrira la <span class="new">soirée du 20 décembre</span> au lieu de celle du 19.</div>
+
+<div class="note" style="margin-top:20px">Tout le texte nouveau serait traduit dans les 9 langues.</div>
+</body></html>

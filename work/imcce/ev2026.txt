@@ -1,0 +1,1055 @@
+--------------------------------------------------------------------------------
+                           Phenomena of the Galilean
+                       satellites of Jupiter 2026 (UT)
+                                 (TT-UT = 69s)
+                       Institut de Mécanique Céleste 
+                         et de Calcul des Epémérides
+                           IMCCE / Paris Observatory
+                         77 AVENUE DENFERT ROCHEREAU 
+                            F-75014 PARIS (FRANCE)
+-------------------------------------------------------------------------------
+26 1  0  120  III SH E   8  437   II SH I  15 2151    I EC R  24  316   II OC D
+26 1  0  224  III TR E   8  443   II TR I                     24  649   II EC R
+26 1  0 1825    I SH I   8  728   II SH E  16 1632    I TR I  24 1536    I OC D
+26 1  0 1840    I TR I   8  734   II TR E  16 1642    I SH I  24 1814    I EC R
+26 1  0 2041    I SH E   8 1740    I EC D  16 1849    I TR E  24 2225  III OC D
+26 1  0 2056    I TR E   8 1959    I OC R  16 1858    I SH E                   
+26 1                                                          25  314  III EC R
+26 1  1  2 1   II SH I   9 1448    I SH I  17  1 2   II OC D  25 1242    I TR I
+26 1  1  229   II TR I   9 1449    I TR I  17  413   II EC R  25 13 5    I SH I
+26 1  1  452   II SH E   9 17 4    I SH E  17 1352    I OC D  25 1459    I TR E
+26 1  1  520   II TR E   9 17 5    I TR E  17 1619    I EC R  25 1522    I SH E
+26 1  1 1545    I EC D   9 2247   II EC D  17 19 9  III OC D  25 2220   II TR I
+26 1  1 1815    I OC R                     17 2314  III EC R  25 23 8   II SH I
+26 1  1 2012   IV EC D  10  139   II OC R                                      
+26 1                    10  7 1   IV TR I  18 1058    I TR I  26  111   II TR E
+26 1  2  2 8   IV OC R  10  7 2   IV SH I  18 1111    I SH I  26  159   II SH E
+26 1  2 1254    I SH I  10 1055   IV SH E  18 1215   IV OC D  26 10 2    I OC D
+26 1  2 13 5    I TR I  10 1056   IV TR E  18 1314    I TR E  26 1243    I EC R
+26 1  2 1510    I SH E  10 12 8    I OC D  18 1327    I SH E  26 2110   IV TR I
+26 1  2 1522    I TR E  10 1425    I EC R  18 1811   IV EC R                   
+26 1  2 2012   II EC D  10 1554  III OC D  18 20 5   II TR I  27  1 4   IV SH I
+26 1  2 2325   II OC R  10 1914  III EC R  18 2031   II SH I  27  1 4   IV TR E
+26 1                                       18 2256   II TR E  27  5 2   IV SH E
+26 1  3 1014    I EC D  11  915    I TR I  18 2323   II SH E  27  7 9    I TR I
+26 1  3 1158  III EC D  11  916    I SH I                     27  734    I SH I
+26 1  3 1241    I OC R  11 1131    I TR E  19  818    I OC D  27  925    I TR E
+26 1  3 1558  III OC R  11 1133    I SH E  19 1048    I EC R  27  950    I SH E
+26 1                    11 1751   II TR I                     27 1624   II OC D
+26 1  4  722    I SH I  11 1755   II SH I  20  524    I TR I  27 20 7   II EC R
+26 1  4  731    I TR I  11 2042   II TR E  20  539    I SH I                   
+26 1  4  938    I SH E  11 2046   II SH E  20  740    I TR E  28  428    I OC D
+26 1  4  947    I TR E                     20  756    I SH E  28  711    I EC R
+26 1  4 1519   II SH I  12  634    I OC D  20 14 9   II OC D  28 1212  III TR I
+26 1  4 1536   II TR I  12  853    I EC R  20 1731   II EC R  28 14 1  III SH I
+26 1  4 1810   II SH E                                        28 1529  III TR E
+26 1  4 1828   II TR E  13  341    I TR I  21  244    I OC D  28 1720  III SH E
+26 1                    13  345    I SH I  21  517    I EC R                   
+26 1  5  442    I EC D  13  557    I TR E  21  854  III TR I  29  135    I TR I
+26 1  5  7 7    I OC R  13  6 1    I SH E  21 10 2  III SH I  29  2 3    I SH I
+26 1                    13 1155   II OC D  21 1211  III TR E  29  351    I TR E
+26 1  6  151    I SH I  13 1455   II EC R  21 1320  III SH E  29  419    I SH E
+26 1  6  157    I TR I                     21 2350    I TR I  29 1128   II TR I
+26 1  6  4 7    I SH E  14  1 0    I OC D                     29 1225   II SH I
+26 1  6  413    I TR E  14  322    I EC R  22  0 8    I SH I  29 1419   II TR E
+26 1  6  930   II EC D  14  538  III TR I  22  2 6    I TR E  29 1517   II SH E
+26 1  6 1232   II OC R  14  6 2  III SH I  22  224    I SH E  29 2254    I OC D
+26 1  6 2311    I EC D  14  855  III TR E  22  913   II TR I                   
+26 1                    14  920  III SH E  22  949   II SH I  30  140    I EC R
+26 1  7  133    I OC R  14 22 6    I TR I  22 12 3   II TR E  30 20 1    I TR I
+26 1  7  2 3  III SH I  14 2214    I SH I  22 1240   II SH E  30 2031    I SH I
+26 1  7  223  III TR I                     22 2110    I OC D  30 2217    I TR E
+26 1  7  520  III SH E  15  023    I TR E  22 2345    I EC R  30 2247    I SH E
+26 1  7  540  III TR E  15  030    I SH E                                      
+26 1  7 2019    I SH I  15  658   II TR I  23 1816    I TR I  31  532   II OC D
+26 1  7 2023    I TR I  15  713   II SH I  23 1837    I SH I  31  925   II EC R
+26 1  7 2235    I SH E  15  949   II TR E  23 2032    I TR E  31 1720    I OC D
+26 1  7 2239    I TR E  15 10 4   II SH E  23 2053    I SH E  31 20 9    I EC R
+26 1                    15 1926    I OC D                   
+26 2  1  144  III OC D   8  5 6  III OC D  15  832  III OC D  22  153    I EC R
+26 2  1  714  III EC R   8 1115  III EC R  15 1150  III OC R  22 12 2  III OC D
+26 2  1 1427    I TR I   8 1613    I TR I  15 1154  III EC D  22 1520  III OC R
+26 2  1 15 0    I SH I   8 1655    I SH I  15 1516  III EC R  22 1553  III EC D
+26 2  1 1643    I TR E   8 1829    I TR E  15 18 0    I TR I  22 1916  III EC R
+26 2  1 1716    I SH E   8 1911    I SH E  15 1850    I SH I  22 1948    I TR I
+26 2                                       15 2016    I TR E  22 2045    I SH I
+26 2  2  037   II TR I   9  255   II TR I  15 21 6    I SH E  22 22 3    I TR E
+26 2  2  144   II SH I   9  420   II SH I                     22 23 1    I SH E
+26 2  2  327   II TR E   9  545   II TR E  16  515   II TR I                   
+26 2  2  435   II SH E   9  711   II SH E  16  656   II SH I  23  737   II TR I
+26 2  2 1147    I OC D   9 1332    I OC D  16  8 4   II TR E  23  932   II SH I
+26 2  2 1437    I EC R   9 1632    I EC R  16  947   II SH E  23 1026   II TR E
+26 2                                       16 1519    I OC D  23 1222   II SH E
+26 2  3  854    I TR I  10 1040    I TR I  16 1827    I EC R  23 17 7    I OC D
+26 2  3  929    I SH I  10 1123    I SH I                     23 2022    I EC R
+26 2  3 1110    I TR E  10 1255    I TR E  17 1227    I TR I                   
+26 2  3 1145    I SH E  10 1340    I SH E  17 1318    I SH I  24 1415    I TR I
+26 2  3 1840   II OC D  10 2058   II OC D  17 1442    I TR E  24 1513    I SH I
+26 2  3 2243   II EC R                     17 1535    I SH E  24 1630    I TR E
+26 2                    11  120   II EC R  17 2319   II OC D  24 1730    I SH E
+26 2  4  235   IV OC D  11  759    I OC D                                      
+26 2  4  613    I OC D  11 11 1    I EC R  18  357   II EC R  25  141   II OC D
+26 2  4  630   IV OC R  11 1856  III TR I  18  946    I OC D  25  634   II EC R
+26 2  4  815   IV EC D  11 2159  III SH I  18 1256    I EC R  25 1134    I OC D
+26 2  4  9 6    I EC R  11 2212  III TR E  18 2224  III TR I  25 1451    I EC R
+26 2  4 1220   IV EC R                                                         
+26 2  4 1532  III TR I  12  119  III SH E  19  139  III TR E  26  156  III TR I
+26 2  4 18 0  III SH I  12  5 6    I TR I  19  158  III SH I  26  512  III TR E
+26 2  4 1849  III TR E  12  552    I SH I  19  519  III SH E  26  559  III SH I
+26 2  4 2119  III SH E  12  722    I TR E  19  654    I TR I  26  842    I TR I
+26 2                    12  8 8    I SH E  19  747    I SH I  26  920  III SH E
+26 2  5  320    I TR I  12 1150   IV TR I  19  9 9    I TR E  26  942    I SH I
+26 2  5  357    I SH I  12 1542   IV TR E  19 10 3    I SH E  26 1058    I TR E
+26 2  5  536    I TR E  12 16 5   II TR I  19 1825   II TR I  26 1158    I SH E
+26 2  5  614    I SH E  12 1738   II SH I  19 2014   II SH I  26 2049   II TR I
+26 2  5 1346   II TR I  12 1854   II TR E  19 2115   II TR E  26 2250   II SH I
+26 2  5 15 2   II SH I  12 19 6   IV SH I  19 23 4   II SH E  26 2338   II TR E
+26 2  5 1636   II TR E  12 2028   II SH E                                      
+26 2  5 1753   II SH E  12 2310   IV SH E  20  413    I OC D  27  140   II SH E
+26 2                                       20  725    I EC R  27  6 1    I OC D
+26 2  6  039    I OC D  13  226    I OC D  20 1736   IV OC D  27  920    I EC R
+26 2  6  335    I EC R  13  530    I EC R  20 2131   IV OC R                   
+26 2  6 2146    I TR I  13 2333    I TR I                     28  3 9    I TR I
+26 2  6 2226    I SH I                     21  120    I TR I  28  411    I SH I
+26 2                    14  021    I SH I  21  216    I SH I  28  525    I TR E
+26 2  7  0 2    I TR E  14  149    I TR E  21  218   IV EC D  28  627    I SH E
+26 2  7  042    I SH E  14  237    I SH E  21  336    I TR E  28 1454   II OC D
+26 2  7  749   II OC D  14 10 8   II OC D  21  432    I SH E  28 1953   II EC R
+26 2  7 12 2   II EC R  14 1439   II EC R  21  628   IV EC R
+26 2  7 19 6    I OC D  14 2052    I OC D  21 1230   II OC D
+26 2  7 22 4    I EC R  14 2358    I EC R  21 1716   II EC R
+26 2                                       21 2240    I OC D
+26 3  1  029    I OC D   8 2352  III EC D  16  716  III EC R  24  030    I OC D
+26 3  1  319   IV TR I                     16 1456   II TR I  24  4 2    I EC R
+26 3  1  348    I EC R   9  035    I SH I  16 1720   II SH I  24 2140    I TR I
+26 3  1  712   IV TR E   9  143    I TR E  16 1745   II TR E  24 2255    I SH I
+26 3  1 13 8   IV SH I   9  251    I SH E  16 20 9   II SH E  24 2355    I TR E
+26 3  1 1537  III OC D   9  316  III EC R  16 2238    I OC D                   
+26 3  1 1717   IV SH E   9  933   IV OC D                     25  111    I SH E
+26 3  1 1854  III OC R   9 1227   II TR I  17  2 7    I EC R  25 1136   II OC D
+26 3  1 1953  III EC D   9 1330   IV OC R  17 1947   IV TR I  25 17 4   II EC R
+26 3  1 2137    I TR I   9 1444   II SH I  17 1947    I TR I  25 1858    I OC D
+26 3  1 2240    I SH I   9 1516   II TR E  17 2059    I SH I  25 2231    I EC R
+26 3  1 2316  III EC R   9 1734   II SH E  17 22 2    I TR E                   
+26 3  1 2352    I TR E   9 2022   IV EC D  17 2315    I SH E  26  230   IV OC D
+26 3                     9 2046    I OC D  17 2341   IV TR E  26  630   IV OC R
+26 3  2  056    I SH E                                        26 1425   IV EC D
+26 3  2 10 1   II TR I  10  012    I EC R  18  711   IV SH I  26 16 8    I TR I
+26 3  2 12 8   II SH I  10  037   IV EC R  18  9 4   II OC D  26 1654  III TR I
+26 3  2 1250   II TR E  10 1755    I TR I  18 1124   IV SH E  26 1724    I SH I
+26 3  2 1458   II SH E  10 19 4    I SH I  18 1426   II EC R  26 1824    I TR E
+26 3  2 1856    I OC D  10 2010    I TR E  18 17 6    I OC D  26 1846   IV EC R
+26 3  2 2217    I EC R  10 2120    I SH E  18 2036    I EC R  26 1940    I SH E
+26 3                                                          26 2010  III TR E
+26 3  3 16 4    I TR I  11  634   II OC D  19 13 3  III TR I  26 2158  III SH I
+26 3  3 17 9    I SH I  11 1149   II EC R  19 1415    I TR I                   
+26 3  3 1820    I TR E  11 1514    I OC D  19 1528    I SH I  27  121  III SH E
+26 3  3 1925    I SH E  11 1841    I EC R  19 1619  III TR E  27  643   II TR I
+26 3                                       19 1630    I TR E  27  913   II SH I
+26 3  4  4 6   II OC D  12  916  III TR I  19 1744    I SH E  27  932   II TR E
+26 3  4  911   II EC R  12 1223    I TR I  19 1759  III SH I  27 12 3   II SH E
+26 3  4 1323    I OC D  12 1232  III TR E  19 2121  III SH E  27 1327    I OC D
+26 3  4 1646    I EC R  12 1333    I SH I                     27 17 0    I EC R
+26 3                    12 1359  III SH I  20  411   II TR I                   
+26 3  5  534  III TR I  12 1438    I TR E  20  637   II SH I  28 1036    I TR I
+26 3  5  849  III TR E  12 1549    I SH E  20  7 0   II TR E  28 1152    I SH I
+26 3  5  958  III SH I  12 1721  III SH E  20  927   II SH E  28 1252    I TR E
+26 3  5 1032    I TR I                     20 1134    I OC D  28 14 8    I SH E
+26 3  5 1137    I SH I  13  141   II TR I  20 15 5    I EC R                   
+26 3  5 1247    I TR E  13  4 2   II SH I                     29  054   II OC D
+26 3  5 1320  III SH E  13  430   II TR E  21  843    I TR I  29  623   II EC R
+26 3  5 1354    I SH E  13  652   II SH E  21  957    I SH I  29  755    I OC D
+26 3  5 2314   II TR I  13  942    I OC D  21 1058    I TR E  29 1128    I EC R
+26 3                    13 1310    I EC R  21 1213    I SH E                   
+26 3  6  126   II SH I                     21 2220   II OC D  30  5 5    I TR I
+26 3  6  2 3   II TR E  14  651    I TR I                     30  621    I SH I
+26 3  6  416   II SH E  14  8 1    I SH I  22  346   II EC R  30  641  III OC D
+26 3  6  751    I OC D  14  9 6    I TR E  22  6 2    I OC D  30  721    I TR E
+26 3  6 1115    I EC R  14 1018    I SH E  22  933    I EC R  30  837    I SH E
+26 3                    14 1949   II OC D                     30 10 1  III OC R
+26 3  7  459    I TR I                     23  248  III OC D  30 1151  III EC D
+26 3  7  6 6    I SH I  15  1 8   II EC R  23  311    I TR I  30 1518  III EC R
+26 3  7  715    I TR E  15  410    I OC D  23  426    I SH I  30 20 0   II TR I
+26 3  7  822    I SH E  15  738    I EC R  23  527    I TR E  30 2231   II SH I
+26 3  7 1720   II OC D  15 2259  III OC D  23  6 7  III OC R  30 2248   II TR E
+26 3  7 2230   II EC R                     23  642    I SH E                   
+26 3                    16  119    I TR I  23  752  III EC D  31  121   II SH E
+26 3  8  219    I OC D  16  217  III OC R  23 1117  III EC R  31  224    I OC D
+26 3  8  543    I EC R  16  230    I SH I  23 1727   II TR I  31  557    I EC R
+26 3  8 1915  III OC D  16  334    I TR E  23 1955   II SH I  31 2334    I TR I
+26 3  8 2233  III OC R  16  351  III EC D  23 2015   II TR E
+26 3  8 2327    I TR I  16  447    I SH E  23 2245   II SH E
+26 4  1  050    I SH I   8  5 2    I SH E  16  043    I OC D  23  611    I EC R
+26 4  1  149    I TR E   8 1648   II OC D  16  058   II EC R  23 2351    I TR I
+26 4  1  3 6    I SH E   8 2220   II EC R  16  416    I EC R                   
+26 4  1 1411   II OC D   8 2247    I OC D  16 2154    I TR I  24  1 5    I SH I
+26 4  1 1942   II EC R                     16 2310    I SH I  24  2 7    I TR E
+26 4  1 2052    I OC D   9  221    I EC R                     24  322    I SH E
+26 4                     9 1958    I TR I  17  010    I TR E  24  9 0  III TR I
+26 4  2  026    I EC R   9 2114    I SH I  17  126    I SH E  24 1219  III TR E
+26 4  2 18 2    I TR I   9 2213    I TR E  17  453  III TR I  24 1358  III SH I
+26 4  2 1919    I SH I   9 2331    I SH E  17  811  III TR E  24 17 9   II TR I
+26 4  2 2018    I TR E                     17  958  III SH I  24 1724  III SH E
+26 4  2 2049  III TR I  10  049  III TR I  17 1323  III SH E  24 1935   II SH I
+26 4  2 2135    I SH E  10  4 6  III TR E  17 1430   II TR I  24 1958   II TR E
+26 4                    10  557  III SH I  17 17 0   II SH I  24 21 9    I OC D
+26 4  3  0 6  III TR E  10  922  III SH E  17 1719   II TR E  24 2225   II SH E
+26 4  3  158  III SH I  10 1153   II TR I  17 1912    I OC D                   
+26 4  3  522  III SH E  10 1424   II SH I  17 1949   II SH E  25  040    I EC R
+26 4  3  917   II TR I  10 1441   II TR E  17 2245    I EC R  25 1821    I TR I
+26 4  3 1149   II SH I  10 1714   II SH E                     25 1934    I SH I
+26 4  3 12 5   II TR E  10 1716    I OC D  18 1623    I TR I  25 2037    I TR E
+26 4  3 1313   IV TR I  10 2050    I EC R  18 1739    I SH I  25 2151    I SH E
+26 4  3 1438   II SH E                     18 1839    I TR E                   
+26 4  3 1521    I OC D  11 1427    I TR I  18 1955    I SH E  26 1130   II OC D
+26 4  3 1711   IV TR E  11 1543    I SH I                     26 1538    I OC D
+26 4  3 1855    I EC R  11 1642    I TR E  19  848   II OC D  26 1656   II EC R
+26 4                    11 18 0    I SH E  19 1341    I OC D  26 19 8    I EC R
+26 4  4  114   IV SH I  11 2023   IV OC D  19 1418   II EC R                   
+26 4  4  532   IV SH E                     19 1713    I EC R  27 1250    I TR I
+26 4  4 1231    I TR I  12  027   IV OC R                     27 14 3    I SH I
+26 4  4 1348    I SH I  12  6 8   II OC D  20  731   IV TR I  27 15 6    I TR E
+26 4  4 1447    I TR E  12  829   IV EC D  20 1053    I TR I  27 1620    I SH E
+26 4  4 16 4    I SH E  12 1140   II EC R  20 1134   IV TR E  27 2254  III OC D
+26 4                    12 1145    I OC D  20 12 8    I SH I                   
+26 4  5  330   II OC D  12 1254   IV EC R  20 13 8    I TR E  28  216  III OC R
+26 4  5  9 1   II EC R  12 1518    I EC R  20 1424    I SH E  28  350  III EC D
+26 4  5  950    I OC D                     20 1846  III OC D  28  629   II TR I
+26 4  5 1323    I EC R  13  856    I TR I  20 1917   IV SH I  28  719  III EC R
+26 4                    13 1012    I SH I  20 22 7  III OC R  28  852   II SH I
+26 4  6  7 0    I TR I  13 1112    I TR E  20 2340   IV SH E  28  918   II TR E
+26 4  6  817    I SH I  13 1229    I SH E  20 2351  III EC D  28 10 7    I OC D
+26 4  6  916    I TR E  13 1441  III OC D                     28 1142   II SH E
+26 4  6 1033    I SH E  13 18 2  III OC R  21  319  III EC R  28 1337    I EC R
+26 4  6 1040  III OC D  13 1951  III EC D  21  349   II TR I  28 15 5   IV OC D
+26 4  6 1359  III OC R  13 2319  III EC R  21  617   II SH I  28 1914   IV OC R
+26 4  6 1552  III EC D                     21  638   II TR E                   
+26 4  6 1919  III EC R  14  111   II TR I  21  810    I OC D  29  232   IV EC D
+26 4  6 2235   II TR I  14  342   II SH I  21  9 7   II SH E  29  7 2   IV EC R
+26 4                    14  4 0   II TR E  21 1142    I EC R  29  720    I TR I
+26 4  7  1 6   II SH I  14  614    I OC D                     29  832    I SH I
+26 4  7  123   II TR E  14  632   II SH E  22  522    I TR I  29  936    I TR E
+26 4  7  356   II SH E  14  947    I EC R  22  637    I SH I  29 1049    I SH E
+26 4  7  418    I OC D                     22  738    I TR E                   
+26 4  7  752    I EC R  15  325    I TR I  22  853    I SH E  30  051   II OC D
+26 4                    15  441    I SH I  22 22 9   II OC D  30  437    I OC D
+26 4  8  129    I TR I  15  541    I TR E                     30  614   II EC R
+26 4  8  246    I SH I  15  657    I SH E  23  239    I OC D  30  8 6    I EC R
+26 4  8  344    I TR E  15 1928   II OC D  23  336   II EC R
+26 5  1  149    I TR I   8 1724  III TR I  16  158  III SH I  24  217    I TR I
+26 5  1  3 1    I SH I   8 2045  III TR E  16  3 3    I OC D  24  224   IV TR E
+26 5  1  4 5    I TR E   8 2158  III SH I  16  320   II SH I  24  316    I SH I
+26 5  1  518    I SH E   8 2231   II TR I  16  4 3   II TR E  24  434    I TR E
+26 5  1 1311  III TR I                     16  526  III SH E  24  533    I SH E
+26 5  1 1631  III TR E   9  045   II SH I  16  610   II SH E  24  722   IV SH I
+26 5  1 1758  III SH I   9  1 4    I OC D  16  624    I EC R  24 1153   IV SH E
+26 5  1 1949   II TR I   9  120   II TR E                     24 2233   II OC D
+26 5  1 2125  III SH E   9  126  III SH E  17  017    I TR I  24 2332    I OC D
+26 5  1 2210   II SH I   9  335   II SH E  17  121    I SH I                   
+26 5  1 2238   II TR E   9  429    I EC R  17  234    I TR E  25  248    I EC R
+26 5  1 23 6    I OC D   9 2218    I TR I  17  338    I SH E  25  328   II EC R
+26 5                     9 2325    I SH I  17 1945   II OC D  25 2047    I TR I
+26 5  2  1 0   II SH E                     17 2133    I OC D  25 2145    I SH I
+26 5  2  235    I EC R  10  034    I TR E                     25 23 4    I TR E
+26 5  2 2019    I TR I  10  142    I SH E  18  050   II EC R                   
+26 5  2 2130    I SH I  10 1659   II OC D  18  053    I EC R  26  0 2    I SH E
+26 5  2 2235    I TR E  10 1934    I OC D  18 1847    I TR I  26 1557  III OC D
+26 5  2 2347    I SH E  10 2212   II EC R  18 1950    I SH I  26 1720   II TR I
+26 5                    10 2258    I EC R  18 21 4    I TR E  26 18 2    I OC D
+26 5  3 1414   II OC D                     18 22 7    I SH E  26 1912   II SH I
+26 5  3 1736    I OC D  11 1647    I TR I                     26 1923  III OC R
+26 5  3 1934   II EC R  11 1754    I SH I  19 1138  III OC D  26 1949  III EC D
+26 5  3 21 3    I EC R  11 19 4    I TR E  19 1435   II TR I  26 2010   II TR E
+26 5                    11 2011    I SH E  19 15 2  III OC R  26 2116    I EC R
+26 5  4 1448    I TR I                     19 1549  III EC D  26 22 3   II SH E
+26 5  4 1559    I SH I  12  721  III OC D  19 16 3    I OC D  26 2320  III EC R
+26 5  4 17 5    I TR E  12 1044  III OC R  19 1637   II SH I                   
+26 5  4 1815    I SH E  12 1149  III EC D  19 1725   II TR E  27 1517    I TR I
+26 5                    12 1152   II TR I  19 1920  III EC R  27 1614    I SH I
+26 5  5  3 6  III OC D  12 14 2   II SH I  19 1922    I EC R  27 1734    I TR E
+26 5  5  628  III OC R  12 14 4    I OC D  19 1928   II SH E  27 1831    I SH E
+26 5  5  749  III EC D  12 1441   II TR E                                      
+26 5  5  910   II TR I  12 1519  III EC R  20 1317    I TR I  28 1156   II OC D
+26 5  5 1119  III EC R  12 1653   II SH E  20 1418    I SH I  28 1232    I OC D
+26 5  5 1127   II SH I  12 1727    I EC R  20 1534    I TR E  28 1545    I EC R
+26 5  5 1159   II TR E                     20 1635    I SH E  28 1647   II EC R
+26 5  5 12 5    I OC D  13 1117    I TR I                                      
+26 5  5 1418   II SH E  13 1223    I SH I  21  9 8   II OC D  29  947    I TR I
+26 5  5 1532    I EC R  13 1334    I TR E  21 1033    I OC D  29 1043    I SH I
+26 5                    13 1440    I SH E  21 1350    I EC R  29 12 4    I TR E
+26 5  6  918    I TR I                     21 14 9   II EC R  29 13 0    I SH E
+26 5  6 1028    I SH I  14  622   II OC D                                      
+26 5  6 1134    I TR E  14  833    I OC D  22  747    I TR I  30  617  III TR I
+26 5  6 1244    I SH E  14 1131   II EC R  22  847    I SH I  30  642   II TR I
+26 5                    14 1155    I EC R  22 10 4    I TR E  30  7 2    I OC D
+26 5  7  233   IV TR I                     22 11 4    I SH E  30  829   II SH I
+26 5  7  336   II OC D  15  547    I TR I                     30  932   II TR E
+26 5  7  635    I OC D  15  652    I SH I  23  157  III TR I  30  941  III TR E
+26 5  7  641   IV TR E  15  8 4    I TR E  23  357   II TR I  30  956  III SH I
+26 5  7  853   II EC R  15  9 9    I SH E  23  5 2    I OC D  30 1014    I EC R
+26 5  7 10 1    I EC R  15 1025   IV OC D  23  520  III TR E  30 1120   II SH E
+26 5  7 1320   IV SH I  15 1441   IV OC R  23  555   II SH I  30 1326  III SH E
+26 5  7 1746   IV SH E  15 2036   IV EC D  23  557  III SH I                   
+26 5                    15 2140  III TR I  23  647   II TR E  31  417    I TR I
+26 5  8  348    I TR I                     23  819    I EC R  31  511    I SH I
+26 5  8  456    I SH I  16  1 2  III TR E  23  845   II SH E  31  634    I TR E
+26 5  8  6 4    I TR E  16  1 9   IV EC R  23  926  III SH E  31  729    I SH E
+26 5  8  713    I SH E  16  114   II TR I  23 22 9   IV TR I
+26 6  1  121   II OC D   8  411   II OC D  16  249    I TR I  23  743    I SH E
+26 6  1  132    I OC D   8  637    I EC R  16  331    I SH I                   
+26 6  1  442    I EC R   8  844   II EC R  16  5 7    I TR E  24  2 3    I OC D
+26 6  1  6 6   II EC R                     16  548    I SH E  24  424   II TR I
+26 6  1  616   IV OC D   9  048    I TR I                     24  454    I EC R
+26 6  1 1039   IV OC R   9  135    I SH I  17  0 3    I OC D  24  531   II SH I
+26 6  1 1439   IV EC D   9  3 5    I TR E  17  137   II TR I  24  715   II TR E
+26 6  1 1916   IV EC R   9  353    I SH E  17  256   II SH I  24  823   II SH E
+26 6  1 2247    I TR I   9 1810   IV TR I  17  3 0    I EC R  24  928  III OC D
+26 6  1 2340    I SH I   9 22 2    I OC D  17  428   II TR E  24 1518  III EC R
+26 6                     9 2233   IV TR E  17  5 4  III OC D  24 2321    I TR I
+26 6  2  1 4    I TR E   9 2250   II TR I  17  548   II SH E  24 2354    I SH I
+26 6  2  158    I SH E                     17 1119  III EC R                   
+26 6  2 20 2    I OC D  10  022   II SH I  17 2119    I TR I  25  139    I TR E
+26 6  2 20 5   II TR I  10  040  III OC D  17 2159    I SH I  25  212    I SH E
+26 6  2 2018  III OC D  10  1 6    I EC R  17 2337    I TR E  25 2034    I OC D
+26 6  2 2147   II SH I  10  124   IV SH I                     25 2316   II OC D
+26 6  2 2255   II TR E  10  141   II TR E  18  017    I SH E  25 2323    I EC R
+26 6  2 2311    I EC R  10  313   II SH E  18  230   IV OC D                   
+26 6  2 2345  III OC R  10  559   IV SH E  18  7 0   IV OC R  26  317   II EC R
+26 6  2 2348  III EC D  10  719  III EC R  18  842   IV EC D  26 1429   IV TR I
+26 6                    10 1918    I TR I  18 1322   IV EC R  26 1751    I TR I
+26 6  3  038   II SH E  10 20 4    I SH I  18 1833    I OC D  26 1823    I SH I
+26 6  3  320  III EC R  10 2136    I TR E  18 2025   II OC D  26 1859   IV TR E
+26 6  3 1717    I TR I  10 2222    I SH E  18 2129    I EC R  26 1926   IV SH I
+26 6  3 18 9    I SH I                                        26 20 9    I TR E
+26 6  3 1935    I TR E  11 1632    I OC D  19  040   II EC R  26 2041    I SH E
+26 6  3 2026    I SH E  11 1735   II OC D  19 1550    I TR I                   
+26 6                    11 1934    I EC R  19 1628    I SH I  27  0 4   IV SH E
+26 6  4 1432    I OC D  11 22 2   II EC R  19 18 7    I TR E  27 15 4    I OC D
+26 6  4 1445   II OC D                     19 1846    I SH E  27 1747   II TR I
+26 6  4 1740    I EC R  12 1349    I TR I                     27 1752    I EC R
+26 6  4 1925   II EC R  12 1433    I SH I  20 13 3    I OC D  27 1848   II SH I
+26 6                    12 16 6    I TR E  20 15 0   II TR I  27 2039   II TR E
+26 6  5 1148    I TR I  12 1651    I SH E  20 1557    I EC R  27 2140   II SH E
+26 6  5 1238    I SH I                     20 1614   II SH I  27 2353  III TR I
+26 6  5 14 5    I TR E  13 11 2    I OC D  20 1751   II TR E                   
+26 6  5 1455    I SH E  13 1213   II TR I  20 19 5   II SH E  28  156  III SH I
+26 6                    13 1339   II SH I  20 1928  III TR I  28  323  III TR E
+26 6  6  9 2    I OC D  13 14 3    I EC R  20 2156  III SH I  28  528  III SH E
+26 6  6  927   II TR I  13 15 3  III TR I  20 2256  III TR E  28 1222    I TR I
+26 6  6 1039  III TR I  13 15 4   II TR E                     28 1252    I SH I
+26 6  6 11 4   II SH I  13 1630   II SH E  21  128  III SH E  28 1439    I TR E
+26 6  6 12 8    I EC R  13 1756  III SH I  21 1020    I TR I  28 1510    I SH E
+26 6  6 1218   II TR E  13 1830  III TR E  21 1057    I SH I                   
+26 6  6 1355   II SH E  13 2127  III SH E  21 1238    I TR E  29  934    I OC D
+26 6  6 1357  III SH I                     21 1315    I SH E  29 1220    I EC R
+26 6  6 14 5  III TR E  14  819    I TR I                     29 1242   II OC D
+26 6  6 1727  III SH E  14  9 2    I SH I  22  733    I OC D  29 1636   II EC R
+26 6                    14 1036    I TR E  22  951   II OC D                   
+26 6  7  618    I TR I  14 1119    I SH E  22 1026    I EC R  30  652    I TR I
+26 6  7  7 7    I SH I                     22 1359   II EC R  30  721    I SH I
+26 6  7  835    I TR E  15  533    I OC D                     30  910    I TR E
+26 6  7  924    I SH E  15  7 0   II OC D  23  451    I TR I  30  938    I SH E
+26 6                    15  831    I EC R  23  526    I SH I
+26 6  8  332    I OC D  15 1122   II EC R  23  7 8    I TR E
+26 7  1  4 4    I OC D   8 1822  III OC D  16  539    I SH I  24 1040   II OC D
+26 7  1  649    I EC R   8 2318  III EC R  16  744    I TR E  24 1345   II EC R
+26 7  1  711   II TR I                     16  757    I SH E                   
+26 7  1  8 5   II SH I   9  324    I TR I                     25  158    I TR I
+26 7  1 10 3   II TR E   9  344    I SH I  17  236    I OC D  25  2 2    I SH I
+26 7  1 1057   II SH E   9  542    I TR E  17  5 6    I EC R  25  416    I TR E
+26 7  1 1355  III OC D   9  6 2    I SH E  17  749   II OC D  25  420    I SH E
+26 7  1 1918  III EC R                     17 11 9   II EC R  25 23 8    I OC D
+26 7                    10  035    I OC D  17 2356    I TR I                   
+26 7  2  122    I TR I  10  312    I EC R                     26  129    I EC R
+26 7  2  149    I SH I  10  458   II OC D  18  0 8    I SH I  26  5 0   II TR I
+26 7  2  340    I TR E  10  832   II EC R  18  214    I TR E  26  5 6   II SH I
+26 7  2  4 7    I SH E  10 2154    I TR I  18  226    I SH E  26  753   II TR E
+26 7  2 2234    I OC D  10 2213    I SH I  18 21 7    I OC D  26  759   II SH E
+26 7                                       18 2335    I EC R  26 1741  III TR I
+26 7  3  117    I EC R  11  012    I TR E                     26 1752  III SH I
+26 7  3  2 7   II OC D  11  031    I SH E  19  211   II TR I  26 2028    I TR I
+26 7  3  555   II EC R  11 19 6    I OC D  19  232   II SH I  26 2031    I SH I
+26 7  3 1953    I TR I  11 2140    I EC R  19  5 4   II TR E  26 2115  III TR E
+26 7  3 2018    I SH I  11 2323   II TR I  19  524   II SH E  26 2126  III SH E
+26 7  3 2211    I TR E  11 2357   II SH I  19 1313  III TR I  26 2246    I TR E
+26 7  3 2236    I SH E                     19 1352  III SH I  26 2249    I SH E
+26 7                    12  215   II TR E  19 1646  III TR E                   
+26 7  4 17 5    I OC D  12  250   II SH E  19 1726  III SH E  27 1738    I OC D
+26 7  4 1946    I EC R  12  846  III TR I  19 1826    I TR I  27 1957    I EC R
+26 7  4 2035   II TR I  12  953  III SH I  19 1836    I SH I                   
+26 7  4 2123   II SH I  12 1218  III TR E  19 2044    I TR E  28  0 6   II OC D
+26 7  4 2258   IV OC D  12 1327  III SH E  19 2054    I SH E  28  3 4   II EC R
+26 7  4 2327   II TR E  12 1625    I TR I                     28 1459    I TR I
+26 7                    12 1641    I SH I  20 1537    I OC D  28 1459    I SH I
+26 7  5  015   II SH E  12 1843    I TR E  20 18 3    I EC R  28 1717    I TR E
+26 7  5  419  III TR I  12 1859    I SH E  20 2115   II OC D  28 1717    I SH E
+26 7  5  555  III SH I                                                         
+26 7  5  727   IV EC R  13 11 1   IV TR I  21  027   II EC R  29 12 8    I EC D
+26 7  5  750  III TR E  13 1327   IV SH I  21 1257    I TR I  29 1426    I OC R
+26 7  5  927  III SH E  13 1336    I OC D  21 13 5    I SH I  29 1824   II SH I
+26 7  5 1423    I TR I  13 1538   IV TR E  21 1515    I TR E  29 1824   II TR I
+26 7  5 1447    I SH I  13 16 9    I EC R  21 1523    I SH E  29 2116   II SH E
+26 7  5 1641    I TR E  13 18 8   IV SH E  21 1936   IV OC D  29 2117   II TR E
+26 7  5 17 5    I SH E  13 1824   II OC D                                      
+26 7                    13 2150   II EC R  22  131   IV EC R  30  728   IV SH I
+26 7  6 1135    I OC D                     22 10 7    I OC D  30  737   IV TR I
+26 7  6 1415    I EC R  14 1055    I TR I  22 1232    I EC R  30  740  III EC D
+26 7  6 1533   II OC D  14 1110    I SH I  22 1536   II TR I  30  928    I SH I
+26 7  6 1914   II EC R  14 1313    I TR E  22 1549   II SH I  30  929    I TR I
+26 7                    14 1328    I SH E  22 1828   II TR E  30 1119  III OC R
+26 7  7  854    I TR I                     22 1842   II SH E  30 1146    I SH E
+26 7  7  915    I SH I  15  8 6    I OC D                     30 1147    I TR E
+26 7  7 1111    I TR E  15 1038    I EC R  23  317  III OC D  30 1211   IV SH E
+26 7  7 1133    I SH E  15 1247   II TR I  23  717  III EC R  30 1219   IV TR E
+26 7                    15 1315   II SH I  23  727    I TR I                   
+26 7  8  6 5    I OC D  15 1540   II TR E  23  733    I SH I  31  637    I EC D
+26 7  8  843    I EC R  15 16 7   II SH E  23  945    I TR E  31  856    I OC R
+26 7  8  959   II TR I  15 2250  III OC D  23  952    I SH E  31 1327   II EC D
+26 7  8 1040   II SH I                                        31 1626   II OC R
+26 7  8 1251   II TR E  16  318  III EC R  24  438    I OC D
+26 7  8 1332   II SH E  16  526    I TR I  24  7 0    I EC R
+26 8  1  357    I SH I   9  259    I EC D  16 1326   II TR I  24  651    I TR E
+26 8  1  359    I TR I   9  528    I OC R  16 1543   II SH E  24  848   IV EC D
+26 8  1  615    I SH E   9 1016   II SH I  16 1619   II TR E  24  947  III SH I
+26 8  1  617    I TR E   9 1037   II TR I                     24 1129  III TR I
+26 8                     9 13 9   II SH E  17  214    I SH I  24 1322  III SH E
+26 8  2  1 5    I EC D   9 1331   II TR E  17  232    I TR I  24 15 6  III TR E
+26 8  2  327    I OC R                     17  432    I SH E  24 1744   IV OC R
+26 8  2  741   II SH I  10  019    I SH I  17  450    I TR E                   
+26 8  2  749   II TR I  10  031    I TR I  17  549  III SH I  25  116    I EC D
+26 8  2 1034   II SH E  10  150  III SH I  17  7 4  III TR I  25  4 0    I OC R
+26 8  2 1042   II TR E  10  237  III TR I  17  924  III SH E  25 1033   II EC D
+26 8  2 2151  III SH I  10  238    I SH E  17 1040  III TR E  25 1420   II OC R
+26 8  2 22 9  III TR I  10  249    I TR E  17 2322    I EC D  25 2236    I SH I
+26 8  2 2225    I SH I  10  525  III SH E                     25 23 3    I TR I
+26 8  2 2230    I TR I  10  612  III TR E  18  159    I OC R                   
+26 8                    10 2128    I EC D  18  757   II EC D  26  054    I SH E
+26 8  3  043    I SH E  10 2358    I OC R  18 1131   II OC R  26  121    I TR E
+26 8  3  048    I TR E                     18 2042    I SH I  26 1944    I EC D
+26 8  3  125  III SH E  11  521   II EC D  18 21 2    I TR I  26 2230    I OC R
+26 8  3  143  III TR E  11  842   II OC R  18 23 0    I SH E                   
+26 8  3 1934    I EC D  11 1848    I SH I  18 2320    I TR E  27  442   II SH I
+26 8  3 2157    I OC R  11 19 1    I TR I                     27  538   II TR I
+26 8                    11 21 6    I SH E  19 1750    I EC D  27  736   II SH E
+26 8  4  245   II EC D  11 2119    I TR E  19 2029    I OC R  27  832   II TR E
+26 8  4  551   II OC R                                        27 17 5    I SH I
+26 8  4 1654    I SH I  12 1556    I EC D  20  2 8   II SH I  27 1733    I TR I
+26 8  4 17 0    I TR I  12 1828    I OC R  20  250   II TR I  27 1923    I SH E
+26 8  4 1912    I SH E  12 2333   II SH I  20  5 1   II SH E  27 1951    I TR E
+26 8  4 1918    I TR E                     20  544   II TR E  27 2335  III EC D
+26 8                    13  0 2   II TR I  20 1511    I SH I                   
+26 8  5 14 2    I EC D  13  226   II SH E  20 1533    I TR I  28  510  III OC R
+26 8  5 1627    I OC R  13  255   II TR E  20 1729    I SH E  28 1412    I EC D
+26 8  5 2058   II SH I  13 1317    I SH I  20 1751    I TR E  28 17 0    I OC R
+26 8  5 2113   II TR I  13 1332    I TR I  20 1936  III EC D  28 2350   II EC D
+26 8  5 2351   II SH E  13 1535    I SH E                                      
+26 8                    13 1537  III EC D  21  043  III OC R  29  345   II OC R
+26 8  6  0 6   II TR E  13 1550    I TR E  21 1219    I EC D  29 1134    I SH I
+26 8  6 1122    I SH I  13 2015  III OC R  21 1459    I OC R  29 12 4    I TR I
+26 8  6 1130    I TR I                     21 2115   II EC D  29 1351    I SH E
+26 8  6 1138  III EC D  14 1025    I EC D                     29 1421    I TR E
+26 8  6 1340    I SH E  14 1258    I OC R  22  056   II OC R                   
+26 8  6 1348    I TR E  14 1839   II EC D  22  939    I SH I  30  841    I EC D
+26 8  6 1547  III OC R  14 22 6   II OC R  22 10 3    I TR I  30 1130    I OC R
+26 8                                       22 1157    I SH E  30 18 0   II SH I
+26 8  7  831    I EC D  15  745    I SH I  22 1221    I TR E  30 19 3   II TR I
+26 8  7 1057    I OC R  15  8 2    I TR I                     30 2053   II SH E
+26 8  7 1448   IV EC D  15 10 3    I SH E  23  647    I EC D  30 2156   II TR E
+26 8  7 16 3   II EC D  15 1020    I TR E  23  929    I OC R                   
+26 8  7 1916   II OC R                     23 1525   II SH I  31  6 2    I SH I
+26 8  7 21 4   IV OC R  16  128   IV SH I  23 1614   II TR I  31  634    I TR I
+26 8                    16  413   IV TR I  23 1818   II SH E  31  820    I SH E
+26 8  8  551    I SH I  16  453    I EC D  23 19 8   II TR E  31  852    I TR E
+26 8  8  6 1    I TR I  16  613   IV SH E                     31 1345  III SH I
+26 8  8  8 9    I SH E  16  729    I OC R  24  4 8    I SH I  31 1554  III TR I
+26 8  8  819    I TR E  16  859   IV TR E  24  433    I TR I  31 1721  III SH E
+26 8                    16 1250   II SH I  24  626    I SH E  31 1931  III TR E
+26 9  1  3 9    I EC D   8 1956   II OC R  16  5 4    I TR I  24  319    I EC D
+26 9  1  6 0    I OC R                     16  636    I SH E  24  630    I OC R
+26 9  1 13 8   II EC D   9  224    I SH I  16  721    I TR E  24 15 2   II SH I
+26 9  1 17 9   II OC R   9  3 4    I TR I                     24 1648   II TR I
+26 9  1 1928   IV SH I   9  442    I SH E  17  125    I EC D  24 1756   II SH E
+26 9                     9  522    I TR E  17  430    I OC R  24 1941   II TR E
+26 9  2  015   IV SH E   9 2332    I EC D  17 1227   II SH I                   
+26 9  2  031    I SH I                     17 14 1   II TR I  25  040    I SH I
+26 9  2  042   IV TR I  10  230    I OC R  17 1521   II SH E  25  133    I TR I
+26 9  2  1 4    I TR I  10  249   IV EC D  17 1655   II TR E  25  258    I SH E
+26 9  2  248    I SH E  10  739   IV EC R  17 2247    I SH I  25  350    I TR E
+26 9  2  322    I TR E  10  919   IV OC D  17 2333    I TR I  25 1528  III EC D
+26 9  2  531   IV TR E  10  952   II SH I                     25 2147    I EC D
+26 9  2 2138    I EC D  10 1114   II TR I  18  1 4    I SH E  25 2245  III OC R
+26 9                    10 1246   II SH E  18  151    I TR E                   
+26 9  3  030    I OC R  10 14 8   II TR E  18 1130  III EC D  26  1 0    I OC R
+26 9  3  717   II SH I  10 1413   IV OC R  18 1328   IV SH I  26 1010   II EC D
+26 9  3  827   II TR I  10 2053    I SH I  18 1815   IV SH E  26 1451   II OC R
+26 9  3 1011   II SH E  10 2134    I TR I  18 1824  III OC R  26 19 9    I SH I
+26 9  3 1120   II TR E  10 2310    I SH E  18 1954    I EC D  26 20 2    I TR I
+26 9  3 1859    I SH I  10 2352    I TR E  18 2058   IV TR I  26 2049   IV EC D
+26 9  3 1934    I TR I                     18 23 0    I OC R  26 2126    I SH E
+26 9  3 2117    I SH E  11  732  III EC D                     26 2220    I TR E
+26 9  3 2152    I TR E  11 14 1  III OC R  19  148   IV TR E                   
+26 9                    11 18 0    I EC D  19  735   II EC D  27  141   IV EC R
+26 9  4  334  III EC D  11 21 0    I OC R  19 12 6   II OC R  27  529   IV OC D
+26 9  4  937  III OC R                     19 1715    I SH I  27 1024   IV OC R
+26 9  4 16 6    I EC D  12  5 0   II EC D  19 18 3    I TR I  27 1616    I EC D
+26 9  4 19 0    I OC R  12  920   II OC R  19 1933    I SH E  27 1929    I OC R
+26 9                    12 1521    I SH I  19 2021    I TR E                   
+26 9  5  225   II EC D  12 16 4    I TR I                     28  420   II SH I
+26 9  5  633   II OC R  12 1739    I SH E  20 1422    I EC D  28  611   II TR I
+26 9  5 1328    I SH I  12 1821    I TR E  20 1730    I OC R  28  713   II SH E
+26 9  5 14 4    I TR I                                        28  9 5   II TR E
+26 9  5 1545    I SH E  13 1228    I EC D  21  145   II SH I  28 1337    I SH I
+26 9  5 1622    I TR E  13 1530    I OC R  21  325   II TR I  28 1432    I TR I
+26 9                    13 2310   II SH I  21  438   II SH E  28 1554    I SH E
+26 9  6 1035    I EC D                     21  618   II TR E  28 1649    I TR E
+26 9  6 1330    I OC R  14  038   II TR I  21 1144    I SH I                   
+26 9  6 2035   II SH I  14  2 3   II SH E  21 1233    I TR I  29  540  III SH I
+26 9  6 2151   II TR I  14  332   II TR E  21 14 1    I SH E  29  916  III SH E
+26 9  6 2328   II SH E  14  950    I SH I  21 1451    I TR E  29  924  III TR I
+26 9                    14 1034    I TR I                     29 1044    I EC D
+26 9  7  044   II TR E  14 12 7    I SH E  22  141  III SH I  29 13 2  III TR E
+26 9  7  756    I SH I  14 1251    I TR E  22  5 4  III TR I  29 1359    I OC R
+26 9  7  834    I TR I  14 2142  III SH I  22  517  III SH E  29 2327   II EC D
+26 9  7 1014    I SH E                     22  842  III TR E                   
+26 9  7 1052    I TR E  15  042  III TR I  22  850    I EC D  30  413   II OC R
+26 9  7 1743  III SH I  15  118  III SH E  22 12 0    I OC R  30  8 6    I SH I
+26 9  7 2019  III TR I  15  420  III TR E  22 2053   II EC D  30  9 2    I TR I
+26 9  7 2119  III SH E  15  657    I EC D                     30 1023    I SH E
+26 9  7 2356  III TR E  15 10 0    I OC R  23  129   II OC R  30 1119    I TR E
+26 9                    15 1818   II EC D  23  612    I SH I
+26 9  8  5 3    I EC D  15 2243   II OC R  23  7 3    I TR I
+26 9  8  8 0    I OC R                     23  829    I SH E
+26 9  8 1543   II EC D  16  418    I SH I  23  920    I TR E
+2610  1  512    I EC D   9  112   II TR E  17  323  III EC D  24 1549  III OC R
+2610  1  829    I OC R   9  428    I SH I  17  328    I EC D  24 2026   II EC D
+2610  1 1738   II SH I   9  529    I TR I  17  654    I OC R                   
+2610  1 1934   II TR I   9  644    I SH E  17  7 2  III EC R  25  139   II OC R
+2610  1 2031   II SH E   9  746    I TR E  17  756  III OC D  25  243    I SH I
+2610  1 2227   II TR E   9 2324  III EC D  17 1136  III OC R  25  352    I TR I
+2610                                       17 1752   II EC D  25  459    I SH E
+2610  2  234    I SH I  10  135    I EC D  17 2259   II OC R  25  6 9    I TR E
+2610  2  331    I TR I  10  3 3  III EC R                     25 2350    I EC D
+2610  2  451    I SH E  10  341  III OC D  18  049    I SH I                   
+2610  2  548    I TR E  10  457    I OC R  18  156    I TR I  26  320    I OC R
+2610  2 1926  III EC D  10  722  III OC R  18  3 6    I SH E  26 1442   II SH I
+2610  2 23 4  III EC R  10 1518   II EC D  18  412    I TR E  26 17 6   II TR I
+2610  2 2323  III OC D  10 2018   II OC R  18 2156    I EC D  26 1735   II SH E
+2610  2 2341    I EC D  10 2256    I SH I                     26 1959   II TR E
+2610                    10 2359    I TR I  19  123    I OC R  26 2111    I SH I
+2610  3  258    I OC R                     19 12 6   II SH I  26 2221    I TR I
+2610  3  3 4  III OC R  11  113    I SH E  19 1424   II TR I  26 2327    I SH E
+2610  3 1244   II EC D  11  215    I TR E  19 1459   II SH E                   
+2610  3 1735   II OC R  11 20 3    I EC D  19 1717   II TR E  27  038    I TR E
+2610  3 21 2    I SH I  11 2326    I OC R  19 1918    I SH I  27 1818    I EC D
+2610  3 22 1    I TR I                     19 2025    I TR I  27 2131  III SH I
+2610  3 2319    I SH E  12  931   II SH I  19 2134    I SH E  27 2149    I OC R
+2610                    12 1141   II TR I  19 2242    I TR E                   
+2610  4  018    I TR E  12 1224   II SH E                     28  1 7  III SH E
+2610  4 18 9    I EC D  12 1434   II TR E  20 1625    I EC D  28  218  III TR I
+2610  4 2128    I OC R  12 1724    I SH I  20 1733  III SH I  28  556  III TR E
+2610                    12 1828    I TR I  20 1953    I OC R  28  942   II EC D
+2610  5  655   II SH I  12 1941    I SH E  20 21 9  III SH E  28 1458   II OC R
+2610  5  727   IV SH I  12 2045    I TR E  20 22 9  III TR I  28 1539    I SH I
+2610  5  856   II TR I                                        28 1650    I TR I
+2610  5  949   II SH E  13 1335  III SH I  21  146  III TR E  28 1756    I SH E
+2610  5 1150   II TR E  13 1431    I EC D  21  7 9   II EC D  28 19 6    I TR E
+2610  5 1214   IV SH E  13 1449   IV EC D  21 1219   II OC R                   
+2610  5 1531    I SH I  13 1711  III SH E  21 1346    I SH I  29 1247    I EC D
+2610  5 1630    I TR I  13 1755    I OC R  21 1454    I TR I  29 1618    I OC R
+2610  5 1652   IV TR I  13 1756  III TR I  21 16 3    I SH E                   
+2610  5 1748    I SH E  13 1941   IV EC R  21 1711    I TR E  30  359   II SH I
+2610  5 1847    I TR E  13 2134  III TR E                     30  626   II TR I
+2610  5 2141   IV TR E                     22  126   IV SH I  30  652   II SH E
+2610                    14  114   IV OC D  22  613   IV SH E  30  848   IV EC D
+2610  6  937  III SH I  14  435   II EC D  22 1053    I EC D  30  919   II TR E
+2610  6 1238    I EC D  14  6 8   IV OC R  22 1219   IV TR I  30 10 7    I SH I
+2610  6 1314  III SH E  14  938   II OC R  22 1422    I OC R  30 1119    I TR I
+2610  6 1342  III TR I  14 1153    I SH I  22 17 6   IV TR E  30 1224    I SH E
+2610  6 1558    I OC R  14 1257    I TR I                     30 1335    I TR E
+2610  6 1719  III TR E  14 14 9    I SH E  23  124   II SH I  30 1341   IV EC R
+2610                    14 1514    I TR E  23  345   II TR I  30 2025   IV OC D
+2610  7  2 1   II EC D                     23  417   II SH E                   
+2610  7  657   II OC R  15  9 0    I EC D  23  638   II TR E  31  118   IV OC R
+2610  7  959    I SH I  15 1225    I OC R  23  814    I SH I  31  715    I EC D
+2610  7 11 0    I TR I  15 2248   II SH I  23  923    I TR I  31 1047    I OC R
+2610  7 1216    I SH E                     23 1031    I SH E  31 1119  III EC D
+2610  7 1317    I TR E  16  1 2   II TR I  23 1140    I TR E  31 1459  III EC R
+2610                    16  141   II SH E                     31 1616  III OC D
+2610  8  7 6    I EC D  16  355   II TR E  24  522    I EC D  31 1957  III OC R
+2610  8 1027    I OC R  16  621    I SH I  24  721  III EC D  31 2259   II EC D
+2610  8 2013   II SH I  16  726    I TR I  24  851    I OC R
+2610  8 2218   II TR I  16  838    I SH E  24 11 1  III EC R
+2610  8 23 6   II SH E  16  943    I TR E  24 12 8  III OC D
+2611  1  417   II OC R   8  742    I TR I  16  248   IV EC D  23 1059    I OC R
+2611  1  436    I SH I   8  845    I SH E  16  531    I EC D                   
+2611  1  547    I TR I   8  959    I TR E  16  741   IV EC R  24  1 4   II SH I
+2611  1  652    I SH E   8 1151   IV TR E  16  9 6    I OC R  24  337   II TR I
+2611  1  8 4    I TR E                     16 1453   IV OC D  24  357   II SH E
+2611                     9  337    I EC D  16 1943   IV OC R  24  443    I SH I
+2611  2  143    I EC D   9  711    I OC R  16 2228   II SH I  24  557    I TR I
+2611  2  516    I OC R   9 1953   II SH I                     24  629   II TR E
+2611  2 1717   II SH I   9 2225   II TR I  17  1 2   II TR I  24  7 0    I SH E
+2611  2 1946   II TR I   9 2246   II SH E  17  122   II SH E  24  813    I TR E
+2611  2 2010   II SH E                     17  250    I SH I  24 1322   IV SH I
+2611  2 2239   II TR E  10  057    I SH I  17  354   II TR E  24 18 9   IV SH E
+2611  2 23 4    I SH I  10  117   II TR E  17  4 4    I TR I                   
+2611                    10  211    I TR I  17  5 7    I SH E  25  1 7   IV TR I
+2611  3  016    I TR I  10  314    I SH E  17  620    I TR E  25  153    I EC D
+2611  3  121    I SH E  10  427    I TR E  17 2359    I EC D  25  527    I OC R
+2611  3  233    I TR E  10 22 5    I EC D                     25  548   IV TR E
+2611  3 2012    I EC D                     18  334    I OC R  25 1322  III SH I
+2611  3 2345    I OC R  11  140    I OC R  18  925  III SH I  25 1659  III SH E
+2611                    11  527  III SH I  18 13 1  III SH E  25 1823  III TR I
+2611  4  129  III SH I  11  9 3  III SH E  18 1428  III TR I  25 1955   II EC D
+2611  4  5 5  III SH E  11 1029  III TR I  18 1722   II EC D  25 2159  III TR E
+2611  4  626  III TR I  11 14 5  III TR E  18 18 5  III TR E  25 2311    I SH I
+2611  4 10 3  III TR E  11 1449   II EC D  18 2118    I SH I                   
+2611  4 1216   II EC D  11 1925    I SH I  18 2232    I TR I  26  025    I TR I
+2611  4 1732    I SH I  11 2010   II OC R  18 2244   II OC R  26  115   II OC R
+2611  4 1735   II OC R  11 2039    I TR I  18 2335    I SH E  26  128    I SH E
+2611  4 1845    I TR I  11 2142    I SH E                     26  241    I TR E
+2611  4 1949    I SH E  11 2255    I TR E  19  049    I TR E  26 2021    I EC D
+2611  4 21 1    I TR E                     19 1827    I EC D  26 2355    I OC R
+2611                    12 1634    I EC D  19 22 2    I OC R                   
+2611  5 1440    I EC D  12 20 9    I OC R                     27 1421   II SH I
+2611  5 1814    I OC R                     20 1146   II SH I  27 1653   II TR I
+2611                    13  910   II SH I  20 1419   II TR I  27 1715   II SH E
+2611  6  635   II SH I  13 1143   II TR I  20 1439   II SH E  27 1740    I SH I
+2611  6  9 5   II TR I  13 12 3   II SH E  20 1547    I SH I  27 1853    I TR I
+2611  6  928   II SH E  13 1354    I SH I  20 17 1    I TR I  27 1945   II TR E
+2611  6 1158   II TR E  13 1436   II TR E  20 1711   II TR E  27 1956    I SH E
+2611  6 12 1    I SH I  13 15 8    I TR I  20 18 3    I SH E  27 21 9    I TR E
+2611  6 1314    I TR I  13 1610    I SH E  20 1917    I TR E                   
+2611  6 1417    I SH E  13 1724    I TR E                     28 1449    I EC D
+2611  6 1530    I TR E                     21 1256    I EC D  28 1823    I OC R
+2611                    14 11 2    I EC D  21 1631    I OC R                   
+2611  7  9 9    I EC D  14 1437    I OC R  21 2312  III EC D  29  311  III EC D
+2611  7 1243    I OC R  14 1915  III EC D                     29  651  III EC R
+2611  7 1517  III EC D  14 2254  III EC R  22  252  III EC R  29  814  III OC D
+2611  7 1856  III EC R                     22  420  III OC D  29  912   II EC D
+2611  7 1924   IV SH I  15  022  III OC D  22  639   II EC D  29 1153  III OC R
+2611  7 2021  III OC D  15  4 2  III OC R  22  8 0  III OC R  29 12 8    I SH I
+2611                    15  4 6   II EC D  22 1015    I SH I  29 1320    I TR I
+2611  8  0 1  III OC R  15  822    I SH I  22 1129    I TR I  29 1424    I SH E
+2611  8  011   IV SH E  15  927   II OC R  22 12 0   II OC R  29 1430   II OC R
+2611  8  133   II EC D  15  936    I TR I  22 1231    I SH E  29 1537    I TR E
+2611  8  629    I SH I  15 1038    I SH E  22 1345    I TR E                   
+2611  8  653   II OC R  15 1152    I TR E                     30  918    I EC D
+2611  8  7 7   IV TR I                     23  724    I EC D  30 1251    I OC R
+2612  1  340   II SH I   8 1155    I TR E  17  450    I SH I  24 1252  III TR E
+2612  1  610   II TR I                     17  451  III SH E                   
+2612  1  633   II SH E   9  540    I EC D  17  539  III TR I  25  356    I EC D
+2612  1  636    I SH I   9  910    I OC R  17  555    I TR I  25  715    I OC R
+2612  1  748    I TR I   9 2117  III SH I  17  7 7    I SH E                   
+2612  1  853    I SH E                     17  811    I TR E  26  045   II SH I
+2612  1  9 2   II TR E  10  054  III SH E  17  836   II OC R  26  111    I SH I
+2612  1 10 4    I TR E  10  1 1   II EC D  17  915  III TR E  26  210    I TR I
+2612                    10  158  III TR I                     26  246   II TR I
+2612  2  346    I EC D  10  257    I SH I  18  2 2    I EC D  26  328    I SH E
+2612  2  719    I OC R  10  4 6    I TR I  18  527    I OC R  26  338   II SH E
+2612  2 1719  III SH I  10  514    I SH E  18 22 9   II SH I  26  426    I TR E
+2612  2 2047   IV EC D  10  534  III TR E  18 2318    I SH I  26  538   II TR E
+2612  2 2056  III SH E  10  611   II OC R                     26 2224    I EC D
+2612  2 2213  III TR I  10  622    I TR E  19  021   II TR I                   
+2612  2 2228   II EC D                     19  022    I TR I  27  142    I OC R
+2612                    11  0 8    I EC D  19  1 2   II SH E  27 19 4  III EC D
+2612  3  1 4    I SH I  11  337    I OC R  19  135    I SH E  27 1924   II EC D
+2612  3  140   IV EC R  11  720   IV SH I  19  238    I TR E  27 1940    I SH I
+2612  3  149  III TR E  11 12 7   IV SH E  19  313   II TR E  27 2036    I TR I
+2612  3  216    I TR I  11 1813   IV TR I  19 1446   IV EC D  27 2156    I SH E
+2612  3  321    I SH E  11 1933   II SH I  19 1939   IV EC R  27 2244  III EC R
+2612  3  344   II OC R  11 2125    I SH I  19 2030    I EC D  27 2253    I TR E
+2612  3  432    I TR E  11 2154   II TR I  19 2354    I OC R  27 23 0  III OC D
+2612  3  829   IV OC D  11 2226   II SH E                                      
+2612  3 1314   IV OC R  11 2233    I TR I  20  1 5   IV OC D  28  0 9   II OC R
+2612  3 2214    I EC D  11 2250   IV TR E  20  547   IV OC R  28  117   IV SH I
+2612                    11 2342    I SH E  20 15 6  III EC D  28  238  III OC R
+2612  4  147    I OC R                     20 1651   II EC D  28  6 4   IV SH E
+2612  4 1657   II SH I  12  046   II TR E  20 1747    I SH I  28 1019   IV TR I
+2612  4 1925   II TR I  12  050    I TR E  20 1846  III EC R  28 1454   IV TR E
+2612  4 1933    I SH I  12 1837    I EC D  20 1849    I TR I  28 1652    I EC D
+2612  4 1950   II SH E  12 22 5    I OC R  20 1926  III OC D  28 20 9    I OC R
+2612  4 2043    I TR I                     20 20 3    I SH E                   
+2612  4 2149    I SH E  13 11 8  III EC D  20 21 5    I TR E  29 14 3   II SH I
+2612  4 2217   II TR E  13 1418   II EC D  20 2147   II OC R  29 14 8    I SH I
+2612  4 23 0    I TR E  13 1448  III EC R  20 23 4  III OC R  29 15 3    I TR I
+2612                    13 1547  III OC D                     29 1558   II TR I
+2612  5 1643    I EC D  13 1554    I SH I  21 1459    I EC D  29 1625    I SH E
+2612  5 2014    I OC R  13 17 1    I TR I  21 1821    I OC R  29 1657   II SH E
+2612                    13 1810    I SH E                     29 1720    I TR E
+2612  6  7 9  III EC D  13 1917    I TR E  22 1127   II SH I  29 1850   II TR E
+2612  6 1050  III EC R  13 1924   II OC R  22 1215    I SH I                   
+2612  6 1145   II EC D  13 1926  III OC R  22 1316    I TR I  30 1121    I EC D
+2612  6 12 2  III OC D                     22 1334   II TR I  30 1435    I OC R
+2612  6 14 1    I SH I  14 13 5    I EC D  22 1421   II SH E                   
+2612  6 1511    I TR I  14 1632    I OC R  22 1432    I SH E  31  836    I SH I
+2612  6 1542  III OC R                     22 1532    I TR E  31  841   II EC D
+2612  6 1617    I SH E  15  851   II SH I  22 1626   II TR E  31  910  III SH I
+2612  6 1658   II OC R  15 1022    I SH I                     31  930    I TR I
+2612  6 1727    I TR E  15 11 8   II TR I  23  927    I EC D  31 1053    I SH E
+2612                    15 1128    I TR I  23 1248    I OC R  31 1146    I TR E
+2612  7 1111    I EC D  15 1145   II SH E                     31 1247  III SH E
+2612  7 1442    I OC R  15 1238    I SH E  24  512  III SH I  31 1249  III TR I
+2612                    15 1344    I TR E  24  6 7   II EC D  31 1319   II OC R
+2612  8  615   II SH I  15 14 0   II TR E  24  643    I SH I  31 1624  III TR E
+2612  8  829    I SH I                     24  743    I TR I                   
+2612  8  840   II TR I  16  733    I EC D  24  849  III SH E  32  549    I EC D
+2612  8  9 9   II SH E  16 1059    I OC R  24  9 0    I SH E  32  9 2    I OC R
+2612  8  938    I TR I                     24  917  III TR I
+2612  8 1045    I SH E  17  114  III SH I  24  959    I TR E
+2612  8 1132   II TR E  17  334   II EC D  24 1058   II OC R
+
+---------------------------------------------------------------------------------
+
+
+                    Coordinates of the Galilean satellites for 2026
+         PHEN.    D   X1    Y1    D   X2    Y2    D   X3    Y3    D   X4    Y4
+2026 JAN. EC D                                                                 
+2026 JAN. EC R   15  1.11  0.14  17  1.22  0.16  17  1.33  0.40  18  1.64  0.54
+2026 FEB. EC D                                   15  0.93  0.41  21  2.78  0.55
+2026 FEB. EC R   14  1.69  0.14  14  2.11  0.16  15  2.76  0.40  21  4.48  0.55
+2026 MAR. EC D                                   16  1.76  0.40  09  3.63  0.55
+2026 MAR. EC R   17  2.02  0.14  15  2.64  0.15  16  3.59  0.39  10  5.35  0.55
+2026 APR. EC D                                   13  1.90  0.38  12  4.11  0.52
+2026 APR. EC R   16  2.07  0.13  16  2.75  0.14  13  3.76  0.37  12  5.89  0.52
+2026 MAY  EC D                                   19  1.35  0.35  15  3.28  0.47
+2026 MAY  EC R   16  1.90  0.12  18  2.46  0.12  19  3.24  0.34  16  5.11  0.47
+2026 JUNE EC D                                                   18  1.61  0.38
+2026 JUNE EC R   15  1.59  0.11  15  1.97  0.09  17  2.45  0.29  18  3.50  0.38
+2026 JULY EC D                                                                 
+2026 JULY EC R   17  1.17  0.08  17  1.28  0.06  16  1.46  0.24  22  1.45  0.27
+2026 AUG. EC D   16 -1.25  0.06  14 -1.37  0.02  13 -1.54  0.18  24 -2.64  0.13
+2026 AUG. EC R                                                                 
+2026 SEP. EC D   15 -1.64  0.03  15 -2.04 -0.03  18 -2.74  0.09  10 -3.63  0.06
+2026 SEP. EC R                                                   10 -1.67  0.07
+2026 OCT. EC D   17 -1.95 -0.00  17 -2.52 -0.08  17 -3.45  0.02  13 -5.21 -0.07
+2026 OCT. EC R                                   17 -1.49  0.02  13 -3.25 -0.07
+2026 NOV. EC D   16 -2.06 -0.02  15 -2.70 -0.12  14 -3.75 -0.04  16 -5.88 -0.19
+2026 NOV. EC R                                   14 -1.79 -0.04  16 -3.91 -0.18
+2026 DEC. EC D   16 -1.94 -0.04  17 -2.49 -0.14  13 -3.50 -0.08  19 -5.16 -0.26
+2026 DEC. EC R                                   13 -1.53 -0.09  19 -3.18 -0.26
+---------------------------------------------------------------------------------
+
+Invisibility of Jupiter from: 2026/07/02/     07h 19m 10s (TT)
+Invisibility of Jupiter to  : 2026/08/25/     11h 57m 12s (TT)
+
+---------------------------------------------------------------------------------
+
+                      2026 - SATELLITES OF JUPITER
+        TERRESTRIAL TIME OF SUPERIOR GEOCENTRIC CONJUNCTION
+                                SATELLITE  1
+   
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   1   1  17  7      3  20  12 43      6   6  10 11     10  17   5 46
+   1   3  11 33      3  22   7 11      6   8   4 41     10  19   0 15
+   1   5   5 59      3  24   1 39      6   9  23 11     10  20  18 44
+   1   7   0 25      3  25  20  7      6  11  17 41     10  22  13 13
+   1   8  18 51      3  27  14 36      6  13  12 11     10  24   7 42
+   1  10  13 17      3  29   9  4      6  15   6 42     10  26   2 12
+   1  12   7 43      3  31   3 33      6  17   1 12     10  27  20 41
+   1  14   2  9      4   1  22  1      6  18  19 42     10  29  15 10
+   1  15  20 35      4   3  16 30      6  20  14 12     10  31   9 39
+   1  17  15  1      4   5  10 58      6  22   8 42     11   2   4  8
+   1  19   9 27      4   7   5 27      6  24   3 12     11   3  22 36
+   1  21   3 53      4   8  23 56      6  25  21 43     11   5  17  5
+   1  22  22 19      4  10  18 25      6  27  16 13     11   7  11 34
+   1  24  16 45      4  12  12 54      6  29  10 43     11   9   6  3
+   1  26  11 11      4  14   7 23      7   1   5 13     11  11   0 31
+   1  28   5 37      4  16   1 52      8  26  21 21     11  12  19  0
+   1  30   0  3      4  17  20 21      8  28  15 52     11  14  13 28
+   1  31  18 29      4  19  14 50      8  30  10 22     11  16   7 57
+   2   2  12 56      4  21   9 19      9   1   4 52     11  18   2 25
+   2   4   7 22      4  23   3 48      9   2  23 22     11  19  20 54
+   2   6   1 48      4  24  22 18      9   4  17 52     11  21  15 22
+   2   7  20 15      4  26  16 47      9   6  12 22     11  23   9 50
+   2   9  14 41      4  28  11 16      9   8   6 52     11  25   4 18
+   2  11   9  8      4  30   5 46      9  10   1 22     11  26  22 46
+   2  13   3 35      5   2   0 15      9  11  19 52     11  28  17 14
+   2  14  22  1      5   3  18 45      9  13  14 22     11  30  11 42
+   2  16  16 28      5   5  13 14      9  15   8 52     12   2   6 10
+   2  18  10 55      5   7   7 44      9  17   3 22     12   4   0 38
+   2  20   5 22      5   9   2 13      9  18  21 52     12   5  19  6
+   2  21  23 49      5  10  20 43      9  20  16 21     12   7  13 33
+   2  23  18 16      5  12  15 13      9  22  10 51     12   9   8  1
+   2  25  12 43      5  14   9 42      9  24   5 21     12  11   2 28
+   2  27   7 10      5  16   4 12      9  25  23 51     12  12  20 56
+   3   1   1 37      5  17  22 42      9  27  18 21     12  14  15 23
+   3   2  20  5      5  19  17 12      9  29  12 50     12  16   9 51
+   3   4  14 32      5  21  11 41     10   1   7 20     12  18   4 18
+   3   6   9  0      5  23   6 11     10   3   1 50     12  19  22 45
+   3   8   3 27      5  25   0 41     10   4  20 19     12  21  17 12
+   3   9  21 55      5  26  19 11     10   6  14 49     12  23  11 39
+   3  11  16 23      5  28  13 41     10   8   9 18     12  25   6  6
+   3  13  10 51      5  30   8 11     10  10   3 48     12  27   0 33
+   3  15   5 18      6   1   2 41     10  11  22 17     12  28  19  0
+   3  16  23 46      6   2  21 11     10  13  16 47     12  30  13 27
+   3  18  18 14      6   4  15 41     10  15  11 16
+
+
+   INVISIBLE
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   7   2  23 44      7  17   3 46      7  31   7 48      8  14  11 50
+   7   4  18 14      7  18  22 16      8   2   2 18      8  16   6 20
+   7   6  12 44      7  20  16 46      8   3  20 49      8  18   0 51
+   7   8   7 14      7  22  11 17      8   5  15 19      8  19  19 21
+   7  10   1 45      7  24   5 47      8   7   9 49      8  21  13 51
+   7  11  20 15      7  26   0 17      8   9   4 19      8  23   8 21
+   7  13  14 45      7  27  18 48      8  10  22 50      8  25   2 51
+   7  15   9 16      7  29  13 18      8  12  17 20
+
+
+                      2026 - SATELLITES OF JUPITER
+        TERRESTRIAL TIME OF SUPERIOR GEOCENTRIC CONJUNCTION
+                                SATELLITE  2
+   
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   1   2  22  1      3  21  23 47      6   8   5 38     10  17  21 33
+   1   6  11  7      3  25  13  3      6  11  19  3     10  21  10 53
+   1  10   0 14      3  29   2 21      6  15   8 29     10  25   0 13
+   1  13  13 21      4   1  15 38      6  18  21 53     10  28  13 32
+   1  17   2 28      4   5   4 57      6  22  11 19     11   1   2 51
+   1  20  15 35      4   8  18 15      6  26   0 44     11   4  16 10
+   1  24   4 42      4  12   7 35      6  29  14 10     11   8   5 28
+   1  27  17 50      4  15  20 55      8  25  12 54     11  11  18 45
+   1  31   6 58      4  19  10 15      8  29   2 18     11  15   8  2
+   2   3  20  6      4  22  23 36      9   1  15 42     11  18  21 19
+   2   7   9 15      4  26  12 57      9   5   5  6     11  22  10 35
+   2  10  22 24      4  30   2 19      9   8  18 30     11  25  23 50
+   2  14  11 34      5   3  15 41      9  12   7 54     11  29  13  5
+   2  18   0 45      5   7   5  3      9  15  21 17     12   3   2 20
+   2  21  13 56      5  10  18 26      9  19  10 40     12   6  15 33
+   2  25   3  7      5  14   7 49      9  23   0  3     12  10   4 47
+   2  28  16 20      5  17  21 13      9  26  13 25     12  13  17 59
+   3   4   5 33      5  21  10 36      9  30   2 47     12  17   7 11
+   3   7  18 46      5  25   0  1     10   3  16  9     12  20  20 23
+   3  11   8  0      5  28  13 24     10   7   5 31     12  24   9 34
+   3  14  21 15      6   1   2 49     10  10  18 52     12  27  22 45
+   3  18  10 30      6   4  16 13     10  14   8 13     12  31  11 54
+
+
+   INVISIBLE
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   7   3   3 35      7  17   9 17      7  31  14 59      8  14  20 40
+   7   6  17  1      7  20  22 43      8   4   4 25      8  18  10  5
+   7  10   6 26      7  24  12  8      8   7  17 50      8  21  23 29
+   7  13  19 52      7  28   1 34      8  11   7 15
+
+
+                      2026 - SATELLITES OF JUPITER
+        TERRESTRIAL TIME OF SUPERIOR GEOCENTRIC CONJUNCTION
+                                SATELLITE  3
+   
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   1   3  14 19      3  23   4 28      6  10   2 25     10  17   9 47
+   1  10  17 34      3  30   8 22      6  17   6 49     10  24  13 59
+   1  17  20 48      4   6  12 20      6  24  11 14     10  31  18  7
+   1  25   0  5      4  13  16 22      7   1  15 41     11   7  22 12
+   2   1   3 24      4  20  20 27      8  28   3 22     11  15   2 13
+   2   8   6 46      4  28   0 36      9   4   7 48     11  22   6 10
+   2  15  10 12      5   5   4 48      9  11  12 12     11  29  10  4
+   2  22  13 42      5  12   9  3      9  18  16 34     12   6  13 53
+   3   1  17 16      5  19  13 21      9  25  20 55     12  13  17 37
+   3   8  20 55      5  26  17 41     10   3   1 14     12  20  21 16
+   3  16   0 39      6   2  22  2     10  10   5 32     12  28   0 49
+
+
+   INVISIBLE
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   7   8  20  8      7  23   5  5      8   6  14  0      8  20  22 55
+   7  16   0 37      7  30   9 32      8  13  18 27
+
+
+                      2026 - SATELLITES OF JUPITER
+        TERRESTRIAL TIME OF SUPERIOR GEOCENTRIC CONJUNCTION
+                                SATELLITE  4
+   
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   1   2   0 10      3  26   4 30      6  18   4 46     11  16  17 19
+   1  18  14 14      4  11  22 26      9  10  11 47     12   3  10 52
+   2   4   4 33      4  28  17 10      9  27   7 57     12  20   3 26
+   2  20  19 34      5  15  12 34     10  14   3 42
+   3   9  11 32      6   1   8 28     10  30  22 52
+
+
+   INVISIBLE
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   7   5   1 17      7  21  21 58      8   7  18 40      8  24  15 19
+
+
+                      2026 - SATELLITES OF JUPITER
+        TERRESTRIAL TIME OF INFERIOR GEOCENTRIC CONJUNCTION
+                                SATELLITE  1
+   
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   1   0  19 48      3  21   9 51      6   9   1 57     10  19  21 34
+   1   2  14 14      3  23   4 19      6  10  20 27     10  21  16  3
+   1   4   8 40      3  24  22 47      6  12  14 58     10  23  10 32
+   1   6   3  6      3  26  17 16      6  14   9 28     10  25   5  1
+   1   7  21 32      3  28  11 44      6  16   3 58     10  26  23 30
+   1   9  15 58      3  30   6 13      6  17  22 29     10  28  17 59
+   1  11  10 23      4   1   0 42      6  19  16 59     10  30  12 28
+   1  13   4 49      4   2  19 10      6  21  11 29     11   1   6 57
+   1  14  23 15      4   4  13 39      6  23   6  0     11   3   1 26
+   1  16  17 41      4   6   8  8      6  25   0 30     11   4  19 54
+   1  18  12  7      4   8   2 37      6  26  19  1     11   6  14 23
+   1  20   6 33      4   9  21  6      6  28  13 31     11   8   8 52
+   1  22   0 59      4  11  15 35      6  30   8  1     11  10   3 20
+   1  23  19 25      4  13  10  4      7   2   2 32     11  11  21 49
+   1  25  13 51      4  15   4 33      8  26   0 13     11  13  16 17
+   1  27   8 17      4  16  23  2      8  27  18 43     11  15  10 45
+   1  29   2 43      4  18  17 31      8  29  13 13     11  17   5 14
+   1  30  21  9      4  20  12  1      8  31   7 43     11  18  23 42
+   2   1  15 36      4  22   6 30      9   2   2 13     11  20  18 10
+   2   3  10  2      4  24   0 59      9   3  20 44     11  22  12 38
+   2   5   4 28      4  25  19 29      9   5  15 14     11  24   7  6
+   2   6  22 55      4  27  13 58      9   7   9 44     11  26   1 34
+   2   8  17 21      4  29   8 28      9   9   4 14     11  27  20  2
+   2  10  11 48      5   1   2 57      9  10  22 44     11  29  14 30
+   2  12   6 15      5   2  21 27      9  12  17 14     12   1   8 57
+   2  14   0 41      5   4  15 57      9  14  11 43     12   3   3 25
+   2  15  19  8      5   6  10 26      9  16   6 13     12   4  21 53
+   2  17  13 35      5   8   4 56      9  18   0 43     12   6  16 20
+   2  19   8  2      5   9  23 26      9  19  19 13     12   8  10 48
+   2  21   2 29      5  11  17 56      9  21  13 43     12  10   5 15
+   2  22  20 56      5  13  12 26      9  23   8 13     12  11  23 43
+   2  24  15 23      5  15   6 56      9  25   2 42     12  13  18 10
+   2  26   9 50      5  17   1 25      9  26  21 12     12  15  12 37
+   2  28   4 17      5  18  19 55      9  28  15 42     12  17   7  4
+   3   1  22 45      5  20  14 25      9  30  10 11     12  19   1 31
+   3   3  17 12      5  22   8 56     10   2   4 41     12  20  19 58
+   3   5  11 40      5  24   3 26     10   3  23 10     12  22  14 25
+   3   7   6  7      5  25  21 56     10   5  17 40     12  24   8 52
+   3   9   0 35      5  27  16 26     10   7  12  9     12  26   3 19
+   3  10  19  3      5  29  10 56     10   9   6 39     12  27  21 46
+   3  12  13 31      5  31   5 26     10  11   1  8     12  29  16 12
+   3  14   7 58      6   1  23 56     10  12  19 37     12  31  10 39
+   3  16   2 26      6   3  18 26     10  14  14  7
+   3  17  20 54      6   5  12 57     10  16   8 36
+   3  19  15 23      6   7   7 27     10  18   3  5
+
+
+   INVISIBLE
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   7   3  21  2      7  18   1  6      8   1   5  9      8  15   9 12
+   7   5  15 33      7  19  19 36      8   2  23 39      8  17   3 42
+   7   7  10  3      7  21  14  7      8   4  18 10      8  18  22 12
+   7   9   4 34      7  23   8 37      8   6  12 40      8  20  16 42
+   7  10  23  4      7  25   3  7      8   8   7 10      8  22  11 13
+   7  12  17 34      7  26  21 38      8  10   1 41      8  24   5 43
+   7  14  12  5      7  28  16  8      8  11  20 11
+   7  16   6 35      7  30  10 39      8  13  14 41
+
+
+                      2026 - SATELLITES OF JUPITER
+        TERRESTRIAL TIME OF INFERIOR GEOCENTRIC CONJUNCTION
+                                SATELLITE  2
+   
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   1   1   3 55      3  20   5 35      6   6  10 53     10  16   2 30
+   1   4  17  3      3  23  18 51      6  10   0 16     10  19  15 52
+   1   8   6  9      3  27   8  7      6  13  13 39     10  23   5 12
+   1  11  19 17      3  30  21 24      6  17   3  3     10  26  18 34
+   1  15   8 24      4   3  10 41      6  20  16 26     10  30   7 54
+   1  18  21 31      4   6  23 59      6  24   5 50     11   2  21 14
+   1  22  10 38      4  10  13 17      6  27  19 14     11   6  10 33
+   1  25  23 46      4  14   2 35      7   1   8 38     11   9  23 53
+   1  29  12 54      4  17  15 54      8  27   7  6     11  13  13 11
+   2   2   2  3      4  21   5 14      8  30  20 30     11  17   2 29
+   2   5  15 11      4  24  18 33      9   3   9 54     11  20  15 47
+   2   9   4 20      4  28   7 53      9   6  23 18     11  24   5  4
+   2  12  17 30      5   1  21 14      9  10  12 42     11  27  18 20
+   2  16   6 40      5   5  10 34      9  14   2  6     12   1   7 37
+   2  19  19 50      5   8  23 56      9  17  15 29     12   4  20 52
+   2  23   9  2      5  12  13 17      9  21   4 53     12   8  10  7
+   2  26  22 13      5  16   2 38      9  24  18 16     12  11  23 21
+   3   2  11 26      5  19  16  0      9  28   7 39     12  15  12 36
+   3   6   0 38      5  23   5 22     10   1  21  1     12  19   1 48
+   3   9  13 52      5  26  18 45     10   5  10 24     12  22  15  1
+   3  13   3  6      5  30   8  7     10   8  23 46     12  26   4 13
+   3  16  16 20      6   2  21 30     10  12  13  9     12  29  17 25
+
+
+   INVISIBLE
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   7   4  22  2      7  19   3 38      8   2   9 16      8  16  14 53
+   7   8  11 26      7  22  17  3      8   5  22 40      8  20   4 18
+   7  12   0 50      7  26   6 27      8   9  12  5      8  23  17 42
+   7  15  14 14      7  29  19 51      8  13   1 29
+
+
+                      2026 - SATELLITES OF JUPITER
+        TERRESTRIAL TIME OF INFERIOR GEOCENTRIC CONJUNCTION
+                                SATELLITE  3
+   
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   1   0   0 46      3  19  14 41      6   6  12 22     10  20  23 59
+   1   7   4  2      3  26  18 32      6  13  16 47     10  28   4  9
+   1  14   7 17      4   2  22 27      6  20  21 13     11   4   8 16
+   1  21  10 33      4  10   2 27      6  28   1 39     11  11  12 19
+   1  28  13 51      4  17   6 31      8  31  17 44     11  18  16 18
+   2   4  17 11      4  24  10 39      9   7  22  8     11  25  20 12
+   2  11  20 34      5   1  14 51      9  15   2 32     12   3   0  2
+   2  19   0  2      5   8  19  4      9  22   6 54     12  10   3 48
+   2  26   3 34      5  15  23 21      9  29  11 14     12  17   7 29
+   3   5   7 11      5  23   3 39     10   6  15 32     12  24  11  6
+   3  12  10 54      5  30   7 59     10  13  19 47     12  31  14 38
+
+
+   INVISIBLE
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   7   5   6  5      7  19  15  0      8   2  23 57      8  17   8 52
+   7  12  10 32      7  26  19 29      8  10   4 25      8  24  13 18
+
+
+                      2026 - SATELLITES OF JUPITER
+        TERRESTRIAL TIME OF INFERIOR GEOCENTRIC CONJUNCTION
+                                SATELLITE  4
+   
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   1  10   8 59      4   3  15 11      6  26  16 45     11   8   9 30
+   1  26  23  8      4  20   9 32      9   2   3  8     11  25   3 29
+   2  12  13 46      5   7   4 37      9  18  23 24     12  11  20 33
+   3   1   5 15      5  24   0 16     10   5  19 18     12  28  12 38
+   3  17  21 43      6   9  20 22     10  22  14 44
+
+
+   INVISIBLE
+
+ MTH   D   H  M    MTH   D   H  M    MTH   D   H  M    MTH   D   H  M
+
+   7  13  13 20      7  30   9 59      8  16   6 37
+
+
+
+---------------------------------------------------------------------------------
+

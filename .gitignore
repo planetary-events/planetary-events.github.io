@@ -1,0 +1,32 @@
+# Sources de Planetary Events : seuls les fichiers utiles à la construction et à la régénération des données sont suivis.
+
+# résultats de construction (régénérés par mars/prepublish.py)
+mars/proto/
+mars/proposition/
+mars/pubsite/index.html
+mars/pubsite/tex/
+mars/planetary-events_proposition.html
+*.zip
+work/i18n.json
+mars/mars_i18n.json
+
+# captures d'écran et essais (les images utiles sont réintégrées plus bas)
+*.png
+!mars/mag/*.png
+!mars/magdata/*.png
+!mars/og/*.png
+!mars/pubsite/icon-*.png
+!mars/pubsite/og.png
+
+# divers
+__pycache__/
+*.pyc
+*.log
+*_backup*
+*_v55.py
+data2_before_*.json
+template_new.html
+work/site/index.html
+work/phenomenes_mutuels_jupiter_2026-2027*.html
+work/obs_test.html
+mars/og/og.html

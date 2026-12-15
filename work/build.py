@@ -1,0 +1,3 @@
+t=open('template.html',encoding='utf-8').read()
+d=open('data2.json',encoding='utf-8').read().replace('</','<\\/')
+open('/home/claude/work/phenomenes_mutuels_jupiter_2026-2027.html','w',encoding='utf-8').write(t.replace('/*DATA*/',d).replace('/*I18N*/',(open('i18n.json',encoding='utf-8').read() if __import__('os').path.exists('i18n.json') else '{}').replace('</','<\\/')).replace('/*OBSAPI*/',__import__('os').environ.get('OBSAPI','/*OBSAPI*/')).replace('/*WORLD*/',open('world-110m.json').read()).replace('/*TEX*/',open('tex.json').read()).replace('/*MCORR*/',open('mcorr2.json').read()).replace('/*GAZ*/',open('gaz.json',encoding='utf-8').read().replace('</','<\\/')))

@@ -1,0 +1,25 @@
+import asyncio, json
+from playwright.async_api import async_playwright
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path='/opt/pw-browsers/chromium-1243/chrome-linux64/chrome')
+        pg = await b.new_page(viewport={'width':1300,'height':1000}); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto('file:///home/claude/work/phenomenes_mutuels_jupiter_2026-2027.html?lang=ja'); await pg.wait_for_timeout(1500)
+        print('BA info', await pg.evaluate("[document.getElementById('baL').value, document.getElementById('baInfo').textContent, EV.filter(e=>e.f==='BA').length]"))
+        await pg.click('#spotDet summary'); await pg.wait_for_timeout(200)
+        await pg.fill('#obName','Impact test'); await pg.fill('#obLat','-40'); await pg.fill('#obLon','100'); await pg.select_option('#obSys','3'); await pg.fill('#obT','2026-12-05T12:00')
+        await pg.fill('#obU','30'); await pg.click('#obUconv'); print('derive', await pg.evaluate("document.getElementById('obD').value"))
+        await pg.click('#obApply'); await pg.wait_for_timeout(500)
+        print('obj', await pg.evaluate("[JSON.stringify(SPOTS.OBJ), document.getElementById('obInfo').textContent, EV.filter(e=>e.f==='OBJ').length, shown.filter(e=>e.f==='OBJ').length]"))
+        await pg.click('#fType .chip[data-v=BA]'); await pg.click('#todayBtn'); await pg.wait_for_timeout(500)
+        print('nuit', await pg.evaluate("shown.filter(e=>e.f).map(e=>title(e)).join(' | ')"))
+        el=await pg.query_selector('#chartWrap'); await el.screenshot(path='spot_chart.png')
+        await pg.evaluate("openDetail(shown.find(e=>e.f==='BA'))"); await pg.wait_for_timeout(500)
+        await pg.evaluate("const e=cur; const [a]=winOf(e); sl.value=(e.tm-a)/60000; drawDetail();"); await pg.wait_for_timeout(300)
+        el=await pg.query_selector('#detail .box'); await el.screenshot(path='spot_ba.png')
+        await pg.evaluate("closeDetail(); openDetail(shown.find(e=>e.f==='OBJ')); "); await pg.wait_for_timeout(500)
+        await pg.evaluate("REAL=false; const e=cur; const [a]=winOf(e); sl.value=(e.tm-a)/60000; drawDetail();"); await pg.wait_for_timeout(300)
+        el=await pg.query_selector('#detail .box'); await el.screenshot(path='spot_obj.png')
+        ms=await pg.evaluate("[...MISSING]"); json.dump(ms,open('missing_spot.json','w'),ensure_ascii=False,indent=0)
+        print('missing',len(ms),'errors',errs); await b.close()
+asyncio.run(main())

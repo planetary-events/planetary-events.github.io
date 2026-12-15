@@ -1,0 +1,369 @@
+0¦Mutual events of the Galilean satellites — 2026-2027 season
+1¦Smartphone view
+2¦Desktop view
+3¦Export list (CSV)
+4¦Observing site (town, country)
+5¦Search online
+6¦Min. altitude of Jupiter
+7¦Times shown in
+8¦Local time of the site
+9¦Universal Time (UT)
+10¦Manual coordinates
+11¦Apply
+12¦Events
+13¦Occultations
+14¦Eclipses
+15¦Double transits
+16¦Eclipses by Jupiter
+17¦Single transits
+18¦GRS transits
+19¦2 shadows
+20¦2 satellites
+21¦satellite + shadow
+22¦triples
+23¦Satellites
+24¦Io
+25¦Europa
+26¦Ganymede
+27¦Callisto
+28¦Visibility from
+29¦Liège
+30¦All events
+31¦Visible at night
+32¦Visible at night or in nautical twilight
+33¦Jupiter up, even in twilight
+34¦Period
+35¦Upcoming only
+36¦Min. brightness drop
+37¦all
+38¦Season chart
+39¦— each column is one night, noon to noon (local time)
+40¦Zoom
+41¦Whole season
+42¦×4
+43¦×8
+44¦×16
+45¦30 nights
+46¦14 nights
+47¦7 nights
+48¦3 nights
+49¦Chosen dates
+50¦Tonight + 2 nights
+51¦Nights from
+52¦to
+53¦Show these nights
+54¦↩ Whole season
+55¦Night (Sun < −12°)
+56¦Twilight
+57¦Day
+58¦Jupiter higher than
+59¦° altitude
+60¦occultation
+61¦eclipse
+62¦double transit
+63¦single transit (if ticked)
+64¦▼▲ eclipse by Jupiter: disappearance / reappearance (if ticked)
+65¦GRS visible, tick = central meridian (if ticked)
+66¦Hollow symbol: occultation or eclipse in nautical twilight (outside the "night" filter) or during a displayed transit
+67¦Symbol size ∝ brightness drop · green line = now
+68¦List of events
+69¦Date & time
+70¦Event
+71¦Duration
+72¦Brightness drop
+73¦Brightness drop
+74¦Impact
+75¦Distance from Jupiter
+76¦Visibility
+77¦Source
+78¦How to read this page — methods and sources
+79¦Reset all saved settings
+80¦Stellarium ↗
+81¦Calendar (.ics)
+82¦Close ✕
+83¦▶ Play
+84¦Play
+85¦Pause
+86¦Close-up
+87¦Light curve
+88¦The Jovian system
+89¦Altitude of Jupiter above the horizon —
+90¦Great Red Spot (GRS)
+91¦Longitude (System II) today:
+92¦drift:
+93¦°/month
+94¦Default values
+95¦Language
+96¦Switch layout for small screens
+97¦Export the filtered list
+98¦e.g. Liège, Belgium — London — Geneva, Switzerland
+99¦Search via OpenStreetMap (internet connection required)
+100¦lat. (N+)
+101¦long. (E+)
+102¦Previous period
+103¦Next period
+104¦Zoom on tonight and the next two nights
+105¦Opens Stellarium Web in a new tab: date and time of the slider, chosen site, centred on Jupiter with the satellites involved
+106¦Add to my calendar
+107¦total
+108¦annular
+109¦partial
+110¦penumbral
+111¦Double shadow transit
+112¦Double satellite transit
+113¦Satellite + shadow transit
+114¦Triple transit
+115¦Belgian time
+116¦local time ({0})
+117¦Current site:
+118¦time zone
+119¦back to Liège
+120¦Visible at night (Sun < −12°, Jupiter > {0}°)
+121¦Visible at night or in nautical twilight (Sun < −6°, Jupiter > {0}°)
+122¦Jupiter up (> {0}°), even in twilight
+123¦Mutual events of Jupiter's moons 2026-2027
+124¦Jupiter set
+125¦Daylight
+126¦Jupiter too low
+127¦At night
+128¦Nautical twilight
+129¦Dark night
+130¦Civil twilight
+131¦Partly at night ({0} %)
+132¦Equinox on Jupiter
+133¦Opposition of Jupiter
+134¦mutual events (May 2026 – August 2027)
+135¦visible at night from {0}
+136¦still to come at night
+137¦double shadow transits at night
+138¦Occultation
+139¦Eclipse
+140¦Double transit
+141¦Transit
+142¦GRS
+143¦Eclipse by Jupiter
+144¦Single transit
+145¦Great Red Spot
+146¦limb
+147¦in front of the disc
+148¦{0} occults {1}
+149¦{0} eclipses {1}
+150¦Jupiter {0}° · Sun {1}°
+151¦Difference of my E5 calculation for the start time
+152¦in nautical twilight: outside the "night" filter, shown for information
+153¦during a {0}
+154¦{0} events
+155¦{0} event
+156¦(+ {0} in nautical twilight, greyed out)
+157¦Earth in the plane
+158¦Equinox
+159¦Opposition
+160¦Transit of {0}
+161¦Shadow of {0} on Jupiter
+162¦Shadow of {0}
+163¦Great Red Spot visible
+164¦central meridian at {0}
+165¦Great Red Spot visible (central meridian at {0})
+166¦at {0}
+167¦{0} eclipsed by Jupiter
+168¦Eclipse of {0} by Jupiter ({1})
+169¦disappearance into the shadow
+170¦disappearance and reappearance
+171¦reappearance from the shadow
+172¦site: {0}
+173¦Visibility from {0}
+174¦Altitude of Jupiter (start / middle / end)
+175¦Altitude of the Sun (start / middle / end)
+176¦Brightness drop (both satellites)
+177¦Impact parameter
+178¦Distance of {0} from Jupiter's centre
+179¦Distance from Jupiter's limb
+180¦Apparent diameter of Jupiter
+181¦Source of the values
+182¦Source of the times
+183¦IMCCE (MULTI-SAT)
+184¦IMCCE (transit times) · E5 positions
+185¦IMCCE (2026 ephemerides)
+186¦E5 calculation (in front of the disc, not in the IMCCE list)
+187¦IMCCE (satellite phenomena)
+188¦IMCCE (times) · E5 position
+189¦calc.
+190¦IMCCE
+191¦Check with my own calculation (E5)
+192¦not found
+193¦start
+194¦end
+195¦impact
+196¦Close-up: {0} passes in front of {1}
+197¦Close-up: the shadow of {0} on {1}
+198¦Light curve (combined flux of both satellites)
+199¦Light curve (flux of {0})
+200¦Drag the slider to follow the event from {0} min before to {0} min after maximum.
+201¦Diagram and curve computed with the E5 theory.
+202¦The times, impact and brightness drop shown are those of the IMCCE (slight differences with the diagram are possible).
+203¦Umbra in black, penumbra shaded.
+204¦Jupiter's equator horizontal, North up, West to the right.
+205¦General configuration
+206¦maximum
+207¦middle
+208¦event
+209¦central meridian
+210¦Jupiter at {0}
+211¦Sun {0}°
+212¦horizon
+213¦shadow of {0}
+214¦N ↑   W →
+215¦W →
+216¦Partly hidden by Jupiter
+217¦{0} is in Jupiter's shadow during {1} % of the event
+218¦{0} is behind Jupiter's globe during {1} % of the event
+219¦{0} (behind)
+220¦{0} (in front)
+221¦Observable at night from {0}
+222¦Visible at night from {0}
+223¦Objects on the disc
+224¦Other objects on the disc
+225¦Satellites / shadows on the disc
+226¦none
+227¦Jupiter's globe (satellites and shadows)
+228¦Transit timeline
+229¦Drag the slider to follow the event (from 15 min before to 15 min after).
+230¦Drag the slider to follow the transit (from 15 min before to 15 min after). Satellites and shadows are placed by interpolation between ingress and egress.
+231¦Drag the slider to follow Jupiter's rotation, from the appearance of the GRS at the east limb (left) to its disappearance at the west limb (right). Satellites and shadows on the disc are placed by interpolation.
+232¦Drag the slider to see the satellite fade or reappear as it enters or leaves Jupiter's shadow (from 15 min before to 15 min after). Satellite positions are computed (simplified method).
+233¦Shadows in black, satellites in colour, the Great Red Spot in brick red (position adjustable above). Computed diagram (E5 theory), Jupiter's equator horizontal, North up, West to the right.
+234¦Central meridian (Syst. II):
+235¦GRS at {0}°
+236¦GRS crossed the central meridian {0} ago
+237¦GRS crosses the central meridian in {0}
+238¦disappearance hidden behind the globe
+239¦reappearance hidden behind the globe
+240¦disappearance {0}
+241¦reappearance {0}
+242¦Disappearance into the shadow
+243¦Reappearance
+244¦not visible (behind the globe)
+245¦Altitude of Jupiter
+246¦Altitude of the Sun
+247¦(in the shadow)
+248¦(eclipsed)
+249¦disappearance
+250¦reappearance
+251¦appears at the east limb {0}
+252¦central meridian {0}
+253¦disappears at the west limb {0}
+254¦CM
+255¦Visible on the disc
+256¦east limb → west limb
+257¦Central meridian transit
+258¦Well placed (±1 h around the meridian)
+259¦Altitude of Jupiter (appearance / meridian / disappearance)
+260¦Altitude of the Sun (appearance / meridian / disappearance)
+261¦GRS longitude (System II)
+262¦{0} nights shown
+263¦{0} night shown
+264¦the list covers the same period
+265¦night of {0} to {1}
+266¦GRS visible
+267¦{0} disappears into Jupiter's shadow
+268¦{0} eclipsed by Jupiter (until {1})
+269¦{0} reappears from Jupiter's shadow
+270¦now
+271¦No event matches the filters.
+272¦(during the transit)
+273¦Click for details
+274¦Mutual event during this period
+275¦Occ.
+276¦Ecl.
+277¦date,start_local,end_local,start_UT,end_UT,type,event,subtype,duration_min,brightness_drop_pct,impact,dist_centre_arcsec,dist_limb_arcsec,jupiter_alt_deg,sun_alt_deg,visibility_site,source,delta_m_mag,start_E5_UT,diff_start_E5_min
+278¦shadow
+279¦satellite
+280¦local times: {0}
+281¦Not in the list? Search online (OpenStreetMap)…
+282¦No place found in the built-in list — press "Search online".
+283¦Searching online…
+284¦No online result for "{0}".
+285¦Online search not possible (no connection?). Use the built-in list or manual coordinates.
+286¦Invalid coordinates: latitude between −90 and 90, longitude between −180 and 180 (east positive).
+287¦Erase all saved settings (site, filters, language, Great Red Spot, display) and return to the defaults?
+288¦Realistic
+289¦Diagram
+290¦Switch between the realistic rendering (Stellarium surface maps) and the simplified diagram
+291¦Appear on the observers' map
+292¦(location rounded to ~10 km, anonymous)
+293¦🌍 Observers' map
+294¦Observers' map
+295¦Each dot is an observing site chosen on this page by a visitor who left the "Appear on the observers' map" box ticked. Only the location rounded to ~10 km, the place name and the country are stored: no IP address and no identifier. Base map: Natural Earth.
+296¦Loading the map…
+297¦Map unavailable (no connection?)
+298¦{0} visitors
+299¦{0} visitor
+300¦Your site
+301¦Places: {0} · visitors: {1}
+302¦Phases of the double transit
+303¦Spots and objects on Jupiter
+304¦— Oval BA, custom object (impact…)
+305¦Oval BA
+306¦Show on the globes
+307¦Custom object
+308¦Name:
+309¦Latitude (planetographic):
+310¦(North +)
+311¦Position known from:
+312¦its longitude
+313¦its position on the disc at a given time
+314¦Longitude:
+315¦in
+316¦System I
+317¦System II
+318¦System III
+319¦measured on
+320¦UT
+321¦Time:
+322¦Distance from the central meridian:
+323¦× equatorial radius, + towards the west limb
+324¦(System II)
+325¦or wind speed:
+326¦m/s
+327¦(System III, east +)
+328¦→ drift
+329¦Compute the transits
+330¦Clear
+331¦Oval BA transits
+332¦Object transits
+333¦e.g. Impact of 12 December
+334¦next central meridian transit: {0} ({1})
+335¦Latitude {0}° · {1}
+336¦Object
+337¦{0} visible
+338¦Transits of {0}
+339¦Longitude (System II) today: {0}°
+340¦{0} visible (central meridian at {1})
+341¦Longitude (System II) at transit
+342¦Latitude
+343¦Drift
+344¦month
+345¦Drag the slider to follow Jupiter's rotation: {0} appears at the east limb (left) and disappears at the west limb (right). Satellites and shadows on the disc are placed by interpolation.
+346¦central meridian transit {0} ago
+347¦central meridian transit in {0}
+348¦the object
+349¦Enter the latitude and the wind speed.
+350¦Invalid latitude.
+351¦Enter the longitude and its measurement date.
+352¦Enter the time and the distance from the central meridian.
+353¦Impossible position: at this latitude, the object cannot be that far from the central meridian.
+354¦Mutual events of the Galilean satellites and Jovian system events — 2026-2027 season
+355¦📍 My location
+356¦Use this device's location (the browser asks for your permission)
+357¦Location is not available in this browser.
+358¦Locating…
+359¦Location refused: allow it in the browser, or search for your town.
+360¦Location not found for now: try again, or search for your town.
+361¦First visit? Click "📍 My location" or search for your town.
+362¦🔴 Spots and objects on Jupiter
+363¦Open
+364¦No object defined: click to open the "Spots and objects on Jupiter" panel.
+365¦1 night
+366¦Next night
+367¦Zoom on one night, noon to noon: the one starting today at noon
+368¦3 days

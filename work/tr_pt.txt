@@ -1,0 +1,392 @@
+0¦Fenômenos mútuos dos satélites galileanos — temporada 2026-2027
+1¦Visualização para celular
+2¦Visualização para computador
+3¦Exportar a lista (CSV)
+4¦Local de observação (cidade, país)
+5¦Buscar online
+6¦Altura mín. de Júpiter
+7¦Horários exibidos em
+8¦Hora local do lugar
+9¦Tempo universal (TU)
+10¦Coordenadas manuais
+11¦Aplicar
+12¦Fenômenos
+13¦Ocultações
+14¦Eclipses
+15¦Trânsitos duplos
+16¦Eclipses por Júpiter
+17¦Trânsitos simples
+18¦Passagens da GMV
+19¦2 sombras
+20¦2 satélites
+21¦satélite + sombra
+22¦triplos
+23¦Satélites
+24¦Io
+25¦Europa
+26¦Ganimedes
+27¦Calisto
+28¦Visibilidade a partir de
+29¦Liège
+30¦Todos os fenômenos
+31¦Visíveis à noite
+32¦Visíveis à noite ou no crepúsculo náutico
+33¦Júpiter acima do horizonte, mesmo no crepúsculo
+34¦Período
+35¦Somente os próximos
+36¦Queda de brilho mín.
+37¦todas
+38¦Mapa da temporada
+39¦— cada coluna é uma noite, de meio-dia a meio-dia (hora local)
+40¦Zoom
+41¦Temporada inteira
+42¦×4
+43¦×8
+44¦×16
+45¦30 noites
+46¦14 noites
+47¦7 noites
+48¦3 noites
+49¦Datas escolhidas
+50¦Esta noite + 2 noites
+51¦Noites de
+52¦a
+53¦Mostrar estas noites
+54¦↩ Temporada inteira
+55¦Noite (Sol < −12°)
+56¦Crepúsculo
+57¦Dia
+58¦Júpiter a mais de
+59¦° de altura
+60¦ocultação
+61¦eclipse
+62¦trânsito duplo
+63¦trânsito simples (se marcado)
+64¦▼▲ eclipse por Júpiter: desaparecimento / reaparecimento (se marcado)
+65¦GMV visível, traço = meridiano central (se marcado)
+66¦Símbolo vazado: ocultação ou eclipse no crepúsculo náutico (fora do filtro «à noite») ou durante um trânsito exibido
+67¦Tamanho do símbolo ∝ queda de brilho · linha verde = agora
+68¦Lista de fenômenos
+69¦Data e hora
+70¦Fenômeno
+71¦Duração
+72¦Queda de brilho
+73¦Queda de brilho
+74¦Impacto
+75¦Distância a Júpiter
+76¦Visibilidade
+77¦Fonte
+78¦Como ler esta página — métodos e fontes
+79¦Redefinir todas as configurações salvas
+80¦Stellarium ↗
+81¦Agenda (.ics)
+82¦Fechar ✕
+83¦▶ Reproduzir
+84¦Reproduzir
+85¦Pausa
+86¦Close-up
+87¦Curva de luz
+88¦O sistema joviano
+89¦Altura de Júpiter acima do horizonte —
+90¦Grande Mancha Vermelha (GMV)
+91¦Longitude (Sistema II) hoje:
+92¦deriva:
+93¦°/mês
+94¦Valores padrão
+95¦Idioma / Language
+96¦Alternar o layout para telas pequenas
+97¦Exportar a lista filtrada
+98¦Ex.: São Paulo, Brasil — Lisboa — Rio de Janeiro
+99¦Busca via OpenStreetMap (requer conexão com a internet)
+100¦lat. (N+)
+101¦long. (L+)
+102¦Período anterior
+103¦Próximo período
+104¦Zoom nesta noite e nas duas seguintes
+105¦Abre o Stellarium Web em uma nova aba: data e hora do cursor, local escolhido, centrado em Júpiter com os satélites envolvidos
+106¦Adicionar à minha agenda
+107¦total
+108¦anular
+109¦parcial
+110¦pela penumbra
+111¦Trânsito duplo de sombras
+112¦Trânsito duplo de satélites
+113¦Trânsito satélite + sombra
+114¦Trânsito triplo
+115¦hora da Bélgica
+116¦hora local ({0})
+117¦Local atual:
+118¦fuso horário
+119¦voltar para Liège
+120¦Visíveis à noite (Sol < −12°, Júpiter > {0}°)
+121¦Visíveis à noite ou no crepúsculo náutico (Sol < −6°, Júpiter > {0}°)
+122¦Júpiter acima de {0}°, mesmo no crepúsculo
+123¦Fenômenos mútuos de Júpiter 2026-2027
+124¦Júpiter abaixo do horizonte
+125¦Pleno dia
+126¦Júpiter baixo demais
+127¦À noite
+128¦Crepúsculo náutico
+129¦Noite fechada
+130¦Crepúsculo civil
+131¦Em parte à noite ({0} %)
+132¦Equinócio em Júpiter
+133¦Oposição de Júpiter
+134¦fenômenos mútuos (maio de 2026 – agosto de 2027)
+135¦visíveis à noite a partir de {0}
+136¦ainda por vir à noite
+137¦trânsitos duplos de sombras à noite
+138¦Ocultação
+139¦Eclipse
+140¦Trânsito duplo
+141¦Trânsito
+142¦GMV
+143¦Eclipse por Júpiter
+144¦Trânsito simples
+145¦Grande Mancha Vermelha
+146¦borda
+147¦na frente do disco
+148¦{0} oculta {1}
+149¦{0} eclipsa {1}
+150¦Júpiter {0}° · Sol {1}°
+151¦Diferença do meu cálculo E5 no horário de início
+152¦no crepúsculo náutico: fora do filtro «à noite», exibido a título indicativo
+153¦durante um {0}
+154¦{0} fenômenos
+155¦{0} fenômeno
+156¦(+ {0} no crepúsculo náutico, atenuados)
+157¦Terra no plano
+158¦Equinócio
+159¦Oposição
+160¦Trânsito de {0}
+161¦Sombra de {0} sobre Júpiter
+162¦Sombra de {0}
+163¦Grande Mancha Vermelha visível
+164¦meridiano central às {0}
+165¦Grande Mancha Vermelha visível (meridiano central às {0})
+166¦às {0}
+167¦{0} eclipsado por Júpiter
+168¦Eclipse de {0} por Júpiter ({1})
+169¦desaparecimento na sombra
+170¦desaparecimento e reaparecimento
+171¦reaparecimento saindo da sombra
+172¦local: {0}
+173¦Visibilidade a partir de {0}
+174¦Altura de Júpiter (início / meio / fim)
+175¦Altura do Sol (início / meio / fim)
+176¦Queda de brilho (os dois satélites)
+177¦Parâmetro de impacto
+178¦Distância de {0} ao centro de Júpiter
+179¦Distância à borda de Júpiter
+180¦Diâmetro aparente de Júpiter
+181¦Fonte dos valores
+182¦Fonte dos horários
+183¦IMCCE (MULTI-SAT)
+184¦IMCCE (horários dos trânsitos) · posições E5
+185¦IMCCE (efemérides 2026)
+186¦Cálculo E5 (na frente do disco, fora da lista do IMCCE)
+187¦IMCCE (fenômenos dos satélites)
+188¦IMCCE (horários) · posição E5
+189¦cálc.
+190¦IMCCE
+191¦Verificação pelo meu próprio cálculo (E5)
+192¦não encontrado
+193¦início
+194¦fim
+195¦impacto
+196¦Close-up: {0} passa na frente de {1}
+197¦Close-up: a sombra de {0} sobre {1}
+198¦Curva de luz (fluxo combinado dos dois satélites)
+199¦Curva de luz (fluxo de {0})
+200¦Arraste o cursor para acompanhar o fenômeno de {0} min antes a {0} min depois do máximo.
+201¦Esquema e curva calculados com a teoria E5.
+202¦Os horários, o impacto e a queda de brilho exibidos são os do IMCCE (pequenas diferenças com o esquema são possíveis).
+203¦Sombra pura (umbra) em preto, penumbra em degradê.
+204¦Equador de Júpiter horizontal, Norte para cima, Oeste à direita.
+205¦Configuração geral
+206¦máximo
+207¦meio
+208¦fenômeno
+209¦meridiano central
+210¦Júpiter a {0}
+211¦Sol {0}°
+212¦horizonte
+213¦sombra de {0}
+214¦N ↑   O →
+215¦O →
+216¦Parcialmente oculto por Júpiter
+217¦{0} está na sombra de Júpiter durante {1} % do fenômeno
+218¦{0} está atrás do globo de Júpiter durante {1} % do fenômeno
+219¦{0} (atrás)
+220¦{0} (na frente)
+221¦Observável à noite a partir de {0}
+222¦Visível à noite a partir de {0}
+223¦Objetos sobre o disco
+224¦Outros objetos sobre o disco
+225¦Satélites / sombras sobre o disco
+226¦nenhum
+227¦Globo de Júpiter (satélites e sombras)
+228¦Cronologia dos trânsitos
+229¦Arraste o cursor para acompanhar o fenômeno (de 15 min antes a 15 min depois).
+230¦Arraste o cursor para acompanhar o trânsito (de 15 min antes a 15 min depois). Satélites e sombras posicionados por interpolação entre a entrada e a saída do disco.
+231¦Arraste o cursor para acompanhar a rotação de Júpiter, do aparecimento da GMV na borda leste (esquerda) ao seu desaparecimento na borda oeste (direita). Satélites e sombras sobre o disco posicionados por interpolação.
+232¦Arraste o cursor para ver o satélite se apagar ou voltar a brilhar ao entrar ou sair da sombra de Júpiter (de 15 min antes a 15 min depois). Posições dos satélites calculadas (método simplificado).
+233¦Sombras em preto, satélites em cores, a Grande Mancha Vermelha em vermelho-tijolo (posição ajustável acima). Esquema calculado (teoria E5), equador de Júpiter horizontal, Norte para cima, Oeste à direita.
+234¦Meridiano central (Sist. II):
+235¦GMV a {0}°
+236¦a GMV passou pelo meridiano central há {0}
+237¦a GMV passa pelo meridiano central em {0}
+238¦desaparecimento oculto atrás do globo
+239¦reaparecimento oculto atrás do globo
+240¦desaparecimento {0}
+241¦reaparecimento {0}
+242¦Desaparecimento na sombra
+243¦Reaparecimento
+244¦não visível (atrás do globo)
+245¦Altura de Júpiter
+246¦Altura do Sol
+247¦(na sombra)
+248¦(eclipsado)
+249¦desaparecimento
+250¦reaparecimento
+251¦aparece na borda leste {0}
+252¦meridiano central {0}
+253¦desaparece na borda oeste {0}
+254¦MC
+255¦Visível sobre o disco
+256¦borda leste → borda oeste
+257¦Passagem pelo meridiano central
+258¦Bem posicionada (±1 h em torno do meridiano)
+259¦Altura de Júpiter (aparecimento / meridiano / desaparecimento)
+260¦Altura do Sol (aparecimento / meridiano / desaparecimento)
+261¦Longitude da GMV (Sistema II)
+262¦{0} noites exibidas
+263¦{0} noite exibida
+264¦a lista segue o mesmo período
+265¦noite de {0} para {1}
+266¦GMV visível
+267¦{0} desaparece na sombra de Júpiter
+268¦{0} eclipsado por Júpiter (até {1})
+269¦{0} sai da sombra de Júpiter
+270¦agora
+271¦Nenhum fenômeno corresponde aos filtros.
+272¦(durante o trânsito)
+273¦Clique para ver os detalhes
+274¦Fenômeno mútuo durante este período
+275¦Ocult.
+276¦Ecl.
+277¦data,inicio_local,fim_local,inicio_TU,fim_TU,tipo,fenomeno,subtipo,duracao_min,queda_brilho_pct,impacto,dist_centro_arcsec,dist_borda_arcsec,altura_jupiter_graus,altura_sol_graus,visibilidade_local,fonte,delta_m_mag,inicio_E5_TU,dif_inicio_E5_min
+278¦sombra
+279¦satélite
+280¦horários locais: {0}
+281¦Não está na lista? Buscar online (OpenStreetMap)…
+282¦Nenhum local encontrado na lista integrada — clique em «Buscar online».
+283¦Buscando online…
+284¦Nenhum resultado online para «{0}».
+285¦Busca online impossível (sem conexão?). Use a lista integrada ou as coordenadas manuais.
+286¦Coordenadas inválidas: latitude entre −90 e 90, longitude entre −180 e 180 (leste positivo).
+287¦Apagar todas as configurações salvas (local, filtros, idioma, Grande Mancha Vermelha, exibição) e voltar aos valores padrão?
+288¦Realista
+289¦Esquema
+290¦Alternar entre a representação realista (mapas de superfície do Stellarium) e o esquema simplificado
+291¦Aparecer no mapa de observadores
+292¦(local arredondado a ~10 km, anônimo)
+293¦🌍 Mapa de observadores
+294¦Mapa de observadores
+295¦Cada ponto é um local de observação escolhido nesta página por um visitante que deixou marcada a caixa «Aparecer no mapa de observadores». São salvos apenas o local arredondado a ~10 km, o nome da cidade e o país: nenhum endereço IP e nenhum identificador. Mapa de fundo: Natural Earth.
+296¦Carregando o mapa…
+297¦Mapa indisponível (sem conexão?)
+298¦{0} visitantes
+299¦{0} visitante
+300¦Seu local
+301¦Locais: {0} · visitantes: {1}
+302¦Fases do trânsito duplo
+303¦Manchas e objetos em Júpiter
+304¦— oval BA, objeto personalizado (outbreak, impacto…)
+305¦Oval BA
+306¦Mostrar nos globos
+307¦Objeto personalizado
+308¦Nome:
+309¦Latitude (planetográfica):
+310¦(Norte +)
+311¦Posição conhecida por:
+312¦sua longitude
+313¦sua posição no disco em um dado instante
+314¦Longitude:
+315¦no
+316¦Sistema I
+317¦Sistema II
+318¦Sistema III
+319¦medida em
+320¦TU
+321¦Instante:
+322¦Distância ao meridiano central:
+323¦× raio equatorial, + em direção à borda oeste
+324¦(Sistema II)
+325¦ou velocidade do vento:
+326¦m/s
+327¦(Sistema III, leste +)
+328¦→ deriva
+329¦Calcular as passagens
+330¦Apagar
+331¦Passagens do oval BA
+332¦Passagens do objeto
+333¦ex. Impacto de 12 de dezembro
+334¦próxima passagem pelo meridiano central: {0} ({1})
+335¦Latitude {0}° · {1}
+336¦Objeto
+337¦{0} visível
+338¦Passagens de {0}
+339¦Longitude (Sistema II) hoje: {0}°
+340¦{0} visível (meridiano central às {1})
+341¦Longitude (Sistema II) na passagem
+342¦Latitude
+343¦Deriva
+344¦mês
+345¦Arraste o cursor para acompanhar a rotação de Júpiter: {0} aparece na borda leste (esquerda) e desaparece na borda oeste (direita). Satélites e sombras sobre o disco posicionados por interpolação.
+346¦passagem pelo meridiano central há {0}
+347¦passagem pelo meridiano central em {0}
+348¦o objeto
+349¦Informe a latitude e a velocidade do vento.
+350¦Latitude inválida.
+351¦Informe a longitude e a data da medida.
+352¦Informe o instante e a distância ao meridiano central.
+353¦Posição impossível: nesta latitude, o objeto não pode estar tão longe do meridiano central.
+354¦Fenômenos mútuos dos satélites galileanos e eventos do sistema joviano — temporada 2026-2027
+355¦📍 Minha localização
+356¦Usar a localização deste aparelho (o navegador pede sua permissão)
+357¦A localização não está disponível neste navegador.
+358¦Obtendo a localização…
+359¦Localização recusada: autorize-a no navegador ou busque sua cidade.
+360¦Localização não encontrada por enquanto: tente de novo ou busque sua cidade.
+361¦Primeira visita? Clique em «📍 Minha localização» ou busque sua cidade.
+362¦🔴 Manchas e objetos em Júpiter
+363¦Abrir
+364¦Nenhum objeto definido: clique para abrir o painel «Manchas e objetos em Júpiter».
+365¦1 noite
+366¦Próxima noite
+367¦Zoom em uma noite, de meio-dia a meio-dia: a que começa hoje ao meio-dia
+368¦3 dias
+369¦± 1 h
+370¦± 2 h
+371¦Sequência
+372¦×½
+373¦×1
+374¦×2
+375¦Intervalo da animação
+376¦Velocidade de reprodução
+377¦sequência da noite
+378¦Sequência da noite ({0} → {1})
+379¦Sistema joviano (satélites, sombras, manchas)
+380¦Cronologia do intervalo (clique para ir até lá)
+381¦Intervalo ampliado: o globo mostra todos os satélites, suas sombras e as manchas exibidas; o close-up muda para o fenômeno mútuo em andamento assim que o cursor entra nele. Satélites fora do disco posicionados pelo método simplificado (≈ 0,1 raio de Júpiter); horários dos trânsitos do IMCCE.
+382¦Próximo fenômeno mútuo:
+383¦perda {0} %
+384¦Júpiter observável
+385¦Noite inteira
+386¦Júpiter não é observável nessa noite a partir deste local: a noite inteira é exibida.
+387¦Noite de {0} para {1}
+388¦Júpiter observável das {0} às {1}
+389¦Júpiter não é observável nessa noite a partir deste local.
+390¦Fenômenos da noite
+391¦Clique: animação da noite de {0} para {1}

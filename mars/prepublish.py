@@ -30,6 +30,7 @@ rules=[ # (regex, remplacement)
  (r'\d{4}年\d{1,2}月\d{1,2}日版', lambda m:f'{Y}年{Mo}月{D}日版'),
 ]
 files=[f'{W}/template.html']+glob.glob(f'{W}/i18n_html_*.py')+glob.glob(f'{M}/mars_tr*.py')+[f'{M}/proto_build.py',f'{W}/i18n_m30.py']
+files=[f for f in files if '_backup' not in f and not f.endswith('_v55.py')]   # seulement les vraies sources (pas d’anciennes copies)
 for f in files:
   s=open(f).read(); o=s
   for r,fn in rules: s=re.sub(r,fn,s)
@@ -37,11 +38,21 @@ for f in files:
 run=lambda c,cwd: subprocess.run(c,shell=True,cwd=cwd,check=True,capture_output=True,text=True).stdout
 run('python3 make_i18n.py',W); run('python3 mk_mi18n.py',M); run('python3 proto_build.py',M)
 # sw.js
-sw=f'{M}/pubsite/sw.js'; s=open(sw).read(); cur=re.search(r'pev-v(\d{8})([a-z]?)',s)
+sw=f'{M}/pubsite/sw.js'; s=open(sw).read(); cur=re.search(r'pev-v(\d{8})([a-z]*)',s)
 base=f'{Y}{Mo:02d}{D:02d}'
-nxt='a' if cur.group(1)!=base else chr(ord(cur.group(2) or '`')+1)
+def _inc(t):
+  if not t: return 'a'
+  if t[-1]!='z': return t[:-1]+chr(ord(t[-1])+1)
+  return _inc(t[:-1])+'a' if len(t)>1 else 'za'
+nxt='a' if cur.group(1)!=base else _inc(cur.group(2))
 s=s.replace(cur.group(0),f'pev-v{base}{nxt}'); open(sw,'w').write(s); print('sw →',f'pev-v{base}{nxt}')
-run('cp proto/index.html pubsite/index.html && cp proto/index.html planetary-events_proposition.html && rm -f Planetary-Events_site.zip && cd pubsite && zip -qr ../Planetary-Events_site.zip .',M)
+run('mkdir -p pubsite/tex && cp ../work/tex/*.jpg pubsite/tex/ && cp proto/index.html pubsite/index.html && cp proto/index.html planetary-events_proposition.html && rm -f Planetary-Events_site.zip && cd pubsite && zip -qr ../Planetary-Events_site.zip .',M)
+# fichier proposition autonome : cartes détaillées intégrées (le site publié les charge depuis tex/)
+import base64, json
+_pp=f'{M}/planetary-events_proposition.html'; _s=open(_pp).read()
+_emb={k:'data:image/jpeg;base64,'+base64.b64encode(open(f'{M}/pubsite/tex/{f}','rb').read()).decode() for k,f in [('j','jupiter-2k.jpg'),('1','io-2k.jpg'),('2','europa-2k.jpg'),('3','ganymede-2k.jpg'),('4','callisto-2k.jpg'),('m','mars-2k.jpg')]}
+_n=_s.count('/*TEXHI*/'); assert _n==2, 'marqueur TEXHI'
+_s=re.sub(r'/\*TEXHI\*/.*?/\*TEXHI\*/', lambda m: json.dumps(_emb), _s, count=1, flags=re.S); open(_pp,'w').write(_s)
 # contrôles
 h=open(f'{M}/pubsite/index.html').read(); bad=[]
 need=[f'version du {"1er" if D==1 else D} {fr[Mo-1]} {Y}',f'version of {D} {en[Mo-1]} {Y}',f'versie van {D} {nl[Mo-1]} {Y}',

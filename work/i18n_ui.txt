@@ -1,0 +1,391 @@
+Phénomènes mutuels des satellites galiléens — saison 2026-2027¦Mutual events of the Galilean satellites — 2026-2027 season¦Onderlinge verschijnselen van de Galileïsche manen — seizoen 2026-2027¦Gegenseitige Erscheinungen der Galileischen Monde — Saison 2026-2027¦ガリレオ衛星の相互現象 — 2026-2027年シーズン
+Vue smartphone¦Smartphone view¦Smartphoneweergave¦Smartphone-Ansicht¦スマホ表示
+Vue ordinateur¦Desktop view¦Computerweergave¦Desktop-Ansicht¦PC表示
+Exporter la liste (CSV)¦Export list (CSV)¦Lijst exporteren (CSV)¦Liste exportieren (CSV)¦一覧をエクスポート（CSV）
+Site d’observation (localité, pays)¦Observing site (town, country)¦Waarnemingsplaats (plaats, land)¦Beobachtungsort (Ort, Land)¦観測地（地名、国）
+Chercher en ligne¦Search online¦Online zoeken¦Online suchen¦オンライン検索
+Hauteur min. de Jupiter¦Min. altitude of Jupiter¦Min. hoogte van Jupiter¦Min. Höhe von Jupiter¦木星の最低高度
+Heures affichées¦Times shown in¦Weergegeven tijden¦Angezeigte Zeiten¦時刻の表示
+Heure locale du site¦Local time of the site¦Lokale tijd van de plaats¦Ortszeit des Standorts¦観測地の現地時刻
+Temps universel (TU)¦Universal Time (UT)¦Wereldtijd (UT)¦Weltzeit (UT)¦世界時（UT）
+Coordonnées manuelles¦Manual coordinates¦Handmatige coördinaten¦Manuelle Koordinaten¦座標を直接入力
+Appliquer¦Apply¦Toepassen¦Anwenden¦適用
+Phénomènes¦Events¦Verschijnselen¦Ereignisse¦現象
+Occultations¦Occultations¦Bedekkingen¦Bedeckungen¦掩蔽
+Éclipses¦Eclipses¦Verduisteringen¦Verfinsterungen¦食
+Doubles transits¦Double transits¦Dubbele overgangen¦Doppeltransits¦二重経過
+Éclipses par Jupiter¦Eclipses by Jupiter¦Verduisteringen door Jupiter¦Verfinsterungen durch Jupiter¦木星による食
+Transits simples¦Single transits¦Enkele overgangen¦Einzeltransits¦単独の経過
+Passages de la GTR¦GRS transits¦GRV-doorgangen¦GRF-Durchgänge¦大赤斑の通過
+2 ombres¦2 shadows¦2 schaduwen¦2 Schatten¦影2つ
+2 satellites¦2 satellites¦2 manen¦2 Monde¦衛星2つ
+satellite + ombre¦satellite + shadow¦maan + schaduw¦Mond + Schatten¦衛星＋影
+triples¦triples¦drievoudig¦dreifach¦三重
+Satellites¦Satellites¦Manen¦Monde¦衛星
+Io¦Io¦Io¦Io¦イオ
+Europe¦Europa¦Europa¦Europa¦エウロパ
+Ganymède¦Ganymede¦Ganymedes¦Ganymed¦ガニメデ
+Callisto¦Callisto¦Callisto¦Kallisto¦カリスト
+Visibilité depuis¦Visibility from¦Zichtbaarheid vanuit¦Sichtbarkeit von¦見え方：
+Liège¦Liège¦Liège¦Liège¦Liège
+Tous les événements¦All events¦Alle verschijnselen¦Alle Ereignisse¦すべての現象
+Visibles de nuit¦Visible at night¦'s Nachts zichtbaar¦Nachts sichtbar¦夜間に見える
+Visibles de nuit ou au crépuscule nautique¦Visible at night or in nautical twilight¦Zichtbaar 's nachts of in nautische schemering¦Sichtbar nachts oder in nautischer Dämmerung¦夜間または航海薄明に見える
+Jupiter levé, même au crépuscule¦Jupiter up, even in twilight¦Jupiter op, ook in de schemering¦Jupiter über dem Horizont, auch in der Dämmerung¦木星が出ている（薄明中も含む）
+Période¦Period¦Periode¦Zeitraum¦期間
+À venir seulement¦Upcoming only¦Alleen toekomstige¦Nur künftige¦今後のみ
+Chute d'éclat min.¦Min. brightness drop¦Min. helderheidsdaling¦Min. Helligkeitsabfall¦最小減光
+toutes¦all¦alle¦alle¦すべて
+Carte de la saison¦Season chart¦Seizoenskaart¦Saisonkarte¦シーズン一覧図
+— chaque colonne est une nuit, de midi à midi (heure locale)¦— each column is one night, noon to noon (local time)¦— elke kolom is één nacht, van middag tot middag (lokale tijd)¦— jede Spalte ist eine Nacht, von Mittag bis Mittag (Ortszeit)¦— 各列が1夜（現地時刻の正午から正午まで）
+Zoom¦Zoom¦Zoom¦Zoom¦ズーム
+Saison entière¦Whole season¦Heel seizoen¦Ganze Saison¦シーズン全体
+×4¦×4¦×4¦×4¦×4
+×8¦×8¦×8¦×8¦×8
+×16¦×16¦×16¦×16¦×16
+30 nuits¦30 nights¦30 nachten¦30 Nächte¦30夜
+14 nuits¦14 nights¦14 nachten¦14 Nächte¦14夜
+7 nuits¦7 nights¦7 nachten¦7 Nächte¦7夜
+3 nuits¦3 nights¦3 nachten¦3 Nächte¦3夜
+Dates choisies¦Chosen dates¦Gekozen data¦Gewählte Daten¦指定した日付
+Aujourd'hui + 2 nuits¦Tonight + 2 nights¦Vannacht + 2 nachten¦Heute + 2 Nächte¦今夜＋2夜
+Nuits du¦Nights from¦Nachten van¦Nächte vom¦期間：
+au¦to¦tot¦bis¦〜
+Afficher ces nuits¦Show these nights¦Deze nachten tonen¦Diese Nächte zeigen¦この期間を表示
+↩ Toute la saison¦↩ Whole season¦↩ Heel seizoen¦↩ Ganze Saison¦↩ シーズン全体
+Nuit (Soleil < −12°)¦Night (Sun < −12°)¦Nacht (zon < −12°)¦Nacht (Sonne < −12°)¦夜（太陽 < −12°）
+Crépuscule¦Twilight¦Schemering¦Dämmerung¦薄明
+Jour¦Day¦Dag¦Tag¦昼
+Jupiter à plus de¦Jupiter higher than¦Jupiter hoger dan¦Jupiter höher als¦木星の高度
+° de hauteur¦° altitude¦° hoogte¦° Höhe¦°以上
+occultation¦occultation¦bedekking¦Bedeckung¦掩蔽
+éclipse¦eclipse¦verduistering¦Verfinsterung¦食
+double transit¦double transit¦dubbele overgang¦Doppeltransit¦二重経過
+transit simple (si coché)¦single transit (if ticked)¦enkele overgang (indien aangevinkt)¦Einzeltransit (falls ausgewählt)¦単独の経過（選択時）
+▼▲ éclipse par Jupiter : disparition / réapparition (si coché)¦▼▲ eclipse by Jupiter: disappearance / reappearance (if ticked)¦▼▲ verduistering door Jupiter: verdwijning / herverschijning (indien aangevinkt)¦▼▲ Verfinsterung durch Jupiter: Verschwinden / Wiedererscheinen (falls ausgewählt)¦▼▲ 木星による食：消失／再出現（選択時）
+GTR visible, trait = méridien central (si coché)¦GRS visible, tick = central meridian (if ticked)¦GRV zichtbaar, streepje = centrale meridiaan (indien aangevinkt)¦GRF sichtbar, Strich = Zentralmeridian (falls ausgewählt)¦大赤斑が見える期間、横線＝中央子午線通過（選択時）
+Symbole creux : occultation ou éclipse au crépuscule nautique (hors filtre « de nuit ») ou pendant un transit affiché¦Hollow symbol: occultation or eclipse in nautical twilight (outside the "night" filter) or during a displayed transit¦Open symbool: bedekking of verduistering in nautische schemering (buiten de filter "'s nachts") of tijdens een getoonde overgang¦Hohles Symbol: Bedeckung oder Verfinsterung in nautischer Dämmerung (außerhalb des Filters „nachts") oder während eines angezeigten Transits¦白抜き記号：航海薄明中（「夜間」フィルター外）または表示中の経過の間に起こる掩蔽・食
+Taille du symbole ∝ chute d'éclat · ligne verte = maintenant¦Symbol size ∝ brightness drop · green line = now¦Grootte van het symbool ∝ helderheidsdaling · groene lijn = nu¦Symbolgröße ∝ Helligkeitsabfall · grüne Linie = jetzt¦記号の大きさ ∝ 減光量 · 緑の線＝現在
+Liste des événements¦List of events¦Lijst van verschijnselen¦Liste der Ereignisse¦現象一覧
+Date & heure¦Date & time¦Datum & tijd¦Datum & Uhrzeit¦日付・時刻
+Phénomène¦Event¦Verschijnsel¦Ereignis¦現象
+Durée¦Duration¦Duur¦Dauer¦継続時間
+Chute d'éclat¦Brightness drop¦Helderheidsdaling¦Helligkeitsabfall¦減光
+Chute d’éclat¦Brightness drop¦Helderheidsdaling¦Helligkeitsabfall¦減光
+Impact¦Impact¦Impact¦Stoßparameter¦インパクト
+Distance à Jupiter¦Distance from Jupiter¦Afstand tot Jupiter¦Abstand zu Jupiter¦木星からの距離
+Visibilité¦Visibility¦Zichtbaarheid¦Sichtbarkeit¦見え方
+Source¦Source¦Bron¦Quelle¦出典
+Comment lire cette page — méthodes et sources¦How to read this page — methods and sources¦Hoe deze pagina te lezen — methoden en bronnen¦Hinweise zu dieser Seite — Methoden und Quellen¦このページの見方 — 計算方法と出典
+Réinitialiser tous les réglages mémorisés¦Reset all saved settings¦Alle opgeslagen instellingen wissen¦Alle gespeicherten Einstellungen zurücksetzen¦保存した設定をすべてリセット
+Stellarium ↗¦Stellarium ↗¦Stellarium ↗¦Stellarium ↗¦Stellarium ↗
+Agenda (.ics)¦Calendar (.ics)¦Agenda (.ics)¦Kalender (.ics)¦カレンダー（.ics）
+Fermer ✕¦Close ✕¦Sluiten ✕¦Schließen ✕¦閉じる ✕
+▶ Lecture¦▶ Play¦▶ Afspelen¦▶ Abspielen¦▶ 再生
+Lecture¦Play¦Afspelen¦Abspielen¦再生
+Pause¦Pause¦Pauze¦Pause¦一時停止
+Gros plan¦Close-up¦Close-up¦Nahansicht¦拡大図
+Courbe de lumière¦Light curve¦Lichtkromme¦Lichtkurve¦光度曲線
+Le système de Jupiter¦The Jovian system¦Het Jupiterstelsel¦Das Jupitersystem¦木星系
+Hauteur de Jupiter au-dessus de l’horizon —¦Altitude of Jupiter above the horizon —¦Hoogte van Jupiter boven de horizon —¦Höhe von Jupiter über dem Horizont —¦木星の地平高度 —
+Grande Tache Rouge (GTR)¦Great Red Spot (GRS)¦Grote Rode Vlek (GRV)¦Großer Roter Fleck (GRF)¦大赤斑
+Longitude (Système II) aujourd’hui :¦Longitude (System II) today:¦Lengte (Systeem II) vandaag:¦Länge (System II) heute:¦本日の経度（System II）：
+dérive :¦drift:¦drift:¦Drift:¦ドリフト：
+°/mois¦°/month¦°/maand¦°/Monat¦°/月
+Valeurs par défaut¦Default values¦Standaardwaarden¦Standardwerte¦初期値に戻す
+Langue / Language¦Language¦Taal / Language¦Sprache / Language¦言語 / Language
+Basculer la mise en page pour petit écran¦Switch layout for small screens¦Lay-out voor klein scherm in- of uitschakelen¦Layout für kleine Bildschirme umschalten¦小さな画面用のレイアウトに切り替え
+Exporter la liste filtrée¦Export the filtered list¦De gefilterde lijst exporteren¦Gefilterte Liste exportieren¦絞り込んだ一覧をエクスポート
+Ex. : Liège, Belgique — Arlon — Genève, Suisse¦e.g. Liège, Belgium — London — Geneva, Switzerland¦Bv. Luik, België — Gent — Genève, Zwitserland¦z. B. Lüttich, Belgien — Köln — Genf, Schweiz¦例：Tokyo, Japan — Osaka — Liège, Belgium
+Recherche via OpenStreetMap (connexion internet requise)¦Search via OpenStreetMap (internet connection required)¦Zoeken via OpenStreetMap (internetverbinding vereist)¦Suche über OpenStreetMap (Internetverbindung erforderlich)¦OpenStreetMapで検索（インターネット接続が必要）
+lat. (N+)¦lat. (N+)¦br. (N+)¦Breite (N+)¦緯度（北+）
+long. (E+)¦long. (E+)¦lengte (O+)¦Länge (O+)¦経度（東+）
+Période précédente¦Previous period¦Vorige periode¦Vorheriger Zeitraum¦前の期間
+Période suivante¦Next period¦Volgende periode¦Nächster Zeitraum¦次の期間
+Zoom sur la nuit en cours et les deux suivantes¦Zoom on tonight and the next two nights¦Inzoomen op vannacht en de twee volgende nachten¦Zoom auf die heutige und die zwei folgenden Nächte¦今夜と続く2夜を拡大表示
+Ouvre Stellarium Web dans un nouvel onglet : date et heure du curseur, site choisi, centré sur Jupiter avec ses satellites concernés¦Opens Stellarium Web in a new tab: date and time of the slider, chosen site, centred on Jupiter with the satellites involved¦Opent Stellarium Web in een nieuw tabblad: datum en tijd van de schuifregelaar, gekozen plaats, gecentreerd op Jupiter met de betrokken manen¦Öffnet Stellarium Web in einem neuen Tab: Datum und Uhrzeit des Schiebereglers, gewählter Ort, zentriert auf Jupiter mit den beteiligten Monden¦Stellarium Webを新しいタブで開きます（スライダーの日時・選択した観測地・関係する衛星を含めて木星を中心に表示）
+Ajouter à mon agenda¦Add to my calendar¦Aan mijn agenda toevoegen¦Zu meinem Kalender hinzufügen¦カレンダーに追加
+totale¦total¦totaal¦total¦皆既
+annulaire¦annular¦ringvormig¦ringförmig¦金環
+partielle¦partial¦gedeeltelijk¦partiell¦部分
+par la pénombre¦penumbral¦door de bijschaduw¦durch den Halbschatten¦半影
+Double transit d’ombres¦Double shadow transit¦Dubbele schaduwovergang¦Doppelter Schattentransit¦影の二重経過
+Double transit de satellites¦Double satellite transit¦Dubbele maanovergang¦Doppelter Mondtransit¦衛星の二重経過
+Transit satellite + ombre¦Satellite + shadow transit¦Overgang maan + schaduw¦Transit Mond + Schatten¦衛星と影の同時経過
+Triple transit¦Triple transit¦Drievoudige overgang¦Dreifachtransit¦三重経過
+heure belge¦Belgian time¦Belgische tijd¦belgische Zeit¦ベルギー時間
+heure locale ({0})¦local time ({0})¦lokale tijd ({0})¦Ortszeit ({0})¦現地時刻（{0}）
+Site actuel :¦Current site:¦Huidige plaats:¦Aktueller Ort:¦現在の観測地：
+fuseau¦time zone¦tijdzone¦Zeitzone¦タイムゾーン
+revenir à Liège¦back to Liège¦terug naar Liège¦zurück zu Liège¦Liègeに戻す
+Visibles de nuit (Soleil < −12°, Jupiter > {0}°)¦Visible at night (Sun < −12°, Jupiter > {0}°)¦'s Nachts zichtbaar (zon < −12°, Jupiter > {0}°)¦Nachts sichtbar (Sonne < −12°, Jupiter > {0}°)¦夜間に見える（太陽 < −12°、木星 > {0}°）
+Visibles de nuit ou au crépuscule nautique (Soleil < −6°, Jupiter > {0}°)¦Visible at night or in nautical twilight (Sun < −6°, Jupiter > {0}°)¦Zichtbaar 's nachts of in nautische schemering (zon < −6°, Jupiter > {0}°)¦Sichtbar nachts oder in nautischer Dämmerung (Sonne < −6°, Jupiter > {0}°)¦夜間または航海薄明に見える（太陽 < −6°、木星 > {0}°）
+Jupiter levé (> {0}°), même au crépuscule¦Jupiter up (> {0}°), even in twilight¦Jupiter op (> {0}°), ook in de schemering¦Jupiter über {0}°, auch in der Dämmerung¦木星が高度{0}°以上（薄明中も含む）
+Phénomènes mutuels de Jupiter 2026-2027¦Mutual events of Jupiter's moons 2026-2027¦Onderlinge verschijnselen van Jupitermanen 2026-2027¦Gegenseitige Erscheinungen der Jupitermonde 2026-2027¦木星衛星の相互現象 2026-2027
+Jupiter couché¦Jupiter set¦Jupiter onder¦Jupiter untergegangen¦木星は沈んでいる
+Plein jour¦Daylight¦Klaarlichte dag¦Tageslicht¦日中
+Jupiter trop bas¦Jupiter too low¦Jupiter te laag¦Jupiter zu tief¦木星が低すぎる
+De nuit¦At night¦'s Nachts¦Nachts¦夜間
+Crépuscule nautique¦Nautical twilight¦Nautische schemering¦Nautische Dämmerung¦航海薄明
+Nuit noire¦Dark night¦Donkere nacht¦Dunkle Nacht¦完全な夜
+Crépuscule civil¦Civil twilight¦Burgerlijke schemering¦Bürgerliche Dämmerung¦市民薄明
+En partie de nuit ({0} %)¦Partly at night ({0} %)¦Deels 's nachts ({0} %)¦Teilweise nachts ({0} %)¦一部が夜間（{0} %）
+Équinoxe sur Jupiter¦Equinox on Jupiter¦Equinox op Jupiter¦Tagundnachtgleiche auf Jupiter¦木星の分点
+Opposition de Jupiter¦Opposition of Jupiter¦Oppositie van Jupiter¦Opposition von Jupiter¦木星の衝
+phénomènes mutuels (mai 2026 – août 2027)¦mutual events (May 2026 – August 2027)¦onderlinge verschijnselen (mei 2026 – augustus 2027)¦gegenseitige Erscheinungen (Mai 2026 – August 2027)¦相互現象（2026年5月〜2027年8月）
+visibles de nuit depuis {0}¦visible at night from {0}¦'s nachts zichtbaar vanuit {0}¦nachts sichtbar von {0}¦{0}から夜間に見える
+encore à venir de nuit¦still to come at night¦nog te komen 's nachts¦noch bevorstehend nachts¦今後の夜間の現象
+doubles transits d’ombres de nuit¦double shadow transits at night¦dubbele schaduwovergangen 's nachts¦doppelte Schattentransits nachts¦夜間の影の二重経過
+Occultation¦Occultation¦Bedekking¦Bedeckung¦掩蔽
+Éclipse¦Eclipse¦Verduistering¦Verfinsterung¦食
+Double transit¦Double transit¦Dubbele overgang¦Doppeltransit¦二重経過
+Transit¦Transit¦Overgang¦Transit¦経過
+GTR¦GRS¦GRV¦GRF¦大赤斑
+Éclipse par Jupiter¦Eclipse by Jupiter¦Verduistering door Jupiter¦Verfinsterung durch Jupiter¦木星による食
+Transit simple¦Single transit¦Enkele overgang¦Einzeltransit¦単独の経過
+Grande Tache Rouge¦Great Red Spot¦Grote Rode Vlek¦Großer Roter Fleck¦大赤斑
+limbe¦limb¦rand¦Rand¦縁
+devant le disque¦in front of the disc¦voor de schijf¦vor der Scheibe¦木星面の手前
+{0} occulte {1}¦{0} occults {1}¦{0} bedekt {1}¦{0} bedeckt {1}¦{0}が{1}を掩蔽
+{0} éclipse {1}¦{0} eclipses {1}¦{0} verduistert {1}¦{0} verfinstert {1}¦{0}が{1}を食
+Jupiter {0}° · Soleil {1}°¦Jupiter {0}° · Sun {1}°¦Jupiter {0}° · zon {1}°¦Jupiter {0}° · Sonne {1}°¦木星 {0}° · 太陽 {1}°
+Écart de mon calcul E5 sur l’heure de début¦Difference of my E5 calculation for the start time¦Afwijking van mijn E5-berekening voor het begintijdstip¦Abweichung meiner E5-Berechnung beim Beginn¦開始時刻に対するE5による自前計算の差
+au crépuscule nautique : hors du filtre « de nuit », affiché à titre indicatif¦in nautical twilight: outside the "night" filter, shown for information¦in nautische schemering: buiten de filter "'s nachts", ter informatie getoond¦in nautischer Dämmerung: außerhalb des Filters „nachts", zur Information angezeigt¦航海薄明中：「夜間」フィルター外ですが参考として表示
+pendant un {0}¦during a {0}¦tijdens een {0}¦während eines {0}¦{0}の最中
+{0} événements¦{0} events¦{0} verschijnselen¦{0} Ereignisse¦{0}件
+{0} événement¦{0} event¦{0} verschijnsel¦{0} Ereignis¦{0}件
+(+ {0} au crépuscule nautique, en retrait)¦(+ {0} in nautical twilight, greyed out)¦(+ {0} in nautische schemering, gedimd)¦(+ {0} in nautischer Dämmerung, abgeblendet)¦（＋航海薄明中の{0}件を薄く表示）
+Terre dans le plan¦Earth in the plane¦Aarde in het vlak¦Erde in der Ebene¦地球が軌道面を通過
+Équinoxe¦Equinox¦Equinox¦Äquinoktium¦分点
+Opposition¦Opposition¦Oppositie¦Opposition¦衝
+Transit {0}¦Transit of {0}¦Overgang van {0}¦Transit von {0}¦{0}の経過
+Ombre {0} sur Jupiter¦Shadow of {0} on Jupiter¦Schaduw van {0} op Jupiter¦Schatten von {0} auf Jupiter¦{0}の影の経過
+Ombre {0}¦Shadow of {0}¦Schaduw van {0}¦Schatten von {0}¦{0}の影
+Grande Tache Rouge visible¦Great Red Spot visible¦Grote Rode Vlek zichtbaar¦Großer Roter Fleck sichtbar¦大赤斑が見える
+méridien central à {0}¦central meridian at {0}¦centrale meridiaan om {0}¦Zentralmeridian um {0}¦中央子午線通過 {0}
+Grande Tache Rouge visible (méridien central à {0})¦Great Red Spot visible (central meridian at {0})¦Grote Rode Vlek zichtbaar (centrale meridiaan om {0})¦Großer Roter Fleck sichtbar (Zentralmeridian um {0})¦大赤斑が見える（中央子午線通過 {0}）
+à {0}¦at {0}¦om {0}¦um {0}¦{0}
+{0} éclipsé par Jupiter¦{0} eclipsed by Jupiter¦{0} verduisterd door Jupiter¦{0} von Jupiter verfinstert¦{0}が木星の影に入る食
+Éclipse {0} par Jupiter ({1})¦Eclipse of {0} by Jupiter ({1})¦Verduistering van {0} door Jupiter ({1})¦Verfinsterung von {0} durch Jupiter ({1})¦木星による{0}の食（{1}）
+disparition dans l’ombre¦disappearance into the shadow¦verdwijning in de schaduw¦Verschwinden im Schatten¦影への消失
+disparition et réapparition¦disappearance and reappearance¦verdwijning en herverschijning¦Verschwinden und Wiedererscheinen¦消失と再出現
+réapparition hors de l’ombre¦reappearance from the shadow¦herverschijning uit de schaduw¦Wiedererscheinen aus dem Schatten¦影からの再出現
+site : {0}¦site: {0}¦plaats: {0}¦Ort: {0}¦観測地：{0}
+Visibilité depuis {0}¦Visibility from {0}¦Zichtbaarheid vanuit {0}¦Sichtbarkeit von {0}¦{0}からの見え方
+Hauteur de Jupiter (début / milieu / fin)¦Altitude of Jupiter (start / middle / end)¦Hoogte van Jupiter (begin / midden / einde)¦Höhe von Jupiter (Beginn / Mitte / Ende)¦木星の高度（開始／中間／終了）
+Hauteur du Soleil (début / milieu / fin)¦Altitude of the Sun (start / middle / end)¦Hoogte van de zon (begin / midden / einde)¦Höhe der Sonne (Beginn / Mitte / Ende)¦太陽の高度（開始／中間／終了）
+Chute d’éclat (les deux satellites)¦Brightness drop (both satellites)¦Helderheidsdaling (beide manen)¦Helligkeitsabfall (beide Monde)¦減光（2衛星の合計）
+Paramètre d’impact¦Impact parameter¦Impactparameter¦Stoßparameter¦インパクトパラメータ
+Distance de {0} au centre de Jupiter¦Distance of {0} from Jupiter's centre¦Afstand van {0} tot het centrum van Jupiter¦Abstand von {0} zur Jupitermitte¦{0}と木星中心の距離
+Distance au limbe de Jupiter¦Distance from Jupiter's limb¦Afstand tot de rand van Jupiter¦Abstand zum Jupiterrand¦木星の縁からの距離
+Diamètre apparent de Jupiter¦Apparent diameter of Jupiter¦Schijnbare diameter van Jupiter¦Scheinbarer Durchmesser von Jupiter¦木星の視直径
+Source des valeurs¦Source of the values¦Bron van de waarden¦Quelle der Werte¦数値の出典
+Source des heures¦Source of the times¦Bron van de tijden¦Quelle der Zeiten¦時刻の出典
+IMCCE (MULTI-SAT)¦IMCCE (MULTI-SAT)¦IMCCE (MULTI-SAT)¦IMCCE (MULTI-SAT)¦IMCCE（MULTI-SAT）
+IMCCE (heures des transits) · positions E5¦IMCCE (transit times) · E5 positions¦IMCCE (overgangstijden) · E5-posities¦IMCCE (Transitzeiten) · E5-Positionen¦IMCCE（経過時刻）· E5による位置
+IMCCE (éphémérides 2026)¦IMCCE (2026 ephemerides)¦IMCCE (efemeriden 2026)¦IMCCE (Ephemeriden 2026)¦IMCCE（2026年暦）
+Calcul E5 (devant le disque, hors liste IMCCE)¦E5 calculation (in front of the disc, not in the IMCCE list)¦E5-berekening (voor de schijf, niet in de IMCCE-lijst)¦E5-Berechnung (vor der Scheibe, nicht in der IMCCE-Liste)¦E5による計算（木星面の手前、IMCCEの一覧外）
+IMCCE (phénomènes des satellites)¦IMCCE (satellite phenomena)¦IMCCE (manenverschijnselen)¦IMCCE (Erscheinungen der Monde)¦IMCCE（衛星現象）
+IMCCE (heures) · position E5¦IMCCE (times) · E5 position¦IMCCE (tijden) · E5-positie¦IMCCE (Zeiten) · E5-Position¦IMCCE（時刻）· E5による位置
+calc¦calc.¦berek.¦Berechn.¦計算
+IMCCE¦IMCCE¦IMCCE¦IMCCE¦IMCCE
+Vérification par mon calcul (E5)¦Check with my own calculation (E5)¦Controle met mijn eigen berekening (E5)¦Kontrolle durch meine Berechnung (E5)¦自前計算（E5）による検証
+non retrouvé¦not found¦niet gevonden¦nicht gefunden¦該当なし
+début¦start¦begin¦Beginn¦開始
+fin¦end¦einde¦Ende¦終了
+impact¦impact¦impact¦Stoßparameter¦インパクト
+Gros plan : {0} passe devant {1}¦Close-up: {0} passes in front of {1}¦Close-up: {0} schuift voor {1}¦Nahansicht: {0} zieht vor {1} vorbei¦拡大図：{0}が{1}の前を通過
+Gros plan : l’ombre {0} sur {1}¦Close-up: the shadow of {0} on {1}¦Close-up: de schaduw van {0} op {1}¦Nahansicht: der Schatten von {0} auf {1}¦拡大図：{1}にかかる{0}の影
+Courbe de lumière (flux combiné des deux satellites)¦Light curve (combined flux of both satellites)¦Lichtkromme (gecombineerde flux van beide manen)¦Lichtkurve (gemeinsamer Fluss beider Monde)¦光度曲線（2衛星の合成光量）
+Courbe de lumière (flux {0})¦Light curve (flux of {0})¦Lichtkromme (flux van {0})¦Lichtkurve (Fluss von {0})¦光度曲線（{0}の光量）
+Faites glisser le curseur pour suivre le phénomène de {0} min avant à {0} min après le maximum.¦Drag the slider to follow the event from {0} min before to {0} min after maximum.¦Versleep de schuifregelaar om het verschijnsel te volgen van {0} min vóór tot {0} min na het maximum.¦Ziehen Sie den Schieberegler, um das Ereignis von {0} min vor bis {0} min nach dem Maximum zu verfolgen.¦スライダーを動かすと、極大の{0}分前から{0}分後までの経過を追えます。
+Schéma et courbe calculés avec la théorie E5.¦Diagram and curve computed with the E5 theory.¦Schema en kromme berekend met de E5-theorie.¦Schema und Kurve mit der Theorie E5 berechnet.¦図と曲線はE5理論による計算です。
+Les heures, l’impact et la chute d’éclat affichés sont ceux de l’IMCCE (léger écart possible avec le schéma).¦The times, impact and brightness drop shown are those of the IMCCE (slight differences with the diagram are possible).¦De getoonde tijden, impact en helderheidsdaling zijn die van het IMCCE (kleine verschillen met het schema zijn mogelijk).¦Die angezeigten Zeiten, Stoßparameter und Helligkeitsabfälle stammen vom IMCCE (leichte Abweichungen zum Schema möglich).¦表示している時刻・インパクト・減光量はIMCCEの値です（図とわずかに異なる場合があります）。
+Ombre pure (umbra) en noir, pénombre en dégradé.¦Umbra in black, penumbra shaded.¦Kernschaduw (umbra) in zwart, bijschaduw verloopt.¦Kernschatten (Umbra) schwarz, Halbschatten abgestuft.¦本影は黒、半影はグラデーションで表示。
+Équateur de Jupiter horizontal, Nord en haut, Ouest à droite.¦Jupiter's equator horizontal, North up, West to the right.¦Evenaar van Jupiter horizontaal, noorden boven, westen rechts.¦Jupiteräquator waagerecht, Norden oben, Westen rechts.¦木星の赤道を水平、北を上、西を右に表示。
+Configuration générale¦General configuration¦Algemene configuratie¦Gesamtkonfiguration¦全体の配置
+maximum¦maximum¦maximum¦Maximum¦極大
+milieu¦middle¦midden¦Mitte¦中間
+phénomène¦event¦verschijnsel¦Ereignis¦現象
+méridien central¦central meridian¦centrale meridiaan¦Zentralmeridian¦中央子午線
+Jupiter à {0}¦Jupiter at {0}¦Jupiter op {0}¦Jupiter bei {0}¦木星の高度 {0}
+Soleil {0}°¦Sun {0}°¦zon {0}°¦Sonne {0}°¦太陽 {0}°
+horizon¦horizon¦horizon¦Horizont¦地平線
+ombre {0}¦shadow of {0}¦schaduw van {0}¦Schatten von {0}¦{0}の影
+N ↑   O →¦N ↑   W →¦N ↑   W →¦N ↑   W →¦北 ↑   西 →
+O →¦W →¦W →¦W →¦西 →
+Partiellement masqué par Jupiter¦Partly hidden by Jupiter¦Gedeeltelijk verborgen door Jupiter¦Teilweise von Jupiter verdeckt¦一部が木星に隠される
+{0} est dans l’ombre de Jupiter pendant {1} % du phénomène¦{0} is in Jupiter's shadow during {1} % of the event¦{0} staat in de schaduw van Jupiter tijdens {1} % van het verschijnsel¦{0} ist während {1} % des Ereignisses im Jupiterschatten¦現象の{1} %の間、{0}は木星の影の中にあります
+{0} est derrière le globe de Jupiter pendant {1} % du phénomène¦{0} is behind Jupiter's globe during {1} % of the event¦{0} staat achter de bol van Jupiter tijdens {1} % van het verschijnsel¦{0} ist während {1} % des Ereignisses hinter der Jupiterkugel¦現象の{1} %の間、{0}は木星本体の裏側にあります
+{0} (derrière)¦{0} (behind)¦{0} (achter)¦{0} (hinten)¦{0}（奥）
+{0} (devant)¦{0} (in front)¦{0} (voor)¦{0} (vorne)¦{0}（手前）
+Observable de nuit depuis {0}¦Observable at night from {0}¦'s Nachts waarneembaar vanuit {0}¦Nachts beobachtbar von {0}¦{0}から夜間に観測可能
+Visible de nuit depuis {0}¦Visible at night from {0}¦'s Nachts zichtbaar vanuit {0}¦Nachts sichtbar von {0}¦{0}から夜間に見える
+Objets sur le disque¦Objects on the disc¦Objecten op de schijf¦Objekte auf der Scheibe¦木星面上の天体
+Autres objets sur le disque¦Other objects on the disc¦Andere objecten op de schijf¦Weitere Objekte auf der Scheibe¦木星面上のほかの天体
+Satellites / ombres sur le disque¦Satellites / shadows on the disc¦Manen / schaduwen op de schijf¦Monde / Schatten auf der Scheibe¦木星面上の衛星・影
+aucun¦none¦geen¦keine¦なし
+Globe de Jupiter (satellites et ombres)¦Jupiter's globe (satellites and shadows)¦Bol van Jupiter (manen en schaduwen)¦Jupiterkugel (Monde und Schatten)¦木星本体（衛星と影）
+Chronologie des transits¦Transit timeline¦Tijdlijn van de overgangen¦Zeitleiste der Transits¦経過のタイムライン
+Faites glisser le curseur pour suivre le phénomène (de 15 min avant à 15 min après).¦Drag the slider to follow the event (from 15 min before to 15 min after).¦Versleep de schuifregelaar om het verschijnsel te volgen (van 15 min vóór tot 15 min na).¦Ziehen Sie den Schieberegler, um das Ereignis zu verfolgen (von 15 min vorher bis 15 min nachher).¦スライダーを動かすと現象を追えます（15分前から15分後まで）。
+Faites glisser le curseur pour suivre le passage (de 15 min avant à 15 min après). Satellites et ombres placés par interpolation entre l’entrée et la sortie du disque.¦Drag the slider to follow the transit (from 15 min before to 15 min after). Satellites and shadows are placed by interpolation between ingress and egress.¦Versleep de schuifregelaar om de overgang te volgen (van 15 min vóór tot 15 min na). Manen en schaduwen zijn geplaatst door interpolatie tussen intrede en uittrede.¦Ziehen Sie den Schieberegler, um den Transit zu verfolgen (von 15 min vorher bis 15 min nachher). Monde und Schatten werden zwischen Ein- und Austritt interpoliert.¦スライダーを動かすと経過を追えます（15分前から15分後まで）。衛星と影の位置は、木星面への入りと出の間で補間しています。
+Faites glisser le curseur pour suivre la rotation de Jupiter, de l’apparition de la GTR au bord est (gauche) à sa disparition au bord ouest (droite). Satellites et ombres sur le disque placés par interpolation.¦Drag the slider to follow Jupiter's rotation, from the appearance of the GRS at the east limb (left) to its disappearance at the west limb (right). Satellites and shadows on the disc are placed by interpolation.¦Versleep de schuifregelaar om de rotatie van Jupiter te volgen, van het verschijnen van de GRV aan de oostrand (links) tot het verdwijnen aan de westrand (rechts). Manen en schaduwen op de schijf zijn geplaatst door interpolatie.¦Ziehen Sie den Schieberegler, um die Rotation Jupiters zu verfolgen, vom Erscheinen des GRF am Ostrand (links) bis zu seinem Verschwinden am Westrand (rechts). Monde und Schatten auf der Scheibe sind interpoliert.¦スライダーを動かすと木星の自転を追えます。大赤斑が東縁（左）に現れてから西縁（右）に消えるまでを表示します。木星面上の衛星と影は補間による位置です。
+Faites glisser le curseur pour voir le satellite s’éteindre ou se rallumer en entrant dans l’ombre de Jupiter ou en en sortant (de 15 min avant à 15 min après). Positions des satellites calculées (méthode simplifiée).¦Drag the slider to see the satellite fade or reappear as it enters or leaves Jupiter's shadow (from 15 min before to 15 min after). Satellite positions are computed (simplified method).¦Versleep de schuifregelaar om de maan te zien uitdoven of weer oplichten wanneer ze de schaduw van Jupiter in- of uitgaat (van 15 min vóór tot 15 min na). Posities van de manen berekend (vereenvoudigde methode).¦Ziehen Sie den Schieberegler, um zu sehen, wie der Mond beim Ein- oder Austritt in den Jupiterschatten erlischt oder wieder aufleuchtet (von 15 min vorher bis 15 min nachher). Mondpositionen berechnet (vereinfachte Methode).¦スライダーを動かすと、衛星が木星の影に入って消える様子、または影から出て再び現れる様子を見られます（15分前から15分後まで）。衛星の位置は簡易法による計算です。
+Les ombres sont en noir, les satellites en couleur, la Grande Tache Rouge en rouge brique (position réglable ci-dessus). Schéma calculé (théorie E5), équateur de Jupiter horizontal, Nord en haut, Ouest à droite.¦Shadows in black, satellites in colour, the Great Red Spot in brick red (position adjustable above). Computed diagram (E5 theory), Jupiter's equator horizontal, North up, West to the right.¦Schaduwen in zwart, manen in kleur, de Grote Rode Vlek in baksteenrood (positie hierboven instelbaar). Berekend schema (E5-theorie), evenaar van Jupiter horizontaal, noorden boven, westen rechts.¦Schatten schwarz, Monde farbig, der Große Rote Fleck ziegelrot (Position oben einstellbar). Berechnetes Schema (Theorie E5), Jupiteräquator waagerecht, Norden oben, Westen rechts.¦影は黒、衛星はカラー、大赤斑はれんが色で表示（位置は上で調整可能）。E5理論による計算図で、木星の赤道を水平、北を上、西を右にしています。
+Méridien central (Syst. II) :¦Central meridian (Syst. II):¦Centrale meridiaan (Syst. II):¦Zentralmeridian (Syst. II):¦中央子午線（System II）：
+GTR à {0}°¦GRS at {0}°¦GRV op {0}°¦GRF bei {0}°¦大赤斑 {0}°
+passage de la GTR au méridien central il y a {0}¦GRS crossed the central meridian {0} ago¦GRV passeerde de centrale meridiaan {0} geleden¦GRF passierte den Zentralmeridian vor {0}¦大赤斑の中央子午線通過は{0}前
+passage de la GTR au méridien central dans {0}¦GRS crosses the central meridian in {0}¦GRV passeert de centrale meridiaan over {0}¦GRF passiert den Zentralmeridian in {0}¦大赤斑の中央子午線通過まであと{0}
+disparition cachée derrière le globe¦disappearance hidden behind the globe¦verdwijning verborgen achter de bol¦Verschwinden hinter der Kugel verborgen¦消失は木星本体の裏側で起こる
+réapparition cachée derrière le globe¦reappearance hidden behind the globe¦herverschijning verborgen achter de bol¦Wiedererscheinen hinter der Kugel verborgen¦再出現は木星本体の裏側で起こる
+disparition {0}¦disappearance {0}¦verdwijning {0}¦Verschwinden {0}¦消失 {0}
+réapparition {0}¦reappearance {0}¦herverschijning {0}¦Wiedererscheinen {0}¦再出現 {0}
+Disparition dans l’ombre¦Disappearance into the shadow¦Verdwijning in de schaduw¦Verschwinden im Schatten¦影への消失
+Réapparition¦Reappearance¦Herverschijning¦Wiedererscheinen¦再出現
+non visible (derrière le globe)¦not visible (behind the globe)¦niet zichtbaar (achter de bol)¦nicht sichtbar (hinter der Kugel)¦見えない（木星本体の裏側）
+Hauteur de Jupiter¦Altitude of Jupiter¦Hoogte van Jupiter¦Höhe von Jupiter¦木星の高度
+Hauteur du Soleil¦Altitude of the Sun¦Hoogte van de zon¦Höhe der Sonne¦太陽の高度
+(dans l’ombre)¦(in the shadow)¦(in de schaduw)¦(im Schatten)¦（影の中）
+(éclipsé)¦(eclipsed)¦(verduisterd)¦(verfinstert)¦（食）
+disparition¦disappearance¦verdwijning¦Verschwinden¦消失
+réapparition¦reappearance¦herverschijning¦Wiedererscheinen¦再出現
+apparition au bord est {0}¦appears at the east limb {0}¦verschijnt aan de oostrand {0}¦Erscheinen am Ostrand {0}¦東縁に出現 {0}
+méridien central {0}¦central meridian {0}¦centrale meridiaan {0}¦Zentralmeridian {0}¦中央子午線 {0}
+disparition au bord ouest {0}¦disappears at the west limb {0}¦verdwijnt aan de westrand {0}¦Verschwinden am Westrand {0}¦西縁に消失 {0}
+MC¦CM¦CM¦ZM¦CM
+Visible sur le disque¦Visible on the disc¦Zichtbaar op de schijf¦Sichtbar auf der Scheibe¦木星面上に見える
+bord est → bord ouest¦east limb → west limb¦oostrand → westrand¦Ostrand → Westrand¦東縁 → 西縁
+Passage au méridien central¦Central meridian transit¦Doorgang door de centrale meridiaan¦Durchgang durch den Zentralmeridian¦中央子午線通過
+Bien placée (±1 h autour du méridien)¦Well placed (±1 h around the meridian)¦Goed geplaatst (±1 u rond de meridiaan)¦Gut platziert (±1 h um den Meridian)¦好位置（子午線通過の前後1時間）
+Hauteur de Jupiter (apparition / méridien / disparition)¦Altitude of Jupiter (appearance / meridian / disappearance)¦Hoogte van Jupiter (verschijnen / meridiaan / verdwijnen)¦Höhe von Jupiter (Erscheinen / Meridian / Verschwinden)¦木星の高度（出現／子午線／消失）
+Hauteur du Soleil (apparition / méridien / disparition)¦Altitude of the Sun (appearance / meridian / disappearance)¦Hoogte van de zon (verschijnen / meridiaan / verdwijnen)¦Höhe der Sonne (Erscheinen / Meridian / Verschwinden)¦太陽の高度（出現／子午線／消失）
+Longitude de la GTR (Système II)¦GRS longitude (System II)¦Lengte van de GRV (Systeem II)¦Länge des GRF (System II)¦大赤斑の経度（System II）
+{0} nuits affichées¦{0} nights shown¦{0} nachten getoond¦{0} Nächte angezeigt¦{0}夜を表示
+{0} nuit affichée¦{0} night shown¦{0} nacht getoond¦{0} Nacht angezeigt¦{0}夜を表示
+la liste suit la même période¦the list covers the same period¦de lijst volgt dezelfde periode¦die Liste folgt demselben Zeitraum¦一覧も同じ期間を表示
+nuit du {0} au {1}¦night of {0} to {1}¦nacht van {0} op {1}¦Nacht vom {0} zum {1}¦{0}〜{1}の夜
+GTR visible¦GRS visible¦GRV zichtbaar¦GRF sichtbar¦大赤斑が見える
+{0} disparaît dans l’ombre de Jupiter¦{0} disappears into Jupiter's shadow¦{0} verdwijnt in de schaduw van Jupiter¦{0} verschwindet im Jupiterschatten¦{0}が木星の影に消える
+{0} éclipsé par Jupiter (jusqu’à {1})¦{0} eclipsed by Jupiter (until {1})¦{0} verduisterd door Jupiter (tot {1})¦{0} von Jupiter verfinstert (bis {1})¦{0}が木星の影に入る（{1}まで）
+{0} sort de l’ombre de Jupiter¦{0} reappears from Jupiter's shadow¦{0} komt uit de schaduw van Jupiter¦{0} tritt aus dem Jupiterschatten¦{0}が木星の影から出る
+maintenant¦now¦nu¦jetzt¦現在
+Aucun événement ne correspond aux filtres.¦No event matches the filters.¦Geen enkel verschijnsel voldoet aan de filters.¦Kein Ereignis entspricht den Filtern.¦条件に合う現象はありません。
+(pendant le transit)¦(during the transit)¦(tijdens de overgang)¦(während des Transits)¦（経過中）
+Cliquer pour le détail¦Click for details¦Klik voor details¦Für Details klicken¦クリックで詳細
+Phénomène mutuel pendant cette période¦Mutual event during this period¦Onderling verschijnsel in deze periode¦Gegenseitige Erscheinung in diesem Zeitraum¦この期間中の相互現象
+Occ.¦Occ.¦Bed.¦Bed.¦掩蔽
+Écl.¦Ecl.¦Verd.¦Verf.¦食
+CSV_HEAD¦date,start_local,end_local,start_UT,end_UT,type,event,subtype,duration_min,brightness_drop_pct,impact,dist_centre_arcsec,dist_limb_arcsec,jupiter_alt_deg,sun_alt_deg,visibility_site,source,delta_m_mag,start_E5_UT,diff_start_E5_min¦datum,begin_lokaal,einde_lokaal,begin_UT,einde_UT,type,verschijnsel,subtype,duur_min,helderheidsdaling_pct,impact,afst_centrum_boogsec,afst_rand_boogsec,hoogte_jupiter_gr,hoogte_zon_gr,zichtbaarheid_plaats,bron,delta_m_mag,begin_E5_UT,verschil_begin_E5_min¦Datum,Beginn_lokal,Ende_lokal,Beginn_UT,Ende_UT,Typ,Ereignis,Untertyp,Dauer_min,Helligkeitsabfall_Proz,Stossparameter,Abst_Mitte_Bogensek,Abst_Rand_Bogensek,Jupiter_Hoehe_Grad,Sonne_Hoehe_Grad,Sichtbarkeit_Ort,Quelle,Delta_m_mag,Beginn_E5_UT,Diff_Beginn_E5_min¦日付,開始_現地,終了_現地,開始_UT,終了_UT,種類,現象,区分,継続_分,減光_%,インパクト,中心距離_秒角,縁距離_秒角,木星高度_度,太陽高度_度,見え方,出典,Δm_等級,開始_E5_UT,開始差_E5_分
+ombre¦shadow¦schaduw¦Schatten¦影
+satellite¦satellite¦maan¦Mond¦衛星
+heures locales : {0}¦local times: {0}¦lokale tijden: {0}¦Ortszeiten: {0}¦現地時刻：{0}
+Pas dans la liste ? Chercher en ligne (OpenStreetMap)…¦Not in the list? Search online (OpenStreetMap)…¦Niet in de lijst? Online zoeken (OpenStreetMap)…¦Nicht in der Liste? Online suchen (OpenStreetMap)…¦一覧にない場合：オンライン検索（OpenStreetMap）…
+Aucune localité trouvée dans la liste intégrée — appuyez sur « Chercher en ligne ».¦No place found in the built-in list — press "Search online".¦Geen plaats gevonden in de ingebouwde lijst — klik op "Online zoeken".¦Kein Ort in der integrierten Liste gefunden — klicken Sie auf „Online suchen".¦内蔵リストに該当する地名がありません。「オンライン検索」を押してください。
+Recherche en ligne…¦Searching online…¦Online zoeken…¦Online-Suche…¦オンライン検索中…
+Aucun résultat en ligne pour « {0} ».¦No online result for "{0}".¦Geen online resultaat voor "{0}".¦Kein Online-Ergebnis für „{0}".¦「{0}」のオンライン検索結果はありません。
+Recherche en ligne impossible (pas de connexion ?). Utilisez la liste intégrée ou les coordonnées manuelles.¦Online search not possible (no connection?). Use the built-in list or manual coordinates.¦Online zoeken niet mogelijk (geen verbinding?). Gebruik de ingebouwde lijst of handmatige coördinaten.¦Online-Suche nicht möglich (keine Verbindung?). Verwenden Sie die integrierte Liste oder manuelle Koordinaten.¦オンライン検索ができません（接続なし？）。内蔵リストまたは座標入力を使ってください。
+Coordonnées invalides : latitude entre −90 et 90, longitude entre −180 et 180 (est positif).¦Invalid coordinates: latitude between −90 and 90, longitude between −180 and 180 (east positive).¦Ongeldige coördinaten: breedte tussen −90 en 90, lengte tussen −180 en 180 (oost positief).¦Ungültige Koordinaten: Breite zwischen −90 und 90, Länge zwischen −180 und 180 (Ost positiv).¦座標が無効です：緯度は−90〜90、経度は−180〜180（東が正）。
+Effacer tous les réglages mémorisés (site, filtres, langue, Grande Tache Rouge, affichage) et revenir aux valeurs par défaut ?¦Erase all saved settings (site, filters, language, Great Red Spot, display) and return to the defaults?¦Alle opgeslagen instellingen (plaats, filters, taal, Grote Rode Vlek, weergave) wissen en terugkeren naar de standaardwaarden?¦Alle gespeicherten Einstellungen (Ort, Filter, Sprache, Großer Roter Fleck, Anzeige) löschen und zu den Standardwerten zurückkehren?¦保存した設定（観測地・フィルター・言語・大赤斑・表示）をすべて消去し、初期値に戻しますか？
+Réaliste¦Realistic¦Realistisch¦Realistisch¦リアル
+Schéma¦Diagram¦Schema¦Schema¦模式図
+Apparaître sur la carte des observateurs¦Appear on the observers' map¦Op de kaart van waarnemers verschijnen¦Auf der Beobachterkarte erscheinen¦観測者マップに表示する
+(lieu arrondi à ~10 km, anonyme)¦(location rounded to ~10 km, anonymous)¦(plaats afgerond op ~10 km, anoniem)¦(Ort auf ~10 km gerundet, anonym)¦（約10 kmに丸めた場所、匿名）
+🌍 Carte des observateurs¦🌍 Observers' map¦🌍 Kaart van waarnemers¦🌍 Beobachterkarte¦🌍 観測者マップ
+Carte des observateurs¦Observers' map¦Kaart van waarnemers¦Beobachterkarte¦観測者マップ
+Chaque point est un site d’observation choisi sur cette page par un visiteur qui a laissé cochée la case « Apparaître sur la carte des observateurs ». Seuls le lieu arrondi à ~10 km, le nom de la localité et le pays sont enregistrés : aucune adresse IP ni aucun identifiant. Fond de carte : Natural Earth.¦Each dot is an observing site chosen on this page by a visitor who left the "Appear on the observers' map" box ticked. Only the location rounded to ~10 km, the place name and the country are stored: no IP address and no identifier. Base map: Natural Earth.¦Elk punt is een waarnemingsplaats die op deze pagina is gekozen door een bezoeker die het vakje "Op de kaart van waarnemers verschijnen" aangevinkt liet. Alleen de plaats afgerond op ~10 km, de plaatsnaam en het land worden opgeslagen: geen IP-adres en geen identificatie. Achtergrondkaart: Natural Earth.¦Jeder Punkt ist ein Beobachtungsort, den ein Besucher auf dieser Seite gewählt hat, der das Kästchen „Auf der Beobachterkarte erscheinen" aktiviert ließ. Gespeichert werden nur der auf ~10 km gerundete Ort, der Ortsname und das Land: keine IP-Adresse und keine Kennung. Kartengrundlage: Natural Earth.¦各点は、「観測者マップに表示する」をオンのままにした訪問者がこのページで選んだ観測地です。保存するのは約10 kmに丸めた場所・地名・国だけで、IPアドレスや識別子は保存しません。背景地図：Natural Earth。
+Chargement de la carte…¦Loading the map…¦Kaart laden…¦Karte wird geladen…¦地図を読み込み中…
+Carte indisponible (pas de connexion ?)¦Map unavailable (no connection?)¦Kaart niet beschikbaar (geen verbinding?)¦Karte nicht verfügbar (keine Verbindung?)¦地図を表示できません（接続なし？）
+{0} visiteurs¦{0} visitors¦{0} bezoekers¦{0} Besucher¦訪問者 {0} 人
+{0} visiteur¦{0} visitor¦{0} bezoeker¦{0} Besucher¦訪問者 {0} 人
+Votre site¦Your site¦Uw plaats¦Ihr Ort¦あなたの観測地
+Lieux : {0} · visiteurs : {1}¦Places: {0} · visitors: {1}¦Plaatsen: {0} · bezoekers: {1}¦Orte: {0} · Besucher: {1}¦地点：{0} · 訪問者：{1}
+Phases du double transit¦Phases of the double transit¦Fasen van de dubbele overgang¦Phasen des Doppeltransits¦二重経過の各段階
+Taches et objets sur Jupiter¦Spots and objects on Jupiter¦Vlekken en objecten op Jupiter¦Flecken und Objekte auf Jupiter¦木星の斑点と対象
+— ovale BA, objet personnalisé (outbreak, impact…)¦— Oval BA, custom object (outbreak, impact…)¦— Ovaal BA, eigen object (outbreak, inslag…)¦— Oval BA, eigenes Objekt (Outbreak, Einschlag…)¦— オーバルBA、任意の対象（アウトブレイク、衝突痕など）
+Ovale BA¦Oval BA¦Ovaal BA¦Oval BA¦オーバルBA
+Afficher sur les globes¦Show on the globes¦Tonen op de bollen¦Auf den Kugeln anzeigen¦木星図に表示
+Objet personnalisé¦Custom object¦Eigen object¦Eigenes Objekt¦任意の対象
+Nom :¦Name:¦Naam:¦Name:¦名前：
+Latitude (planétographique) :¦Latitude (planetographic):¦Breedte (planetografisch):¦Breite (planetographisch):¦緯度（面心緯度）：
+(Nord +)¦(North +)¦(noord +)¦(Nord +)¦（北が＋）
+Position connue par :¦Position known from:¦Positie bekend via:¦Position bekannt durch:¦位置の指定方法：
+sa longitude¦its longitude¦de lengte¦seine Länge¦経度
+sa position sur le disque à un instant donné¦its position on the disc at a given time¦de positie op de schijf op een bepaald moment¦seine Position auf der Scheibe zu einem Zeitpunkt¦ある時刻の木星面上の位置
+Longitude :¦Longitude:¦Lengte:¦Länge:¦経度：
+en¦in¦in¦in¦系：
+Système I¦System I¦Systeem I¦System I¦System I
+Système II¦System II¦Systeem II¦System II¦System II
+Système III¦System III¦Systeem III¦System III¦System III
+mesurée le¦measured on¦gemeten op¦gemessen am¦測定日時
+TU¦UT¦UT¦UT¦UT
+Instant :¦Time:¦Tijdstip:¦Zeitpunkt:¦時刻：
+Distance au méridien central :¦Distance from the central meridian:¦Afstand tot de centrale meridiaan:¦Abstand zum Zentralmeridian:¦中央子午線からの距離：
+× rayon équatorial, + vers le bord ouest¦× equatorial radius, + towards the west limb¦× equatoriale straal, + naar de westrand¦× Äquatorradius, + zum Westrand¦× 赤道半径（西縁側が＋）
+(Système II)¦(System II)¦(Systeem II)¦(System II)¦（System II）
+ou vitesse du vent :¦or wind speed:¦of windsnelheid:¦oder Windgeschwindigkeit:¦または風速：
+m/s¦m/s¦m/s¦m/s¦m/s
+(Système III, est +)¦(System III, east +)¦(Systeem III, oost +)¦(System III, Ost +)¦（System III、東向きが＋）
+→ dérive¦→ drift¦→ drift¦→ Drift¦→ ドリフト
+Calculer les passages¦Compute the transits¦Doorgangen berekenen¦Durchgänge berechnen¦通過を計算
+Effacer¦Clear¦Wissen¦Löschen¦消去
+Passages de l’ovale BA¦Oval BA transits¦Doorgangen van ovaal BA¦Durchgänge von Oval BA¦オーバルBAの通過
+Passages de l’objet¦Object transits¦Doorgangen van het object¦Durchgänge des Objekts¦対象の通過
+ex. Impact du 12 décembre¦e.g. Impact of 12 December¦bv. Inslag van 12 december¦z. B. Einschlag vom 12. Dezember¦例：12月12日の衝突
+prochain passage au méridien central : {0} ({1})¦next central meridian transit: {0} ({1})¦volgende doorgang door de centrale meridiaan: {0} ({1})¦nächster Durchgang durch den Zentralmeridian: {0} ({1})¦次の中央子午線通過：{0}（{1}）
+Latitude {0}° · {1}¦Latitude {0}° · {1}¦Breedte {0}° · {1}¦Breite {0}° · {1}¦緯度 {0}° · {1}
+Objet¦Object¦Object¦Objekt¦対象
+{0} visible¦{0} visible¦{0} zichtbaar¦{0} sichtbar¦{0}が見える
+Passages de {0}¦Transits of {0}¦Doorgangen van {0}¦Durchgänge von {0}¦{0}の通過
+Longitude (Système II) aujourd’hui : {0}°¦Longitude (System II) today: {0}°¦Lengte (Systeem II) vandaag: {0}°¦Länge (System II) heute: {0}°¦本日の経度（System II）：{0}°
+{0} visible (méridien central à {1})¦{0} visible (central meridian at {1})¦{0} zichtbaar (centrale meridiaan om {1})¦{0} sichtbar (Zentralmeridian um {1})¦{0}が見える（中央子午線通過 {1}）
+Longitude (Système II) au passage¦Longitude (System II) at transit¦Lengte (Systeem II) bij doorgang¦Länge (System II) beim Durchgang¦通過時の経度（System II）
+Latitude¦Latitude¦Breedte¦Breite¦緯度
+Dérive¦Drift¦Drift¦Drift¦ドリフト
+mois¦month¦maand¦Monat¦月
+Faites glisser le curseur pour suivre la rotation de Jupiter : {0} apparaît au bord est (gauche) et disparaît au bord ouest (droite). Satellites et ombres sur le disque placés par interpolation.¦Drag the slider to follow Jupiter's rotation: {0} appears at the east limb (left) and disappears at the west limb (right). Satellites and shadows on the disc are placed by interpolation.¦Versleep de schuifregelaar om de rotatie van Jupiter te volgen: {0} verschijnt aan de oostrand (links) en verdwijnt aan de westrand (rechts). Manen en schaduwen op de schijf zijn geplaatst door interpolatie.¦Ziehen Sie den Schieberegler, um die Rotation Jupiters zu verfolgen: {0} erscheint am Ostrand (links) und verschwindet am Westrand (rechts). Monde und Schatten auf der Scheibe sind interpoliert.¦スライダーを動かすと木星の自転を追えます。{0}は東縁（左）に現れ、西縁（右）に消えます。木星面上の衛星と影は補間による位置です。
+passage au méridien central il y a {0}¦central meridian transit {0} ago¦doorgang door de centrale meridiaan {0} geleden¦Durchgang durch den Zentralmeridian vor {0}¦中央子午線通過は{0}前
+passage au méridien central dans {0}¦central meridian transit in {0}¦doorgang door de centrale meridiaan over {0}¦Durchgang durch den Zentralmeridian in {0}¦中央子午線通過まであと{0}
+l’objet¦the object¦het object¦das Objekt¦対象
+Indiquez la latitude et la vitesse du vent.¦Enter the latitude and the wind speed.¦Vul de breedte en de windsnelheid in.¦Geben Sie Breite und Windgeschwindigkeit ein.¦緯度と風速を入力してください。
+Latitude invalide.¦Invalid latitude.¦Ongeldige breedte.¦Ungültige Breite.¦緯度が無効です。
+Indiquez la longitude et sa date de mesure.¦Enter the longitude and its measurement date.¦Vul de lengte en de meetdatum in.¦Geben Sie die Länge und das Messdatum ein.¦経度と測定日時を入力してください。
+Indiquez l’instant et la distance au méridien central.¦Enter the time and the distance from the central meridian.¦Vul het tijdstip en de afstand tot de centrale meridiaan in.¦Geben Sie Zeitpunkt und Abstand zum Zentralmeridian ein.¦時刻と中央子午線からの距離を入力してください。
+Position impossible : à cette latitude, l’objet ne peut pas être aussi loin du méridien central.¦Impossible position: at this latitude, the object cannot be that far from the central meridian.¦Onmogelijke positie: op deze breedte kan het object niet zo ver van de centrale meridiaan staan.¦Unmögliche Position: Auf dieser Breite kann das Objekt nicht so weit vom Zentralmeridian entfernt sein.¦位置が不可能です：この緯度では、対象が中央子午線からそれほど離れることはありません。
+Phénomènes mutuels des satellites galiléens et événements du système jovien — saison 2026-2027¦Mutual events of the Galilean satellites and Jovian system events — 2026-2027 season¦Onderlinge verschijnselen van de Galileïsche manen en gebeurtenissen in het Jupiterstelsel — seizoen 2026-2027¦Gegenseitige Erscheinungen der Galileischen Monde und Ereignisse im Jupitersystem — Saison 2026-2027¦ガリレオ衛星の相互現象と木星系の現象 — 2026-2027年シーズン
+📍 Ma position¦📍 My location¦📍 Mijn locatie¦📍 Mein Standort¦📍 現在地
+Utiliser la position de cet appareil (le navigateur demande votre accord)¦Use this device's location (the browser asks for your permission)¦De locatie van dit toestel gebruiken (de browser vraagt uw toestemming)¦Standort dieses Geräts verwenden (der Browser fragt nach Ihrer Zustimmung)¦この端末の位置を使う（ブラウザが許可を求めます）
+La localisation n’est pas disponible dans ce navigateur.¦Location is not available in this browser.¦Locatie is niet beschikbaar in deze browser.¦Standortbestimmung ist in diesem Browser nicht verfügbar.¦このブラウザでは位置情報を利用できません。
+Localisation en cours…¦Locating…¦Locatie bepalen…¦Standort wird ermittelt…¦位置を取得中…
+Localisation refusée : autorisez-la dans le navigateur, ou cherchez votre localité.¦Location refused: allow it in the browser, or search for your town.¦Locatie geweigerd: sta ze toe in de browser, of zoek uw plaats.¦Standort abgelehnt: Erlauben Sie ihn im Browser oder suchen Sie Ihren Ort.¦位置情報が拒否されました。ブラウザで許可するか、地名を検索してください。
+Position introuvable pour le moment : réessayez, ou cherchez votre localité.¦Location not found for now: try again, or search for your town.¦Locatie momenteel niet gevonden: probeer opnieuw, of zoek uw plaats.¦Standort derzeit nicht gefunden: Versuchen Sie es erneut oder suchen Sie Ihren Ort.¦現在、位置を取得できません。もう一度試すか、地名を検索してください。
+Première visite ? Cliquez sur « 📍 Ma position » ou cherchez votre localité.¦First visit? Click "📍 My location" or search for your town.¦Eerste bezoek? Klik op "📍 Mijn locatie" of zoek uw plaats.¦Erster Besuch? Klicken Sie auf „📍 Mein Standort" oder suchen Sie Ihren Ort.¦初めての方は「📍 現在地」を押すか、地名を検索してください。
+🔴 Taches et objets sur Jupiter¦🔴 Spots and objects on Jupiter¦🔴 Vlekken en objecten op Jupiter¦🔴 Flecken und Objekte auf Jupiter¦🔴 木星の斑点と対象
+Ouvrir¦Open¦Openen¦Öffnen¦開く
+Aucun objet défini : cliquez pour ouvrir le panneau « Taches et objets sur Jupiter ».¦No object defined: click to open the "Spots and objects on Jupiter" panel.¦Geen object gedefinieerd: klik om het paneel "Vlekken en objecten op Jupiter" te openen.¦Kein Objekt definiert: Klicken Sie, um den Bereich „Flecken und Objekte auf Jupiter" zu öffnen.¦対象が未設定です。クリックすると「木星の斑点と対象」パネルが開きます。
+1 nuit¦1 night¦1 nacht¦1 Nacht¦1夜
+Prochaine nuit¦Next night¦Volgende nacht¦Nächste Nacht¦次の夜
+Zoom sur une nuit, de midi à midi : celle qui commence aujourd’hui à midi¦Zoom on one night, noon to noon: the one starting today at noon¦Inzoomen op één nacht, van middag tot middag: die welke vandaag om 12 uur begint¦Zoom auf eine Nacht, von Mittag bis Mittag: die heute um 12 Uhr beginnende¦1夜（正午から正午まで）を拡大表示：今日の正午に始まる夜
+3 jours¦3 days¦3 dagen¦3 Tage¦3日間
+± 1 h¦± 1 h¦± 1 u¦± 1 h¦± 1時間
+± 2 h¦± 2 h¦± 2 u¦± 2 h¦± 2時間
+Séquence¦Sequence¦Reeks¦Sequenz¦一連の現象
+×½¦×½¦×½¦×½¦×½
+×1¦×1¦×1¦×1¦×1
+×2¦×2¦×2¦×2¦×2
+Plage de l’animation¦Animation range¦Bereik van de animatie¦Zeitraum der Animation¦アニメーションの範囲
+Vitesse de lecture¦Playback speed¦Afspeelsnelheid¦Abspielgeschwindigkeit¦再生速度
+séquence de la nuit¦sequence of the night¦reeks van de nacht¦Sequenz der Nacht¦この夜の一連の現象
+Séquence de la nuit ({0} → {1})¦Sequence of the night ({0} → {1})¦Reeks van de nacht ({0} → {1})¦Sequenz der Nacht ({0} → {1})¦この夜の一連の現象（{0} → {1}）
+Système de Jupiter (satellites, ombres, taches)¦Jovian system (satellites, shadows, spots)¦Jupiterstelsel (manen, schaduwen, vlekken)¦Jupitersystem (Monde, Schatten, Flecken)¦木星系（衛星・影・斑点）
+Chronologie de la plage (cliquez pour vous y placer)¦Timeline of the range (click to jump there)¦Tijdlijn van het bereik (klik om erheen te gaan)¦Zeitleiste des Zeitraums (zum Springen klicken)¦範囲のタイムライン（クリックでその時刻へ移動）
+Plage élargie : le globe montre tous les satellites, leurs ombres et les taches affichées ; le gros plan bascule sur le phénomène mutuel en cours dès que le curseur y entre. Satellites hors du disque placés par la méthode simplifiée (≈ 0,1 rayon de Jupiter) ; heures des transits de l’IMCCE.¦Extended range: the globe shows all satellites, their shadows and the displayed spots; the close-up switches to the current mutual event as soon as the slider enters it. Satellites off the disc are placed with the simplified method (≈ 0.1 Jupiter radius); transit times from the IMCCE.¦Uitgebreid bereik: de bol toont alle manen, hun schaduwen en de getoonde vlekken; de close-up schakelt naar het lopende onderlinge verschijnsel zodra de schuifregelaar erin komt. Manen buiten de schijf geplaatst met de vereenvoudigde methode (≈ 0,1 Jupiterstraal); overgangstijden van het IMCCE.¦Erweiterter Zeitraum: Die Kugel zeigt alle Monde, ihre Schatten und die angezeigten Flecken; die Nahansicht wechselt zur laufenden gegenseitigen Erscheinung, sobald der Schieberegler sie erreicht. Monde außerhalb der Scheibe mit der vereinfachten Methode platziert (≈ 0,1 Jupiterradius); Transitzeiten vom IMCCE.¦範囲拡大：木星図にはすべての衛星、その影、表示中の斑点を描きます。スライダーが相互現象の時間に入ると、拡大図がその現象に切り替わります。木星面外の衛星は簡易法で配置（約0.1木星半径）、経過時刻はIMCCEによります。
+Prochain phénomène mutuel :¦Next mutual event:¦Volgend onderling verschijnsel:¦Nächste gegenseitige Erscheinung:¦次の相互現象：
+perte {0} %¦loss {0} %¦verlies {0} %¦Verlust {0} %¦減光 {0} %
+Jupiter observable¦Jupiter observable¦Jupiter waarneembaar¦Jupiter beobachtbar¦木星が観測可能な時間
+Nuit entière¦Whole night¦Hele nacht¦Ganze Nacht¦一晩全体
+Jupiter n’est pas observable cette nuit-là depuis ce site : la nuit entière est affichée.¦Jupiter is not observable that night from this site: the whole night is shown.¦Jupiter is die nacht niet waarneembaar vanaf deze plaats: de hele nacht wordt getoond.¦Jupiter ist in dieser Nacht von diesem Ort aus nicht beobachtbar: Die ganze Nacht wird angezeigt.¦この夜はこの観測地から木星を観測できないため、一晩全体を表示しています。
+Nuit du {0} au {1}¦Night of {0} to {1}¦Nacht van {0} op {1}¦Nacht vom {0} zum {1}¦{0}〜{1}の夜
+Jupiter observable de {0} à {1}¦Jupiter observable from {0} to {1}¦Jupiter waarneembaar van {0} tot {1}¦Jupiter beobachtbar von {0} bis {1}¦木星の観測可能時間：{0}〜{1}
+Jupiter n’est pas observable cette nuit-là depuis ce site.¦Jupiter is not observable that night from this site.¦Jupiter is die nacht niet waarneembaar vanaf deze plaats.¦Jupiter ist in dieser Nacht von diesem Ort aus nicht beobachtbar.¦この夜はこの観測地から木星を観測できません。
+Phénomènes de la nuit¦Events of the night¦Verschijnselen van de nacht¦Ereignisse der Nacht¦この夜の現象
+Cliquer : animation de la nuit du {0} au {1}¦Click: animation of the night of {0} to {1}¦Klik: animatie van de nacht van {0} op {1}¦Klicken: Animation der Nacht vom {0} zum {1}¦クリック：{0}〜{1}の夜のアニメーション

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Xavier Meex">
+<meta name="robots" content="noindex">
+<title>Mars 2026-2027 — aurores et nuages martiens — Planetary Events (proposition)</title>
+<style>
+/*BASECSS*/
+.pbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1500px;margin:0 auto;padding:10px 24px 0;box-sizing:border-box}
+.pbar .brand{font-weight:700;letter-spacing:.3px;color:var(--acc)}
+.pbar a.pl{padding:5px 14px;border:1px solid var(--line);border-radius:999px;color:var(--txt);text-decoration:none;font-size:14px;background:var(--panel)}
+.pbar a.pl.on{border-color:#c1603a;background:#3a1e16}
+.pbar .proto{margin-left:auto;font-size:12px;color:var(--warn)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.kv b{display:block;font-size:17px}.kv span{font-size:12px;color:var(--mut)}
+.mtag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+#globe{display:block;width:100%;max-width:560px;margin:0 auto}
+.gwrap{display:grid;grid-template-columns:minmax(260px,560px) 1fr;gap:16px;align-items:start}
+body.mobile .gwrap{grid-template-columns:1fr}
+.slider{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.slider input[type=range]{flex:1;min-width:200px}
+#seasonCv{display:block;width:100%}
+table.nights td,table.nights th{padding:5px 8px;font-size:13px;white-space:nowrap}
+table.nights tr.fav td:first-child{border-left:3px solid var(--ok)}
+table.nights tr{cursor:pointer}
+.ntfy{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel2);margin:6px 0}
+.ntfy .h{font-size:12px;color:var(--mut)}
+iframe.bull{width:100%;height:520px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.tonCv{display:block;width:100%;cursor:crosshair;margin-top:2px}
+.filt td{padding:3px 8px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="pbar"><a class="brand" href="index.html" style="text-decoration:none">🪐 Planetary Events</a><a class="pl" href="jupiter.html">Jupiter</a><a class="pl on" href="mars.html">Mars</a><span class="proto">Proposition — non publiée</span></div>
+<header>
+  <div>
+    <h1>Mars 2026-2027 — campagne aurores et nuages martiens</h1>
+    <div class="sub">Phase, face nocturne visible, méridien central, régions à champs magnétiques crustaux, saison martienne (Ls), météo du site et bulletin d’alerte de la campagne · calculé pour <b id="siteName"></b> (<span id="siteC"></span>) · heures en <span id="tzName"></span></div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="panel" id="sitePanel">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span>📍 Site : <b id="siteLine"></b></span>
+      <button class="btn" id="geoBtn">📍 Ma position</button>
+      <label class="small">lat. <input type="number" id="mLat" step="0.001" style="width:90px"></label>
+      <label class="small">long. <input type="number" id="mLon" step="0.001" style="width:90px"></label>
+      <button class="btn" id="mApply">Appliquer</button>
+      <label class="small">Hauteur min. de Mars <select id="hmin"><option>10</option><option selected>15</option><option>20</option><option>25</option></select>°</label>
+      <span class="small">Le site est partagé avec la page Jupiter.</span>
+    </div>
+  </div>
+
+  <div class="panel" id="tonPanel"><div id="tonBody"></div></div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">🛰 Bulletin d’alerte de la campagne (COMEA) <span class="small">— vent solaire et arrivées possibles de CME</span></h2>
+    <div id="ntfyBox" class="small">Chargement des dernières alertes ntfy…</div>
+    <div class="small" style="margin:6px 0">
+      <a href="https://mars.comea.space/" target="_blank" rel="noopener">Bulletin complet mars.comea.space ↗</a> ·
+      <a href="https://ntfy.comea.space/mars-aurora" target="_blank" rel="noopener">S’abonner aux alertes ntfy « mars-aurora » ↗</a> ·
+      <a href="https://marsaurora.aeronomie.be/" target="_blank" rel="noopener">Forum de la campagne (IASB) ↗</a>
+    </div>
+    <details id="bullDet"><summary class="small">Afficher le bulletin dans la page</summary>
+      <iframe class="bull" id="bullFrame" title="Bulletin Mars Aurora (COMEA)" loading="lazy"></iframe>
+      <div class="small">Niveaux du bulletin : calme &lt; 370 km/s · normal 370–450 · actif 450–600 · élevé ≥ 600 km/s (vitesse du vent solaire).</div>
+    </details>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Mars vu depuis votre site <span class="small" id="gTitle"></span></h2>
+    <div class="slider"><input type="date" id="gDate"><button class="btn" id="playBtn">▶</button><input type="range" id="gSl" min="0" max="1000" value="500"><span id="gTime" class="small"></span></div>
+    <div class="gwrap">
+      <canvas id="globe"></canvas>
+      <div id="gInfo"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Carte de la saison <span class="small">— chaque colonne est une nuit, de 16 h à 8 h ; orange : Mars observable (plus clair = plus haut) ; violet : champs crustaux visibles côté nuit ; trait vert : Syrtis Major au méridien central. Cliquez une nuit pour l’afficher sur le globe.</span></h2>
+    <canvas id="mapCv" style="display:block;width:100%;cursor:pointer"></canvas>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Diamètre et phase <span class="small">— d’octobre 2026 à juin 2027 ; la campagne (déc.–avril) est surlignée</span></h2>
+    <canvas id="seasonCv"></canvas>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Nuits de la campagne <span class="small">— cliquez une nuit pour l’afficher sur le globe</span></h2>
+    <div class="tablewrap"><table class="nights" id="nights"><thead><tr><th>Nuit</th><th>Mars observable</th><th>Haut. max</th><th>Diamètre</th><th>Éclairé</th><th>Défaut</th><th>Terminateur visible</th><th>Champs crustaux côté nuit</th><th>Météo</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Dates clés</h2>
+    <div class="tablewrap"><table id="evTbl"><thead><tr><th>Date</th><th>Événement</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="panel methods"><details open><summary><b>Comment lire cette page (proposition)</b></summary><ul>
+    <li><b>Éphémérides</b> : positions de Mars et du Soleil d’après l’éphéméride JPL DE421 (toutes les 2 heures, interpolées), orientation de Mars selon le modèle IAU 2015 (termes périodiques compris), latitudes planétodésiques ; valeurs vérifiées avec JPL Horizons (méridien central et latitudes à 0,01° près, diamètre à 0,001″) ; hauteurs calculées pour le site, sans réfraction.</li>
+    <li><b>Phase</b> : fraction éclairée k = (1 + cos i)/2 où i est l’angle de phase ; défaut d’éclairement = D (1 − k), la largeur de la face nocturne visible le long de la direction du Soleil.</li>
+    <li><b>Terminateur visible</b> : on compare l’heure locale martienne au centre du disque. Avant l’opposition (heure &gt; 12 h), on voit le terminateur du soir martien ; après (heure &lt; 12 h), celui du matin. Le globe indique aussi l’angle de position du limbe nocturne.</li>
+    <li><b>Couche de 100 à 140 km</b> : une émission ou un nuage à cette altitude dépasse le limbe nocturne de h/R × D/2 secondes d’arc (R = 3 396 km), soit environ 0,15 à 0,25″ autour de l’opposition. Le globe la trace au-delà du limbe nocturne.</li>
+    <li><b>Champs magnétiques crustaux</b> : région approximative des anomalies les plus fortes (Terra Cimmeria et Terra Sirenum, longitudes 120 à 240° O, latitudes 30 à 85° S). La page indique quand une partie de cette région est à la fois visible et du côté nuit. Avec le pôle nord incliné vers la Terre (De ≈ +20°), ces latitudes australes restent proches du limbe sud.</li>
+    <li><b>Méridien central</b> : longitude ouest au centre du disque ; les formations repères (Syrtis Major, Hellas, Olympus Mons…) sont signalées lorsqu’elles le traversent pendant la fenêtre d’observation.</li>
+    <li><b>Saison martienne</b> : longitude solaire Ls (Allison et McEwen, 2000). Pendant la campagne, Ls va d’environ 33° à 88° : printemps de l’hémisphère nord, saison de la ceinture nuageuse d’aphélie (Ls 40 à 140°).</li>
+    <li><b>Dispersion atmosphérique</b> : écart de réfraction entre chaque filtre de la campagne (412, 434, 557,7 et 630 nm) et le vert 557,7 nm, et étalement dans une bande large 450–650 nm, à la hauteur de Mars (formule d’Edlén).</li>
+    <li><b>Bulletin d’alerte</b> : dernières alertes du canal ntfy « mars-aurora » du COMEA (Grenoble), et bulletin mars.comea.space, avec l’accord des responsables de la campagne (G. Cessateur, IASB).</li>
+    <li><b>Globe</b> : carte de Mars de Stellarium projetée selon l’orientation du moment (nord en haut, est à gauche), face nocturne assombrie.</li>
+    <li><b>Météo</b> : nuages par couche dans la direction de Mars et jet-stream (Open-Meteo, meilleur modèle régional), comme sur la page Jupiter.</li>
+    <li><b>Carte de la saison</b> : comme sur la page Jupiter, une colonne par nuit, de 16 h à 8 h. En orange, les heures où Mars est observable (plus clair quand Mars est plus haut), en violet celles où la région des champs crustaux est visible du côté nuit, en vert le passage de Syrtis Major au méridien central.</li>
+    <li><b>Phobos et Deimos</b> : élongation maximale du moment (demi-grand axe / distance). Les heures d’élongation demanderont les éphémérides de l’IMCCE (étape suivante).</li>
+  </ul></details></div>
+  <footer class="small" style="text-align:center;padding:14px;color:var(--mut)">Planetary Events — Mars · Xavier Meex · proposition du 9 décembre 2026</footer>
+</div>
+<script id="meph" type="application/json">/*MEPH*/</script>
+<script id="mev" type="application/json">/*MEV*/</script>
+<img id="mtex" alt="" style="display:none" src="data:image/png;base64,/*MTEX*/">
+<script>
+const $=id=>document.getElementById(id);
+const E=JSON.parse(document.getElementById('meph').textContent), EVS=JSON.parse(document.getElementById('mev').textContent);
+const RD=Math.PI/180, DAY=86400000, RM=3396.19;
+E.dSC=E.SSL.map((v,i)=>((v-E.CM[i])%360+360)%360);
+let TEX=null; (()=>{ const im=$('mtex'), go=()=>{ const c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; const g=c.getContext('2d'); g.drawImage(im,0,0); TEX={w:c.width,h:c.height,d:g.getImageData(0,0,c.width,c.height).data}; try{ drawGlobe(); }catch(_){} }; if(im.complete&&im.naturalWidth) go(); else im.onload=go; })();
+if(window.innerWidth<760) document.body.classList.add('mobile');
+/* ---------- site (partagé avec la page Jupiter) ---------- */
+let SITE={name:'Liège',cc:'BE',lat:50.6326,lon:5.5797,tz:'Europe/Brussels'}, HMIN=15;
+try{ const s=JSON.parse(localStorage.getItem('phemuSite')||'null'); if(s&&s.site) SITE=s.site; }catch(_){}
+try{ const h=+localStorage.getItem('pevMarsHmin'); if(h) HMIN=h; }catch(_){}
+const tzC=new Map(); let tzF=null,tzZ='';
+function tzOff(ts){ const key=SITE.tz+'|'+Math.floor(ts/1800000); let v=tzC.get(key); if(v!==undefined) return v;
+  try{ if(tzZ!==SITE.tz){ tzF=new Intl.DateTimeFormat('en-US',{timeZone:SITE.tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); tzZ=SITE.tz; }
+    const t0=Math.floor(ts/1800000)*1800000, p={}; tzF.formatToParts(new Date(t0)).forEach(x=>p[x.type]=x.value); v=(Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)-t0)/3600000; }catch(_){ v=Math.round(SITE.lon/15); }
+  tzC.set(key,v); return v; }
+const p2=n=>String(n).padStart(2,'0');
+const loc=ts=>new Date(ts+tzOff(ts)*3600000);
+const fTime=ts=>{ const d=loc(ts); return p2(d.getUTCHours())+'h'+p2(d.getUTCMinutes()); };
+const JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'], MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const fDay=ts=>{ const d=loc(ts); return `${JOURS[d.getUTCDay()]} ${d.getUTCDate()} ${MOIS[d.getUTCMonth()]}`; };
+const fDate=ts=>{ const d=loc(ts); return `${d.getUTCDate()} ${MOIS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+const nf=(x,d=1)=>x==null||isNaN(x)?'–':x.toLocaleString('fr-BE',{minimumFractionDigits:d,maximumFractionDigits:d});
+function nightStartOf(ts){ const off=tzOff(ts)*3600000; return Math.floor((ts+off-12*3600000)/DAY)*DAY+12*3600000-off; }
+/* ---------- éphémérides interpolées ---------- */
+function eI(key,ts,ang){ const k=(ts-E.t0)/E.step, i=Math.max(0,Math.min(E.n-2,Math.floor(k))), u=Math.max(0,Math.min(1,k-i)); let a=E[key][i], b=E[key][i+1];
+  if(ang){ if(b-a>180) b-=360; if(a-b>180) b+=360; return ((a+(b-a)*u)%360+360)%360; } return a+(b-a)*u; }
+function cmAt(ts){ // méridien central : rotation régulière (≈ 350,89°/jour) entre deux points de la table
+  const k=(ts-E.t0)/E.step, i=Math.max(0,Math.min(E.n-2,Math.floor(k))), u=k-i; let a=E.CM[i], b=E.CM[i+1];
+  const rot=350.892*E.step/DAY; let d=((b-a)-rot)%360; if(d>180) d-=360; if(d<-180) d+=360; return ((a+(rot+d)*u)%360+360)%360; }
+function gmst(ts){ const jd=ts/DAY+2440587.5; return ((280.46061837+360.98564736629*(jd-2451545))%360+360)%360; }
+function altaz(ra,de,ts){ const H=(gmst(ts)+SITE.lon-ra)*RD, la=SITE.lat*RD, d=de*RD;
+  const alt=Math.asin(Math.sin(la)*Math.sin(d)+Math.cos(la)*Math.cos(d)*Math.cos(H))/RD;
+  const az=(Math.atan2(-Math.sin(H),Math.tan(d)*Math.cos(la)-Math.sin(la)*Math.cos(H))/RD+360)%360; return {alt,az}; }
+const marsAA=ts=>altaz(eI('ra',ts,1),eI('dec',ts),ts), sunAlt=ts=>altaz(eI('sra',ts,1),eI('sdec',ts),ts).alt;
+function geo(ts){ return {D:eI('D',ts),k:eI('k',ts),q:eI('q',ts),i:eI('i',ts),P:eI('P',ts,1),De:eI('De',ts),Ds:eI('Ds',ts),CM:cmAt(ts),SSL:(cmAt(ts)+eI('dSC',ts,1))%360,chi:eI('chi',ts,1),mag:eI('mag',ts),Ls:eI('Ls',ts,1),LT:eI('LT',ts),dist:eI('dist',ts)}; }
+/* fenêtre d'observation : Soleil sous −6° (crépuscule nautique) et Mars au-dessus de HMIN */
+function obsWin(A){ let a=null,b=null; for(let q=A;q<=A+DAY;q+=5*60000){ if(sunAlt(q)<-6&&marsAA(q).alt>=HMIN){ if(a==null) a=q; b=q; } } return a==null?null:[a,b]; }
+function bestT(w){ let bt=w[0],ba=-99; for(let q=w[0];q<=w[1];q+=10*60000){ const h=marsAA(q).alt; if(h>ba){ba=h;bt=q;} } return {t:bt,alt:ba}; }
+/* ---------- géométrie du globe ---------- */
+const vec=(lat,lonW)=>[Math.cos(lat*RD)*Math.cos(-lonW*RD),Math.cos(lat*RD)*Math.sin(-lonW*RD),Math.sin(lat*RD)];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const CRUST={lon:[120,240],lat:[-85,-30]};
+const FEAT=[['Syrtis Major',8,290],['Hellas',-42,290],['Olympus Mons',18,134],['Tharsis',0,112],['Valles Marineris',-12,60],['Solis Lacus',-26,85],['Mare Acidalium',45,30],['Sinus Meridiani',-3,0],['Elysium',25,213],['Utopia',47,248],['Mare Sirenum',-30,155],['Mare Cimmerium',-20,215],['Argyre',-50,43]];
+function crustState(g){ const e=vec(g.De,g.CM), s=vec(g.Ds,g.SSL); let vis=0,night=0,nn=0;
+  for(let la=CRUST.lat[0];la<=CRUST.lat[1];la+=5) for(let lo=CRUST.lon[0];lo<=CRUST.lon[1];lo+=10){ const p=vec(la,lo); nn++; if(dot(p,e)>0.05){ vis++; if(dot(p,s)<0) night++; } }
+  return {vis:vis/nn,night:night/nn}; }
+/* ---------- dispersion atmosphérique (Edlén) ---------- */
+function nAir(lam){ const s2=1/(lam*lam); return 1+(8342.13+2406030/(130-s2)+15997/(38.9-s2))*1e-8; }
+function dispFilt(alt){ if(alt<=1) return null; const tz=Math.tan((90-alt)*RD), r=l=>(nAir(l)-1)*tz*206265, ref=r(0.5577);
+  return {f:[[412,r(0.412)-ref],[434,r(0.434)-ref],[557.7,0],[630,r(0.630)-ref]],broad:r(0.45)-r(0.65)}; }
+/* ---------- météo : nuages dans la direction de Mars + jet-stream (Open-Meteo) ---------- */
+const inB=(la,lo,a,b,c,d)=>la>=a&&la<=b&&lo>=c&&lo<=d;
+const MODEL=()=>inB(SITE.lat,SITE.lon,41,55.5,-6,16)?'meteofrance_seamless':inB(SITE.lat,SITE.lon,35,72,-25,40)?'icon_seamless':'best_match';
+let WX=null, WXD=null;
+const jetCol=j=>j==null?'#3a4466':j<20?'#4fd18b':j<35?'#f2c94c':'#ff6b6b';
+async function wxLoad(){ try{ const id=MODEL(), u=`https://api.open-meteo.com/v1/forecast?latitude=${SITE.lat}&longitude=${SITE.lon}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_250hPa&wind_speed_unit=ms&timezone=GMT&timeformat=unixtime&forecast_days=10&models=${id}`;
+  const r=await fetch(u); if(!r.ok) return; const j=await r.json(), H=j.hourly, g=n=>H[n]||H[n+'_'+id]||[];
+  WX={id,t:H.time.map(x=>x*1000),c:g('cloud_cover'),cl:g('cloud_cover_low'),cm:g('cloud_cover_mid'),ch:g('cloud_cover_high'),j:g('wind_speed_250hPa')};
+  renderTonight(); renderNights(); dirLoad(); }catch(_){} }
+function wxAt(ts,k){ if(!WX) return null; const i=Math.round((ts-WX.t[0])/3600000); return i>=0&&i<WX.t.length?WX[k][i]:null; }
+const LAYH=[9,4,1.5], LAYK=['ch','cm','cl'];
+function dirPt(az,d){ return [Math.round((SITE.lat+d/111.2*Math.cos(az*RD))*50)/50, Math.round((SITE.lon+d/(111.2*Math.cos(SITE.lat*RD))*Math.sin(az*RD))*50)/50]; }
+function nightHours(A){ let a=null,b=null; for(let q=A;q<=A+DAY;q+=10*60000){ if(sunAlt(q)<-0.8){ if(a==null) a=q; b=q; } } const H=[]; if(a!=null) for(let q=Math.floor(a/3600000)*3600000;q<b;q+=3600000) H.push(q); return H; }
+async function dirLoad(){ if(!WX) return; const A=tonightStart(), hrs=nightHours(A), pts=[], key=new Map(), plan=[];
+  for(const q of hrs){ const {alt,az}=marsAA(q+1800000), row=[]; for(let L=0;L<3;L++){ if(alt<3){ row.push(-1); continue; } const P=dirPt(az,Math.min(90,LAYH[L]/Math.tan(Math.max(alt,6)*RD))), k=P.join(','); if(!key.has(k)){ key.set(k,pts.length); pts.push(P); } row.push(key.get(k)); } plan.push({q,row}); }
+  if(!pts.length) return;
+  try{ const u=`https://api.open-meteo.com/v1/forecast?latitude=${pts.map(p=>p[0]).join(',')}&longitude=${pts.map(p=>p[1]).join(',')}&hourly=cloud_cover_low,cloud_cover_mid,cloud_cover_high&timezone=GMT&timeformat=unixtime&forecast_days=3&models=${WX.id}`;
+    const r=await fetch(u); if(!r.ok) return; let j=await r.json(); if(!Array.isArray(j)) j=[j];
+    WXD={A,plan,data:j.map(o=>{ const H=o.hourly||{}, g=n=>H[n]||H[n+'_'+WX.id]||[]; return {t:(H.time||[]).map(x=>x*1000),ch:g('cloud_cover_high'),cm:g('cloud_cover_mid'),cl:g('cloud_cover_low')}; })}; renderTonight(); }catch(_){} }
+function dirVal(pi,k,ts){ const o=WXD.data[pi]; if(!o||!o.t.length) return null; const i=Math.round((ts-o.t[0])/3600000); return o[k][i]??null; }
+/* ---------- « Ce soir » ---------- */
+function tonightStart(){ const n=Date.now(); let A=nightStartOf(n); const w=obsWin(A); if(w&&n>w[1]) A+=DAY; return A; }
+const ltTxt=lt=>lt>12?'du soir martien':'du matin martien';
+function featsCM(w){ const out=[]; for(const [n,la,lo] of FEAT){ for(let q=w[0];q<=w[1];q+=5*60000){ const c0=cmAt(q), c1=cmAt(q+5*60000); const d0=((lo-c0+540)%360)-180, d1=((lo-c1+540)%360)-180; if(d0<=0&&d1>0&&Math.abs(d0)<20){ out.push([q,n]); break; } } } return out.sort((a,b)=>a[0]-b[0]); }
+function renderTonight(){
+  const A=tonightStart(), w=obsWin(A), el=$('tonBody'), d1=A+3600000, d2=A+DAY-3600000;
+  let h=`<div class="tonHead"><div><b class="tonT">🌙 Ce soir</b> <span class="small">nuit du ${fDay(d1)} au ${fDay(d2)} · ${w?`Mars observable de ${fTime(w[0])} à ${fTime(w[1])} (au-dessus de ${HMIN}°, Soleil sous −6°)`:'Mars n’est pas observable cette nuit depuis ce site'}</span></div><button class="btn" id="tonAnim">▶ Globe de la nuit</button></div>`;
+  if(w){ const b=bestT(w), g=geo(b.t), cr=crustState(g), dsp=dispFilt(b.alt), lay=[100,140].map(hk=>hk/RM*g.D/2);
+    const cms=[cmAt(w[0]),cmAt(w[1])], fe=featsCM(w);
+    // fenêtre où la région crustale est côté nuit et visible
+    let cw=null; for(let q=w[0];q<=w[1];q+=10*60000){ const c=crustState(geo(q)); if(c.night>0.05){ if(!cw) cw=[q,q]; cw[1]=q; } }
+    h+=`<div class="kv">
+      <div><b>${nf(g.D,1)}″</b><span>diamètre apparent</span></div>
+      <div><b>${nf(g.k*100,1)} %</b><span>fraction éclairée (phase ${nf(g.i,1)}°)</span></div>
+      <div><b>${nf(g.q,2)}″</b><span>défaut d’éclairement (face nocturne visible)</span></div>
+      <div><b>${nf(lay[0],2)}–${nf(lay[1],2)}″</b><span>couche à 100–140 km au-delà du limbe nocturne</span></div>
+      <div><b>terminateur ${ltTxt(g.LT)}</b><span>limbe nocturne vers l’angle de position ${nf((g.chi+180)%360,0)}°</span></div>
+      <div><b>${nf(b.alt,0)}° à ${fTime(b.t)}</b><span>hauteur maximale de Mars</span></div>
+      <div><b>${nf(cms[0],0)}° → ${nf(cms[1],0)}° O</b><span>méridien central pendant la fenêtre</span></div>
+      <div><b>Ls ${nf(g.Ls,1)}°</b><span>saison martienne · De ${nf(g.De,1)}° (pôle nord incliné vers la Terre)</span></div>
+      <div><b>${nf(g.mag,2)}</b><span>magnitude · distance ${nf(g.dist,3)} ua</span></div>
+      <div><b>${cw?fTime(cw[0])+'–'+fTime(cw[1]):'non'}</b><span>champs crustaux visibles côté nuit${cw?'':' (région trop au sud ou côté jour)'}</span></div>
+      <div><b>${nf(9376/(g.dist*149597870.7)*206265,1)}″ / ${nf(23463/(g.dist*149597870.7)*206265,1)}″</b><span>élongation max. de Phobos / Deimos</span></div>
+    </div>`;
+    if(fe.length) h+=`<div class="small">Au méridien central : `+fe.map(([q,n])=>`<b>${fTime(q)}</b> ${n}`).join(' · ')+`</div>`;
+    if(dsp) h+=`<div class="small" style="margin-top:4px">Dispersion à ${nf(b.alt,0)}° (écart par rapport à 557,7 nm) : `+dsp.f.map(([l,v])=>`${l} nm <b>${v>=0?'+':''}${nf(v,2)}″</b>`).join(' · ')+` · étalement 450–650 nm <b>${nf(dsp.broad,2)}″</b> ${dsp.broad<0.5?'(négligeable)':dsp.broad<1.5?'(ADC utile)':'(ADC recommandé)'}</div>`;
+    h+=`<canvas id="tonCv" class="tonCv"></canvas><div class="small" id="tonTip"></div>`;
+  }
+  el.innerHTML=h; $('tonAnim').onclick=()=>{ $('gDate').value=isoDay(A); setNight(A); $('globe').scrollIntoView({behavior:'smooth'}); };
+  if(w) drawTonCv(A,w);
+}
+function drawTonCv(A,w){
+  const cv=$('tonCv'), hrs=nightHours(A); if(!hrs.length) return; const mob=document.body.classList.contains('mobile');
+  const dpr=window.devicePixelRatio||1, W=cv.clientWidth, rh=mob?6:7, gap=2, top=12, jetH=13, pl=mob?44:58, H=top+3*(rh+gap)+jetH+2;
+  cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+'px'; const x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0);
+  const n=hrs.length, cw=(W-pl)/n, stp=cw<22?(cw<12?3:2):1; x.font=(mob?'8.5':'9.5')+'px system-ui'; x.textBaseline='middle';
+  const cols=hrs.map((q,ci)=>{ const m=q+1800000, o={q,j:wxAt(m,'j')}; LAYK.forEach((k,L)=>{ let v=null; if(WXD&&WXD.A===A){ const pi=WXD.plan[ci]&&WXD.plan[ci].row[L]; if(pi>=0) v=dirVal(pi,k,m); } if(v==null) v=wxAt(m,k); o[k]=v; }); return o; });
+  x.textAlign='center'; x.fillStyle='#9aa7c7'; cols.forEach((o,k)=>{ if(!(k%stp)) x.fillText(fTime(o.q).replace(/h00$/,'h').replace(/^0(\d)/,'$1'),pl+(k+.5)*cw,top/2); });
+  x.textAlign='right'; ['hauts','moyens','bas'].forEach((lb,L)=>{ const y=top+L*(rh+gap); x.fillStyle='#9aa7c7'; x.fillText('☁ '+lb,pl-4,y+rh/2);
+    cols.forEach((o,k)=>{ const v=o[LAYK[L]]; x.fillStyle=v==null?'#1b2340':`rgba(215,222,236,${(0.06+0.88*v/100).toFixed(2)})`; x.fillRect(pl+k*cw+.5,y,cw-1,rh); }); });
+  const yj=top+3*(rh+gap)+jetH/2, js=cw<14?2:1; x.fillStyle='#9aa7c7'; x.fillText('jet m/s',pl-4,yj); x.textAlign='center';
+  cols.forEach((o,k)=>{ x.fillStyle=o.j==null?'#1b2340':jetCol(o.j); x.fillRect(pl+k*cw+.5,yj-jetH/2+1,cw-1,jetH-2); if(o.j!=null&&!(k%js)){ x.fillStyle='#0b1020'; x.fillText(Math.round(o.j),pl+(k+.5)*cw,yj+.5); } });
+  const X=q=>pl+(q-cols[0].q)/3600000*cw; x.fillStyle='#e8875a'; x.fillRect(Math.max(pl,X(w[0])),top-2,Math.max(2,Math.min(W,X(w[1]))-Math.max(pl,X(w[0]))),1.5);
+  const tip=$('tonTip'), def=(WXD&&WXD.A===A?'☁ nuages dans la direction de Mars':'☁ nuages à la verticale du site')+' · trait orange : fenêtre d’observation de Mars'+(WX?'':' · prévisions en attente (connexion)');
+  tip.textContent=def; cv.onpointermove=ev=>{ const r=cv.getBoundingClientRect(), k=Math.floor((ev.clientX-r.left-pl)/cw), o=cols[k]; if(!o){ tip.textContent=def; return; } const aa=marsAA(o.q+1800000);
+    tip.textContent=`${fTime(o.q)} · ☁ hauts ${o.ch==null?'–':Math.round(o.ch)} % · moyens ${o.cm==null?'–':Math.round(o.cm)} % · bas ${o.cl==null?'–':Math.round(o.cl)} % · jet ${o.j==null?'–':Math.round(o.j)} m/s · Mars à ${nf(aa.alt,0)}°, azimut ${nf(aa.az,0)}°`; };
+  cv.onpointerleave=()=>tip.textContent=def;
+}
+/* ---------- bulletin d'alerte : canal ntfy « mars-aurora » (COMEA) ---------- */
+async function ntfyLoad(){ const box=$('ntfyBox');
+  try{ const r=await fetch('https://ntfy.comea.space/mars-aurora/json?poll=1&since=7d'); if(!r.ok) throw 0; const L=(await r.text()).trim().split('\n').filter(Boolean).map(l=>JSON.parse(l)).filter(m=>m.event==='message');
+    if(!L.length){ box.innerHTML='Aucune alerte publiée ces 7 derniers jours.'; return; }
+    box.innerHTML=L.slice(-3).reverse().map(m=>`<div class="ntfy"><div class="h">${fDate(m.time*1000)} ${fTime(m.time*1000)}${m.priority>=4?' · <span class="bad">priorité élevée</span>':''}${(m.tags||[]).length?' · '+m.tags.join(', '):''}</div>${m.title?`<b>${esc(m.title)}</b><br>`:''}${esc(m.message||'')}</div>`).join(''); }
+  catch(_){ box.innerHTML='Alertes ntfy indisponibles depuis cette page (connexion ou autorisation du serveur). Ouvrez le canal avec le lien ci-dessous.'; } }
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+$('bullDet').addEventListener('toggle',()=>{ if($('bullDet').open&&!$('bullFrame').src) $('bullFrame').src='https://mars.comea.space/'; });
+/* ---------- globe ---------- */
+let NIGHT=null, PLAY=null;
+const isoDay=A=>{ const d=loc(A+3600000); return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate()); };
+function setNight(A){ NIGHT={A,w:obsWin(A)||[A+6*3600000,A+18*3600000]}; $('gSl').value=500; drawGlobe(); }
+function slTime(){ const w=NIGHT.w; return w[0]+(w[1]-w[0])*(+$('gSl').value)/1000; }
+function drawGlobe(){
+  const cv=$('globe'), dpr=window.devicePixelRatio||1, W=cv.clientWidth||520, H=Math.round(W*0.92); cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+'px';
+  const x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.fillStyle='#03050c'; x.fillRect(0,0,W,H);
+  const ts=slTime(), g=geo(ts), R=W*0.36, cx=W/2, cy=H/2, aa=marsAA(ts), sa=sunAlt(ts);
+  const P=g.P*RD, nv=[-Math.sin(P),-Math.cos(P)], wv=[Math.cos(P),-Math.sin(P)]; // écran : y vers le bas
+  const e=vec(g.De,g.CM), s=vec(g.Ds,g.SSL);
+  const proj=(la,lo)=>{ const dl=(lo-g.CM)*RD, c=Math.cos(la*RD); const xw=-c*Math.sin(dl), yn=Math.sin(la*RD)*Math.cos(g.De*RD)-c*Math.sin(g.De*RD)*Math.cos(dl), z=Math.sin(la*RD)*Math.sin(g.De*RD)+c*Math.cos(g.De*RD)*Math.cos(dl);
+    return {X:cx+R*(xw*wv[0]+yn*nv[0]), Y:cy+R*(xw*wv[1]+yn*nv[1]), z}; };
+  // disque : pixels éclairés / nocturnes
+  const img=x.getImageData(0,0,W*dpr,H*dpr), d=img.data, sc=dpr;
+  for(let py=Math.floor((cy-R)*sc);py<(cy+R)*sc;py++) for(let px=Math.floor((cx-R)*sc);px<(cx+R)*sc;px++){
+    const u=(px/sc-cx)/R, v=(py/sc-cy)/R, r2=u*u+v*v; if(r2>1) continue; const z=Math.sqrt(1-r2);
+    const xw=u*wv[0]+v*wv[1], yn=u*nv[0]+v*nv[1]; // coordonnées sur le disque
+    // retour au repère de Mars
+    const cD=Math.cos(g.De*RD), sD=Math.sin(g.De*RD), sinla=yn*cD+z*sD, cy_=z*cD-yn*sD; const la=Math.asin(Math.max(-1,Math.min(1,sinla)))/RD, lo=g.CM+Math.atan2(-xw,cy_)/RD;
+    const p=vec(la,((lo%360)+360)%360), lit=dot(p,s), k=(py*W*sc+px)*4;
+    let col; const L0=((lo%360)+360)%360; let base=[196,112,72];
+    if(TEX){ let u=Math.floor(((180-L0+720)%360)/360*TEX.w)%TEX.w, v=Math.min(TEX.h-1,Math.floor((90-la)/180*TEX.h)), o=(v*TEX.w+u)*4; base=[TEX.d[o],TEX.d[o+1],TEX.d[o+2]]; }
+    if(lit>0){ const b=0.45+0.6*Math.pow(lit,0.45); col=[base[0]*b,base[1]*b,base[2]*b]; } else { col=[base[0]*0.13+10,base[1]*0.13+8,base[2]*0.13+14]; }
+    // région des champs crustaux
+    const L=((lo%360)+360)%360; if(la>=CRUST.lat[0]&&la<=CRUST.lat[1]&&L>=CRUST.lon[0]&&L<=CRUST.lon[1]){ col=lit>0?[col[0]*0.8,col[1]*0.9+18,col[2]+40]:[60,40,95]; }
+    d[k]=col[0]; d[k+1]=col[1]; d[k+2]=col[2]; d[k+3]=255; }
+  x.putImageData(img,0,0);
+  // grille
+  x.lineWidth=0.6; x.strokeStyle='rgba(255,235,220,.22)';
+  for(let lo=0;lo<360;lo+=30){ x.beginPath(); let on=false; for(let la=-90;la<=90;la+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }
+  for(let la=-60;la<=60;la+=30){ x.beginPath(); let on=false; for(let lo=0;lo<=360;lo+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }
+  // méridien central
+  x.strokeStyle='rgba(255,210,122,.6)'; x.setLineDash([4,3]); x.beginPath(); let on=false; for(let la=-90;la<=90;la+=3){ const p=proj(la,g.CM); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } } x.stroke(); x.setLineDash([]);
+  // couche de 100–140 km au-delà du limbe nocturne
+  // couche de 100–140 km au-dessus du limbe nocturne : opacité selon la profondeur dans la nuit (s'efface vers les cornes et à l'opposition)
+  const exag=4, cD=Math.cos(g.De*RD), sD=Math.sin(g.De*RD); x.lineWidth=Math.max(1.5,R*(40/RM)*exag);
+  for(let a=0;a<360;a++){ const u=Math.cos((a+0.5)*RD), v=Math.sin((a+0.5)*RD), xw=u*wv[0]+v*wv[1], yn=u*nv[0]+v*nv[1];
+    const la=Math.asin(Math.max(-1,Math.min(1,yn*cD)))/RD, lo=g.CM+Math.atan2(-xw,-yn*sD)/RD, dn=-dot(vec(la,((lo%360)+360)%360),s);
+    if(dn<=0) continue; x.strokeStyle=`rgba(120,255,170,${Math.min(0.9,0.12+dn*2.5).toFixed(2)})`; x.beginPath(); x.arc(cx,cy,R*(1+120/RM*exag),a*RD,(a+1.05)*RD); x.stroke(); }
+  x.lineWidth=1;
+  // formations
+  x.font='11px system-ui'; x.textAlign='center';
+  for(const [n,la,lo] of FEAT){ const p=proj(la,lo); if(p.z>0.15){ x.fillStyle='#ffe9c9'; x.beginPath(); x.arc(p.X,p.Y,1.8,0,7); x.fill(); x.fillText(n,p.X,p.Y-5); } }
+  // pôle nord
+  const pn=proj(90,0); if(pn.z>0){ x.fillStyle='#fff'; x.beginPath(); x.arc(pn.X,pn.Y,3,0,7); x.fill(); }
+  x.fillStyle='#9aa7c7'; x.textAlign='right'; x.fillText('N ↑   E ←',W-10,16); x.textAlign='left';
+  x.fillStyle='#78ffaa'; x.fillText('vert : couche 100–140 km au-dessus du limbe nocturne (hauteur ×'+exag+')',10,H-24); x.fillStyle='#b49cff'; x.fillText('violet : champs magnétiques crustaux',10,H-9);
+  const cr=crustState(g), dsp=dispFilt(aa.alt);
+  $('gTime').textContent=`${fDate(ts)} ${fTime(ts)}`;
+  $('gTitle').textContent=NIGHT?`— nuit du ${fDay(NIGHT.A+3600000)}`:'';
+  $('gInfo').innerHTML=`<div class="kv" style="grid-template-columns:1fr 1fr">
+    <div><b>${nf(aa.alt,0)}°</b><span>hauteur de Mars (azimut ${nf(aa.az,0)}°) · Soleil ${nf(sa,0)}°</span></div>
+    <div><b>${nf(g.CM,1)}° O</b><span>méridien central</span></div>
+    <div><b>${nf(g.k*100,1)} % · ${nf(g.q,2)}″</b><span>éclairé · défaut d’éclairement</span></div>
+    <div><b>${nf(g.D,2)}″</b><span>diamètre</span></div>
+    <div><b>${ltTxt(g.LT)}</b><span>terminateur visible (heure martienne au centre ${nf(g.LT,1)} h)</span></div>
+    <div><b>${nf(g.P,1)}° · ${nf(g.De,1)}°</b><span>angle du pôle nord · latitude du centre</span></div>
+    <div><b>${cr.night>0.05?'<span class="ok">oui</span>':cr.vis>0.05?'côté jour':'non'}</b><span>champs crustaux visibles côté nuit</span></div>
+    <div><b>Ls ${nf(g.Ls,1)}°</b><span>saison martienne</span></div>
+  </div>`+(dsp?`<div class="small">Dispersion (par rapport à 557,7 nm) : `+dsp.f.map(([l,v])=>`${l} nm ${v>=0?'+':''}${nf(v,2)}″`).join(' · ')+`</div>`:'');
+}
+$('gSl').oninput=drawGlobe;
+$('gDate').onchange=()=>{ const v=$('gDate').value; if(!v) return; const [y,m,dd]=v.split('-').map(Number); const t=Date.UTC(y,m-1,dd,20); setNight(nightStartOf(t)); };
+$('playBtn').onclick=()=>{ if(PLAY){ clearInterval(PLAY); PLAY=null; $('playBtn').textContent='▶'; return; } $('playBtn').textContent='⏸'; PLAY=setInterval(()=>{ const s=$('gSl'); s.value=(+s.value+4)%1001; drawGlobe(); },50); };
+/* ---------- saison ---------- */
+function drawSeason(){
+  const cv=$('seasonCv'), dpr=window.devicePixelRatio||1, W=cv.clientWidth, H=260; cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+'px';
+  const x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.fillStyle='#03050c'; x.fillRect(0,0,W,H);
+  const t0=Date.UTC(2026,9,1), t1=Date.UTC(2027,5,30), pl=44, pr=44, pt=14, pb=26, X=t=>pl+(t-t0)/(t1-t0)*(W-pl-pr);
+  x.fillStyle='rgba(193,96,58,.13)'; x.fillRect(X(Date.UTC(2026,11,1)),pt,X(Date.UTC(2027,4,1))-X(Date.UTC(2026,11,1)),H-pt-pb);
+  const Yd=v=>pt+(1-(v-4)/(14-4))*(H-pt-pb), Yq=v=>pt+(1-v/1.0)*(H-pt-pb);
+  x.font='10.5px system-ui'; x.fillStyle='#9aa7c7'; x.textAlign='right'; for(let v=4;v<=14;v+=2){ x.fillText(v+'″',pl-5,Yd(v)+3); x.strokeStyle='rgba(255,255,255,.07)'; x.beginPath(); x.moveTo(pl,Yd(v)); x.lineTo(W-pr,Yd(v)); x.stroke(); }
+  x.textAlign='left'; for(let v=0;v<=1;v+=0.25) x.fillText(nf(v,2)+'″',W-pr+4,Yq(v)+3);
+  const line=(f,Y,col,w)=>{ x.strokeStyle=col; x.lineWidth=w; x.beginPath(); for(let t=t0;t<=t1;t+=DAY/2){ const v=f(t); t===t0?x.moveTo(X(t),Y(v)):x.lineTo(X(t),Y(v)); } x.stroke(); x.lineWidth=1; };
+  line(t=>eI('D',t),Yd,'#e8875a',2.2); line(t=>eI('q',t),Yq,'#78ffaa',1.8);
+  // hauteur max nocturne (échelle de droite, en dizaines de degrés → normalisée)
+  x.fillStyle='rgba(255,210,122,.55)'; for(let A=nightStartOf(t0);A<t1;A+=DAY*2){ const w=obsWin(A); if(!w) continue; const b=bestT(w); x.fillRect(X(A+DAY/2)-1,Yd(4+b.alt/10)-1,2,2); }
+  x.textAlign='center'; x.fillStyle='#9aa7c7'; for(let m=0;m<9;m++){ const t=Date.UTC(2026,9+m,1); x.fillText(MOIS[(9+m)%12],X(t),H-8); }
+  for(const e of EVS){ if(!['OPP','CLOSE','PHASE','STAT'].includes(e.k)) continue; x.strokeStyle='rgba(255,255,255,.35)'; x.setLineDash([3,3]); x.beginPath(); x.moveTo(X(e.t),pt); x.lineTo(X(e.t),H-pb); x.stroke(); x.setLineDash([]); }
+  const tN=Date.now(); x.strokeStyle='#4fd18b'; x.beginPath(); x.moveTo(X(tN),pt); x.lineTo(X(tN),H-pb); x.stroke();
+  x.textAlign='left'; x.fillStyle='#e8875a'; x.fillText('— diamètre (″, échelle de gauche)',pl+6,pt+12); x.fillStyle='#78ffaa'; x.fillText('— défaut d’éclairement (″, échelle de droite)',pl+6,pt+26); x.fillStyle='#ffd27a'; x.fillText('· hauteur max. de nuit (10° par graduation de 2″ à partir de 4″)',pl+6,pt+40);
+  x.fillStyle='#9aa7c7'; x.fillText('opposition 19 févr. 2027',X(Date.UTC(2027,1,19))+4,H-pb-6);
+}
+
+/* ---------- carte de la saison (comme la page Jupiter) ---------- */
+let MAPG=null;
+function drawMap(){
+  const cv=$('mapCv'), dpr=window.devicePixelRatio||1, W=cv.clientWidth, mob=document.body.classList.contains('mobile'), H=mob?300:380; cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+'px';
+  const x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.fillStyle='#03050c'; x.fillRect(0,0,W,H);
+  const a=nightStartOf(Date.UTC(2026,10,1,20)), b=nightStartOf(Date.UTC(2027,4,31,20)), N=Math.round((b-a)/DAY)+1, pl=40, pr=8, pt=8, pb=22, cw=(W-pl-pr)/N;
+  const h0=16, h1=32, Y=hh=>pt+(hh-h0)/(h1-h0)*(H-pt-pb), st=20*60000;
+  for(let n=0;n<N;n++){ const A=a+n*DAY, X=pl+n*cw, base=A+(h0-12)*3600000; // A = midi local
+    for(let q=base;q<base+(h1-h0)*3600000;q+=st){ const s=sunAlt(q), y=Y(h0+(q-base)/3600000), hgt=Y(h0+(q-base+st)/3600000)-y+0.6;
+      let c=s>-0.8?'#3d4c78':s>-6?'#26345e':s>-12?'#18213f':'#0a1024'; const m=marsAA(q).alt;
+      if(m>=HMIN&&s<-6){ const f=Math.min(1,(m-HMIN)/45); c=`rgb(${Math.round(120+110*f)},${Math.round(55+60*f)},${Math.round(30+20*f)})`; if(crustState(geo(q)).night>0.05) c='#7a55c8'; }
+      x.fillStyle=c; x.fillRect(X,y,cw+0.4,hgt); }
+  }
+  // Syrtis Major au méridien central (pendant la visibilité)
+  x.fillStyle='#4fd18b';
+  for(let n=0;n<N;n++){ const A=a+n*DAY, base=A+(h0-12)*3600000; for(let q=base;q<base+(h1-h0)*3600000;q+=10*60000){ const d0=((290-cmAt(q)+540)%360)-180, d1=((290-cmAt(q+10*60000)+540)%360)-180; if(d0<=0&&d1>0&&Math.abs(d0)<20&&marsAA(q).alt>=HMIN&&sunAlt(q)<-6){ x.fillRect(pl+n*cw,Y(h0+(q-base)/3600000)-1,cw+0.4,2); } } }
+  // axes
+  x.fillStyle='#9aa7c7'; x.font='10.5px system-ui'; x.textAlign='right';
+  for(let hh=h0;hh<=h1;hh+=2) x.fillText(p2(hh%24)+'h',pl-5,Y(hh)+3);
+  x.textAlign='center'; for(let n=0;n<N;n++){ const d=loc(a+n*DAY+3600000); if(d.getUTCDate()===1) { x.fillText(MOIS[d.getUTCMonth()],pl+(n+0.5)*cw+14,H-6); x.fillStyle='rgba(255,255,255,.25)'; x.fillRect(pl+n*cw,pt,1,H-pt-pb); x.fillStyle='#9aa7c7'; } }
+  for(const e of EVS){ if(e.k!=='OPP') continue; const n=(nightStartOf(e.t)-a)/DAY; x.strokeStyle='#ffd27a'; x.setLineDash([4,3]); x.beginPath(); x.moveTo(pl+(n+0.5)*cw,pt); x.lineTo(pl+(n+0.5)*cw,H-pb); x.stroke(); x.setLineDash([]); x.fillStyle='#ffd27a'; x.textAlign='left'; x.fillText('opposition',pl+(n+0.5)*cw+3,pt+10); }
+  const tn=(nightStartOf(Date.now())-a)/DAY; if(tn>=0&&tn<N){ x.strokeStyle='#4fd18b'; x.strokeRect(pl+tn*cw,pt,cw,H-pt-pb); }
+  MAPG={a,pl,cw,N};
+}
+$('mapCv').onclick=ev=>{ if(!MAPG) return; const r=$('mapCv').getBoundingClientRect(), n=Math.floor((ev.clientX-r.left-MAPG.pl)/MAPG.cw); if(n<0||n>=MAPG.N) return; const A=MAPG.a+n*DAY; $('gDate').value=isoDay(A); setNight(A); $('globe').scrollIntoView({behavior:'smooth'}); };
+/* ---------- nuits de la campagne ---------- */
+function renderNights(){
+  const tb=$('nights').querySelector('tbody'), rows=[]; const today=nightStartOf(Date.now());
+  for(let A=nightStartOf(Date.UTC(2026,11,1,20));A<Date.UTC(2027,4,1);A+=DAY){ if(A<today-DAY) continue; const w=obsWin(A); if(!w){ rows.push(`<tr><td>${fDay(A+3600000)}</td><td colspan="8" class="small">Mars non observable</td></tr>`); continue; }
+    const b=bestT(w), g=geo(b.t); let cw=null; for(let q=w[0];q<=w[1];q+=15*60000){ if(crustState(geo(q)).night>0.05){ if(!cw) cw=[q,q]; cw[1]=q; } }
+    let wx='–'; if(WX){ const v=[]; for(let q=w[0];q<=w[1];q+=3600000){ const c=wxAt(q,'c'); if(c!=null) v.push(c); } if(v.length){ const m=v.reduce((a,b)=>a+b,0)/v.length; wx=`<span style="color:${m>70?'#ff6b6b':m>35?'#f2c94c':'#4fd18b'}">☁ ${Math.round(m)} %</span>`; } }
+    const fav=g.q>=0.4&&b.alt>=30;
+    rows.push(`<tr data-a="${A}" class="${fav?'fav':''}"><td>${fDay(A+3600000)}</td><td>${fTime(w[0])}–${fTime(w[1])}</td><td>${nf(b.alt,0)}°</td><td>${nf(g.D,1)}″</td><td>${nf(g.k*100,1)} %</td><td>${nf(g.q,2)}″</td><td>${ltTxt(g.LT)}</td><td>${cw?fTime(cw[0])+'–'+fTime(cw[1]):'<span class="small">—</span>'}</td><td>${wx}</td></tr>`); }
+  const all=window._allN; tb.innerHTML=(all?rows:rows.slice(0,21)).join('')+(all||rows.length<=21?'':`<tr><td colspan="9" style="text-align:center"><button class="btn" id="allN">Afficher toute la campagne (jusqu’au 30 avril)</button></td></tr>`); const bn=$('allN'); if(bn) bn.onclick=ev=>{ ev.stopPropagation(); window._allN=true; renderNights(); }; tb.querySelectorAll('tr[data-a]').forEach(r=>r.onclick=()=>{ const A=+r.dataset.a; $('gDate').value=isoDay(A); setNight(A); $('globe').scrollIntoView({behavior:'smooth'}); });
+}
+function renderEvents(){ $('evTbl').querySelector('tbody').innerHTML=EVS.map(e=>`<tr${e.t<Date.now()?' style="opacity:.5"':''}><td>${fDate(e.t)} ${fTime(e.t)}</td><td>${e.n}</td></tr>`).join(''); }
+/* ---------- site ---------- */
+function applySite(){ $('siteName').textContent=SITE.name; $('siteC').textContent=`${nf(SITE.lat,3)}° ; ${nf(SITE.lon,3)}°`; $('siteLine').textContent=`${SITE.name} (${nf(SITE.lat,3)}° N ; ${nf(SITE.lon,3)}° E)`; $('tzName').textContent=SITE.tz==='Europe/Brussels'?'heure belge':SITE.tz; $('mLat').value=SITE.lat; $('mLon').value=SITE.lon; $('hmin').value=String(HMIN);
+  try{ const s=JSON.parse(localStorage.getItem('phemuSite')||'{}'); s.site=SITE; localStorage.setItem('phemuSite',JSON.stringify(s)); }catch(_){}
+  tzC.clear(); WX=null; WXD=null; renderTonight(); setNight(tonightStart()); $('gDate').value=isoDay(tonightStart()); drawSeason(); drawMap(); renderNights(); renderEvents(); wxLoad(); }
+$('mApply').onclick=()=>{ const la=+$('mLat').value, lo=+$('mLon').value; if(isFinite(la)&&isFinite(lo)){ SITE={name:`${nf(la,2)}°, ${nf(lo,2)}°`,lat:la,lon:lo,tz:Intl.DateTimeFormat().resolvedOptions().timeZone}; applySite(); } };
+$('geoBtn').onclick=()=>navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{ SITE={name:'Ma position',lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4),tz:Intl.DateTimeFormat().resolvedOptions().timeZone}; applySite(); });
+$('hmin').onchange=()=>{ HMIN=+$('hmin').value; try{ localStorage.setItem('pevMarsHmin',HMIN); }catch(_){} applySite(); };
+window.addEventListener('resize',()=>{ clearTimeout(window._r); window._r=setTimeout(()=>{ renderTonight(); drawGlobe(); drawSeason(); drawMap(); },200); });
+applySite(); ntfyLoad();
+</script>
+</body>
+</html>

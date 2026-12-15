@@ -3,6 +3,9 @@
 //
 //   POST /add    corps JSON {lat, lon, name, cc}  → ajoute ou compte un lieu (arrondi à 0,1°)
 //   GET  /sites  → {"sites":[[lat, lon, nom, pays, nombre], ...], "total": n}
+//   GET  /comea  → bulletin Mars Aurora du COMEA (mars.comea.space, avec l'accord du COMEA) :
+//                  {"days":{"2026-12-10":{"l":"high","p":0,"c":0}, ...}, "map": contenu de map.json}  l = calm|normal|active|high,
+//                  p = 1 si prévision issue de la rotation solaire précédente, c = 1 si arrivée possible d'une CME
 //
 // Aucune adresse IP ni aucun identifiant n'est enregistré : seulement le lieu arrondi
 // (≈ 10 km), le nom de la localité, le code pays, le nombre de visiteurs et la date du dernier ajout.
@@ -29,6 +32,21 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
+
+    if (req.method === 'GET' && url.pathname === '/comea') {
+      try {
+        const opt = { cf: { cacheTtl: 900, cacheEverything: true }, headers: { 'User-Agent': 'planetary-events.github.io' } };
+        const [rp, rm] = await Promise.all([fetch('https://mars.comea.space/', opt), fetch('https://mars.comea.space/map.json', opt)]);
+        if (!rp.ok) return json(req, { ok: false, error: 'source ' + rp.status }, 502);
+        const html = await rp.text(), days = {};
+        for (const m of html.matchAll(/<li\s+class="([^"]*)"[^>]*data-date="(\d{4}-\d{2}-\d{2})"/g)) {
+          const cl = m[1].split(/\s+/), l = ['calm', 'normal', 'active', 'high'].find(k => cl.includes(k));
+          if (l) days[m[2]] = { l, p: cl.includes('previous_rotation') ? 1 : 0, c: cl.includes('cme') ? 1 : 0 };
+        }
+        let map = null; try { if (rm.ok) map = await rm.json(); } catch (_) {}
+        return json(req, { ok: true, t: Date.now(), days, map }, 200, { 'Cache-Control': 'public, max-age=900' });
+      } catch (e) { return json(req, { ok: false, error: 'fetch' }, 502); }
+    }
 
     if (req.method === 'GET' && url.pathname === '/sites') {
       const all = (await env.SITES.get(KEY, 'json')) || {};

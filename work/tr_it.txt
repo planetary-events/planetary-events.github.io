@@ -1,0 +1,392 @@
+0¦Fenomeni mutui dei satelliti galileiani — stagione 2026-2027
+1¦Vista smartphone
+2¦Vista computer
+3¦Esporta l'elenco (CSV)
+4¦Luogo di osservazione (località, paese)
+5¦Cerca online
+6¦Altezza min. di Giove
+7¦Orari mostrati in
+8¦Ora locale del luogo
+9¦Tempo universale (TU)
+10¦Coordinate manuali
+11¦Applica
+12¦Fenomeni
+13¦Occultazioni
+14¦Eclissi
+15¦Transiti doppi
+16¦Eclissi da parte di Giove
+17¦Transiti singoli
+18¦Passaggi della GMR
+19¦2 ombre
+20¦2 satelliti
+21¦satellite + ombra
+22¦tripli
+23¦Satelliti
+24¦Io
+25¦Europa
+26¦Ganimede
+27¦Callisto
+28¦Visibilità da
+29¦Liège
+30¦Tutti i fenomeni
+31¦Visibili di notte
+32¦Visibili di notte o nel crepuscolo nautico
+33¦Giove sopra l'orizzonte, anche nel crepuscolo
+34¦Periodo
+35¦Solo i prossimi
+36¦Calo di luminosità min.
+37¦tutti
+38¦Mappa della stagione
+39¦— ogni colonna è una notte, da mezzogiorno a mezzogiorno (ora locale)
+40¦Zoom
+41¦Intera stagione
+42¦×4
+43¦×8
+44¦×16
+45¦30 notti
+46¦14 notti
+47¦7 notti
+48¦3 notti
+49¦Date scelte
+50¦Stanotte + 2 notti
+51¦Notti dal
+52¦al
+53¦Mostra queste notti
+54¦↩ Intera stagione
+55¦Notte (Sole < −12°)
+56¦Crepuscolo
+57¦Giorno
+58¦Giove a più di
+59¦° di altezza
+60¦occultazione
+61¦eclisse
+62¦transito doppio
+63¦transito singolo (se selezionato)
+64¦▼▲ eclisse da parte di Giove: scomparsa / ricomparsa (se selezionato)
+65¦GMR visibile, tratto = meridiano centrale (se selezionato)
+66¦Simbolo vuoto: occultazione o eclisse nel crepuscolo nautico (fuori dal filtro «di notte») o durante un transito mostrato
+67¦Dimensione del simbolo ∝ calo di luminosità · linea verde = adesso
+68¦Elenco dei fenomeni
+69¦Data e ora
+70¦Fenomeno
+71¦Durata
+72¦Calo di luminosità
+73¦Calo di luminosità
+74¦Impatto
+75¦Distanza da Giove
+76¦Visibilità
+77¦Fonte
+78¦Come leggere questa pagina — metodi e fonti
+79¦Ripristina tutte le impostazioni salvate
+80¦Stellarium ↗
+81¦Calendario (.ics)
+82¦Chiudi ✕
+83¦▶ Riproduci
+84¦Riproduci
+85¦Pausa
+86¦Primo piano
+87¦Curva di luce
+88¦Il sistema gioviano
+89¦Altezza di Giove sull'orizzonte —
+90¦Grande Macchia Rossa (GMR)
+91¦Longitudine (Sistema II) oggi:
+92¦deriva:
+93¦°/mese
+94¦Valori predefiniti
+95¦Lingua / Language
+96¦Cambia l'impaginazione per schermi piccoli
+97¦Esporta l'elenco filtrato
+98¦Es.: Roma, Italia — Milano — Lugano, Svizzera
+99¦Ricerca tramite OpenStreetMap (richiede una connessione internet)
+100¦lat. (N+)
+101¦long. (E+)
+102¦Periodo precedente
+103¦Periodo successivo
+104¦Zoom su stanotte e le due notti successive
+105¦Apre Stellarium Web in una nuova scheda: data e ora del cursore, luogo scelto, centrato su Giove con i satelliti coinvolti
+106¦Aggiungi al mio calendario
+107¦totale
+108¦anulare
+109¦parziale
+110¦di penombra
+111¦Transito doppio di ombre
+112¦Transito doppio di satelliti
+113¦Transito satellite + ombra
+114¦Transito triplo
+115¦ora del Belgio
+116¦ora locale ({0})
+117¦Luogo attuale:
+118¦fuso orario
+119¦torna a Liège
+120¦Visibili di notte (Sole < −12°, Giove > {0}°)
+121¦Visibili di notte o nel crepuscolo nautico (Sole < −6°, Giove > {0}°)
+122¦Giove sopra {0}°, anche nel crepuscolo
+123¦Fenomeni mutui di Giove 2026-2027
+124¦Giove tramontato
+125¦Pieno giorno
+126¦Giove troppo basso
+127¦Di notte
+128¦Crepuscolo nautico
+129¦Notte fonda
+130¦Crepuscolo civile
+131¦In parte di notte ({0} %)
+132¦Equinozio su Giove
+133¦Opposizione di Giove
+134¦fenomeni mutui (maggio 2026 – agosto 2027)
+135¦visibili di notte da {0}
+136¦ancora da venire di notte
+137¦transiti doppi di ombre di notte
+138¦Occultazione
+139¦Eclisse
+140¦Transito doppio
+141¦Transito
+142¦GMR
+143¦Eclisse da parte di Giove
+144¦Transito singolo
+145¦Grande Macchia Rossa
+146¦bordo
+147¦davanti al disco
+148¦{0} occulta {1}
+149¦{0} eclissa {1}
+150¦Giove {0}° · Sole {1}°
+151¦Differenza del mio calcolo E5 sull'ora di inizio
+152¦nel crepuscolo nautico: fuori dal filtro «di notte», mostrato a titolo indicativo
+153¦durante un {0}
+154¦{0} fenomeni
+155¦{0} fenomeno
+156¦(+ {0} nel crepuscolo nautico, attenuati)
+157¦Terra nel piano
+158¦Equinozio
+159¦Opposizione
+160¦Transito di {0}
+161¦Ombra di {0} su Giove
+162¦Ombra di {0}
+163¦Grande Macchia Rossa visibile
+164¦meridiano centrale alle {0}
+165¦Grande Macchia Rossa visibile (meridiano centrale alle {0})
+166¦alle {0}
+167¦{0} eclissato da Giove
+168¦Eclisse di {0} da parte di Giove ({1})
+169¦scomparsa nell'ombra
+170¦scomparsa e ricomparsa
+171¦ricomparsa dall'ombra
+172¦luogo: {0}
+173¦Visibilità da {0}
+174¦Altezza di Giove (inizio / metà / fine)
+175¦Altezza del Sole (inizio / metà / fine)
+176¦Calo di luminosità (entrambi i satelliti)
+177¦Parametro d'impatto
+178¦Distanza di {0} dal centro di Giove
+179¦Distanza dal bordo di Giove
+180¦Diametro apparente di Giove
+181¦Fonte dei valori
+182¦Fonte degli orari
+183¦IMCCE (MULTI-SAT)
+184¦IMCCE (orari dei transiti) · posizioni E5
+185¦IMCCE (effemeridi 2026)
+186¦Calcolo E5 (davanti al disco, fuori dall'elenco IMCCE)
+187¦IMCCE (fenomeni dei satelliti)
+188¦IMCCE (orari) · posizione E5
+189¦calc.
+190¦IMCCE
+191¦Verifica con il mio calcolo (E5)
+192¦non trovato
+193¦inizio
+194¦fine
+195¦impatto
+196¦Primo piano: {0} passa davanti a {1}
+197¦Primo piano: l'ombra di {0} su {1}
+198¦Curva di luce (flusso combinato dei due satelliti)
+199¦Curva di luce (flusso di {0})
+200¦Trascinate il cursore per seguire il fenomeno da {0} min prima a {0} min dopo il massimo.
+201¦Schema e curva calcolati con la teoria E5.
+202¦Orari, impatto e calo di luminosità mostrati sono quelli dell'IMCCE (possibili lievi differenze con lo schema).
+203¦Ombra pura (umbra) in nero, penombra sfumata.
+204¦Equatore di Giove orizzontale, Nord in alto, Ovest a destra.
+205¦Configurazione generale
+206¦massimo
+207¦metà
+208¦fenomeno
+209¦meridiano centrale
+210¦Giove a {0}
+211¦Sole {0}°
+212¦orizzonte
+213¦ombra di {0}
+214¦N ↑   O →
+215¦O →
+216¦Parzialmente nascosto da Giove
+217¦{0} è nell'ombra di Giove per il {1} % del fenomeno
+218¦{0} è dietro il globo di Giove per il {1} % del fenomeno
+219¦{0} (dietro)
+220¦{0} (davanti)
+221¦Osservabile di notte da {0}
+222¦Visibile di notte da {0}
+223¦Oggetti sul disco
+224¦Altri oggetti sul disco
+225¦Satelliti / ombre sul disco
+226¦nessuno
+227¦Globo di Giove (satelliti e ombre)
+228¦Cronologia dei transiti
+229¦Trascinate il cursore per seguire il fenomeno (da 15 min prima a 15 min dopo).
+230¦Trascinate il cursore per seguire il transito (da 15 min prima a 15 min dopo). Satelliti e ombre posizionati per interpolazione tra l'ingresso e l'uscita dal disco.
+231¦Trascinate il cursore per seguire la rotazione di Giove, dalla comparsa della GMR al bordo est (sinistra) alla sua scomparsa al bordo ovest (destra). Satelliti e ombre sul disco posizionati per interpolazione.
+232¦Trascinate il cursore per vedere il satellite spegnersi o riaccendersi entrando nell'ombra di Giove o uscendone (da 15 min prima a 15 min dopo). Posizioni dei satelliti calcolate (metodo semplificato).
+233¦Ombre in nero, satelliti a colori, la Grande Macchia Rossa in rosso mattone (posizione regolabile qui sopra). Schema calcolato (teoria E5), equatore di Giove orizzontale, Nord in alto, Ovest a destra.
+234¦Meridiano centrale (Sist. II):
+235¦GMR a {0}°
+236¦la GMR è passata al meridiano centrale {0} fa
+237¦la GMR passa al meridiano centrale tra {0}
+238¦scomparsa nascosta dietro il globo
+239¦ricomparsa nascosta dietro il globo
+240¦scomparsa {0}
+241¦ricomparsa {0}
+242¦Scomparsa nell'ombra
+243¦Ricomparsa
+244¦non visibile (dietro il globo)
+245¦Altezza di Giove
+246¦Altezza del Sole
+247¦(nell'ombra)
+248¦(eclissato)
+249¦scomparsa
+250¦ricomparsa
+251¦compare al bordo est {0}
+252¦meridiano centrale {0}
+253¦scompare al bordo ovest {0}
+254¦MC
+255¦Visibile sul disco
+256¦bordo est → bordo ovest
+257¦Passaggio al meridiano centrale
+258¦Ben posizionata (±1 h attorno al meridiano)
+259¦Altezza di Giove (comparsa / meridiano / scomparsa)
+260¦Altezza del Sole (comparsa / meridiano / scomparsa)
+261¦Longitudine della GMR (Sistema II)
+262¦{0} notti mostrate
+263¦{0} notte mostrata
+264¦l'elenco segue lo stesso periodo
+265¦notte dal {0} al {1}
+266¦GMR visibile
+267¦{0} scompare nell'ombra di Giove
+268¦{0} eclissato da Giove (fino alle {1})
+269¦{0} esce dall'ombra di Giove
+270¦adesso
+271¦Nessun fenomeno corrisponde ai filtri.
+272¦(durante il transito)
+273¦Clicca per il dettaglio
+274¦Fenomeno mutuo in questo periodo
+275¦Occ.
+276¦Ecl.
+277¦data,inizio_locale,fine_locale,inizio_TU,fine_TU,tipo,fenomeno,sottotipo,durata_min,calo_luminosita_pct,impatto,dist_centro_arcsec,dist_bordo_arcsec,altezza_giove_gradi,altezza_sole_gradi,visibilita_luogo,fonte,delta_m_mag,inizio_E5_TU,diff_inizio_E5_min
+278¦ombra
+279¦satellite
+280¦orari locali: {0}
+281¦Non è nell'elenco? Cerca online (OpenStreetMap)…
+282¦Nessuna località trovata nell'elenco integrato: premete «Cerca online».
+283¦Ricerca online…
+284¦Nessun risultato online per «{0}».
+285¦Ricerca online impossibile (nessuna connessione?). Usate l'elenco integrato o le coordinate manuali.
+286¦Coordinate non valide: latitudine tra −90 e 90, longitudine tra −180 e 180 (est positivo).
+287¦Cancellare tutte le impostazioni salvate (luogo, filtri, lingua, Grande Macchia Rossa, visualizzazione) e tornare ai valori predefiniti?
+288¦Realistico
+289¦Schema
+290¦Passa dalla resa realistica (mappe di superficie di Stellarium) allo schema semplificato
+291¦Comparire sulla mappa degli osservatori
+292¦(luogo arrotondato a ~10 km, anonimo)
+293¦🌍 Mappa degli osservatori
+294¦Mappa degli osservatori
+295¦Ogni punto è un luogo di osservazione scelto su questa pagina da un visitatore che ha lasciato selezionata la casella «Comparire sulla mappa degli osservatori». Vengono salvati solo il luogo arrotondato a ~10 km, il nome della località e il paese: nessun indirizzo IP né alcun identificativo. Mappa di fondo: Natural Earth.
+296¦Caricamento della mappa…
+297¦Mappa non disponibile (nessuna connessione?)
+298¦{0} visitatori
+299¦{0} visitatore
+300¦Il vostro luogo
+301¦Luoghi: {0} · visitatori: {1}
+302¦Fasi del transito doppio
+303¦Macchie e oggetti su Giove
+304¦— ovale BA, oggetto personalizzato (outbreak, impatto…)
+305¦Ovale BA
+306¦Mostra sui globi
+307¦Oggetto personalizzato
+308¦Nome:
+309¦Latitudine (planetografica):
+310¦(Nord +)
+311¦Posizione nota tramite:
+312¦la sua longitudine
+313¦la sua posizione sul disco in un dato istante
+314¦Longitudine:
+315¦nel
+316¦Sistema I
+317¦Sistema II
+318¦Sistema III
+319¦misurata il
+320¦TU
+321¦Istante:
+322¦Distanza dal meridiano centrale:
+323¦× raggio equatoriale, + verso il bordo ovest
+324¦(Sistema II)
+325¦o velocità del vento:
+326¦m/s
+327¦(Sistema III, est +)
+328¦→ deriva
+329¦Calcola i passaggi
+330¦Cancella
+331¦Passaggi dell'ovale BA
+332¦Passaggi dell'oggetto
+333¦es. Impatto del 12 dicembre
+334¦prossimo passaggio al meridiano centrale: {0} ({1})
+335¦Latitudine {0}° · {1}
+336¦Oggetto
+337¦{0} visibile
+338¦Passaggi di {0}
+339¦Longitudine (Sistema II) oggi: {0}°
+340¦{0} visibile (meridiano centrale alle {1})
+341¦Longitudine (Sistema II) al passaggio
+342¦Latitudine
+343¦Deriva
+344¦mese
+345¦Trascinate il cursore per seguire la rotazione di Giove: {0} compare al bordo est (sinistra) e scompare al bordo ovest (destra). Satelliti e ombre sul disco posizionati per interpolazione.
+346¦passaggio al meridiano centrale {0} fa
+347¦passaggio al meridiano centrale tra {0}
+348¦l'oggetto
+349¦Indicate la latitudine e la velocità del vento.
+350¦Latitudine non valida.
+351¦Indicate la longitudine e la data della misura.
+352¦Indicate l'istante e la distanza dal meridiano centrale.
+353¦Posizione impossibile: a questa latitudine l'oggetto non può essere così lontano dal meridiano centrale.
+354¦Fenomeni mutui dei satelliti galileiani ed eventi del sistema gioviano — stagione 2026-2027
+355¦📍 La mia posizione
+356¦Usa la posizione di questo dispositivo (il browser chiede il vostro consenso)
+357¦La geolocalizzazione non è disponibile in questo browser.
+358¦Localizzazione in corso…
+359¦Geolocalizzazione rifiutata: autorizzatela nel browser o cercate la vostra località.
+360¦Posizione non trovata per ora: riprovate o cercate la vostra località.
+361¦Prima visita? Cliccate su «📍 La mia posizione» o cercate la vostra località.
+362¦🔴 Macchie e oggetti su Giove
+363¦Apri
+364¦Nessun oggetto definito: cliccate per aprire il pannello «Macchie e oggetti su Giove».
+365¦1 notte
+366¦Prossima notte
+367¦Zoom su una notte, da mezzogiorno a mezzogiorno: quella che inizia oggi a mezzogiorno
+368¦3 giorni
+369¦± 1 h
+370¦± 2 h
+371¦Sequenza
+372¦×½
+373¦×1
+374¦×2
+375¦Intervallo dell'animazione
+376¦Velocità di riproduzione
+377¦sequenza della notte
+378¦Sequenza della notte ({0} → {1})
+379¦Sistema gioviano (satelliti, ombre, macchie)
+380¦Cronologia dell'intervallo (cliccate per spostarvi)
+381¦Intervallo ampliato: il globo mostra tutti i satelliti, le loro ombre e le macchie visualizzate; il primo piano passa al fenomeno mutuo in corso non appena il cursore vi entra. Satelliti fuori dal disco posizionati con il metodo semplificato (≈ 0,1 raggio di Giove); orari dei transiti dell'IMCCE.
+382¦Prossimo fenomeno mutuo:
+383¦perdita {0} %
+384¦Giove osservabile
+385¦Notte intera
+386¦Giove non è osservabile quella notte da questo luogo: viene mostrata la notte intera.
+387¦Notte dal {0} al {1}
+388¦Giove osservabile dalle {0} alle {1}
+389¦Giove non è osservabile quella notte da questo luogo.
+390¦Fenomeni della notte
+391¦Clic: animazione della notte dal {0} al {1}

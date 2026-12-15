@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="author" content="Xavier Meex">
+<title>Planetary Events — événements planétaires pour l’observateur (proposition)</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a31;--panel2:#18223f;--line:#26335a;--txt:#e6ebf7;--mut:#9aa7c7;--acc:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#16204a 0,#0b1020 60%);color:var(--txt);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.w{max-width:1100px;margin:0 auto;padding:28px 22px}
+h1{margin:0 0 4px;font-size:30px}.sub{color:var(--mut);margin-bottom:22px}
+.proto{display:inline-block;font-size:12px;color:#f2c94c;border:1px solid #5a4a1a;border-radius:999px;padding:2px 10px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;position:relative;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:#5a6ea8;transform:translateY(-2px)}
+a.card.rec{border-color:var(--acc);box-shadow:0 0 0 1px rgba(255,210,122,.25)}
+.badge{position:absolute;top:14px;right:14px;font-size:12px;background:#3a2f12;color:var(--acc);border-radius:999px;padding:2px 10px}
+.disk{width:86px;height:86px;border-radius:50%;margin-bottom:10px}
+.jup{background:repeating-linear-gradient(180deg,#e6d3b3 0 9px,#b98a5e 9px 15px,#efe2c8 15px 24px,#a7764d 24px 30px);box-shadow:inset -12px -6px 20px rgba(0,0,0,.45)}
+.mar{background:radial-gradient(circle at 38% 35%,#e89463,#b5532d 55%,#6e2a16);box-shadow:inset -14px -6px 20px rgba(0,0,0,.5)}
+.sat{background:radial-gradient(circle at 40% 38%,#ead9a6,#b99a5c 60%,#6b5530);box-shadow:inset -12px -6px 20px rgba(0,0,0,.5)}
+h2{margin:0 0 4px;font-size:22px}.k{color:var(--mut);font-size:13.5px}
+ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+a.card.off{opacity:.55;pointer-events:none}
+.foot{margin-top:26px;color:var(--mut);font-size:12.5px}
+</style>
+</head>
+<body><div class="w">
+<span class="proto">Proposition — non publiée</span>
+<h1>🪐 Planetary Events</h1>
+<div class="sub">Préparer ses observations planétaires : phénomènes, visibilité depuis votre site, animations et météo. Choisissez une planète.</div>
+<div class="grid" id="grid">
+  <a class="card" id="cJ" href="jupiter.html"><div class="disk jup"></div><h2>Jupiter</h2><div class="k" id="kJ"></div>
+    <ul><li>Phénomènes mutuels des satellites (IMCCE), transits, ombres, éclipses</li><li>Grande Tache Rouge et Ovale BA (Système III)</li><li>Animations exportables, encart « Ce soir », météo et seeing</li></ul></a>
+  <a class="card" id="cM" href="mars.html"><div class="disk mar"></div><h2>Mars</h2><div class="k" id="kM"></div>
+    <ul><li>Phase, face nocturne visible et terminateur (matin ou soir martien)</li><li>Méridien central, champs magnétiques crustaux, saison (Ls)</li><li>Campagne aurores et nuages 2027 : bulletin d’alerte COMEA, filtres 412–630 nm</li></ul></a>
+  <a class="card off" href="#"><div class="disk sat"></div><h2>Saturne</h2><div class="k">Bientôt</div>
+    <ul><li>Satellites, transits et ombres de Titan, tempêtes</li></ul></a>
+</div>
+<div class="foot">Xavier Meex · la planète mise en avant est celle dont l’opposition est la plus proche.</div>
+</div>
+<script>
+const P=[{id:'J',name:'Jupiter',opp:Date.UTC(2027,1,11,12)},{id:'M',name:'Mars',opp:Date.UTC(2027,1,19,15)}];
+const f=t=>new Date(t).toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'});
+const now=Date.now(); let best=null;
+for(const p of P){ const d=Math.round((p.opp-now)/86400000); document.getElementById('k'+p.id).textContent=`Opposition le ${f(p.opp)} — `+(d>0?`dans ${d} jours`:d===0?`aujourd’hui`:`il y a ${-d} jours`); if(!best||Math.abs(p.opp-now)<Math.abs(best.opp-now)) best=p; }
+const c=document.getElementById('c'+best.id); c.classList.add('rec'); c.insertAdjacentHTML('afterbegin','<span class="badge">Opposition la plus proche</span>');
+document.getElementById('grid').prepend(c);
+</script>
+</body></html>
