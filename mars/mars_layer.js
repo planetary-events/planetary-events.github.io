@@ -179,7 +179,7 @@ function mGlobe(cv,ts,H){
     if(!MMAG&&la<5){ const mz=magAt(la,lo); if(mz===2) c=lit>0?[c[0]*0.55+60,c[1]*0.45+20,c[2]*0.5+120]:[70,40,115]; else if(mz===1) c=lit>0?[c[0]*0.8+28,c[1]*0.75+10,c[2]*0.8+55]:[c[0]+18,c[1]+8,c[2]+38]; }
     d[k]=c[0]; d[k+1]=c[1]; d[k+2]=c[2]; d[k+3]=255; }
   x.putImageData(img,0,0); }
-  ZS=Z; if(Z!==1){ x.translate(w/2,h/2); x.scale(Z,Z); x.translate(-V.X,-V.Y); }
+  ZS=Z; if(Z!==1||V.X!==cx||V.Y!==cy){ x.translate(w/2,h/2); x.scale(Z,Z); x.translate(-V.X,-V.Y); }   /* aussi en vue entière déplacée : grille, anneaux et noms suivent le disque */
   x.lineWidth=0.6/Z; x.strokeStyle='rgba(255,235,220,.22)';
   for(let lo=0;lo<360;lo+=30){ x.beginPath(); let on=false; for(let la=-90;la<=90;la+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }
   for(let la=-60;la<=60;la+=30){ x.beginPath(); let on=false; for(let lo=0;lo<=360;lo+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }
