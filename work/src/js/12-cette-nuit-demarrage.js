@@ -139,35 +139,14 @@ function jnHead(){ if(JN.A==null) return;
   { const o=document.getElementById('jnOut'), m=JN.A+DAY/2, out=!pevSeason(m); o.style.display=out?'':'none';
     o.textContent=out?t('Saison {0} — hors de la saison 2026-2027 : passages, ombres, éclipses par Jupiter et Grande Tache Rouge calculés par la page (à 2 ou 3 minutes près) ; phénomènes mutuels et passages multiples non listés.',seasonOf('jupiter',m))+(m<BA_FROM?' '+t('Ovale BA non affiché avant septembre 2026.'):''):''; } const tn=JN.A===tonightStart(), b=document.getElementById('jnNow');
   document.getElementById('jnH').textContent=tn?t('Jupiter cette nuit'):t('Jupiter, soirée du {0}',pevEveDate(JN.A)); b.style.display=''; b.style.visibility=tn?'hidden':''; b.textContent='↺ '+t('Cette nuit'); b.title=t('Revenir à la nuit en cours'); }
-const JN_SIM=0.05/1000*12*3600000;   /* ms simulées par ms à ×1 : 36 min par seconde (l’ancienne vitesse sur une plage de 12 h) */
-function jnStopPlay(keepRt){ if(!keepRt&&JN.rt){ JN.rt.stop(); JN.rt.touched=true; } if(JN.play){ cancelAnimationFrame(JN.play); JN.play=null; try{ pevSetUrl('jupiter',jnTs()); }catch(_){} } const b=document.getElementById('jnPlay'); b.textContent='▶'; b.title=t('Lecture'); wlSet('jn',false); }
+function jnStopPlay(keepRt){ if(JN.ctl) JN.ctl.stop(keepRt); }
 function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.getElementById('jnPanel'); if(!P) return; P.style.display='';
-  const sl=document.getElementById('jnSl'); jnSet(tonightStart());
-  if(PEV_T){ jnSet(nightStartOf(PEV_T)); if(PEV_T<JN.w[0]||PEV_T>JN.w[1]){ JN.range='24'; pevRgSave('jupiter','24'); jnSet(JN.A,true); } sl.value=Math.max(0,Math.min(1000,(PEV_T-JN.w[0])/(JN.w[1]-JN.w[0])*1000)); if(!PEV_SW) setTimeout(()=>P.scrollIntoView({block:'start'}),700); }
-  sl.oninput=()=>{ if(JN.rt&&JN.rt.on){ JN.rt.stop(); } if(JN.rt) JN.rt.touched=true; jnDraw(); }; sl.onchange=()=>pevSetUrl('jupiter',jnTs());
-  const jnUrl=()=>pevSetUrl('jupiter',jnTs());
-  document.getElementById('jnNow').onclick=()=>{ jnStopPlay(); if(JN.range==='24'){ JN.range='obs'; pevRgSave('jupiter','obs'); pevRgBtn('jnRg','obs'); } jnSet(tonightStart()); jnDraw(); pevSetUrl('jupiter',null); };
-  document.getElementById('jnDate').min='2016-01-01'; document.getElementById('jnDate').max='2035-12-31';
-    pevDateField(document.getElementById('jnDate'),(y,m,d)=>{ const q=Date.UTC(y,m-1,d,20)-tzOff(Date.UTC(y,m-1,d,20))*3600000; jnStopPlay(); jnSet(nightStartOf(q)); jnDraw(); jnUrl(); });
-  document.getElementById('jnPrev').onclick=()=>{ jnStopPlay(); jnSet(JN.A-DAY); jnDraw(); jnUrl(); };
-  document.getElementById('jnNext').onclick=()=>{ jnStopPlay(); jnSet(JN.A+DAY); jnDraw(); jnUrl(); };
-  document.getElementById('jnPlay').onclick=()=>{ const b=document.getElementById('jnPlay'); if(JN.rt&&JN.rt.on){ jnStopPlay(); try{ pevSetUrl('jupiter',jnTs()); }catch(_){} return; } if(JN.rt) JN.rt.touched=true; if(JN.play){ jnStopPlay(); return; } if(+sl.value>=1000) sl.value=0; b.textContent='⏸'; b.title=t('Pause'); wlSet('jn',true);
-    let last=performance.now(); const step=tm=>{ if(!JN.play) return; JN.play=requestAnimationFrame(step); if(tm-last<PEV_MINDT) return; const dt=Math.min(100,tm-last); last=tm;
-      const W=JN.w[1]-JN.w[0], v=+sl.value+dt*JN_SIM*pevSpdVal('jnSpd')/W*1000;   /* vitesse en temps simulé : la même quelle que soit la plage */
-      if(v>=1000){ if(JN.range==='24'){ const A0=JN.A, over=(v-1000)/1000*W; jnSet(JN.A+DAY,true); if(JN.A===A0){ sl.value=1000; jnDraw(); jnStopPlay(); return; } sl.value=Math.min(1000,over/(JN.w[1]-JN.w[0])*1000); pevNightFlash('jn'); jnDraw(); return; }   /* plage 24 h : on passe à midi sur la nuit suivante */
-        sl.value=1000; jnDraw(); jnStopPlay(); return; }
-      sl.value=v; jnDraw(); };
-    JN.play=requestAnimationFrame(step); };
-  const jnRange=r=>{ const ts=jnTs(); JN.range=r; pevRgSave('jupiter',r); jnSet(JN.A,true); sl.value=Math.max(0,Math.min(1000,(ts-JN.w[0])/(JN.w[1]-JN.w[0])*1000)); pevRgBtn('jnRg',r); jnDraw(); };
-  pevRgBtn('jnRg',JN.range); document.getElementById('jnRg').onclick=()=>jnRange(JN.range==='24'?'obs':'24');
-  pevTimeLab('jnTime',{ts:jnTs,getA:()=>JN.A,set:A=>jnSet(A),getW:()=>JN.w,wide:()=>jnRange('24'),sl,draw:jnDraw,stopPlay:()=>jnStopPlay(),url:q=>pevSetUrl('jupiter',q)});
-  JN.rt=pevRt({P:'jn',pl:'jupiter',sl,spd:'jnSpd',play:'jnPlay',getA:()=>JN.A,set:A=>jnSet(A),getW:()=>JN.w,wide:()=>jnRange('24'),draw:jnDraw,stopPlay:k=>jnStopPlay(k),below:t('Jupiter sous l’horizon')}); pevSpeed('jnSpd',JN.rt);
-  document.getElementById('jnStop').onclick=()=>{ jnStopPlay(); sl.value=0; jnDraw(); jnUrl(); };
-  document.getElementById('jnLink').onclick=ev=>pevCopy(pevShareUrl('jupiter',jnTs()),ev.currentTarget);
+  JN.ctl=pevNight({P:'jn',pl:'jupiter',st:JN,set:(A,k)=>jnSet(A,k),draw:jnDraw,sim:0.05/1000*12*3600000 /* 36 min par seconde à ×1 */,below:t('Jupiter sous l’horizon'),first:tonightStart}); JN.ctl.init();
+  const jnUrl=JN.ctl.url;
   document.getElementById('jnEv').onclick=ev=>{ if(FS.cv===ev.currentTarget) return; const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), y=ev.clientY-r.top, i=Math.floor((y-g.y0)/g.rh); const q=JN.rows[i]; if(q&&i>=0) openDetail(q); };
   document.getElementById('jnEv').onmousemove=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)){ ev.currentTarget.title=''; return; } const [p1,p2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2]; ev.currentTarget.title=(q.k==='GTR'?jnEvName(q)+' · '+t('méridien central')+' '+fTime(q.tm):title(q)+' · '+fTime(p1)+(p2>p1?' → '+fTime(p2):'')); };
   let rz=null; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(jnDraw,150); });
-  window.jnGo=A=>{ jnStopPlay(); jnSet(A); jnDraw(); jnUrl(); };
+  window.jnGo=A=>JN.ctl.go(A);
   window.jnRefresh=()=>{ if(JN.A==null) return; const k=jnTs(); jnSet(JN.A,true); jnDraw(); };
   watchCv(['jnCv','jnCfg','jnEv','jnAlt'],jnDraw);
   jnDraw(); setTimeout(jnDraw,800); JN.rt.auto(); }

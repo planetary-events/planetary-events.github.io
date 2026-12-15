@@ -224,3 +224,34 @@ function jupSunVec(ts){ try{ const rd=RD, a=ephI(EPH.jra,ts,1)*rd, d=ephI(EPH.jd
   /* ciel : x = ouest (= −est), y = nord ; globe : axe y le long du pôle (angle de position P) */
   const sx=-sE, sy=sN, X=sx*Math.cos(P)+sy*Math.sin(P), Y=-sx*Math.sin(P)+sy*Math.cos(P); return [X,Y,sz]; }catch(_){ return null; } }
 let MNK=0.9, MNG=1.06; /* assombrissement centre-bord de Jupiter (Minnaert, k = 0,9 : calé sur une image C11 du 3 nov. 2024) et gain */
+/* ---------- lecteur commun de « … cette nuit » (Jupiter et Mars) : barre de temps, lecture, nuits, date, plage, heure exacte, temps réel ----------
+   c = { P:'jn'|'mn', pl:'jupiter'|'mars', st:état (A, w, range, play, rt), set(A,garderHeure) : calcule la nuit (sans dessiner), draw(), sim : ms simulées par ms à ×1, below : « … sous l’horizon », first() : première nuit affichée } */
+function pevNight(c){ const st=c.st, $=id=>document.getElementById(c.P+id), sl=$('Sl');
+  const ts=()=>st.w[0]+(st.w[1]-st.w[0])*(+sl.value)/1000, url=()=>{ try{ pevSetUrl(c.pl,ts()); }catch(_){} }, toTs=q=>{ sl.value=Math.max(0,Math.min(1000,(q-st.w[0])/(st.w[1]-st.w[0])*1000)); };
+  const stop=keepRt=>{ const wasRt=!keepRt&&st.rt&&st.rt.on; if(!keepRt&&st.rt){ st.rt.stop(); st.rt.touched=true; } if(st.play){ cancelAnimationFrame(st.play); st.play=null; url(); } else if(wasRt) url(); const b=$('Play'); b.textContent='▶'; b.title=t('Lecture'); wlSet(c.P,false); };
+  const go=A=>{ stop(); c.set(A); c.draw(); url(); };
+  const range=r=>{ const q=ts(); st.range=r; pevRgSave(c.pl,r); c.set(st.A,true); toTs(q); pevRgBtn(c.P+'Rg',r); c.draw(); };
+  sl.oninput=()=>{ if(st.rt&&st.rt.on) st.rt.stop(); if(st.rt) st.rt.touched=true; c.draw(); }; sl.onchange=url;
+  $('Now').onclick=()=>{ stop(); if(st.range==='24'){ st.range='obs'; pevRgSave(c.pl,'obs'); pevRgBtn(c.P+'Rg','obs'); } c.set(tonightStart()); c.draw(); pevSetUrl(c.pl,null); };
+  $('Date').min='2016-01-01'; $('Date').max='2035-12-31';
+  pevDateField($('Date'),(y,m,d)=>{ const q=Date.UTC(y,m-1,d,20)-tzOff(Date.UTC(y,m-1,d,20))*3600000; go(nightStartOf(q)); });
+  $('Prev').onclick=()=>go(st.A-DAY); $('Next').onclick=()=>go(st.A+DAY);
+  $('Prev').title=t('Nuit précédente'); $('Next').title=t('Nuit suivante'); $('Stop').title=t('Arrêter et revenir au début'); $('Link').title=t('Copier un lien vers cette nuit et cette heure');
+  $('Play').onclick=()=>{ const b=$('Play'); if(st.rt&&st.rt.on){ stop(); return; } if(st.rt) st.rt.touched=true; if(st.play){ stop(); return; } if(+sl.value>=1000) sl.value=0; b.textContent='⏸'; b.title=t('Pause'); wlSet(c.P,true);
+    let last=performance.now(); const step=tm=>{ if(!st.play) return; st.play=requestAnimationFrame(step); if(tm-last<PEV_MINDT) return; const dt=Math.min(100,tm-last); last=tm;
+      const W=st.w[1]-st.w[0], v=+sl.value+dt*c.sim*pevSpdVal(c.P+'Spd')/W*1000;   /* vitesse en temps simulé : la même quelle que soit la plage */
+      if(v>=1000){ if(st.range==='24'){ const A0=st.A, over=(v-1000)/1000*W; c.set(st.A+DAY,true); if(st.A!==A0){ sl.value=Math.min(1000,over/(st.w[1]-st.w[0])*1000); pevNightFlash(c.P); c.draw(); return; } }   /* plage 24 h : à midi, on passe à la nuit suivante */
+        sl.value=1000; c.draw(); stop(); return; }
+      sl.value=v; c.draw(); };
+    st.play=requestAnimationFrame(step); };
+  $('Stop').onclick=()=>{ stop(); sl.value=0; c.draw(); url(); };
+  $('Link').onclick=ev=>pevCopy(pevShareUrl(c.pl,ts()),ev.currentTarget);
+  $('Rg').onclick=()=>range(st.range==='24'?'obs':'24');
+  const o={ts,getA:()=>st.A,set:A=>c.set(A),getW:()=>st.w,wide:()=>range('24'),sl,draw:c.draw};
+  pevTimeLab(c.P+'Time',Object.assign({},o,{stopPlay:()=>stop(),url:q=>pevSetUrl(c.pl,q)}));
+  st.rt=pevRt(Object.assign({},o,{P:c.P,pl:c.pl,spd:c.P+'Spd',play:c.P+'Play',stopPlay:k=>stop(k),below:c.below})); pevSpeed(c.P+'Spd',st.rt);
+  /* init() : première nuit, ou nuit et heure du lien (une heure hors de la période d’observation ouvre la plage 24 h) — à appeler une fois le site d’observation appliqué */
+  const init=()=>{ c.set(c.first());
+    if(PEV_T){ c.set(nightStartOf(PEV_T)); if(PEV_T<st.w[0]||PEV_T>st.w[1]){ st.range='24'; pevRgSave(c.pl,'24'); c.set(st.A,true); } toTs(PEV_T); if(!PEV_SW) setTimeout(()=>$('Panel').scrollIntoView({block:'start'}),700); }
+    pevRgBtn(c.P+'Rg',st.range); };
+  return {ts,stop,go,url,range,init}; }

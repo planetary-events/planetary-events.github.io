@@ -46,6 +46,7 @@ async def page(b, url, mob=False, w=1200, h=900, gl=True, now=NOW):
                               device_scale_factor=2 if mob else 1, locale='fr-BE', timezone_id='Europe/Brussels')
     pg = await ctx.new_page(); pg.errs = []
     pg.on('pageerror', lambda e: pg.errs.append(str(e)))
+    pg.on('console', lambda m: m.type == 'error' and not re.search(r'Failed to load resource|net::|ERR_|403|CORS|fetch', m.text) and pg.errs.append('console : ' + m.text[:200]))
     if now: await pg.clock.set_system_time(now)
     await pg.goto(url); await pg.wait_for_timeout(4500)
     return ctx, pg
@@ -155,6 +156,17 @@ async def t_scenarios(b, U):
         a = (await S())['play']; b2 = await (await pg.query_selector(f'#{P}Alt')).bounding_box()
         await pg.mouse.click(b2['x'] + b2['width'] / 2, b2['y'] + b2['height'] / 2); await pg.wait_for_timeout(700)
         ok(f'{pl} : clic sur la hauteur (plein écran) = lecture/pause', (await S())['play'] != a)
+        await pg.evaluate("fsClose()"); await pg.wait_for_timeout(300)
+        # boutons de nuit : suivante, précédente, arrêt, « Cette nuit », date
+        d0 = (await S())['date']; await pg.click(f'#{P}Next'); await pg.wait_for_timeout(600); d1 = (await S())['date']
+        await pg.click(f'#{P}Prev'); await pg.wait_for_timeout(600); d2 = (await S())['date']
+        ok(f'{pl} : nuit suivante puis précédente', d1 > d0 and d2 == d0, [d0, d1, d2])
+        await pg.click(f'#{P}Stop'); await pg.wait_for_timeout(400)
+        ok(f'{pl} : arrêt → début de la plage', await pg.evaluate(f"+document.getElementById('{P}Sl').value") == 0)
+        await pg.click(f'#{P}Next'); await pg.wait_for_timeout(500); await pg.click(f'#{P}Now'); await pg.wait_for_timeout(600); s = await S()
+        ok(f'{pl} : « Cette nuit » revient à la nuit en cours, période d’observation', s['date'] == '2026-12-14' and '24 h' in s['rg'] and '&t=' not in s['url'], s)
+        await pg.evaluate(f"(()=>{{const d=document.getElementById('{P}Date'); d.value='2027-02-11'; d.dispatchEvent(new Event('change'));}})()"); await pg.wait_for_timeout(900)
+        ok(f'{pl} : date choisie dans le champ', (await S())['date'] == '2027-02-11' and 't=2027-02-1' in (await S())['url'], await S())
         ok(f'{pl} scénarios : sans erreur', not pg.errs, pg.errs[:2]); await ctx.close()
     # mémoire de date par planète
     ctx, pg = await page(b, f'{U}?planet=jupiter&t=2027-01-01T20:00Z')
