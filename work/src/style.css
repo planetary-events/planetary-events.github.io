@@ -280,10 +280,10 @@ body.oldHost .newAddr{display:block}
   input[type=range].pevBandSl::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#2f80ff;border:2px solid #e8eeff;box-shadow:0 0 0 1px #0b1020}
   input[type=range].pevBandSl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#2f80ff;border:2px solid #e8eeff}
   .rgBtn{white-space:nowrap} #fsBar #fsRg{font-size:13px;white-space:nowrap} @media (max-width:560px){ #fsBar #fsRg{order:8} } .pevNF{animation:pevNF 1.6s ease-out} @keyframes pevNF{0%{background:rgba(255,210,122,.45);box-shadow:0 0 0 2px #ffd27a}100%{box-shadow:0 0 0 0 transparent}}
-  .pevTL{cursor:pointer;text-decoration:underline dotted rgba(154,167,199,.6);text-underline-offset:3px} .pevDT{font:inherit;font-size:13px;padding:2px 4px;max-width:100%;color-scheme:dark}
+  .pevTL{font-variant-numeric:tabular-nums;cursor:pointer;text-decoration:underline dotted rgba(154,167,199,.6);text-underline-offset:3px} .pevDT{font:inherit;font-size:13px;padding:2px 4px;max-width:100%;color-scheme:dark}
   #fsBar #fsSpd{min-width:58px;padding:0 2px 0 6px;flex:none}
-  @media (max-width:560px){ #fsBar{flex-wrap:wrap;row-gap:6px} #fsBar #fsSl{order:9;flex:1 1 55%} #fsBar #fsTime{order:10;flex:1 1 100%;max-width:none;white-space:normal;overflow:visible} #fsBar button,#fsBar select{flex:none} #fsBar{gap:6px;padding:6px 8px} #fsBar button{min-width:34px;padding:0 6px} #fsBar #fsMag{font-size:12px;padding:0 6px} #fsBar #fsSpd{min-width:52px} #fsBar #fsTime{font-size:12px} }
-  #fsBar input[type=range]{flex:1;min-width:60px} #fsBar select{height:34px;border-radius:8px;background:#141b30;color:#dfe6f7;border:1px solid rgba(154,167,199,.4);font-size:15px} #fsTime{color:#cfd6ea;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38%}
+  @media (max-width:560px){ #fsBar{flex-wrap:wrap;row-gap:6px} #fsBar #fsSl{order:9;flex:1 1 55%} #fsBar #fsTime{order:10;flex:1 1 100%;max-width:none;white-space:pre-line;overflow:visible} #fsBar button,#fsBar select{flex:none} #fsBar{gap:6px;padding:6px 8px} #fsBar button{min-width:34px;padding:0 6px} #fsBar #fsMag{font-size:12px;padding:0 6px} #fsBar #fsSpd{min-width:52px} #fsBar #fsTime{font-size:12px} }
+  #fsBar input[type=range]{flex:1;min-width:60px} #fsBar select{height:34px;border-radius:8px;background:#141b30;color:#dfe6f7;border:1px solid rgba(154,167,199,.4);font-size:15px} #fsTime{color:#cfd6ea;font-size:13px;line-height:1.25;white-space:pre;overflow:hidden;text-overflow:ellipsis;max-width:38%}
   select.pevSpd{padding:0 6px;min-width:0;width:auto;cursor:pointer}
 
 .pswitch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}

@@ -168,6 +168,34 @@ async def t_scenarios(b, U):
         await pg.evaluate(f"(()=>{{const d=document.getElementById('{P}Date'); d.value='2027-02-11'; d.dispatchEvent(new Event('change'));}})()"); await pg.wait_for_timeout(900)
         ok(f'{pl} : date choisie dans le champ', (await S())['date'] == '2027-02-11' and 't=2027-02-1' in (await S())['url'], await S())
         ok(f'{pl} scénarios : sans erreur', not pg.errs, pg.errs[:2]); await ctx.close()
+    # barre de temps : longueur constante en plage 24 h, saisir le curseur met en pause, le curseur suit après un glissé
+    for pl, P in (('jupiter', 'jn'), ('mars', 'mn')):
+        ctx, pg = await page(b, f'{U}?planet={pl}&lang=fr&t=2026-12-15T12:00Z')
+        if await pg.evaluate(f"document.getElementById('{P}Rg').dataset.rg") != '24': await pg.click(f'#{P}Rg'); await pg.wait_for_timeout(300)
+        async def largeurs(sid, pause):
+            ws = set()
+            for v in range(0, 1001, 25):
+                await pg.evaluate(f"(()=>{{const s=document.getElementById('{P}Sl'); s.value={v}; s.dispatchEvent(new Event('input'));}})()"); await pg.wait_for_timeout(pause)
+                ws.add(round(await pg.evaluate(f"document.getElementById('{sid}').getBoundingClientRect().width")))
+            return sorted(ws)
+        n24 = await pg.evaluate("tonHours(tonA()).length"); await pg.click(f'#{P}Rg'); await pg.wait_for_timeout(300); nob = await pg.evaluate("tonHours(tonA()).length"); await pg.click(f'#{P}Rg'); await pg.wait_for_timeout(300)
+        ok(f'{pl} : l’encart « Conditions » suit la plage (24 h : midi à midi ; sinon la nuit)', n24 == 24 and 8 <= nob < 24, [n24, nob])
+        ws = await largeurs(f'{P}Sl', 20); ok(f'{pl} : barre de temps de longueur constante sur 24 h', len(ws) == 1, ws)
+        await pg.evaluate(f"fsOpen(document.getElementById('{P}Cv'))"); await pg.wait_for_timeout(800)
+        ws = await largeurs('fsSl', 60); ok(f'{pl} plein écran : barre de temps de longueur constante sur 24 h', len(ws) == 1, ws)
+        await pg.click('#fsPlay'); await pg.wait_for_timeout(500)
+        bb = await (await pg.query_selector('#fsSl')).bounding_box(); y = bb['y'] + bb['height'] / 2
+        await pg.mouse.move(bb['x'] + bb['width'] * 0.3, y); await pg.mouse.down(); await pg.mouse.move(bb['x'] + bb['width'] * 0.5, y, steps=8); await pg.mouse.up(); await pg.wait_for_timeout(800)
+        ok(f'{pl} plein écran : saisir le curseur met en pause', await pg.evaluate("document.getElementById('fsPlay').textContent") == '▶')
+        v1 = await pg.evaluate("+document.getElementById('fsSl').value"); await pg.keyboard.press('Space'); await pg.wait_for_timeout(1500)
+        v2 = await pg.evaluate("+document.getElementById('fsSl').value"); ok(f'{pl} plein écran : après un glissé, le curseur suit la lecture', v2 > v1 + 1, [v1, v2])
+        ok(f'{pl} barre de temps : sans erreur', not pg.errs, pg.errs[:2]); await ctx.close()
+    # temps réel hors de la période d’observation : « ◐ observable » l’emporte
+    for pl, P in (('jupiter', 'jn'), ('mars', 'mn')):
+        ctx, pg = await page(b, f'{U}?planet={pl}&lang=fr', now='2026-12-15T11:30:00Z')
+        await pg.select_option(f'#{P}Spd', 'rt'); await pg.wait_for_timeout(600); await pg.click(f'#{P}Rg'); await pg.wait_for_timeout(3800)
+        s = await pg.evaluate(f"[document.getElementById('{P}Spd').value,document.getElementById('{P}Rg').dataset.rg,+document.getElementById('{P}Sl').value]")
+        ok(f'{pl} : en temps réel de jour, « ◐ observable » passe à la période d’observation', s == ['1', 'obs', 0] or (s[0] != 'rt' and s[1:] == ['obs', 0]), s); await ctx.close()
     # mémoire de date par planète
     ctx, pg = await page(b, f'{U}?planet=jupiter&t=2027-01-01T20:00Z')
     async def go(i):

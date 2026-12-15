@@ -119,7 +119,11 @@ function jupAltAz(ts){ const g=gmst(ts)+SITE.lon, ra=ephI(EPH.jra,ts,1), de=ephI
   const alt=Math.asin(Math.sin(la)*Math.sin(d)+Math.cos(la)*Math.cos(d)*Math.cos(H))/RD;
   const az=(Math.atan2(-Math.sin(H),Math.tan(d)*Math.cos(la)-Math.sin(la)*Math.cos(H))/RD+360)%360; return {alt,az}; }
 // heures de la nuit (coucher → lever du Soleil)
-function tonHours(A){ let a=null,b=null; for(let q=A;q<=A+DAY;q+=10*60000){ const s=altOf(q).s; if(s<-0.8){ if(a==null) a=q; b=q; } }
+/* plage choisie dans « … cette nuit » : en 24 h, l’encart couvre aussi la journée, de midi à midi */
+function tonRg(){ try{ return pevRgGet(tonPl()); }catch(_){ return 'obs'; } }
+function tonRgUpd(pl){ if(pl!==tonPl()) return; clearTimeout(window._tonG); window._tonG=setTimeout(()=>{ try{ renderTonight(); tonDirLoad(); }catch(_){} },0); }
+function tonUp(q){ try{ return altOf(q).j>0; }catch(_){ return false; } }   /* plage 24 h : phénomènes hors période d’observation listés seulement si la planète est levée */
+function tonHours(A){ if(tonRg()==='24'){ const H=[]; for(let q=A;q<A+DAY;q+=3600000) H.push(q); return H; } let a=null,b=null; for(let q=A;q<=A+DAY;q+=10*60000){ const s=altOf(q).s; if(s<-0.8){ if(a==null) a=q; b=q; } }
   if(a==null) return []; const H=[]; for(let q=Math.floor(a/3600000)*3600000;q<b;q+=3600000) H.push(q); return H; }
 /* nuages dans la direction de Jupiter : point où la ligne de visée traverse chaque couche (bas ~1,5 km, moyens ~4 km, hauts ~9 km) */
 const LAYH=[9,4,1.5], LAYK=['ch','cm','cl'];
@@ -132,7 +136,7 @@ function dirPlan(A){ const hrs=tonHours(A), plan=[], pts=[], key=new Map();
     plan.push({q,alt,az,row}); }
   return {hrs,plan,pts}; }
 async function tonDirLoad(force){
-  if(WXDBUSY||!wxValid()) return; const A=tonA(), id=WXM[WXMOD].id, k=[SITE.lat,SITE.lon,A,id].join('|');
+  if(WXDBUSY||!wxValid()) return; const A=tonA(), id=WXM[WXMOD].id, k=[SITE.lat,SITE.lon,A,id,tonRg()].join('|');
   if(!force&&WXD&&WXD.k===k&&Date.now()-WXD.ft<3600000) return;
   const P=dirPlan(A); if(!P.pts.length){ WXD={k,ft:Date.now(),P,data:[]}; renderTonight(); return; }
   WXDBUSY=true;
@@ -151,7 +155,7 @@ function renderTonight(loading){
   let cols=[], dirOK=false;
   if(!wxValid()) h+=`<div class="small">${loading?t('Chargement des prévisions…'):WXERR||t('Prévisions indisponibles (pas de connexion ?)')}</div>`;
   else {
-    const D=WXD&&WXD.k===[SITE.lat,SITE.lon,A,WXM[WXMOD].id].join('|')?WXD:null, P=D?D.P:dirPlan(A);
+    const D=WXD&&WXD.k===[SITE.lat,SITE.lon,A,WXM[WXMOD].id,tonRg()].join('|')?WXD:null, P=D?D.P:dirPlan(A);
     dirOK=!!(D&&D.data.length);
     cols=P.plan.map(o=>{ const m=o.q+1800000, w=wxAt(m), c={q:o.q,alt:o.alt,az:o.az,up:o.alt>=3,obs:!!(ow&&m>=ow[0]-1800000&&m<=ow[1]+1800000),j:w?w.j:null,dir:false};
       for(let L=0;L<3;L++){ const pi=o.row[L]; let v=null; if(dirOK&&pi>=0){ v=dirVal(D,pi,LAYK[L],m); if(v!=null) c.dir=true; } if(v==null&&w) v=w[LAYK[L]]; c[LAYK[L]]=v; }
@@ -168,7 +172,7 @@ function renderTonight(loading){
     else { cols=[]; h+=`<div class="small tonNoWx">☁ ${t('Pas de prévision météo pour cette date')}</div>`; }
   }
   if(ow){ if(EV.some(q=>q.k==='DT'&&!q.cats)) buildCats();
-    const tk=q=>q.k==='GTR'?q.tm:q.t1, evs=(tonPl()==='jupiter'?jnEVs(A):EV).filter(q=>(!q.f||(MARS&&q.f!=='KEY'))&&q.t2>ow[0]&&q.t1<ow[1]).sort((p,q)=>tk(p)-tk(q));
+    const tk=q=>MARS?((q.f==='CRN'||q.f==='CRU')?q.t1:q.tm):q.k==='GTR'?q.tm:q.t1,   /* heure affichée : sert au tri et, en plage 24 h, à la fenêtre */ evs=(tonPl()==='jupiter'?jnEVs(A):EV).filter(q=>(!q.f||(MARS&&q.f!=='KEY'))&&(q.t2>ow[0]&&q.t1<ow[1]||tonRg()==='24'&&tk(q)>=A&&tk(q)<A+DAY&&tonUp(tk(q)))).sort((p,q)=>tk(p)-tk(q));
     const sh=q=>MARS?`<b>${fTime((q.f==='CRN'||q.f==='CRU')?q.t1:q.tm)}</b> ${escH((q.f==='CRN'||q.f==='CRU')?MF[q.f].n:MF[q.f].n+' ('+M_('MC')+')')}`:q.k==='GTR'?`<b>${fTime(q.tm)}</b> ${t('GTR')} <span class="small">(${t('méridien central')})</span>`:`<b>${fTime(q.t1)}</b> ${escH(title(q))}`;
     if(!pevSeason(A+DAY/2)&&(tonPl()==='mars'||GEN.A!==A)) h+=`<div class="tonEv"><span class="small">${t('Hors saison : phénomènes non listés')}</span></div>`; else
     h+=`<div class="tonEv">${evs.length?evs.map(q=>`<a href="#" data-i="${EV.indexOf(q)}">${sh(q)}</a>`).join(' <span class="tsep">·</span> '):`<span class="small">${t('aucun phénomène majeur')}</span>`}</div>`; }
