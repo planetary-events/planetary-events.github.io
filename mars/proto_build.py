@@ -1,108 +1,15 @@
-# Construit la proposition Planetary Events : la page Jupiter actuelle + un mode Mars, dans une seule page
+# Construit la page Planetary Events (Jupiter et Mars) à partir du modèle commun work/template.html.
+# Le modèle contient déjà tout le code commun, y compris les conditions propres à Mars (MARS, PLANET) ;
+# ce script n’y fait plus que des insertions, aux quatre repères /*@…@*/ et <!--@…@--> :
+#   MARS_LAYER (mars_layer.js), MNPANEL (panneau « Mars cette nuit » et campagne), JS_END (fin du script Mars), MDATA (données Mars) ;
+# puis il remplace /*DATA*/, /*I18N*/, /*TEX*/… par les données et écrit proto/index.html.
 import json, os, base64, shutil, re
 W='/home/claude/work'; M='/home/claude/mars'
 s=open(W+'/template.html',encoding='utf-8').read()
-def rep(old,new,cnt=1):
-    global s
-    assert s.count(old)>=1, old[:80]
-    s=s.replace(old,new,cnt)
+for _k in ('/*@MARS_LAYER@*/','<!--@MNPANEL@-->','/*@JS_END@*/','<!--@MDATA@-->'): assert s.count(_k)==1, _k
 
-# 1. choix de la planète + mots « Jupiter » → « Mars » dans les textes en mode Mars
-rep('"use strict";\n','''"use strict";
-/* ---------- Planetary Events : planète affichée (?planet=, sinon dernier choix, sinon opposition la plus proche) ---------- */
-const OPPS={jupiter:Date.UTC(2027,1,11,12),mars:Date.UTC(2027,1,19,15)};
-const PLANET=(()=>{ try{ const q=new URLSearchParams(location.search).get('planet'); if(q==='mars'||q==='jupiter'){ localStorage.setItem('pevPlanet',q); return q; } const v=localStorage.getItem('pevPlanet'); if(v==='mars'||v==='jupiter') return v; }catch(_){}
-  const n=Date.now(); return Math.abs(OPPS.mars-n)<Math.abs(OPPS.jupiter-n)?'mars':'jupiter'; })();
-const MARS=PLANET==='mars';
-const PW={fr:[/Jupiter/g,'Mars'],en:[/Jupiter/g,'Mars'],nl:[/Jupiter/g,'Mars'],de:[/Jupiter/g,'Mars'],es:[/Júpiter/g,'Marte'],it:[/Giove/g,'Marte'],pt:[/Júpiter/g,'Marte'],ja:[/木星/g,'火星'],zh:[/木星/g,'火星']};
-''')
-rep("function t(s,...a){ let r=s; if(LANG!=='fr'){ if(TT[s]!==undefined) r=TT[s]; else MISSING.add(s); } return a.length? r.replace(/\\{(\\d)\\}/g,(m,i)=>a[+i]) : r; }",
-    "function t(s,...a){ let r=s; if(LANG!=='fr'){ if(TT[s]!==undefined) r=TT[s]; else MISSING.add(s); } if(MARS){ const p=PW[LANG]||PW.fr; r=r.replace(p[0],p[1]); } return a.length? r.replace(/\\{(\\d)\\}/g,(m,i)=>a[+i]) : r; }")
-# 2. couche Mars juste après la lecture des données
-rep("const D = JSON.parse(document.getElementById('data').textContent);\n","const D = JSON.parse(document.getElementById('data').textContent);\n"+open(M+'/mars_layer.js',encoding='utf-8').read()+"\n")
-# 3. filtres : types par défaut, mémoire séparée, mois de la saison
-rep("const F={types:new Set(['OC','EC','DT'])","const F={types:new Set(MARS?['SYR','OLY','CRU','CRN','KEY','ALR']:['OC','EC','DT'])")
-s=s.replace("localStorage.getItem('phemuFilters')","localStorage.getItem(MARS?'pevMarsFilters':'phemuFilters')").replace("localStorage.setItem('phemuFilters'","localStorage.setItem(MARS?'pevMarsFilters':'phemuFilters'")
-rep("for(let y=2026,m=4;y<2027||(y===2027&&m<=7);m++)","for(let y=2026,m=(MARS?9:4);y<2027||(y===2027&&m<=(MARS?5:7));m++)")
-rep("fFrom.value='2026-05'; fTo.value='2027-08';","fFrom.value=MARS?'2026-10':'2026-05'; fTo.value=MARS?'2027-06':'2027-08';")
-rep("if(!fFrom.value) fFrom.value='2026-05'; if(!fTo.value) fTo.value='2027-08';","if(!fFrom.value) fFrom.value=MARS?'2026-10':'2026-05'; if(!fTo.value) fTo.value=MARS?'2027-06':'2027-08';")
-rep("  if(!noVis){","  if(!noVis&&!(MARS&&e.f==='KEY')){")
-# 4. couleurs et étiquettes des objets
-rep("e.f==='BA'?'#e8c39e':e.f==='OBJ'?'#5ad1ff':'#e07a5f'","fcol(e.f,0)")
-rep("e.f==='BA'?'#f5dcc0':e.f==='OBJ'?'#9fe6ff':'#ff9d80'","fcol(e.f,1)")
-rep("e.f==='BA'?'#f5dcc0':e.f==='OBJ'?'#9fe6ff':'#ffb39c'","fcol(e.f,1)")
-s=s.replace("${e.f==='BA'?t('Ovale BA'):t('Objet')}","${ftag(e.f)}")
-# 5. repères de la carte de la saison
-rep("const marks=[[Date.UTC(2026,9,10,12),t('Terre dans le plan')],[Date.UTC(2026,11,16,12),t('Équinoxe')],[Date.UTC(2027,1,11,12),t('Opposition')]];",
-    "const marks=MARS?[[Date.UTC(2026,10,19,12),M_('Quadrature')],[Date.UTC(2027,0,10,12),M_('Rétrogradation')],[Date.UTC(2027,1,19,12),t('Opposition')],[Date.UTC(2027,3,1,12),M_('Fin de rétrogradation')]]:[[Date.UTC(2026,9,10,12),t('Terre dans le plan')],[Date.UTC(2026,11,16,12),t('Équinoxe')],[Date.UTC(2027,1,11,12),t('Opposition')]];")
-# 6. fiche détaillée
-rep("  drawLabels(x,g,LB);\n  const ya=","  try{ drawAlertBand(x,g); }catch(_){}\n  drawLabels(x,g,LB);\n  const ya=")
-rep("function setMobile(on,save){ document.body.classList.toggle('mobile',on);","function setMobile(on,save){ document.body.classList.toggle('mobile',on); { const bd=document.getElementById('bullDet'); if(bd&&MARS) bd.open=!on; } /* bulletin déroulé d'office sur ordinateur, replié sur smartphone */")
-rep("(${tzLabel()})`:e.k==='GTR'?`${fDate(e.t1)} · ${t('apparition au bord est {0}'","(${tzLabel()})`:MARS?mSub(e):e.k==='GTR'?`${fDate(e.t1)} · ${t('apparition au bord est {0}'")
-rep("  else if(e.k==='GTR') facts.push(fact(t('Visible sur le disque')","  else if(MARS) facts.push(...mFacts(e));\n  else if(e.k==='GTR') facts.push(fact(t('Visible sur le disque')")
-rep("if(isPlain(e)&&e.k!=='JE'){","if(MARS){} else if(isPlain(e)&&e.k!=='JE'){")
-rep("  const e=cur; if(!e||dl.style.display!=='block') return; const m=+sl.value;","  const e=cur; if(!e||dl.style.display!=='block') return; if(MARS){ drawDetailMars(); return; } const m=+sl.value;")
-rep("document.getElementById('grsRow').style.display = (isGlobe(e)||WIDE)?'flex':'none';","document.getElementById('grsRow').style.display = (!MARS&&(isGlobe(e)||WIDE))?'flex':'none';")
-rep("const list=EV.filter(q=>q.k!=='GTR'&&q.t2>A&&q.t1<A+DAY)","const list=EV.filter(q=>(MARS?q.f!=='KEY':q.k!=='GTR')&&q.t2>A&&q.t1<A+DAY)")
-rep("function drawAlt(e,ts){\n  const [ta,tb]=winOf(e);","function drawAlt(e,ts,cvId,win,HH){\n  const [ta,tb]=win||winOf(e);")
-rep("const c=document.getElementById('cv4'); const {x,w,h}=fitCanvas(c,MHc?MHc.c4:(hasWx?150:115));","const c=document.getElementById(cvId||'cv4'); const {x,w,h}=fitCanvas(c,HH||((MHc&&!cvId)?MHc.c4:(hasWx?150:115)));")
-# 7. « Ce soir » et panneau météo
-rep("const tk=q=>q.k==='GTR'?q.tm:q.t1, evs=(tonPl()==='jupiter'?jnEVs(A):EV).filter(q=>!q.f","const tk=q=>q.k==='GTR'?q.tm:q.t1, evs=(tonPl()==='jupiter'?jnEVs(A):EV).filter(q=>(!q.f||(MARS&&q.f!=='KEY'))")
-rep("const sh=q=>q.k==='GTR'?","const sh=q=>MARS?`<b>${fTime((q.f==='CRN'||q.f==='CRU')?q.t1:q.tm)}</b> ${escH((q.f==='CRN'||q.f==='CRU')?MF[q.f].n:MF[q.f].n+' ('+M_('MC')+')')}`:q.k==='GTR'?")
-rep("    <button class=\"btn\" id=\"tonAnim\">▶ ${t('Animation de la nuit')}</button></div>`;","    <button class=\"btn\" id=\"tonAnim\">▶ ${t('Animation de la nuit')}</button></div>`;")
-rep("&&(q.k==='OC'||q.k==='EC'||q.k==='DT'||q.k==='JE')).length;","&&(MARS?q.f==='CRN':(q.k==='OC'||q.k==='EC'||q.k==='DT'||q.k==='JE'))).length;")
-# 8. sélecteur de planète dans l'en-tête + titre
-rep('<select id="langSel"','<span class="pswitch"><a href="?planet=jupiter" id="pJ">Jupiter</a><a href="?planet=mars" id="pM">Mars</a></span>\n    <select id="langSel"')
-rep("  document.title=jupTitle()+' — '+SITE.name; { const h=document.querySelector('header h1'); if(h) h.textContent=jupTitle(); }",
-    "  document.title=(MARS?M_('Mars 2026-2027 — phase, face nocturne et campagne aurores'):jupTitle())+' — '+SITE.name; { const h=document.querySelector('header h1'); if(h) h.textContent=MARS?M_('Mars 2026-2027 — phase, face nocturne, méridien central et campagne aurores et nuages'):jupTitle(); } document.documentElement.classList.add('hdrOk');")
-rep("  try{ document.getElementById('metaDesc').setAttribute('content',t(","  try{ if(MARS) document.getElementById('metaDesc').setAttribute('content',M_('Mars 2026-2027 : phase et face nocturne, méridien central, zone à aurores, saison martienne, météo dans la direction de Mars et bulletin d’alerte de la campagne d’observation des aurores et nuages martiens.')); else document.getElementById('metaDesc').setAttribute('content',t(")
-css='''
-.pswitch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.pswitch a{padding:6px 14px;color:var(--txt);text-decoration:none;font-size:14px;background:var(--panel)}
-.pswitch a.on{background:#2a1d45;color:#fff;font-weight:600}
-body.mars .pswitch a.on{background:#5a2414}
-.mkv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:6px 0}
-.mkv div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:5px 8px}.mkv b{display:block;font-size:14.5px}.mkv span{font-size:11.5px;color:var(--mut)}
-.ntfy{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel2);margin:6px 0}.ntfy .h{font-size:12px;color:var(--mut)}
-#bullBox{margin-top:8px}#bullTitle .bullGo{display:inline-block;margin-top:4px;color:#8fd3ff;text-decoration:none}#bullTitle .bullGo:hover{text-decoration:underline}.bullWrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.bullCal{flex:1 1 360px;min-width:0}body:not(.mobile) .bullCal{flex:0 0 auto;width:calc((100% - 396px)*0.667);min-width:360px} /* agenda réduit aux 2/3 sur ordinateur (spirale inchangée) */.bullMap{flex:0 1 380px;min-width:0}
-#bullBox ol{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0;padding:0}
-#bullBox li{position:relative;aspect-ratio:1.6;border-radius:6px;padding:4px 5px;font-size:12px;color:#111;cursor:pointer;overflow:hidden}
-#bullBox li span{position:relative;z-index:1;font-weight:600}#bullBox li .hz{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent 0 5px,rgba(255,255,255,.6) 5px 7px)}
-#bullBox li b{position:absolute;left:0;right:0;bottom:0;background:#111;color:#fff;font-size:10px;text-align:center}
-#bullBox li.sel{outline:2px solid #fff;outline-offset:-2px}#bullBox li .cmGo{position:absolute;right:4px;bottom:4px;z-index:2;line-height:0;padding:0;border-radius:50%;text-decoration:none;box-shadow:0 0 0 1px rgba(17,17,17,.35)}#bullBox li .cmGo img,#bullBox li .cmGo .mDot{display:block;width:20px;height:20px;border-radius:50%}#bullBox li .cmGo .mDot{background:radial-gradient(circle at 35% 35%,#e8925e,#a4432a)}#bullBox li .cmGo.up{bottom:16px}#bullBox li .cmGo:hover{box-shadow:0 0 0 2px #8fd3ff}#bullBox .mIn{display:inline-block;width:15px;height:15px;vertical-align:-3px;border-radius:50%;margin:0 2px}#bullBox li.night{box-shadow:inset 0 0 0 3px #4fd18b}
-.bullLeg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}.mnFav{margin-top:3px;cursor:help}body:not(.mobile) #mnAlert{min-height:calc(2.9em + 3px)} /* place réservée pour une ligne d’indicateur : le globe ne bouge pas d’une nuit à l’autre */.campTip{margin:6px 0;line-height:1.45}.bullCal li em.bFav{position:absolute;right:5px;top:4px;font-style:normal;font-size:14px;font-weight:700;line-height:1;color:#1c2440}.bullLeg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;box-shadow:0 0 0 1px #fff}
-.bullLeg .hzL{background:#bbb repeating-linear-gradient(45deg,transparent 0 3px,rgba(255,255,255,.8) 3px 5px)}
-#bullCv{width:100%;display:block;margin-top:4px}
-body.mobile #bullBox li{font-size:10.5px;padding:2px 3px;aspect-ratio:1}body.mobile #bullBox li .cmGo{right:2px;bottom:2px}body.mobile #bullBox li .cmGo img,body.mobile #bullBox li .cmGo .mDot{width:16px;height:16px}body.mobile #bullBox li .cmGo.up{bottom:13px}
-.mnslider{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}.mnslider input[type=range]{flex:1;min-width:180px}
-.mngrid{display:grid;grid-template-columns:minmax(260px,520px) 1fr;gap:16px;align-items:start}#mnCv{display:block;width:100%}
-body.mobile .mngrid{grid-template-columns:1fr}
-.mngrid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}body.mobile .mngrid2{grid-template-columns:1fr}
-.mnvt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 4px}#mnTl,#mnPh,#mnAlt{display:block;width:100%;border-radius:8px}
-.mkv2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mkv2 div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:5px 9px;line-height:1.3}.mkv2 b{display:block;font-size:15px}body:not(.mobile) #mnInfo .mkv2{grid-template-columns:repeat(3,1fr)}.mkv2 span{font-size:11.5px;color:var(--mut)}
-header h1,header .sub{visibility:hidden;animation:hdrShow 0s 2s forwards}
-html.hdrOk header h1,html.hdrOk header .sub{visibility:visible;animation:none}
-@keyframes hdrShow{to{visibility:visible}}
-#mnPanel.mnMob .mnslider{position:sticky;top:0;z-index:6;background:var(--panel);margin:6px -6px 4px;padding:8px 6px;border-bottom:1px solid var(--line)}
-#mnPanel.mnMob .mnslider{gap:6px}#mnPanel.mnMob .mnslider input[type=date]{width:128px;padding:6px 4px;font-size:13px}#mnPanel.mnMob .mnslider .btn{padding:6px 10px;font-size:13px}#mnPanel.mnMob .mnslider input[type=range]{min-width:140px}#mnPanel.mnMob #mnTime{font-size:12px}
-#mnPanel.mnMob .mngrid,#mnPanel.mnMob .mngrid2{gap:2px;margin-top:0}#mnPanel.mnMob .mnvt{font-size:10.5px;margin:3px 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mnPanel.mnMob #mnInfo{margin-top:12px}#mnPanel.mnMob .mngrid2>div,#mnPanel.mnMob .mngrid>*,#mnPanel.mnMob>div{min-width:0;max-width:100%}#mnPanel.mnMob [data-mt=mn_wx]{margin:4px 0}
-.proto{font-size:12px;color:var(--warn);border:1px solid #5a4a1a;border-radius:999px;padding:2px 10px}
-/* bulletin COMEA : barre bien visible sur smartphone (repliée par défaut), aperçu des 7 prochains jours */
-#bullDet{margin:4px 0 8px}
-.bsMini,.bsChev{display:none}
-body.mobile #bullDet>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border:1px solid #4d68a8;border-radius:10px;background:#1b2750;cursor:pointer;font-size:13.5px;color:var(--txt)}
-body.mobile #bullDet>summary::-webkit-details-marker{display:none}
-body.mobile #bullDet>summary .bsT{font-weight:700;flex:1 1 100%}
-body.mobile .bsMini{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-body.mobile .bsChev{display:inline-block;margin-left:auto;font-size:16px;transition:transform .15s}
-body.mobile #bullDet[open] .bsChev{transform:rotate(180deg)}
-.bsSq{display:inline-flex;gap:2px}.bsSq i{display:inline-block;width:13px;height:13px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
-.bsSq i.p{opacity:.65}.bsSq i.c{box-shadow:0 0 0 2px #111,0 0 0 3px #fff}
-.mnBullGo{text-decoration:none;cursor:pointer}
-'''
-i=s.index('</style>'); s=s[:i]+css+s[i:]
-# 9. panneau de la campagne (Mars) après « Ce soir »
+s=s.replace('/*@MARS_LAYER@*/',open(M+'/mars_layer.js',encoding='utf-8').read(),1)   # couche Mars (mars_layer.js) juste après la lecture des données
+# panneau de la campagne (Mars) après « Ce soir »
 camp='''  <div class="panel" id="campPanel" style="display:none">
     <h2 style="margin-top:0" data-mt="camp_h">🛰 Campagne aurores et nuages martiens 2027 <span class="small">— bulletin d’alerte du COMEA (Grenoble) et forum de l’IASB</span></h2>
     <details id="bullDet"><summary class="small bullSum"><span class="bsT" data-mt="camp_show">Bulletin d’alerte aurores du COMEA : niveau du vent solaire à Mars, jour par jour</span><span class="bsMini" id="bullMini"></span><span class="bsChev" aria-hidden="true">▾</span></summary><div id="bullBox"></div></details>
@@ -115,7 +22,7 @@ camp='''  <div class="panel" id="campPanel" style="display:none">
   </div>
 '''
 MNPANEL='  <div class="panel" id="mnPanel" style="display:none">\n    <h2 style="margin-top:0"><span data-mt="mn_h" id="mnH">Mars cette nuit</span> <br class="mbr"><button class="btn nowPill" id="mnNow" style="display:none"></button> <span class="small" id="mnTitle"></span></h2><div class="small mnOut" id="mnOut" style="display:none;color:var(--warn,#f2c94c);margin:-4px 0 6px"></div>\n    <div class="small" id="mnAlert" style="display:none;margin:-4px 0 6px"></div>\n    <div class="mnslider"><span class="dnav"><button class="btn" id="mnPrev">‹</button><input type="date" id="mnDate"><button class="btn" id="mnNext">›</button></span><button class="btn" id="mnPlay">▶</button><button class="btn" id="mnStop">■</button><select class="btn pevSpd" id="mnSpd"><option value="0.5">×½</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select><button class="btn rgBtn" id="mnRg">24 h</button><button class="btn magBtn" id="mnMag"></button><button class="btn lnkBtn" id="mnLink">🔗<span class="lnkTxt"> <span>Lien</span></span></button><input type="range" id="mnSl" min="0" max="1000" step="any" value="500"><span id="mnTime" class="small"></span></div>\n    <div class="mngrid"><canvas id="mnCv"></canvas><div id="mnInfo"></div></div>\n    <div class="mngrid2"><div><div class="mnvt" data-mt="mn_t1">Méridien central des formations et zone à aurores côté nuit</div><canvas id="mnTl"></canvas></div><div><div class="mnvt" data-mt="mn_t2">Phase et face nocturne</div><canvas id="mnPh"></canvas></div></div>\n    <div class="small" style="text-align:right;margin:-4px 0 4px" data-mt="mn_wx">📰 <a href="https://britastro.org/section_information_/mars-section-overview/mars-opposition-2026-27" target="_blank" rel="noopener">Observations récentes de Mars : blog de l’opposition 2026-27 de la section Mars de la BAA ↗</a></div>\n    <div><div class="mnvt" data-mt="mn_t3">Hauteur de Mars au-dessus de l’horizon, nuages et jet-stream</div><canvas id="mnAlt"></canvas></div>\n  </div>\n'
-rep('  <div class="panel" id="tonPanel"><div id="tonBody"></div></div>\n','  <div class="panel" id="tonPanel"><div id="tonBody"></div></div>\n'+MNPANEL+camp)
+s=s.replace('<!--@MNPANEL@-->',MNPANEL+camp,1)   # panneau « Mars cette nuit » et campagne
 mmeth='''<li><b>Planetary Events</b> : la même page sert Jupiter et Mars ; le sélecteur en haut change de planète (le site, la langue et les réglages sont conservés). Par défaut, la page s’ouvre sur la planète dont l’opposition est la plus proche.</li>
 <li><b>Éphémérides de Mars</b> : positions de Mars et du Soleil d’après l’éphéméride JPL DE421 (toutes les 2 heures, interpolées), orientation de Mars selon le modèle IAU 2015 avec ses termes périodiques, latitudes planétodésiques ; valeurs vérifiées avec JPL Horizons (méridien central et latitudes à 0,01° près, diamètre à 0,001″, fraction éclairée à 0,01 % près).</li>
 <li><b>Phase</b> : fraction éclairée k = (1 + cos i)/2 (i = angle de phase) ; défaut d’éclairement = D (1 − k), largeur de la face nocturne visible.</li>
@@ -214,7 +121,7 @@ js_end='''
     catch(_){ /* alertes non lisibles depuis la page : l’emplacement reste caché (les instructions d’abonnement sont juste en dessous) */ } })();
 })();
 '''.replace('__MMETH__',json.dumps(mmeth,ensure_ascii=False)).replace('__LEG__',json.dumps(LEGEND,ensure_ascii=False))
-rep("/* ---------- démarrage ---------- */",js_end+"/* ---------- démarrage ---------- */")
+s=s.replace('/*@JS_END@*/',js_end,1)   # fin du script propre à Mars
 # données Mars
 evs=json.load(open(M+'/mars_ev.json'))
 for e in evs:
@@ -237,22 +144,7 @@ for la0 in np.arange(90,-90,-2.5):
         if f>0: la=la0-1.25; _cells.append([round(float(la),2),(360-(lo0+2.5))%360,round(float(f*np.cos(np.radians(la))),4)])
 MAGZ={'s':_b64(_S),'m':_b64(_M),'c':_cells}
 print('cellules zone',len(_cells))
-rep('<script id="data" type="application/json">/*DATA*/</script>','<script id="data" type="application/json">/*DATA*/</script>\n<script id="mdata" type="application/json">'+json.dumps(md,separators=(',',':'),ensure_ascii=False)+'</script>\n<script id="magz" type="application/json">'+json.dumps(MAGZ,separators=(',',':'))+'</script>\n<script id="mi18n" type="application/json">'+json.dumps(MI,ensure_ascii=False).replace('</','<\\/')+'</script>')
-# en-tête pour la publication (Jupiter + Mars)
-import re as _re
-DESC='Jupiter et Mars 2026-2027 : phénomènes mutuels des satellites galiléens, transits, Grande Tache Rouge ; phase et face nocturne de Mars, méridien central, zone à aurores et campagne d’observation des aurores et nuages martiens. Animations, météo, 9 langues, gratuit.'
-TIT='Jupiter et Mars 2026-2027 — phénomènes mutuels, GTR, phase de Mars et aurores martiennes'
-def meta(attr,name,val):
-    global s
-    pat=_re.compile(r'(<meta '+attr+r'="'+_re.escape(name)+r'"[^>]*?content=")[^"]*(")')
-    assert pat.search(s), name; s=pat.sub(lambda m:m.group(1)+val+m.group(2),s,count=1)
-meta('name','description',DESC); meta('property','og:description',DESC); meta('name','twitter:description',DESC)
-meta('property','og:title',TIT); meta('name','twitter:title','Jupiter et Mars 2026-2027'); meta('property','og:site_name','Planetary Events — Jupiter & Mars 2026-2027 — Xavier Meex')
-meta('property','og:image:alt','Jupiter avec ses satellites et Mars avec sa zone à aurores')
-meta('name','keywords','Jupiter, Mars, phénomènes mutuels, PHEMU 2026, satellites galiléens, Io, Europe, Ganymède, Callisto, occultation, éclipse, transit, Grande Tache Rouge, GTR, Ovale BA, opposition de Mars 2027, aurores martiennes, nuages martiens, champs magnétiques crustaux, Terra Cimmeria, méridien central, Mars aurora, Jupiter mutual events, astronomie, observation')
-s=_re.sub(r'"name": "[^"]*", "url": "https://planetary-events.github.io/", "description": "[^"]*"','"name": "Planetary Events — Jupiter & Mars 2026-2027", "url": "https://planetary-events.github.io/", "description": "'+DESC+'"',s,count=1)
-s=_re.sub(r'<title>[^<]*</title>','<title>'+TIT+'</title>',s,count=1)
-s=s.replace('<meta name="theme-color"','<meta name="application-name" content="Planetary Events">\n<meta name="apple-mobile-web-app-title" content="Planetary Events">\n<meta name="theme-color"',1)
+s=s.replace('<!--@MDATA@-->','\n<script id="mdata" type="application/json">'+json.dumps(md,separators=(',',':'),ensure_ascii=False)+'</script>\n<script id="magz" type="application/json">'+json.dumps(MAGZ,separators=(',',':'))+'</script>\n<script id="mi18n" type="application/json">'+json.dumps(MI,ensure_ascii=False).replace('</','<\\/')+'</script>',1)   # données Mars, champ magnétique, traductions Mars
 
 # assemblage (comme build.py) avec la texture de Mars en plus
 tex=json.load(open(W+'/tex.json')); tex['m']='data:image/jpeg;base64,'+base64.b64encode(open(M+'/mtex/mars-lo.jpg','rb').read()).decode(); tex['mg']='data:image/png;base64,'+base64.b64encode(open(M+'/mag/mars_mag.png','rb').read()).decode()
