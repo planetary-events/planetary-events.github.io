@@ -9,7 +9,11 @@
   // « Mars cette nuit » : globe animé de la nuit choisie
   const mn={A:null,w:null,play:null,range:pevRgGet('mars')}, mnCv=document.getElementById('mnCv'), mnSl=document.getElementById('mnSl');
   const mnIso=A=>{ const d=new Date(A+3600000+tzOff(A+3600000)*3600000); return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); };
-  function mnLayout(mob){ const P=document.getElementById('mnPanel'), info=document.getElementById('mnInfo'), g=P.querySelector('.mngrid'); const wx=P.querySelector('[data-mt=mn_wx]'), alt=document.getElementById('mnAlt').parentNode; if(mob&&info.parentNode===g){ P.appendChild(info); P.appendChild(wx); } else if(!mob&&info.parentNode!==g){ g.appendChild(info); P.insertBefore(wx,alt); } P.classList.toggle('mnMob',mob); }
+  function mnLayout(mob){ const P=document.getElementById('mnPanel'), info=document.getElementById('mnInfo'), g=P.querySelector('.mngrid'); const wx=P.querySelector('[data-mt=mn_wx]'), alt=document.getElementById('mnAlt').parentNode; const rt=document.getElementById('mnRight'), ph=document.getElementById('mnPhB'), g2=P.querySelector('.mngrid2');
+    if(mob&&info.parentNode===rt){ P.appendChild(info); P.appendChild(wx); } else if(!mob&&info.parentNode!==rt){ rt.insertBefore(info,rt.firstChild); P.insertBefore(wx,alt); }
+    /* ordinateur : « Phase et face nocturne » sous les cases, à droite du globe (comme « Configuration générale » pour Jupiter), et le méridien central des formations en pleine largeur */
+    if(mob&&ph.parentNode!==g2){ g2.appendChild(ph); g2.style.gridTemplateColumns=''; } else if(!mob&&ph.parentNode!==rt){ rt.appendChild(ph); g2.style.gridTemplateColumns='1fr'; }
+    P.classList.toggle('mnMob',mob); }
   function mnUrl(){ try{ pevSetUrl('mars',mn.w[0]+(mn.w[1]-mn.w[0])*(+document.getElementById('mnSl').value)/1000); }catch(_){} }
   function mnHead(){ if(mn.A==null) return; const tn=mn.A===tonightStart(), h=document.getElementById('mnH'), b=document.getElementById('mnNow');
     h.innerHTML=tn?((MI[LANG]&&MI[LANG].mn_h)||'Mars cette nuit'):''+M_('Mars, soirée du {0}',pevEveDate(mn.A)); b.style.display=''; b.style.visibility=tn?'hidden':''; { const o=document.getElementById('mnOut'), out=mOut(mn.A+DAY/2); o.style.display=out?'':'none'; o.textContent=out?M_('Saison {0}',seasonOf('mars',mn.A+DAY/2))+' — '+M_('Hors saison 2026-2027 : aspect de Mars calculé (orientation, phase, méridien central, formations), sans bulletin COMEA ni liste des phénomènes de la saison.'):''; } b.textContent='↺ '+t('Cette nuit'); b.title=t('Revenir à la nuit en cours'); }
@@ -39,7 +43,7 @@
       mGlobe(mnCv,ts,Math.round(Math.min(cw,av*0.37))); mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY],Math.round(av*0.21)); mPhase(document.getElementById('mnPh'),ts,Math.round(av*0.15),1); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY],Math.round(av*0.19)); }
     else { // ordinateur : le globe ne dépasse pas la hauteur de l’écran sous son bord supérieur (page en haut), minimum 380 px
       const top=mnCv.getBoundingClientRect().top-document.getElementById('mnPanel').getBoundingClientRect().top, av=innerHeight-top-14; { const H0=Math.round(Math.min(Math.min(520,mnCv.clientWidth||480)*0.92,Math.max(380,av))); mGlobe(mnCv,ts,Math.min(H0,FITH.mn??H0)); pevFit('mn',H0,mnDraw); }
-    mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY]); mPhase(document.getElementById('mnPh'),ts,170); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY]); }
+    mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY]); mPhase(document.getElementById('mnPh'),ts,140); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY]); }
     pevBand(mnSl,mn.w); pevRgBtn('mnRg',mn.range); { const L=document.getElementById('mnTime'); if(!L.dataset.edit) L.textContent=`${fDate(ts)} ${fTime(ts,!mn.play&&!(mn.rt&&mn.rt.on))}`+(mn.rt?mn.rt.badge(ts):''); if(mn.rt) pevTimeFit(L,mn.rt.samples(ts)); }
     document.getElementById('mnTitle').textContent='— '+M_('nuit du {0} · de {1} (Mars à {2}°) à {3} ({4})',fDate(mn.A+3600000),fTime((mn.w0||mn.w)[0]),JMIN,fTime((mn.w0||mn.w)[1]),mn.why||M_('lever du jour'));
     const it=(b,l)=>`<div><b>${b}</b><span>${l}</span></div>`;

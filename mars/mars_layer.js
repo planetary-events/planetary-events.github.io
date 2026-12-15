@@ -163,7 +163,7 @@ function mMoons(ts){ const MO=MD.mo; if(!MO) return []; const jd=ts/DAY+2440587.
   return out; }
 function mGlobe(cv,ts,H){
   const {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
-  const g=mGeo(ts), R=Math.min(w,h)*0.38, cx=w/2, cy=h/2, P=g.P*RD, nv=[-Math.sin(P),-Math.cos(P)], wv=[Math.cos(P),-Math.sin(P)], s=mvec(g.Ds,g.SSL), cD=Math.cos(g.De*RD), sD=Math.sin(g.De*RD);
+  const g=mGeo(ts), R=Math.min(w,h)*0.40,   /* disque agrandi : les anneaux nuages/aurores (×4) tiennent encore dans le cadre */ cx=w/2, cy=h/2, P=g.P*RD, nv=[-Math.sin(P),-Math.cos(P)], wv=[Math.cos(P),-Math.sin(P)], s=mvec(g.Ds,g.SSL), cD=Math.cos(g.De*RD), sD=Math.sin(g.De*RD);
   const proj=(la,lo)=>{ const dl=(lo-g.CM)*RD, c=Math.cos(la*RD), xw=-c*Math.sin(dl), yn=Math.sin(la*RD)*cD-c*sD*Math.cos(dl), z=Math.sin(la*RD)*sD+c*cD*Math.cos(dl); return {X:cx+R*(xw*wv[0]+yn*nv[0]),Y:cy+R*(xw*wv[1]+yn*nv[1]),z}; };
   /* zoom : cible du suivi = milieu du limbe nocturne (là où chercher nuages d’altitude et aurores) */
   let tA=null, tB=0; for(let a=0;a<360;a+=3){ const u=Math.cos((a+.5)*RD), v=Math.sin((a+.5)*RD), xw=u*wv[0]+v*wv[1], yn=u*nv[0]+v*nv[1], la=Math.asin(Math.max(-1,Math.min(1,yn*cD)))/RD, lo=g.CM+Math.atan2(-xw,-yn*sD)/RD, dn=-mdot(mvec(la,((lo%360)+360)%360),s); if(dn>tB){ tB=dn; tA=a; } }
@@ -226,7 +226,7 @@ function mTimeline(cv,ts,win,HH){
   x.strokeStyle='#ffd27a'; x.lineWidth=1.5; x.beginPath(); x.moveTo(X(ts),2); x.lineTo(X(ts),h-20); x.stroke(); x.lineWidth=1;
 }
 /* phase et face nocturne : globe schématique (contour, grille blanche, face éclairée / nocturne) */
-function mPhase(cv,ts,H,det){ const nar=!det&&(cv.clientWidth||600)<470; const {x,w,h}=fitCanvas(cv,nar?H+96:H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h); const g=mGeo(ts), R=nar?Math.min(H*0.42,w*0.3):Math.min(h*0.42,w*(det&&w<470?0.15:0.2)), cx=nar?w/2:R+(det&&w<470?8:18), cy=nar?R+12:h/2;
+function mPhase(cv,ts,H,det){ const nar=!det&&(cv.clientWidth||600)<470; const {x,w,h}=fitCanvas(cv,nar?H+108:H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h); const g=mGeo(ts), R=nar?Math.min(H*0.42,w*0.3):Math.min(h*0.40,w*(det&&w<470?0.15:0.2)), cx=nar?w/2:R+(det&&w<470?8:18), cy=nar?R+12:h/2-7;   /* place sous le disque pour la longitude du méridien central */
   const P=g.P*RD, nv=[-Math.sin(P),-Math.cos(P)], wv=[Math.cos(P),-Math.sin(P)], s=mvec(g.Ds,g.SSL), cD=Math.cos(g.De*RD), sD=Math.sin(g.De*RD), dpr=DPR(), W=Math.round(w*dpr);
   const img=x.getImageData(0,0,W,Math.round(h*dpr)), d=img.data;
   for(let py=Math.max(0,Math.floor((cy-R)*dpr));py<Math.min(h*dpr,(cy+R)*dpr);py++) for(let px=Math.max(0,Math.floor((cx-R)*dpr));px<Math.min(W,(cx+R)*dpr);px++){
@@ -238,13 +238,20 @@ function mPhase(cv,ts,H,det){ const nar=!det&&(cv.clientWidth||600)<470; const {
   x.strokeStyle='rgba(255,255,255,.55)'; x.lineWidth=0.8;
   for(let lo=0;lo<360;lo+=30){ x.beginPath(); let on=false; for(let la=-90;la<=90;la+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }
   for(let la=-60;la<=60;la+=30){ x.beginPath(); let on=false; for(let lo=0;lo<=360;lo+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }
+  /* repères discrets : méridien central souligné et sa longitude ; autres méridiens numérotés à l’équateur, loin du bord */
+  { x.save(); x.strokeStyle='rgba(255,255,255,.9)'; x.lineWidth=1.3; x.setLineDash([4,3]); x.beginPath(); let on=false; for(let la=-90;la<=90;la+=2){ const p=proj(la,g.CM); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); x.setLineDash([]);
+    const fs=Math.max(9,Math.min(10.5,R/7)); x.font=fs+'px system-ui'; x.textAlign='center'; x.textBaseline='middle'; x.lineJoin='round';
+    const tx=(q,X,Y,a)=>{ x.lineWidth=2.5; x.strokeStyle='rgba(20,12,10,.45)'; x.strokeText(q,X,Y); x.fillStyle=`rgba(255,255,255,${a})`; x.fillText(q,X,Y); };
+    for(let lo=0;lo<360;lo+=30){ const dl=Math.abs(((lo-g.CM)%360+540)%360-180); if(dl<14) continue; const p=proj(0,lo); if(p.z<0.65) continue; tx(lo+'°',p.X,p.Y,.55); }
+    { const q='CM '+OW(nf(g.CM,1)), hw=x.measureText(q).width/2+3; tx(q,Math.max(hw,Math.min(w-hw,cx)),cy+R+9,.8); }
+    x.restore(); }
   // terminateur
   x.strokeStyle='#ffd27a'; x.lineWidth=1.4; x.beginPath(); let on=false; const sv=s, e1=Math.abs(sv[2])<0.9?[0,0,1]:[1,0,0], a1=[sv[1]*e1[2]-sv[2]*e1[1],sv[2]*e1[0]-sv[0]*e1[2],sv[0]*e1[1]-sv[1]*e1[0]], n1=Math.hypot(...a1), A1=a1.map(q=>q/n1), B1=[sv[1]*A1[2]-sv[2]*A1[1],sv[2]*A1[0]-sv[0]*A1[2],sv[0]*A1[1]-sv[1]*A1[0]];
   for(let k=0;k<=360;k+=3){ const c=Math.cos(k*RD), sn=Math.sin(k*RD), p=[A1[0]*c+B1[0]*sn,A1[1]*c+B1[1]*sn,A1[2]*c+B1[2]*sn], la=Math.asin(p[2])/RD, lo=(-Math.atan2(p[1],p[0])/RD+360)%360, q=proj(la,lo); if(q.z>0){ on?x.lineTo(q.X,q.Y):x.moveTo(q.X,q.Y); on=true; } else on=false; } x.stroke();
   x.strokeStyle='#fff'; x.lineWidth=1.5; x.beginPath(); x.arc(cx,cy,R,0,7); x.stroke(); x.lineWidth=1;
   const pn=proj(90,0); if(pn.z>0){ x.fillStyle='#fff'; x.beginPath(); x.arc(pn.X,pn.Y,2.5,0,7); x.fill(); }
   x.fillStyle='#dfe6f7'; x.font='12px system-ui'; x.textAlign='left'; const L=[M_('Éclairé {0} % · phase {1}°',nf(g.k*100,1),nf(g.i,1)),M_('Défaut d’éclairement {0}″ (diamètre {1}″)',nf(g.q,2),nf(g.D,2)),M_('Terminateur {0} (trait jaune)',ltTxt(g.LT)),`Phobos ≤ ${nf(9376/(g.dist*149597870.7)*206265,1)}″ · Deimos ≤ ${nf(23463/(g.dist*149597870.7)*206265,1)}″`,M_('Ls {0}° · magnitude {1}',nf(g.Ls,1),nf(g.mag,2))];
-  if(nar){ x.font='11.5px system-ui'; L.forEach((t_,i)=>x.fillText(t_,10,2*R+30+i*16)); } else { const x0=cx+R+(det&&w<470?10:18); let fs=12; x.font=fs+'px system-ui'; while(fs>8&&Math.max(...L.map(q=>x.measureText(q).width))>w-x0-6){ fs-=0.5; x.font=fs+'px system-ui'; } const lh=Math.min(16,fs*1.3,(h-8)/L.length); L.forEach((t_,i)=>x.fillText(t_,x0,cy-(L.length-1)*lh/2+i*lh+4)); } }
+  if(nar){ x.font='11.5px system-ui'; L.forEach((t_,i)=>x.fillText(t_,10,2*R+42+i*16)); } else { const x0=cx+R+(det&&w<470?10:18); let fs=12; x.font=fs+'px system-ui'; while(fs>8&&Math.max(...L.map(q=>x.measureText(q).width))>w-x0-6){ fs-=0.5; x.font=fs+'px system-ui'; } const lh=Math.min(16,fs*1.3,(h-8)/L.length); L.forEach((t_,i)=>x.fillText(t_,x0,cy-(L.length-1)*lh/2+i*lh+4)); } }
 function drawDetailMars(){
   const e=cur, ts=sliderTime(); DRAW_TS=ts; document.getElementById('stelBtn').href=stelUrl(e,ts);
   const v=altOf(ts), g=mGeo(ts), c=v.j<0?'var(--bad)':v.j<JMIN?'var(--warn)':'var(--ok)';

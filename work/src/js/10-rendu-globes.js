@@ -144,6 +144,8 @@ function jupiter(x,cx,cy,R){ if(!(R>0)) return;
   const rg=x.createRadialGradient(cx,cy,R*0.55,cx,cy,R*1.02); rg.addColorStop(0,'rgba(0,0,0,0)'); rg.addColorStop(1,'rgba(0,0,0,.45)');
   x.fillStyle=rg; x.fillRect(cx-R,cy-Rp,2*R,2*Rp); x.restore();
 }
+/* méridiens centraux des trois systèmes, discrets, en bas à gauche de l’image du globe (« CM » dans toutes les langues) */
+function cmTag(x,w,h,ts){ x.save(); x.font='11px system-ui'; x.textAlign='left'; x.textBaseline='alphabetic'; x.fillStyle='rgba(154,167,199,.85)'; x.fillText(`CM I ${nf(cmSys(ts,1),1)}° · II ${nf(cmSys(ts,2),1)}° · III ${nf(cmSys(ts,3),1)}°`,10,h-9); x.restore(); }
 function drawGlobe(e,ts){
   const H=MHc?MHc.c1:Math.min(380,Math.max(250,cv1.clientWidth*0.62));
   const {x,w,h}=fitCanvas(cv1,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
@@ -161,7 +163,7 @@ function drawGlobe(e,ts){
   // étiquettes des ombres
   S.forEach((o,i)=>{ if(o.sh){ label(x,t('ombre {0}',NAMES_DE[i+1]),cx+o.sh[0]*R,cy-o.sh[1]*R+(i%2?-10:18)/ZS,'#ffe9c9','11.5px system-ui'); } });
   zmEnd(x,w,h);
-  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-10,16);
+  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-10,16); cmTag(x,w,h,ts);
 }
 function drawMoon(x,o,s,cx,cy,R,inv){
   const X=cx+o.x*R, Y=cy-o.y*R; if(Math.abs(o.x)>3.2) return;
@@ -642,6 +644,6 @@ function drawGlobePlain(e,ts){
     label(x,NAMES[o.s],X,Y-r-6/ZS,o===e?SCOL[o.s]:'#c9d2ea',(o===e?'bold ':'')+'12px system-ui'); });
   near.filter(o=>o.sh && o.t1<=ts && ts<=o.t2).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,o===e?'#ffe9c9':'#d8cbb8',(o===e?'bold ':'')+'11.5px system-ui'); });
   zmEnd(x,w,h);
-  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-10,16);
+  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-10,16); cmTag(x,w,h,ts);
 }
 
