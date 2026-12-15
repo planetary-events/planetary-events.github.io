@@ -173,7 +173,7 @@ function renderTonight(loading){
   }
   if(ow){ if(EV.some(q=>q.k==='DT'&&!q.cats)) buildCats();
     const tk=q=>MARS?((q.f==='CRN'||q.f==='CRU')?q.t1:q.tm):q.k==='GTR'?q.tm:q.t1,   /* heure affichée : sert au tri et, en plage 24 h, à la fenêtre */ evs=(tonPl()==='jupiter'?jnEVs(A):EV).filter(q=>(!q.f||(MARS&&q.f!=='KEY'))&&(q.t2>ow[0]&&q.t1<ow[1]||tonRg()==='24'&&tk(q)>=A&&tk(q)<A+DAY&&tonUp(tk(q)))).sort((p,q)=>tk(p)-tk(q));
-    const sh=q=>MARS?`<b>${fTime((q.f==='CRN'||q.f==='CRU')?q.t1:q.tm)}</b> ${escH((q.f==='CRN'||q.f==='CRU')?MF[q.f].n:MF[q.f].n+' ('+M_('MC')+')')}`:q.k==='GTR'?`<b>${fTime(q.tm)}</b> ${t('GTR')} <span class="small">(${t('méridien central')})</span>`:`<b>${fTime(q.t1)}</b> ${escH(title(q))}`;
+    const sh=q=>MARS?`<b>${fTime((q.f==='CRN'||q.f==='CRU')?q.t1:q.tm)}</b> ${escH((q.f==='CRN'||q.f==='CRU')?MF[q.f].n:MF[q.f].n+' ('+M_('CM')+')')}`:q.k==='GTR'?`<b>${fTime(q.tm)}</b> ${t('GTR')} <span class="small">(${t('méridien central')})</span>`:`<b>${fTime(q.t1)}</b> ${escH(title(q))}`;
     if(!pevSeason(A+DAY/2)&&(tonPl()==='mars'||GEN.A!==A)) h+=`<div class="tonEv"><span class="small">${t('Hors saison : phénomènes non listés')}</span></div>`; else
     h+=`<div class="tonEv">${evs.length?evs.map(q=>`<a href="#" data-i="${EV.indexOf(q)}">${sh(q)}</a>`).join(' <span class="tsep">·</span> '):`<span class="small">${t('aucun phénomène majeur')}</span>`}</div>`; }
   el.innerHTML=h.replace('%%SYN%%','');

@@ -2606,15 +2606,15 @@ it: scompare al bordo ovest {0}
 zh: 西边缘消失 {0}
 pt: desaparece na borda oeste {0}
 
-@ MC
+@ CM
 en: CM
 nl: CM
-de: ZM
+de: CM
 ja: CM
-es: MC
-it: MC
+es: CM
+it: CM
 zh: CM
-pt: MC
+pt: CM
 
 @ Visible sur le disque
 en: Visible on the disc
@@ -7408,15 +7408,15 @@ pt: Terminador {0} (linha amarela)
 ja: 明暗境界{0}（黄色の線）
 zh: 晨昏线{0}（黄线）
 
-@ MC
+@ CM
 en: CM
 nl: CM
-de: ZM
-es: =
-it: =
-pt: =
+de: CM
 ja: CM
+es: CM
+it: CM
 zh: CM
+pt: CM
 
 @ diamètre {0}″
 en: diameter {0}″
