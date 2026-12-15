@@ -1,17 +1,26 @@
-// Carte des observateurs — page « Phénomènes mutuels de Jupiter 2026-2027 » (Xavier Meex)
-// Cloudflare Worker + stockage KV (liaison nommée SITES).
+// Carte des observateurs et compteur de visiteurs — page « Planetary Events » (Xavier Meex)
+// Cloudflare Worker. Liaisons :
+//   DB    : base D1 (recommandée — compteurs sans perte ; tables créées automatiquement)
+//   SITES : ancien stockage KV (lu une seule fois pour reprendre les lieux déjà enregistrés ;
+//           sans base D1, le service continue de fonctionner comme avant avec KV seul)
 //
 //   POST /add    corps JSON {lat, lon, name, cc}  → ajoute ou compte un lieu (arrondi à 0,1°)
-//   GET  /sites  → {"sites":[[lat, lon, nom, pays, nombre], ...], "total": n}
-//   GET  /comea  → bulletin Mars Aurora du COMEA (mars.comea.space, avec l'accord du COMEA) :
-//                  {"days":{"2026-12-10":{"l":"high","p":0,"c":0}, ...}, "map": contenu de map.json}  l = calm|normal|active|high,
-//                  p = 1 si prévision issue de la rotation solaire précédente, c = 1 si arrivée possible d'une CME
+//   POST /visit  corps JSON {m, a}  → une visite du jour (m = 1 : première du mois, a = 1 : première fois)
+//                 le pays vient de Cloudflare (request.cf.country) ; rien d’autre n’est lu ni gardé
+//   GET  /sites  → {"sites":[[lat, lon, nom, pays, nombre], ...], "total": n,
+//                   "visits":{"today": n, "month": n, "all": n, "since": "AAAA-MM-JJ", "countries": n}}
+//   GET  /comea  → bulletin Mars Aurora du COMEA (mars.comea.space, avec l'accord du COMEA)
 //
-// Aucune adresse IP ni aucun identifiant n'est enregistré : seulement le lieu arrondi
-// (≈ 10 km), le nom de la localité, le code pays, le nombre de visiteurs et la date du dernier ajout.
+// Aucune adresse IP ni aucun identifiant n'est enregistré : seulement le lieu arrondi (≈ 10 km),
+// le nom de la localité, le code pays, des nombres et des dates.
+//
+// Corrections à la main (console D1 du tableau de bord Cloudflare), par exemple :
+//   SELECT * FROM sites ORDER BY n DESC;
+//   DELETE FROM sites WHERE k = '50.7,5.6';          -- supprimer un lieu
+//   UPDATE sites SET n = 1 WHERE k = '50.6,5.6';     -- corriger un nombre
 
 const ALLOWED_ORIGINS = ['https://planetary-events.github.io', 'https://xaviermeex.github.io', 'null']; // 'null' = page ouverte depuis un fichier local
-const KEY = 'all';          // tous les lieux sont rangés dans une seule entrée KV
+const KEY = 'all';          // ancien stockage KV : tous les lieux dans une seule entrée
 const MAX_SITES = 20000;
 
 function cors(req) {
@@ -27,6 +36,29 @@ function json(req, obj, status = 200, extra = {}) {
   return new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...cors(req), ...extra } });
 }
 const clean = (s, n) => String(s ?? '').replace(/[<>"'`\\\u0000-\u001f]/g, '').trim().slice(0, n);
+const today = () => new Date().toISOString().slice(0, 10);
+
+let READY = false;   // tables vérifiées pour cette instance du Worker
+async function ready(env) {
+  if (READY) return;
+  await env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS sites (k TEXT PRIMARY KEY, lat REAL, lon REAL, name TEXT, cc TEXT, n INTEGER, first TEXT, last TEXT)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS visits (p TEXT, cc TEXT, n INTEGER, PRIMARY KEY (p, cc))'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)'),
+  ]);
+  // reprise unique des lieux de l'ancien stockage KV
+  const done = await env.DB.prepare("SELECT v FROM meta WHERE k = 'kv'").first();
+  if (!done && env.SITES) {
+    const all = (await env.SITES.get(KEY, 'json')) || {};
+    const st = Object.entries(all).map(([k, s]) => env.DB.prepare(
+      'INSERT OR IGNORE INTO sites (k, lat, lon, name, cc, n, first, last) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(k, s.lat, s.lon, s.name || '', s.cc || '', s.n || 1, s.first || today(), s.last || today()));
+    for (let i = 0; i < st.length; i += 50) await env.DB.batch(st.slice(i, i + 50));
+  }
+  if (!done) await env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('kv', ?)").bind(today()).run();
+  await env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('since', ?)").bind(today()).run();
+  READY = true;
+}
 
 export default {
   async fetch(req, env) {
@@ -48,29 +80,69 @@ export default {
       } catch (e) { return json(req, { ok: false, error: 'fetch' }, 502); }
     }
 
-    if (req.method === 'GET' && url.pathname === '/sites') {
-      const all = (await env.SITES.get(KEY, 'json')) || {};
-      const sites = Object.values(all).map(s => [s.lat, s.lon, s.name, s.cc, s.n]);
-      const total = sites.reduce((a, s) => a + s[4], 0);
-      return json(req, { sites, total }, 200, { 'Cache-Control': 'public, max-age=300' });
+    const post = req.method === 'POST';
+    if (post && !ALLOWED_ORIGINS.includes(req.headers.get('Origin') || '')) return json(req, { ok: false, error: 'origin' }, 403);
+
+    /* ---------- sans base D1 : fonctionnement d'origine avec KV ---------- */
+    if (!env.DB) {
+      if (req.method === 'GET' && url.pathname === '/sites') {
+        const all = (await env.SITES.get(KEY, 'json')) || {};
+        const sites = Object.values(all).map(s => [s.lat, s.lon, s.name, s.cc, s.n]);
+        return json(req, { sites, total: sites.reduce((a, s) => a + s[4], 0) }, 200, { 'Cache-Control': 'public, max-age=300' });
+      }
+      if (post && url.pathname === '/add') {
+        let b; try { b = await req.json(); } catch { return json(req, { ok: false, error: 'json' }, 400); }
+        const lat = Number(b.lat), lon = Number(b.lon);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return json(req, { ok: false, error: 'coords' }, 400);
+        const la = Math.round(lat * 10) / 10, lo = Math.round(lon * 10) / 10, k = la.toFixed(1) + ',' + lo.toFixed(1);
+        const all = (await env.SITES.get(KEY, 'json')) || {};
+        if (!all[k] && Object.keys(all).length >= MAX_SITES) return json(req, { ok: false, error: 'full' }, 507);
+        const s = all[k] || { lat: la, lon: lo, name: clean(b.name, 60), cc: clean(b.cc, 2).toUpperCase(), n: 0, first: today() };
+        s.n += 1; s.last = today(); all[k] = s;
+        await env.SITES.put(KEY, JSON.stringify(all));
+        return json(req, { ok: true });
+      }
+      if (post && url.pathname === '/visit') return json(req, { ok: false, error: 'no database' }, 503);
+      return json(req, { ok: false, error: 'not found' }, 404);
     }
 
-    if (req.method === 'POST' && url.pathname === '/add') {
-      const o = req.headers.get('Origin') || '';
-      if (!ALLOWED_ORIGINS.includes(o)) return json(req, { ok: false, error: 'origin' }, 403);
-      let b;
-      try { b = await req.json(); } catch { return json(req, { ok: false, error: 'json' }, 400); }
+    /* ---------- avec base D1 ---------- */
+    await ready(env);
+
+    if (req.method === 'GET' && url.pathname === '/sites') {
+      const r = await env.DB.prepare('SELECT lat, lon, name, cc, n FROM sites').all();
+      const sites = r.results.map(s => [s.lat, s.lon, s.name, s.cc, s.n]);
+      const d = today(), m = d.slice(0, 7);
+      const sum = async p => ((await env.DB.prepare('SELECT COALESCE(SUM(n), 0) AS n FROM visits WHERE p = ?').bind(p).first()) || {}).n || 0;
+      const nc = ((await env.DB.prepare("SELECT COUNT(*) AS n FROM visits WHERE p = 'ALL' AND cc <> 'XX'").first()) || {}).n || 0;
+      const since = ((await env.DB.prepare("SELECT v FROM meta WHERE k = 'since'").first()) || {}).v || d;
+      return json(req, {
+        sites, total: sites.reduce((a, s) => a + s[4], 0),
+        visits: { today: await sum('D' + d), month: await sum('M' + m), all: await sum('ALL'), since, countries: nc },
+      }, 200, { 'Cache-Control': 'public, max-age=300' });
+    }
+
+    if (post && url.pathname === '/add') {
+      let b; try { b = await req.json(); } catch { return json(req, { ok: false, error: 'json' }, 400); }
       const lat = Number(b.lat), lon = Number(b.lon);
-      if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180)
-        return json(req, { ok: false, error: 'coords' }, 400);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return json(req, { ok: false, error: 'coords' }, 400);
       const la = Math.round(lat * 10) / 10, lo = Math.round(lon * 10) / 10, k = la.toFixed(1) + ',' + lo.toFixed(1);
-      const all = (await env.SITES.get(KEY, 'json')) || {};
-      if (!all[k] && Object.keys(all).length >= MAX_SITES) return json(req, { ok: false, error: 'full' }, 507);
-      const day = new Date().toISOString().slice(0, 10);
-      const s = all[k] || { lat: la, lon: lo, name: clean(b.name, 60), cc: clean(b.cc, 2).toUpperCase(), n: 0, first: day };
-      s.n += 1; s.last = day;
-      all[k] = s;
-      await env.SITES.put(KEY, JSON.stringify(all));
+      const nb = ((await env.DB.prepare('SELECT COUNT(*) AS n FROM sites').first()) || {}).n || 0;
+      if (nb >= MAX_SITES && !(await env.DB.prepare('SELECT 1 FROM sites WHERE k = ?').bind(k).first())) return json(req, { ok: false, error: 'full' }, 507);
+      await env.DB.prepare(`INSERT INTO sites (k, lat, lon, name, cc, n, first, last) VALUES (?, ?, ?, ?, ?, 1, ?, ?)
+        ON CONFLICT (k) DO UPDATE SET n = n + 1, last = excluded.last`)
+        .bind(k, la, lo, clean(b.name, 60), clean(b.cc, 2).toUpperCase(), today(), today()).run();
+      return json(req, { ok: true });
+    }
+
+    if (post && url.pathname === '/visit') {
+      let b = {}; try { b = await req.json(); } catch (_) {}
+      const cc = clean((req.cf && req.cf.country) || 'XX', 2).toUpperCase() || 'XX', d = today();
+      const up = p => env.DB.prepare('INSERT INTO visits (p, cc, n) VALUES (?, ?, 1) ON CONFLICT (p, cc) DO UPDATE SET n = n + 1').bind(p, cc);
+      const st = [up('D' + d)];
+      if (b.m) st.push(up('M' + d.slice(0, 7)));
+      if (b.a) st.push(up('ALL'));
+      await env.DB.batch(st);
       return json(req, { ok: true });
     }
 

@@ -90,19 +90,31 @@ async function searchOnline(){
 document.getElementById('siteOnline').onclick=searchOnline;
 function chooseSite(s){
   SITE={name:s.name, cc:s.cc||'', lat:+(+s.lat).toFixed(4), lon:+(+s.lon).toFixed(4), tz:s.tz||nearestTz(+s.lat,+s.lon)};
-  siteQ.value=''; showSug([]); saveSite(); applySite(true); obsSend();
+  siteQ.value=''; showSug([]); saveSite(); applySite(true); try{ localStorage.setItem('phemuObsChoice',obsKey()); }catch(_){} obsSend();   /* seul un vrai choix de lieu compte pour la carte */
 }
 /* ---------- carte des observateurs (service Cloudflare Worker) ---------- */
 const OBS_API_RAW='/*OBSAPI*/', OBS_API=OBS_API_RAW.startsWith('/*')?'':OBS_API_RAW; // adresse du Worker, ex. 'https://phemu-obs.exemple.workers.dev' (vide = fonction masquée)
 let OBS_SHARE=true; try{ const v=localStorage.getItem('phemuObsShare'); if(v!==null) OBS_SHARE=v==='1'; }catch(_){}
 const obsKey=()=>(Math.round(SITE.lat*10)/10).toFixed(1)+','+(Math.round(SITE.lon*10)/10).toFixed(1);
+/* appareils de l’auteur : ?moi=1 une fois sur chaque appareil (?moi=0 pour annuler) → ni lieu ni visite envoyés */
+let OBS_ME=false; try{ const q=new URLSearchParams(location.search).get('moi'); if(q==='1') localStorage.setItem('phemuMoi','1'); else if(q==='0') localStorage.removeItem('phemuMoi'); OBS_ME=localStorage.getItem('phemuMoi')==='1'; }catch(_){}
+const OBS_DNT=navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true;   /* « ne pas me suivre » du navigateur : pas de compte de visite */
+function obsSentList(){ let L=[]; try{ L=JSON.parse(localStorage.getItem('phemuObsSentL')||'[]'); const o=localStorage.getItem('phemuObsSent'); if(o&&!L.includes(o)) L.push(o); }catch(_){} return Array.isArray(L)?L:[]; }
 function obsSend(){
-  if(!OBS_API||!OBS_SHARE) return;
-  let chosen=false, sent=''; try{ chosen=!!localStorage.getItem('phemuSite'); sent=localStorage.getItem('phemuObsSent')||''; }catch(_){}
-  if(!chosen||sent===obsKey()) return;
-  const k=obsKey();
+  if(!OBS_API||!OBS_SHARE||OBS_ME) return;
+  const k=obsKey(), def=(Math.round(SITE_DEF.lat*10)/10).toFixed(1)+','+(Math.round(SITE_DEF.lon*10)/10).toFixed(1);
+  let ch='', chosen=false; try{ ch=localStorage.getItem('phemuObsChoice')||''; chosen=!!localStorage.getItem('phemuSite'); }catch(_){}
+  if(ch!==k&&!(!ch&&chosen&&k!==def)) return;   /* lieu choisi explicitement (ou choisi avant cette version, hors site par défaut) */
+  const L=obsSentList(); if(L.includes(k)) return;   /* chaque lieu au plus une fois par appareil, même après un aller-retour */
   fetch(OBS_API.replace(/\/$/,'')+'/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lat:SITE.lat,lon:SITE.lon,name:SITE.cc?SITE.name:'',cc:SITE.cc||''})})
-    .then(r=>{ if(r.ok){ try{ localStorage.setItem('phemuObsSent',k); }catch(_){} } }).catch(()=>{});
+    .then(r=>{ if(r.ok){ L.push(k); try{ localStorage.setItem('phemuObsSentL',JSON.stringify(L.slice(-50))); localStorage.setItem('phemuObsSent',k); }catch(_){} } }).catch(()=>{});
+}
+/* compteur de visiteurs : au plus un signal par jour et par appareil, sans contenu (le pays est déduit par Cloudflare, rien n’est gardé d’autre) */
+function obsVisit(){
+  if(!OBS_API||OBS_ME||OBS_DNT) return; let last=''; try{ last=localStorage.getItem('phemuVis')||''; }catch(_){ return; }
+  const d=new Date().toISOString().slice(0,10); if(last===d) return;
+  fetch(OBS_API.replace(/\/$/,'')+'/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({m:last.slice(0,7)!==d.slice(0,7)?1:0,a:last?0:1}),keepalive:true})
+    .then(r=>{ if(r.ok){ try{ localStorage.setItem('phemuVis',d); }catch(_){} } }).catch(()=>{});
 }
 function loadCss(h){ return new Promise((ok,ko)=>{ const l=document.createElement('link'); l.rel='stylesheet'; l.href=h; l.onload=ok; l.onerror=ko; document.head.appendChild(l); }); }
 function loadJs(h){ return new Promise((ok,ko)=>{ const s=document.createElement('script'); s.src=h; s.onload=ok; s.onerror=ko; document.head.appendChild(s); }); }
@@ -128,16 +140,17 @@ async function obsOpenMap(ev){
       const me=(la.toFixed(1)+','+lo.toFixed(1))===mine;
       const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
       L.circleMarker([la,lo],{radius:5+3*Math.log2(n),color:me?'#1f9d55':'#b5651d',weight:1.5,fillColor:me?'#45d483':'#f5a142',fillOpacity:.75})
-        .bindTooltip(`<b>${esc(nm||fmtCoord(la,lo))}</b>${cc?' ('+esc(ccName(cc))+')':''}<br>${n>1?t('{0} visiteurs',n):t('{0} visiteur',n)}${me?'<br><i>'+t('Votre site')+'</i>':''}`,{direction:'top',offset:[0,-4],opacity:0.95}).addTo(obsLMap); // nom du lieu au survol (un appui sur smartphone)
+        .bindTooltip(`<b>${esc(nm||fmtCoord(la,lo))}</b>${cc?' ('+esc(ccName(cc))+')':''}<br>${n>1?t('{0} observateurs',n):t('{0} observateur',n)}${me?'<br><i>'+t('Votre site')+'</i>':''}`,{direction:'top',offset:[0,-4],opacity:0.95}).addTo(obsLMap); // nom du lieu au survol (un appui sur smartphone)
     }
-    cnt.textContent=t('Lieux : {0} · visiteurs : {1}',sites.length,data.total||0);
+    const V=data.visits; cnt.textContent=t('Lieux : {0} · observateurs : {1}',sites.length,data.total||0)
+      +(V&&V.all?' · '+t('visiteurs ce mois : {0} · depuis le {1} : {2}, {3} pays',V.month||0,fDate(Date.parse(V.since+'T12:00:00Z')),V.all,V.countries||0):'')+(OBS_ME?' · '+t('cet appareil n’est pas compté'):'');
     setTimeout(()=>obsLMap.invalidateSize(),60);
   }catch(_){ if(!obsLMap){ box.textContent=t('Carte indisponible (pas de connexion ?)'); } }
 }
 function obsCloseMap(){ document.getElementById('obsMap').style.display='none'; document.body.style.overflow=''; }
 if(OBS_API){
   document.getElementById('obsLine').style.display=''; try{ updMini(); }catch(_){}
-  document.getElementById('obsOpen2').style.display='';
+  document.getElementById('obsOpen2').style.display=''; setTimeout(obsVisit,2500);
   const cb=document.getElementById('obsShare'); cb.checked=OBS_SHARE;
   cb.onchange=()=>{ OBS_SHARE=cb.checked; try{ localStorage.setItem('phemuObsShare',OBS_SHARE?'1':'0'); }catch(_){} obsSend(); };
   document.getElementById('obsOpen').onclick=obsOpenMap; document.getElementById('obsOpen2').onclick=obsOpenMap;
@@ -176,7 +189,7 @@ function applySite(redraw){
   document.getElementById('siteCoord').textContent=fmtCoord(SITE.lat,SITE.lon);
   document.getElementById('tzName').textContent=tzLabel();
   document.getElementById('siteCur').innerHTML=`<div>${t('Site actuel :')} <b>${SITE.name}</b>${SITE.cc?', '+ccName(SITE.cc):''}<a href="#" id="siteReset" style="margin-left:10px;white-space:nowrap">${t('revenir à Liège')}</a></div><div style="color:var(--muted)">${fmtCoord(SITE.lat,SITE.lon)} · ${t('fuseau')} ${SITE.tz.replace(/_/g,' ')}</div>`;
-  document.getElementById('siteReset').onclick=ev=>{ ev.preventDefault(); SITE=Object.assign({},SITE_DEF); saveSite(); applySite(true); obsSend(); };
+  document.getElementById('siteReset').onclick=ev=>{ ev.preventDefault(); SITE=Object.assign({},SITE_DEF); saveSite(); applySite(true); try{ localStorage.removeItem('phemuObsChoice'); }catch(_){} };   /* revenir au site par défaut n’est pas un choix de lieu : rien n’est envoyé */
   document.getElementById('optNight').textContent=t('Visibles de nuit (Soleil < −12°, Jupiter > {0}°)',JMIN);
   document.getElementById('optTwil').textContent=t('Visibles de nuit ou au crépuscule nautique (Soleil < −6°, Jupiter > {0}°)',JMIN);
   document.getElementById('optUp').textContent=t('Jupiter levé (> {0}°), même au crépuscule',JMIN);
