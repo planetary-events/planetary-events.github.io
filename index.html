@@ -434,8 +434,8 @@ body.mobile #bullDet[open] .bsChev{transform:rotate(180deg)}
     <h2 style="margin-top:0"><span data-mt="mn_h" id="mnH">Mars cette nuit</span> <br class="mbr"><button class="btn nowPill" id="mnNow" style="display:none"></button> <span class="small" id="mnTitle"></span></h2><div class="small mnOut" id="mnOut" style="display:none;color:var(--warn,#f2c94c);margin:-4px 0 6px"></div>
     <div class="small" id="mnAlert" style="display:none;margin:-4px 0 6px"></div>
     <div class="mnslider"><span class="dnav"><button class="btn" id="mnPrev">‹</button><input type="date" id="mnDate"><button class="btn" id="mnNext">›</button></span><button class="btn" id="mnPlay">▶</button><button class="btn" id="mnStop">■</button><select class="btn pevSpd" id="mnSpd"><option value="0.5">×½</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select><button class="btn rgBtn" id="mnRg">24 h</button><button class="btn magBtn" id="mnMag"></button><button class="btn lnkBtn" id="mnLink">🔗<span class="lnkTxt"> <span>Lien</span></span></button><input type="range" id="mnSl" min="0" max="1000" step="any" value="500"><span id="mnTime" class="small"></span></div>
-    <div class="mngrid"><canvas id="mnCv"></canvas><div id="mnInfo"></div></div>
-    <div class="mngrid2"><div><div class="mnvt" data-mt="mn_t1">Méridien central des formations et zone à aurores côté nuit</div><canvas id="mnTl"></canvas></div><div><div class="mnvt" data-mt="mn_t2">Phase et face nocturne</div><canvas id="mnPh"></canvas></div></div>
+    <div class="mngrid"><canvas id="mnCv"></canvas><div id="mnRight"><div id="mnInfo"></div></div></div>
+    <div class="mngrid2"><div><div class="mnvt" data-mt="mn_t1">Méridien central des formations et zone à aurores côté nuit</div><canvas id="mnTl"></canvas></div><div id="mnPhB"><div class="mnvt" data-mt="mn_t2">Phase et face nocturne</div><canvas id="mnPh"></canvas></div></div>
     <div class="small" style="text-align:right;margin:-4px 0 4px" data-mt="mn_wx">📰 <a href="https://britastro.org/section_information_/mars-section-overview/mars-opposition-2026-27" target="_blank" rel="noopener">Observations récentes de Mars : blog de l’opposition 2026-27 de la section Mars de la BAA ↗</a></div>
     <div><div class="mnvt" data-mt="mn_t3">Hauteur de Mars au-dessus de l’horizon, nuages et jet-stream</div><canvas id="mnAlt"></canvas></div>
   </div>
@@ -910,7 +910,7 @@ function mMoons(ts){ const MO=MD.mo; if(!MO) return []; const jd=ts/DAY+2440587.
   return out; }
 function mGlobe(cv,ts,H){
   const {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
-  const g=mGeo(ts), R=Math.min(w,h)*0.38, cx=w/2, cy=h/2, P=g.P*RD, nv=[-Math.sin(P),-Math.cos(P)], wv=[Math.cos(P),-Math.sin(P)], s=mvec(g.Ds,g.SSL), cD=Math.cos(g.De*RD), sD=Math.sin(g.De*RD);
+  const g=mGeo(ts), R=Math.min(w,h)*0.40,   /* disque agrandi : les anneaux nuages/aurores (×4) tiennent encore dans le cadre */ cx=w/2, cy=h/2, P=g.P*RD, nv=[-Math.sin(P),-Math.cos(P)], wv=[Math.cos(P),-Math.sin(P)], s=mvec(g.Ds,g.SSL), cD=Math.cos(g.De*RD), sD=Math.sin(g.De*RD);
   const proj=(la,lo)=>{ const dl=(lo-g.CM)*RD, c=Math.cos(la*RD), xw=-c*Math.sin(dl), yn=Math.sin(la*RD)*cD-c*sD*Math.cos(dl), z=Math.sin(la*RD)*sD+c*cD*Math.cos(dl); return {X:cx+R*(xw*wv[0]+yn*nv[0]),Y:cy+R*(xw*wv[1]+yn*nv[1]),z}; };
   /* zoom : cible du suivi = milieu du limbe nocturne (là où chercher nuages d’altitude et aurores) */
   let tA=null, tB=0; for(let a=0;a<360;a+=3){ const u=Math.cos((a+.5)*RD), v=Math.sin((a+.5)*RD), xw=u*wv[0]+v*wv[1], yn=u*nv[0]+v*nv[1], la=Math.asin(Math.max(-1,Math.min(1,yn*cD)))/RD, lo=g.CM+Math.atan2(-xw,-yn*sD)/RD, dn=-mdot(mvec(la,((lo%360)+360)%360),s); if(dn>tB){ tB=dn; tA=a; } }
@@ -973,7 +973,7 @@ function mTimeline(cv,ts,win,HH){
   x.strokeStyle='#ffd27a'; x.lineWidth=1.5; x.beginPath(); x.moveTo(X(ts),2); x.lineTo(X(ts),h-20); x.stroke(); x.lineWidth=1;
 }
 /* phase et face nocturne : globe schématique (contour, grille blanche, face éclairée / nocturne) */
-function mPhase(cv,ts,H,det){ const nar=!det&&(cv.clientWidth||600)<470; const {x,w,h}=fitCanvas(cv,nar?H+96:H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h); const g=mGeo(ts), R=nar?Math.min(H*0.42,w*0.3):Math.min(h*0.42,w*(det&&w<470?0.15:0.2)), cx=nar?w/2:R+(det&&w<470?8:18), cy=nar?R+12:h/2;
+function mPhase(cv,ts,H,det){ const nar=!det&&(cv.clientWidth||600)<470; const {x,w,h}=fitCanvas(cv,nar?H+108:H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h); const g=mGeo(ts), R=nar?Math.min(H*0.42,w*0.3):Math.min(h*0.40,w*(det&&w<470?0.15:0.2)), cx=nar?w/2:R+(det&&w<470?8:18), cy=nar?R+12:h/2-7;   /* place sous le disque pour la longitude du méridien central */
   const P=g.P*RD, nv=[-Math.sin(P),-Math.cos(P)], wv=[Math.cos(P),-Math.sin(P)], s=mvec(g.Ds,g.SSL), cD=Math.cos(g.De*RD), sD=Math.sin(g.De*RD), dpr=DPR(), W=Math.round(w*dpr);
   const img=x.getImageData(0,0,W,Math.round(h*dpr)), d=img.data;
   for(let py=Math.max(0,Math.floor((cy-R)*dpr));py<Math.min(h*dpr,(cy+R)*dpr);py++) for(let px=Math.max(0,Math.floor((cx-R)*dpr));px<Math.min(W,(cx+R)*dpr);px++){
@@ -985,13 +985,20 @@ function mPhase(cv,ts,H,det){ const nar=!det&&(cv.clientWidth||600)<470; const {
   x.strokeStyle='rgba(255,255,255,.55)'; x.lineWidth=0.8;
   for(let lo=0;lo<360;lo+=30){ x.beginPath(); let on=false; for(let la=-90;la<=90;la+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }
   for(let la=-60;la<=60;la+=30){ x.beginPath(); let on=false; for(let lo=0;lo<=360;lo+=3){ const p=proj(la,lo); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); }
+  /* repères discrets : méridien central souligné et sa longitude ; autres méridiens numérotés à l’équateur, loin du bord */
+  { x.save(); x.strokeStyle='rgba(255,255,255,.9)'; x.lineWidth=1.3; x.setLineDash([4,3]); x.beginPath(); let on=false; for(let la=-90;la<=90;la+=2){ const p=proj(la,g.CM); if(p.z>0){ on?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y); on=true; } else on=false; } x.stroke(); x.setLineDash([]);
+    const fs=Math.max(9,Math.min(10.5,R/7)); x.font=fs+'px system-ui'; x.textAlign='center'; x.textBaseline='middle'; x.lineJoin='round';
+    const tx=(q,X,Y,a)=>{ x.lineWidth=2.5; x.strokeStyle='rgba(20,12,10,.45)'; x.strokeText(q,X,Y); x.fillStyle=`rgba(255,255,255,${a})`; x.fillText(q,X,Y); };
+    for(let lo=0;lo<360;lo+=30){ const dl=Math.abs(((lo-g.CM)%360+540)%360-180); if(dl<14) continue; const p=proj(0,lo); if(p.z<0.65) continue; tx(lo+'°',p.X,p.Y,.55); }
+    { const q='CM '+OW(nf(g.CM,1)), hw=x.measureText(q).width/2+3; tx(q,Math.max(hw,Math.min(w-hw,cx)),cy+R+9,.8); }
+    x.restore(); }
   // terminateur
   x.strokeStyle='#ffd27a'; x.lineWidth=1.4; x.beginPath(); let on=false; const sv=s, e1=Math.abs(sv[2])<0.9?[0,0,1]:[1,0,0], a1=[sv[1]*e1[2]-sv[2]*e1[1],sv[2]*e1[0]-sv[0]*e1[2],sv[0]*e1[1]-sv[1]*e1[0]], n1=Math.hypot(...a1), A1=a1.map(q=>q/n1), B1=[sv[1]*A1[2]-sv[2]*A1[1],sv[2]*A1[0]-sv[0]*A1[2],sv[0]*A1[1]-sv[1]*A1[0]];
   for(let k=0;k<=360;k+=3){ const c=Math.cos(k*RD), sn=Math.sin(k*RD), p=[A1[0]*c+B1[0]*sn,A1[1]*c+B1[1]*sn,A1[2]*c+B1[2]*sn], la=Math.asin(p[2])/RD, lo=(-Math.atan2(p[1],p[0])/RD+360)%360, q=proj(la,lo); if(q.z>0){ on?x.lineTo(q.X,q.Y):x.moveTo(q.X,q.Y); on=true; } else on=false; } x.stroke();
   x.strokeStyle='#fff'; x.lineWidth=1.5; x.beginPath(); x.arc(cx,cy,R,0,7); x.stroke(); x.lineWidth=1;
   const pn=proj(90,0); if(pn.z>0){ x.fillStyle='#fff'; x.beginPath(); x.arc(pn.X,pn.Y,2.5,0,7); x.fill(); }
   x.fillStyle='#dfe6f7'; x.font='12px system-ui'; x.textAlign='left'; const L=[M_('Éclairé {0} % · phase {1}°',nf(g.k*100,1),nf(g.i,1)),M_('Défaut d’éclairement {0}″ (diamètre {1}″)',nf(g.q,2),nf(g.D,2)),M_('Terminateur {0} (trait jaune)',ltTxt(g.LT)),`Phobos ≤ ${nf(9376/(g.dist*149597870.7)*206265,1)}″ · Deimos ≤ ${nf(23463/(g.dist*149597870.7)*206265,1)}″`,M_('Ls {0}° · magnitude {1}',nf(g.Ls,1),nf(g.mag,2))];
-  if(nar){ x.font='11.5px system-ui'; L.forEach((t_,i)=>x.fillText(t_,10,2*R+30+i*16)); } else { const x0=cx+R+(det&&w<470?10:18); let fs=12; x.font=fs+'px system-ui'; while(fs>8&&Math.max(...L.map(q=>x.measureText(q).width))>w-x0-6){ fs-=0.5; x.font=fs+'px system-ui'; } const lh=Math.min(16,fs*1.3,(h-8)/L.length); L.forEach((t_,i)=>x.fillText(t_,x0,cy-(L.length-1)*lh/2+i*lh+4)); } }
+  if(nar){ x.font='11.5px system-ui'; L.forEach((t_,i)=>x.fillText(t_,10,2*R+42+i*16)); } else { const x0=cx+R+(det&&w<470?10:18); let fs=12; x.font=fs+'px system-ui'; while(fs>8&&Math.max(...L.map(q=>x.measureText(q).width))>w-x0-6){ fs-=0.5; x.font=fs+'px system-ui'; } const lh=Math.min(16,fs*1.3,(h-8)/L.length); L.forEach((t_,i)=>x.fillText(t_,x0,cy-(L.length-1)*lh/2+i*lh+4)); } }
 function drawDetailMars(){
   const e=cur, ts=sliderTime(); DRAW_TS=ts; document.getElementById('stelBtn').href=stelUrl(e,ts);
   const v=altOf(ts), g=mGeo(ts), c=v.j<0?'var(--bad)':v.j<JMIN?'var(--warn)':'var(--ok)';
@@ -3039,6 +3046,8 @@ function jupiter(x,cx,cy,R){ if(!(R>0)) return;
   const rg=x.createRadialGradient(cx,cy,R*0.55,cx,cy,R*1.02); rg.addColorStop(0,'rgba(0,0,0,0)'); rg.addColorStop(1,'rgba(0,0,0,.45)');
   x.fillStyle=rg; x.fillRect(cx-R,cy-Rp,2*R,2*Rp); x.restore();
 }
+/* méridiens centraux des trois systèmes, discrets, en bas à gauche de l’image du globe (« CM » dans toutes les langues) */
+function cmTag(x,w,h,ts){ x.save(); x.font='11px system-ui'; x.textAlign='left'; x.textBaseline='alphabetic'; x.fillStyle='rgba(154,167,199,.85)'; x.fillText(`CM I ${nf(cmSys(ts,1),1)}° · II ${nf(cmSys(ts,2),1)}° · III ${nf(cmSys(ts,3),1)}°`,10,h-9); x.restore(); }
 function drawGlobe(e,ts){
   const H=MHc?MHc.c1:Math.min(380,Math.max(250,cv1.clientWidth*0.62));
   const {x,w,h}=fitCanvas(cv1,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
@@ -3056,7 +3065,7 @@ function drawGlobe(e,ts){
   // étiquettes des ombres
   S.forEach((o,i)=>{ if(o.sh){ label(x,t('ombre {0}',NAMES_DE[i+1]),cx+o.sh[0]*R,cy-o.sh[1]*R+(i%2?-10:18)/ZS,'#ffe9c9','11.5px system-ui'); } });
   zmEnd(x,w,h);
-  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-10,16);
+  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-10,16); cmTag(x,w,h,ts);
 }
 function drawMoon(x,o,s,cx,cy,R,inv){
   const X=cx+o.x*R, Y=cy-o.y*R; if(Math.abs(o.x)>3.2) return;
@@ -3537,7 +3546,7 @@ function drawGlobePlain(e,ts){
     label(x,NAMES[o.s],X,Y-r-6/ZS,o===e?SCOL[o.s]:'#c9d2ea',(o===e?'bold ':'')+'12px system-ui'); });
   near.filter(o=>o.sh && o.t1<=ts && ts<=o.t2).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,o===e?'#ffe9c9':'#d8cbb8',(o===e?'bold ':'')+'11.5px system-ui'); });
   zmEnd(x,w,h);
-  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-10,16);
+  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-10,16); cmTag(x,w,h,ts);
 }
 
 /* ---------- export ---------- */
@@ -3804,7 +3813,7 @@ function jnGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x
       satBody(x,X,Y,r,o.s); x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; label(x,NAMES[o.s],X,Y-r-6/ZS,SCOL[o.s],'bold 12px system-ui'); });
     near.filter(o=>o.sh).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,'#ffe9c9','11.5px system-ui'); }); });
   zmEnd(x,w,h); zbarUpd();
-  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(JN.ori==='sky'?t('N ↑   E ←'):t('N ↑   O →'),w-10,16); }
+  x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(JN.ori==='sky'?t('N ↑   E ←'):t('N ↑   O →'),w-10,16); cmTag(x,w,h,ts); }
 function jnCfg(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCfg'), {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   // vue d'ensemble toujours avec l'équateur de Jupiter à l'horizontale (plus compacte et plus lisible)
   const S=sceneLow(ts), maxX=Math.max(...S.map(o=>Math.abs(o.x)))+1.5, R=Math.min((w/2-12)/maxX,h/2/2.4), cx=w/2, cy=h/2;
@@ -3860,7 +3869,7 @@ const FITH={jn:null,mn:null}; let FITQ={};
 function pevFit(P,H0,redraw,evId){ if(FITQ[P]) return; FITQ[P]=1; requestAnimationFrame(()=>{ FITQ[P]=0; if(document.body.classList.contains('mobile')) return;
   const pan=document.getElementById(P+'Panel'); if(!pan||!pan.offsetHeight) return; let over=pan.offsetHeight-(innerHeight-16);
   if(evId){ const ev=document.getElementById(evId); if(ev) over+=(34+4*22)-ev.offsetHeight; }
-  const rc=document.getElementById(P==='jn'?'jnRight':'mnInfo'), rH=rc&&rc.parentNode.classList.contains(P+'grid')?rc.offsetHeight+(parseFloat(getComputedStyle(rc).marginTop)||0):0; /* le globe peut au moins remplir la hauteur de la colonne voisine, sans rien abaisser */
+  const rc=document.getElementById(P==='jn'?'jnRight':'mnRight'), rH=rc&&rc.parentNode.classList.contains(P+'grid')?rc.offsetHeight+(parseFloat(getComputedStyle(rc).marginTop)||0):0; /* le globe peut au moins remplir la hauteur de la colonne voisine, sans rien abaisser */
   const Hc=FITH[P]??H0, n=Math.max(330,Math.min(H0,Math.max(Math.round(Hc-over),Math.floor(rH)))); if(Math.abs(n-Hc)>2){ FITH[P]=n; redraw(); } }); }
 window.addEventListener('resize',()=>{ FITH.jn=FITH.mn=null; });
 function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.contains('mobile')); jnHead(); const ts=jnTs(), mob=document.body.classList.contains('mobile'), cv=document.getElementById('jnCv');
@@ -3898,7 +3907,11 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
   // « Mars cette nuit » : globe animé de la nuit choisie
   const mn={A:null,w:null,play:null,range:pevRgGet('mars')}, mnCv=document.getElementById('mnCv'), mnSl=document.getElementById('mnSl');
   const mnIso=A=>{ const d=new Date(A+3600000+tzOff(A+3600000)*3600000); return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); };
-  function mnLayout(mob){ const P=document.getElementById('mnPanel'), info=document.getElementById('mnInfo'), g=P.querySelector('.mngrid'); const wx=P.querySelector('[data-mt=mn_wx]'), alt=document.getElementById('mnAlt').parentNode; if(mob&&info.parentNode===g){ P.appendChild(info); P.appendChild(wx); } else if(!mob&&info.parentNode!==g){ g.appendChild(info); P.insertBefore(wx,alt); } P.classList.toggle('mnMob',mob); }
+  function mnLayout(mob){ const P=document.getElementById('mnPanel'), info=document.getElementById('mnInfo'), g=P.querySelector('.mngrid'); const wx=P.querySelector('[data-mt=mn_wx]'), alt=document.getElementById('mnAlt').parentNode; const rt=document.getElementById('mnRight'), ph=document.getElementById('mnPhB'), g2=P.querySelector('.mngrid2');
+    if(mob&&info.parentNode===rt){ P.appendChild(info); P.appendChild(wx); } else if(!mob&&info.parentNode!==rt){ rt.insertBefore(info,rt.firstChild); P.insertBefore(wx,alt); }
+    /* ordinateur : « Phase et face nocturne » sous les cases, à droite du globe (comme « Configuration générale » pour Jupiter), et le méridien central des formations en pleine largeur */
+    if(mob&&ph.parentNode!==g2){ g2.appendChild(ph); g2.style.gridTemplateColumns=''; } else if(!mob&&ph.parentNode!==rt){ rt.appendChild(ph); g2.style.gridTemplateColumns='1fr'; }
+    P.classList.toggle('mnMob',mob); }
   function mnUrl(){ try{ pevSetUrl('mars',mn.w[0]+(mn.w[1]-mn.w[0])*(+document.getElementById('mnSl').value)/1000); }catch(_){} }
   function mnHead(){ if(mn.A==null) return; const tn=mn.A===tonightStart(), h=document.getElementById('mnH'), b=document.getElementById('mnNow');
     h.innerHTML=tn?((MI[LANG]&&MI[LANG].mn_h)||'Mars cette nuit'):''+M_('Mars, soirée du {0}',pevEveDate(mn.A)); b.style.display=''; b.style.visibility=tn?'hidden':''; { const o=document.getElementById('mnOut'), out=mOut(mn.A+DAY/2); o.style.display=out?'':'none'; o.textContent=out?M_('Saison {0}',seasonOf('mars',mn.A+DAY/2))+' — '+M_('Hors saison 2026-2027 : aspect de Mars calculé (orientation, phase, méridien central, formations), sans bulletin COMEA ni liste des phénomènes de la saison.'):''; } b.textContent='↺ '+t('Cette nuit'); b.title=t('Revenir à la nuit en cours'); }
@@ -3928,7 +3941,7 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
       mGlobe(mnCv,ts,Math.round(Math.min(cw,av*0.37))); mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY],Math.round(av*0.21)); mPhase(document.getElementById('mnPh'),ts,Math.round(av*0.15),1); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY],Math.round(av*0.19)); }
     else { // ordinateur : le globe ne dépasse pas la hauteur de l’écran sous son bord supérieur (page en haut), minimum 380 px
       const top=mnCv.getBoundingClientRect().top-document.getElementById('mnPanel').getBoundingClientRect().top, av=innerHeight-top-14; { const H0=Math.round(Math.min(Math.min(520,mnCv.clientWidth||480)*0.92,Math.max(380,av))); mGlobe(mnCv,ts,Math.min(H0,FITH.mn??H0)); pevFit('mn',H0,mnDraw); }
-    mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY]); mPhase(document.getElementById('mnPh'),ts,170); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY]); }
+    mTimeline(document.getElementById('mnTl'),ts,[mn.A,mn.A+DAY]); mPhase(document.getElementById('mnPh'),ts,140); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',[mn.A,mn.A+DAY]); }
     pevBand(mnSl,mn.w); pevRgBtn('mnRg',mn.range); { const L=document.getElementById('mnTime'); if(!L.dataset.edit) L.textContent=`${fDate(ts)} ${fTime(ts,!mn.play&&!(mn.rt&&mn.rt.on))}`+(mn.rt?mn.rt.badge(ts):''); if(mn.rt) pevTimeFit(L,mn.rt.samples(ts)); }
     document.getElementById('mnTitle').textContent='— '+M_('nuit du {0} · de {1} (Mars à {2}°) à {3} ({4})',fDate(mn.A+3600000),fTime((mn.w0||mn.w)[0]),JMIN,fTime((mn.w0||mn.w)[1]),mn.why||M_('lever du jour'));
     const it=(b,l)=>`<div><b>${b}</b><span>${l}</span></div>`;
