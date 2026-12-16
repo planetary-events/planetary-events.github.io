@@ -145,7 +145,8 @@ function jupiter(x,cx,cy,R){ if(!(R>0)) return;
   x.fillStyle=rg; x.fillRect(cx-R,cy-Rp,2*R,2*Rp); x.restore();
 }
 /* méridiens centraux des trois systèmes, discrets, en bas à gauche de l’image du globe (« CM » dans toutes les langues) */
-function cmTag(x,w,h,ts){ x.save(); x.font='11px system-ui'; x.textAlign='left'; x.textBaseline='alphabetic'; x.fillStyle='rgba(154,167,199,.85)'; x.fillText(`CM I ${nf(cmSys(ts,1),1)}° · II ${nf(cmSys(ts,2),1)}° · III ${nf(cmSys(ts,3),1)}°`,10,h-9); x.restore(); }
+function cmTag(x,w,h,ts){ x.save(); x.font='11px system-ui'; x.textAlign='left'; x.textBaseline='alphabetic'; x.fillStyle='rgba(154,167,199,.85)'; let dy=0; try{ if(typeof FS!=='undefined'&&FS.cv===x.canvas){ const b=document.getElementById('fsBar'), r=x.canvas.getBoundingClientRect(); if(b&&r.height) dy=Math.max(0,r.bottom-b.getBoundingClientRect().top)*h/r.height; } }catch(_){}   /* plein écran : au-dessus de la barre */
+  x.fillText(`CM I ${nf(cmSys(ts,1),1)}° · II ${nf(cmSys(ts,2),1)}° · III ${nf(cmSys(ts,3),1)}°`,10,h-9-dy); x.restore(); }
 function drawGlobe(e,ts){
   const H=MHc?MHc.c1:Math.min(380,Math.max(250,cv1.clientWidth*0.62));
   const {x,w,h}=fitCanvas(cv1,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
