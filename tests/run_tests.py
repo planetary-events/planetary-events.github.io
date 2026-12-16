@@ -232,6 +232,15 @@ async def t_scenarios(b, U):
     a0 = await cvh(); bb = await (await pg.query_selector('#jnCv')).bounding_box()
     await pg.mouse.move(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2); await pg.mouse.down(); await pg.mouse.move(bb['x'] + bb['width'] * 0.95, bb['y'] + bb['height'] / 2, steps=8); await pg.mouse.up(); await pg.wait_for_timeout(400)
     a1 = await cvh(); ok('plein écran 1:1 : l’image se déplace', a1[0] == 1 and abs(a1[1]) > 0.5 and abs(a1[2] - a0[2]) > 30, [a0, a1]); await ctx.close()
+    # « … cette nuit » : la barre et l’heure gardent leur place (lecture, passage de minuit)
+    for pl, P in (('jupiter', 'jn'), ('mars', 'mn')):
+        ctx, pg = await page(b, f'{U}?planet={pl}&lang=fr&t=2026-12-16T21:00Z')
+        M = lambda: pg.evaluate(f"(()=>{{ const s=document.getElementById('{P}Sl').getBoundingClientRect(), r=document.getElementById('{P}Time').getBoundingClientRect(); return [Math.round(s.width),Math.round(r.top-s.top)]; }})()")
+        res = []
+        for v in (20, 500, 980):
+            await pg.evaluate("(()=>{ const sl=document.getElementById('%sSl'); sl.value=%d; sl.dispatchEvent(new Event('input')); })()" % (P, v)); await pg.wait_for_timeout(80); res.append(await M())
+        await pg.click(f'#{P}Play'); await pg.wait_for_timeout(300); res.append(await M()); await pg.click(f'#{P}Play')
+        ok(f'{pl} : barre de temps et heure stables (lecture, minuit)', len(set(map(tuple, res))) == 1, res); await ctx.close()
     # temps réel hors de la période d’observation : « ◐ observable » l’emporte
     for pl, P in (('jupiter', 'jn'), ('mars', 'mn')):
         ctx, pg = await page(b, f'{U}?planet={pl}&lang=fr', now='2026-12-15T11:30:00Z')
