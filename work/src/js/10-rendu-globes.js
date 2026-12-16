@@ -561,10 +561,10 @@ function jnGen(A){ if(GEN.A===A) return;
   const rj=98.47/jDistAU(A+DAY/2), hidAt=(i,q)=>stOf(q)[i][2];
   for(let i=0;i<4;i++){ const s=i+1;
     for(const sh of [0,1]) for(const [t1,t2] of IV[i][sh]){ if(t2<A||t1>A+DAY) continue; const tm=(t1+t2)/2, P=sh?e5Sat(tm+SHDT(tm),1)[i]:e5Sat(tm)[i];
-      const e={id:'g'+GEN.ev.length,k:'TR',sh,s,t1,t2,tm,y:P[1],rj,dur:(t2-t1)/60000,src:'calc',srcd:t('calcul de la page (théorie E5)'),e5:null,gen:1}; GEN.tr.push(e); GEN.ev.push(e); TRL.push(e); }
+      const e=setFC({id:'g'+GEN.ev.length,k:'TR',sh,s,t1,t2,tm,y:P[1],rj,dur:(t2-t1)/60000,src:'calc',srcd:t('calcul de la page (théorie E5)'),e5:null,gen:1}); GEN.tr.push(e); GEN.ev.push(e); TRL.push(e); }
     for(const [e1,e2] of IV[i][3]){ if(e2<A||e1>A+DAY) continue; const tD=hidAt(i,e1-60000)?null:e1, tR=hidAt(i,e2+60000)?null:e2; if(tD==null&&tR==null) continue;
       const r=[s,tD,tR]; GEN.je.push(r); D.je.push(r); const t1=tD??tR, t2=tR??tD;
-      GEN.ev.push({id:'g'+GEN.ev.length,k:'JE',s,tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'calc',srcd:t('calcul de la page (théorie E5)'),gen:1}); } }
+      GEN.ev.push(setFC({id:'g'+GEN.ev.length,k:'JE',s,tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'calc',srcd:t('calcul de la page (théorie E5)'),gen:1})); } }
   const hw=90/870.27*DAY, spots=[[null,grsL]].concat(SPOTS.BA&&A>=BA_FROM?[['BA',ts=>spotLon('BA',ts)]]:[]);
   for(const [f,L] of spots){ let q=A; while(q<A+DAY){ let tr=q+(((L(q)-cmII(q))%360+360)%360)/870.27*DAY; tr+=wrap180(L(tr)-cmII(tr))/870.27*DAY; tr+=wrap180(L(tr)-cmII(tr))/870.27*DAY;
       if(tr>=A&&tr<A+DAY) GEN.ev.push(Object.assign({id:'g'+GEN.ev.length,k:'GTR',t1:tr-hw,t2:tr+hw,tm:tr,dur:2*hw/60000,src:'calc',gen:1},f?{f}:{})); q=tr+0.2*DAY; } }

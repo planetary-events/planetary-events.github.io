@@ -173,7 +173,7 @@ function renderTonight(loading){
   }
   if(ow){ if(EV.some(q=>q.k==='DT'&&!q.cats)) buildCats();
     const tk=q=>MARS?((q.f==='CRN'||q.f==='CRU')?q.t1:q.tm):q.k==='GTR'?q.tm:q.t1,   /* heure affichée : sert au tri et, en plage 24 h, à la fenêtre */ evs=(tonPl()==='jupiter'?jnEVs(A):EV).filter(q=>(!q.f||(MARS&&q.f!=='KEY'))&&(q.t2>ow[0]&&q.t1<ow[1]||tonRg()==='24'&&tk(q)>=A&&tk(q)<A+DAY&&tonUp(tk(q)))).sort((p,q)=>tk(p)-tk(q));
-    const sh=q=>MARS?`<b>${fTime((q.f==='CRN'||q.f==='CRU')?q.t1:q.tm)}</b> ${escH((q.f==='CRN'||q.f==='CRU')?MF[q.f].n:MF[q.f].n+' ('+M_('CM')+')')}`:q.k==='GTR'?`<b>${fTime(q.tm)}</b> ${t('GTR')} <span class="small">(${t('méridien central')})</span>`:`<b>${fTime(q.t1)}</b> ${escH(title(q))}`;
+    const sh=q=>MARS?`<b>${fTime((q.f==='CRN'||q.f==='CRU')?q.t1:q.tm)}</b> ${escH((q.f==='CRN'||q.f==='CRU')?MF[q.f].n:MF[q.f].n+' ('+M_('CM')+')')}`:q.k==='GTR'?`<b>${fTime(q.tm)}</b> ${t('GTR')} <span class="small">(${t('méridien central')})</span>`:`<b>${fTime(dT1(q))}</b> ${escH(title(q))}`;
     if(!pevSeason(A+DAY/2)&&(tonPl()==='mars'||GEN.A!==A)) h+=`<div class="tonEv"><span class="small">${t('Hors saison : phénomènes non listés')}</span></div>`; else
     h+=`<div class="tonEv">${evs.length?evs.map(q=>`<a href="#" data-i="${EV.indexOf(q)}">${sh(q)}</a>`).join(' <span class="tsep">·</span> '):`<span class="small">${t('aucun phénomène majeur')}</span>`}</div>`; }
   el.innerHTML=h.replace('%%SYN%%','');
@@ -290,7 +290,7 @@ function phemuFact(e){
     • <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">${t('Campagne PHEMU de l’IMCCE')} ↗</a> — ${t('identifiant d’observateur et envoi des mesures : {0}','<a href="mailto:phemu@imcce.fr">phemu@imcce.fr</a>')}</span>`); }
 
 /* ===== Agenda groupé ===== */
-function icsEvent(e){ const desc=(e.k==='DT'?e.objs.map(o=>dtObjTxt(o)+' '+fTime(o.t1)+'-'+fTime(o.t2)).join(' / '):e.df!==undefined?`${t('Chute d’éclat')} ${e.df} %, ${t('impact')} ${e.imp}`:title(e))+` — ${SITE.name} : ${e.v.t}, `+t('Jupiter {0}° · Soleil {1}°',e.jup[1],e.sun[1]);
+function icsEvent(e){ const desc=(e.k==='DT'?e.objs.map(o=>dtObjTxt(o)+' '+fTime(dT1(o))+'-'+fTime(dT2(o))).join(' / '):e.df!==undefined?`${t('Chute d’éclat')} ${e.df} %, ${t('impact')} ${e.imp}`:title(e))+` — ${SITE.name} : ${e.v.t}, `+t('Jupiter {0}° · Soleil {1}°',e.jup[1],e.sun[1]);
   const fold=s=>{ const o=[]; while(s.length>73){ o.push(s.slice(0,73)); s=' '+s.slice(73); } o.push(s); return o.join('\r\n'); };
   const esc2=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
   return ['BEGIN:VEVENT','UID:phemu-'+e.id+'-'+e.t1+'@jupiter','DTSTAMP:'+icsT(Date.now()),'DTSTART:'+icsT(e.t1-5*60000),'DTEND:'+icsT(e.t2+5*60000),fold('SUMMARY:'+esc2(title(e))),fold('DESCRIPTION:'+esc2(desc)),'END:VEVENT'].join('\r\n'); }

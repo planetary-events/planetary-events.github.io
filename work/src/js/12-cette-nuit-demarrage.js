@@ -98,8 +98,8 @@ function jnEvDraw(ts){ const cv=document.getElementById('jnEv'), rows=JN.rows, m
     if(q.k==='GTR'){ x.globalAlpha=.3; x.fillStyle=c; x.fillRect(x1,y-6,x2-x1,12); x.globalAlpha=1; x.fillStyle=c; x.fillRect(X(q.tm)-1.5,y-9,3,18); }
     else if(q.k==='JE'){ x.fillStyle='#4a5370'; x.fillRect(x1,y-6,x2-x1,12); x.strokeStyle=c; x.strokeRect(x1+.5,y-5.5,x2-x1-1,11); } // satellite dans l'ombre : barre sombre
     else { x.globalAlpha=.85; x.fillStyle=c; x.fillRect(x1,y-6,x2-x1,12); x.globalAlpha=1; }
-    x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; const tx=fTime(q.k==='GTR'?q.tm:q1); if(x1-6>pl+30) x.fillText(tx,x1-5,y+4);
-    if(q.k==='JE'){ const oc=jeOccOf(q), et=fTime(q2)+(q.tR==null?' ('+t('derrière Jupiter')+')'+(oc.em?' · '+t('émersion {0}',fTime(oc.em)):''):q.tD==null&&oc.im?' · '+t('immersion {0}',fTime(oc.im)):''); x.textAlign='left'; if(x2+6+x.measureText(et).width<w-4) x.fillText(et,x2+5,y+4); else { x.textAlign='right'; if(x1-60>pl) {} } } });
+    x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; const tx=fTime(q.k==='GTR'?q.tm:(q.f1??q1)); if(x1-6>pl+30) x.fillText(tx,x1-5,y+4);
+    if(q.k==='JE'){ const oc=jeOccOf(q), et=fTime(q.tR!=null?q.fR:q2)+(q.tR==null?' ('+t('derrière Jupiter')+')'+(oc.em?' · '+t('émersion {0}',fTime(oc.em)):''):q.tD==null&&oc.im?' · '+t('immersion {0}',fTime(oc.im)):''); x.textAlign='left'; if(x2+6+x.measureText(et).width<w-4) x.fillText(et,x2+5,y+4); else { x.textAlign='right'; if(x1-60>pl) {} } } });
   const xn=X(ts); x.strokeStyle='#ffd27a'; x.lineWidth=2; x.beginPath(); x.moveTo(xn,3); x.lineTo(xn,h-22); x.stroke(); x.lineWidth=1; }
 function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts), st=jnStatus(ts), dp=dispAt(aa.alt);
   const nx=f=>{ const q=jnEVs(JN.A).filter(e=>e.k==='GTR'&&(f?e.f===f:!e.f)&&e.tm>=ts).sort((p,q)=>p.tm-q.tm)[0]; return q?fTime(q.tm):'—'; };
@@ -152,7 +152,7 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
   jnDraw(); setTimeout(jnDraw,800); JN.rt.auto(); }
 /*@JS_END@*//* ---------- démarrage ---------- */
 let pref=null; try{pref=localStorage.getItem('phemuMobile');}catch(_){}
-buildCats(); buildTR(); buildJE(); buildGTR(); computeMutIn(); EV.forEach(e=>{ if(e._split) visEv(e); });
+buildCats(); buildTR(); buildJE(); dtFC(); buildGTR(); computeMutIn(); EV.forEach(e=>{ if(e._split) visEv(e); });
 if(PF&&PF.zoom&&/^(0|4|8|16)$/.test(PF.zoom)) document.getElementById('zoom').value=PF.zoom;
 applySite(false);
 try{ if(!localStorage.getItem('phemuSite')) document.getElementById('siteCur').insertAdjacentHTML('beforeend','<div style="color:var(--accent,#ffd27a);margin-top:2px">'+t('Première visite ? Cliquez sur « 📍 Ma position » ou cherchez votre localité.')+'</div>'); }catch(_){}

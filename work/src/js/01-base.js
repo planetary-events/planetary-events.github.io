@@ -191,9 +191,20 @@ function titleHTML(e){
 }
 function sats(e){ return e.k==='NIGHT'? new Set([1,2,3,4]) : e.k==='DT'? new Set(e.objs.map(o=>o.s)) : e.k==='TR'||e.k==='JE'? new Set([e.s]) : e.k==='GTR'? new Set() : new Set([e.a,e.b]); }
 const isGlobe=e=>e.k==='DT'||e.k==='TR'||e.k==='GTR'||e.k==='JE'||e.k==='JE', isPlain=e=>e.k==='TR'||e.k==='GTR'||e.k==='JE';
-function buildTR(){ for(const r of D.tr){ const e={id:EV.length,k:'TR',sh:r[0],s:r[1],t1:r[2],t2:r[3],tm:(r[2]+r[3])/2,y:r[4]/1000,rj:r[5]/10,dur:(r[3]-r[2])/60000,src:'IMCCE',srcd:'IMCCE (heures) · position E5',e5:r.length>6?[r[6],r[7]]:null}; EV.push(e); TRL.push(e); } NTR=TRL.length; }
-function buildJE(){ for(const r of D.je){ const tD=r[1], tR=r[2], t1=tD??tR, t2=tR??tD;
-    EV.push({id:EV.length,k:'JE',s:r[0],tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'IMCCE',srcd:'IMCCE (phénomènes des satellites)'}); NTR++; } }
+/* heures affichées = premier contact (convention IMCCE depuis 2024, SSP) ; les instants internes t1/t2/tD/tR restent au centre du satellite (géométrie des animations).
+   Durées des contacts : SSP dans la saison 2026-2027, valeurs typiques (médianes SSP) en dehors. */
+function durTyp(k,s){ return ((D.durt||{})[k+s])||[0,3.6,3.85,8.15,10.1][s]; }
+function fcAt(c,d){ return c==null?null:c-d*30000; }
+function dT1(e){ return e.f1??e.t1; } function dT2(e){ return e.f2??e.t2; }
+function setFC(e,d1,d2){ if(e.k==='TR'){ const k=e.sh?'OM':'PA'; e.d1=d1??durTyp(k,e.s); e.d2=d2??durTyp(k,e.s); e.f1=fcAt(e.t1,e.d1); e.f2=fcAt(e.t2,e.d2); }
+  else if(e.k==='JE'){ e.dD=d1??durTyp('ÉC',e.s); e.dR=d2??durTyp('ÉC',e.s); e.fD=fcAt(e.tD,e.dD); e.fR=fcAt(e.tR,e.dR); e.f1=e.fD??e.fR; e.f2=e.fR??e.fD; } return e; }
+/* doubles passages : chaque objet reprend le premier contact de son passage ; début et fin affichés = premier contact de l’objet qui les détermine */
+function dtFC(){ for(const e of EV){ if(e.k!=='DT'||!e.objs) continue; for(const o of e.objs){ const m=TRL.filter(q=>q.s===o.s&&!!q.sh===(o.k==='S')&&Math.abs(q.t1-o.t1)<10*60000)[0]; if(m){ o.f1=m.f1; o.f2=m.f2; } }
+    const near=(k,t)=>e.objs.filter(o=>o[k]!=null).sort((p,q)=>Math.abs(p[k]-t)-Math.abs(q[k]-t))[0]; const a=near('t1',e.t1), b=near('t2',e.t2);
+    if(a&&a.f1!=null) e.f1=e.t1-(a.t1-a.f1); if(b&&b.f2!=null) e.f2=e.t2-(b.t2-b.f2); } }
+function buildTR(){ D.tr.forEach((r,i)=>{ const e={id:EV.length,k:'TR',sh:r[0],s:r[1],t1:r[2],t2:r[3],tm:(r[2]+r[3])/2,y:r[4]/1000,rj:r[5]/10,dur:(r[3]-r[2])/60000,src:'IMCCE',srcd:'IMCCE (heures) · position E5',e5:r.length>6?[r[6],r[7]]:null}; const dd=(D.trd||[])[i]||[]; setFC(e,dd[0],dd[1]); EV.push(e); TRL.push(e); }); NTR=TRL.length; }
+function buildJE(){ D.je.forEach((r,i)=>{ const tD=r[1], tR=r[2], t1=tD??tR, t2=tR??tD, dd=(D.jed||[])[i]||[];
+    EV.push(setFC({id:EV.length,k:'JE',s:r[0],tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'IMCCE',srcd:'IMCCE (phénomènes des satellites)'},dd[0],dd[1])); NTR++; }); }
 function jeTxt(e){ return e.tD&&e.tR?t('disparition et réapparition'):e.tD?t('disparition dans l’ombre'):t('réapparition hors de l’ombre'); }
 function rjAt(ts){ let b=TRL[0]; for(const o of TRL){ if(Math.abs(o.tm-ts)<Math.abs(b.tm-ts)) b=o; } return b.rj; }
 function buildGTR(){ EV.length=NBASE+NTR; const end=T0+NDAYS*DAY; let t=T0;

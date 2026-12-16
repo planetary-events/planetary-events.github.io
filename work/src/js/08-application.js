@@ -43,7 +43,7 @@ function shade(hex,f){ const n=parseInt(hex.slice(1),16); const r=(n>>16)*f|0,g=
 function closeNow(mm,ts){ const x=cv3.getContext('2d'), w=cv3.clientWidth, h=parseFloat(cv3.style.height)||200, ML=moonsLow(ts), L=[];
   for(const s of [...new Set([mm.a,mm.b])]){ const o=ML[s-1];
     if(o.z>0&&o.x*o.x+(o.y*FLAT)**2<1) L.push(t('{0} derrière Jupiter',NAMES[s]));
-    else { const r=D.je.find(r=>r[0]===s&&Math.abs((r[1]??r[2])-ts)<6*3600000&&(()=>{ const [p,q]=jeInt(r); return p<=ts&&ts<=q; })()); if(r) L.push(t('{0} dans l’ombre de Jupiter jusqu’à {1}',NAMES[s],fTime(jeInt(r)[1]))); } }
+    else { const r=D.je.find(r=>r[0]===s&&Math.abs((r[1]??r[2])-ts)<6*3600000&&(()=>{ const [p,q]=jeInt(r); return p<=ts&&ts<=q; })()); if(r) L.push(t('{0} dans l’ombre de Jupiter jusqu’à {1}',NAMES[s],fTime(r[2]!=null?r[2]-(((D.jed||[])[D.je.indexOf(r)]||[])[1]??durTyp('ÉC',s))*30000:jeInt(r)[1]))); } }
   if(!L.length) return; x.save(); x.font='bold 12px system-ui'; const tx='⚠ '+t('En ce moment :')+' '+L.join(' · '), tw=x.measureText(tx).width;
   x.fillStyle='rgba(3,5,12,.82)'; x.fillRect(Math.max(4,w/2-tw/2-8),h-28,Math.min(w-8,tw+16),20); label(x,tx,w/2,h-13,'#ffcf9e','bold 12px system-ui'); x.restore(); }
 function drawClose(e,m,cv,Hc){
