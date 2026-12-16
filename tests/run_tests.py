@@ -241,6 +241,14 @@ async def t_scenarios(b, U):
             await pg.evaluate("(()=>{ const sl=document.getElementById('%sSl'); sl.value=%d; sl.dispatchEvent(new Event('input')); })()" % (P, v)); await pg.wait_for_timeout(80); res.append(await M())
         await pg.click(f'#{P}Play'); await pg.wait_for_timeout(300); res.append(await M()); await pg.click(f'#{P}Play')
         ok(f'{pl} : barre de temps et heure stables (lecture, minuit)', len(set(map(tuple, res))) == 1, res); await ctx.close()
+    # animation d’un phénomène en plein écran : barre de longueur constante, informations sur une ligne en dessous
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr')
+    await pg.evaluate("openDetail(EV.find(q=>q.k==='OC'&&q.tm>Date.parse('2026-12-01')))"); await pg.wait_for_timeout(1000)
+    await pg.evaluate("fsOpen(document.getElementById('cv1'))"); await pg.wait_for_timeout(800); ws = set()
+    for v in (0, 0.25, 0.5, 0.75, 1):
+        await pg.evaluate("(()=>{sl.value=+sl.min+(%s)*(sl.max-sl.min); drawDetail();})()" % v); await pg.wait_for_timeout(120)
+        ws.add(tuple(await pg.evaluate("[Math.round(document.getElementById('fsSl').getBoundingClientRect().width),document.getElementById('fsInfo').textContent.length>10]")))
+    ok('phénomène plein écran : barre constante, informations en dessous', len(ws) == 1 and list(ws)[0][1], ws); await ctx.close()
     # temps réel hors de la période d’observation : « ◐ observable » l’emporte
     for pl, P in (('jupiter', 'jn'), ('mars', 'mn')):
         ctx, pg = await page(b, f'{U}?planet={pl}&lang=fr', now='2026-12-15T11:30:00Z')
