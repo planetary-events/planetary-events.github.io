@@ -45,7 +45,7 @@ function zmReset(){ ZM.z=1; ZM.u=0; ZM.v=0; ZM.follow=!!ZM.f0; }
 function zmBegin(w,h,cx,cy,R,tg,zmax,fl,zmin){ ZM.geo={w,h,cx,cy,R,fl:fl||FLAT}; ZM.on=true; ZM.zmax=zmax||8; ZM.zmin=Math.min(1,zmin||1); ZM.tg=tg||null;
   if(tg) ZM.auto=Math.max(2,Math.min(ZM.zmax,(Math.min(w,h)/2)/(R*(tg[2]*1.25+0.18))));
   ZM.z=Math.max(ZM.zmin,Math.min(ZM.zmax,ZM.z));
-  if(Math.abs(ZM.z-1)<0.001) ZM.z=1; if(ZM.z>1.001&&ZM.follow&&tg){ ZM.u=tg[0]; ZM.v=tg[1]; }   /* l’image reste où on l’a placée (⤢ : vue entière centrée) */
+  if(Math.abs(ZM.z-1)<0.001) ZM.z=1; if(ZM.z>1.001&&ZM.follow&&tg){ ZM.u=tg[0]; ZM.v=tg[1]; }   /* l’image reste où on l’a placée (1:1 : vue entière centrée) */
   ZM.u=Math.max(-30,Math.min(30,ZM.u)); ZM.v=Math.max(-30,Math.min(30,ZM.v));   /* tout le système des satellites (Callisto ≈ 26 rayons) */
   if(ZM.z>1&&!TEX_HI_ST) texHiLoad();
   return {z:ZM.z,X:cx+ZM.u*R,Y:cy-ZM.v*R}; }
@@ -62,10 +62,10 @@ function zmZoom(f,px,py){ if(!ZM||!ZM.on||!ZM.geo) return; const G=ZM.geo, z0=ZM
   if((z0-1)*(z1-1)<0||Math.abs(z1-1)<0.03) z1=1;   // passage par la vue normale
   if(!(ZM.follow&&ZM.tg&&z1>1)&&px!=null){ const R=G.R, mx=(px-G.w/2)/z0+G.cx+ZM.u*R, my=(py-G.h/2)/z0+G.cy-ZM.v*R, nx=mx-(px-G.w/2)/z1, ny=my-(py-G.h/2)/z1; ZM.u=(nx-G.cx)/R; ZM.v=-(ny-G.cy)/R; }
   ZM.z=z1; zmRedraw(); }
-/* ---------- plein écran de chaque fenêtre de dessin (⛶) ---------- */
+/* ---------- plein écran de chaque fenêtre de dessin (⤢) ---------- */
 var FS={cv:null,ph:null,real:false,hist:false,ctx:null,raf:0,ov:''}, FS_IDS=['cv1','cv2','cv3','cv4','jnCv','jnCfg','jnEv','jnAlt','mnCv','mnTl','mnPh','mnAlt'], FS_HI=new Set(['cv1','cv3','jnCv','jnCfg','mnCv']);
 for(const id of FS_IDS){ const c=document.getElementById(id); if(!c) continue; const w=document.createElement('div'); w.className='fsw'; c.parentNode.insertBefore(w,c); w.appendChild(c);
-  const b=document.createElement('button'); b.type='button'; b.className='fsBtn'+(FS_HI.has(id)?' hi':''); b.textContent='⛶'; b.title=t('Plein écran'); b.setAttribute('aria-label',b.title); b.onclick=ev=>{ ev.stopPropagation(); FS.cv===c?fsClose():fsOpen(c); }; w.appendChild(b); }
+  const b=document.createElement('button'); b.type='button'; b.className='fsBtn'+(FS_HI.has(id)?' hi':''); b.textContent='⤢'; b.title=t('Plein écran'); b.setAttribute('aria-label',b.title); b.onclick=ev=>{ ev.stopPropagation(); FS.cv===c?fsClose():fsOpen(c); }; w.appendChild(b); }
 const fsBox=document.createElement('div'); fsBox.id='fsBox'; fsBox.innerHTML='<div id="fsArea"></div><div id="fsBar"><button type="button" id="fsPlay">▶</button><button type="button" id="fsStop">■</button><select id="fsSpd" class="pevSpd"><option value="0.5">×½</option><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option><option value="real">Vitesse réelle</option></select><button type="button" id="fsLive" class="liveBtn" style="display:none">●</button><input type="range" id="fsSl"><span id="fsTime"></span><div id="fsInfo" style="display:none"></div><button type="button" id="fsRg" style="display:none"></button><button type="button" id="fsRot" style="display:none">↻</button><button type="button" id="fsClose">✕</button></div>'; document.body.appendChild(fsBox);
 function fsCtx(c){ const id=c.id, p=id.startsWith('jn')?'jn':id.startsWith('mn')?'mn':''; return p?{play:p+'Play',stop:p+'Stop',sl:p+'Sl',time:p+'Time',spd:p+'Spd'}:{play:'playBtn',stop:'stopBtn',sl:'slider',time:'tlabel',spd:'speedSel'}; }
 function fsRedraw(){ const c=FS.cv; if(!c) return; const a=document.getElementById('fsArea'); c._fsH=Math.max(120,a.clientHeight); try{ (c._redraw||drawDetail)(); }catch(_){} }
@@ -85,7 +85,7 @@ function fsOpen(c){ if(FS.cv) fsClose(true); texHiLoad(); FS.cv=c; FS.ctx=fsCtx(
     if(pr&&pr.then) pr.then(lockL).catch(()=>{ FS.real=false; }); else lockL(); }catch(_){ FS.real=false; } }
   requestAnimationFrame(()=>{ fsRedraw(); requestAnimationFrame(fsRedraw); }); cancelAnimationFrame(FS.raf); fsSync(); }
 function fsClose(quiet){ const c=FS.cv; if(!c) return; FS.cv=null; cancelAnimationFrame(FS.raf); c._fsH=0; const w=c.parentNode; if(FS.ph&&FS.ph.parentNode){ FS.ph.parentNode.insertBefore(w,FS.ph); FS.ph.remove(); } FS.ph=null;
-  w.querySelector('.fsBtn').textContent='⛶'; w.querySelector('.fsBtn').title=t('Plein écran'); fsBox.classList.remove('on'); document.body.style.overflow=FS.ov; document.getElementById('fsRot').style.display='none';
+  w.querySelector('.fsBtn').textContent='⤢'; w.querySelector('.fsBtn').title=t('Plein écran'); fsBox.classList.remove('on'); document.body.style.overflow=FS.ov; document.getElementById('fsRot').style.display='none';
   try{ if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock(); }catch(_){}
   try{ const fe=document.fullscreenElement||document.webkitFullscreenElement; if(fe){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); } }catch(_){}
   if(FS.hist&&!quiet){ FS.hist=false; try{ if(history.state&&history.state.pevFs) history.back(); }catch(_){} } FS.hist=false;
@@ -105,7 +105,7 @@ for(const evn of ['fullscreenchange','webkitfullscreenchange']) document.addEven
 addEventListener('resize',()=>{ if(FS.cv) requestAnimationFrame(fsRedraw); });
 /* barre de zoom (une par fenêtre) et gestes : molette, pincement, glisser, double-clic */
 function zmBar(S){ const B=document.createElement('div'); B.className='zbar';
-  B.innerHTML='<button type="button" data-z="out">−</button><button type="button" data-z="in">+</button><button type="button" data-z="fit">⤢</button><button type="button" data-z="tg">🎯</button>';
+  B.innerHTML='<button type="button" data-z="out">−</button><button type="button" data-z="in">+</button><button type="button" data-z="fit">1:1</button><button type="button" data-z="tg">🎯</button>';
   S.cv.parentNode.appendChild(B); S.bar=B;
   B.addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b) return; ev.stopPropagation(); ZM=S; S.wa=true; const k=b.dataset.z;
     if(k==='out') zmZoom(1/1.6); else if(k==='in') zmZoom(1.6,S.geo?S.geo.w/2:null,S.geo?S.geo.h/2:null); else if(k==='fit'){ zmReset(); zmRedraw(); }
