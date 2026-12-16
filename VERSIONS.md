@@ -6,4 +6,4 @@ Pour retrouver l'état d'un jour : sur GitHub, branche `sources`, « Commits »,
 | Jour | Version des sources | Site publié | Contenu |
 |---|---|---|---|
 | 2026-12-15 | b6a4f04 | pev-v20261215zb | Carte Hubble OPAL, latitude planétographique, temps réel, date et heure à la seconde, plage 24 h, bouton ◐ 24 h / observable ; mise en place de l'historique des sources ; restructuration des sources : tests permanents, traductions en une table, modules, lecteur commun Jupiter/Mars, méthodes en une source ; barre de temps, encart Conditions en 24 h, flèches de date et d’heure, abréviation CM ; CM I·II·III sur Jupiter, repères CM sur le schéma de phase et disposition de Mars cette nuit ; repères de Mars qui suivent le disque déplacé ; carte des observateurs (comptage, visiteurs) |
-| 2026-12-16 | b5defd0 | pev-v20261216d | CM I·II·III en plein écran et dans toutes les animations ; ● Maintenant, vitesse réelle, éditeur des phénomènes, éclipses graduelles |
+| 2026-12-16 | fde1d85 | pev-v20261216e | CM I·II·III en plein écran et dans toutes les animations ; ● Maintenant, vitesse réelle, éditeur des phénomènes, éclipses graduelles ; occultations progressives |
