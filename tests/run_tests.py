@@ -202,8 +202,8 @@ async def t_scenarios(b, U):
     for pl, P in (('jupiter', 'jn'), ('mars', 'mn')):
         ctx, pg = await page(b, f'{U}?planet={pl}&lang=fr&t=2026-12-16T02:00Z')
         await pg.click(f'#{P}Live'); await pg.wait_for_timeout(700)
-        on = await pg.evaluate(f"[document.getElementById('{P}Live').classList.contains('on'),document.getElementById('{P}Time').textContent]")
-        ok(f'{pl} : ● Maintenant → suit l’horloge', on[0] and 'temps réel' in on[1], on)
+        on = await pg.evaluate(f"[document.getElementById('{P}Live').classList.contains('on'),document.getElementById('{P}Time').textContent,document.getElementById('{P}Spd').value]")
+        ok(f'{pl} : ● Maintenant → suit l’horloge, vitesse affichée « réelle »', on[0] and 'temps réel' in on[1] and on[2] == 'real', on)
         await pg.select_option(f'#{P}Spd', 'real'); await pg.wait_for_timeout(300)
         t1 = await pg.evaluate(f"+document.getElementById('{P}Sl').value"); await pg.wait_for_timeout(2000); t2 = await pg.evaluate(f"+document.getElementById('{P}Sl').value")
         lv = await pg.evaluate(f"document.getElementById('{P}Live').classList.contains('on')")
