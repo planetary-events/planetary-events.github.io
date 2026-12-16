@@ -28,7 +28,7 @@ let REAL=true; // la vue réaliste s’affiche toujours par défaut
 let DRAW_TS=Date.now();
 let RANGE='evt', SPEED=1, WIDE=null, WOBJS=[], WMUT=[], WJE=[], WEXT=2.6, WSATS=new Set(), TLG=null;
 let WZ=null, ZMODE='auto'; try{ const z=localStorage.getItem('phemuZoomA'); if(z&&/^(fix|auto|all)$/.test(z)) ZMODE=z; }catch(_){}
-try{ const r=localStorage.getItem('phemuRange'); if(r&&/^(evt|h1|h2|seq|obs|night)$/.test(r)) RANGE=r; const s=parseFloat(localStorage.getItem('phemuSpeed')); if(s>0) SPEED=s; }catch(_){}
+try{ const r=localStorage.getItem('phemuRange'); if(r&&/^(evt|h1|h2|seq|obs|night)$/.test(r)) RANGE=r; const s=localStorage.getItem('phemuSpeed'); if(s==='real') SPEED='real'; else if(parseFloat(s)>0) SPEED=parseFloat(s); }catch(_){}
 const D = JSON.parse(document.getElementById('data').textContent);
 /*@MARS_LAYER@*/
 const EV = D.events; splitDT(EV); const NBASE=EV.length; let NTR=0; const TRL=[];

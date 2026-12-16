@@ -107,7 +107,7 @@ body.mobile #obsLeaflet{height:calc(100vh - 170px)}
 .slider{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:6;background:var(--panel);margin:8px -6px 0;padding:10px 6px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -8px #000}
 .slider input{flex:1;min-width:200px;accent-color:var(--acc)}
 .recbar{flex:1 1 100%;display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;order:10;padding-top:6px;border-top:1px dashed var(--line);font-size:14px}.recbar select{min-width:0}
-#tlabel{font-variant-numeric:tabular-nums;min-width:240px}
+#tlabel{font-variant-numeric:tabular-nums;white-space:nowrap} #tinfo{flex:1 1 100%;order:20;margin-top:-4px;line-height:1.4}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:6px}
 .fact{background:var(--panel2);border-radius:8px;padding:8px 10px}
 .fact span{display:block;font-size:12px;color:var(--mut)}
@@ -280,7 +280,7 @@ body.oldHost .newAddr{display:block}
   input[type=range].pevBandSl::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#2f80ff;border:2px solid #e8eeff;box-shadow:0 0 0 1px #0b1020}
   input[type=range].pevBandSl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#2f80ff;border:2px solid #e8eeff}
   .rgBtn{white-space:nowrap} #fsBar #fsRg{font-size:13px;white-space:nowrap} @media (max-width:560px){ #fsBar #fsRg{order:8} } .pevNF{animation:pevNF 1.6s ease-out} @keyframes pevNF{0%{background:rgba(255,210,122,.45);box-shadow:0 0 0 2px #ffd27a}100%{box-shadow:0 0 0 0 transparent}}
-  .pevTL{font-variant-numeric:tabular-nums;cursor:pointer;text-decoration:underline dotted rgba(154,167,199,.6);text-underline-offset:3px} .pevDT{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:inline-flex;align-items:center;gap:1px;font-variant-numeric:tabular-nums;background:#141b30;border:1px solid #ffd27a;border-radius:8px;padding:1px 5px;vertical-align:middle;white-space:nowrap;text-decoration:none;cursor:default}
+  .pevTL{font-variant-numeric:tabular-nums;cursor:pointer;text-decoration:underline dotted rgba(154,167,199,.6);text-underline-offset:3px} .liveBtn.on,#fsBar #fsLive.on{background:#3a1d24;border-color:#ff7b7b;color:#ffb0b0} .pevDT{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:inline-flex;align-items:center;gap:1px;font-variant-numeric:tabular-nums;background:#141b30;border:1px solid #ffd27a;border-radius:8px;padding:1px 5px;vertical-align:middle;white-space:nowrap;text-decoration:none;cursor:default}
   .pevDC{display:inline-flex;flex-direction:column;align-items:center} .pevDC button{border:0;background:none;color:#9aa7c7;font-size:11px;line-height:1;padding:2px 6px;border-radius:5px;cursor:pointer;touch-action:manipulation} .pevDC button:hover{background:#26304f;color:#ffd27a}
   .pevDV{padding:0 2px;border-radius:4px;outline:none;cursor:text;font-size:14px;color:#dfe6f7} .pevDV:focus{background:#ffd27a;color:#0a0e1c} .pevDV.pevDT2{color:#ffd27a} .pevDV.pevDT2:focus{color:#0a0e1c} .pevDS{color:#9aa7c7}
   #fsTime[data-edit],#jnTime[data-edit],#mnTime[data-edit]{width:auto!important;max-width:none!important;overflow:visible!important;white-space:nowrap!important;text-decoration:none} .pevDOk{margin-left:5px;min-width:28px;height:26px;border-radius:7px;background:#1b2440;color:#dfe6f7;border:1px solid rgba(154,167,199,.4);cursor:pointer}

@@ -20,7 +20,11 @@ function satOcc(s,ts){ try{ const ML=moonsLow(ts), o=ML[s-1], js=jupSunVec(ts); 
   return {C:[o.x,o.y,o.z,RKM[s]/RJ],Q,SM,aS,M,ec}; }catch(_){ return null; } }
 function satLight(s,ts){ const g=satOcc(s,ts); if(!g) return 1; const P=g.C, SM=g.SM, aS=g.aS, dJ=Math.hypot(P[0],P[1],P[2]);
   const toJ=[-P[0]/dJ,-P[1]/dJ,-P[2]/dJ], d=SM[0]*toJ[0]+SM[1]*toJ[1]+SM[2]*toJ[2], cr=Math.hypot(SM[1]*toJ[2]-SM[2]*toJ[1],SM[2]*toJ[0]-SM[0]*toJ[2],SM[0]*toJ[1]-SM[1]*toJ[0]);
-  const aJ=Math.asin(Math.min(1,1/dJ)), c=Math.max(-1,Math.min(1,(Math.atan2(cr,d)-aJ)/aS)); let v=1-(Math.acos(c)-c*Math.sqrt(1-c*c))/Math.PI;
+  const aJ=Math.asin(Math.min(1,1/dJ)), u0=Math.atan2(cr,d)-aJ;
+  /* ombre de Jupiter avec pénombre (Soleil étendu) et disque du satellite étendu : lumière moyennée sur tout le disque du satellite.
+     Le satellite s’éteint donc graduellement (≈ 5 min pour Europe) ; l’instant IMCCE (premier contact avec le cône d’ombre) tombe dans cette baisse. */
+  const aSun=aS, aT=P[3]/dJ, seg=c=>c>=1?1:c<=-1?0:1-(Math.acos(c)-c*Math.sqrt(1-c*c))/Math.PI; let v;   /* aT : rayon du satellite vu de Jupiter */
+  if(u0>aT+aSun) v=1; else if(u0<-aT-aSun) v=0; else { let sw=0, sl_=0; const N=24; for(let i=0;i<N;i++){ const y=-aT+(i+0.5)*2*aT/N, wgt=Math.sqrt(Math.max(0,aT*aT-y*y)); sw+=wgt; sl_+=wgt*seg((u0+y)/aSun); } v=sw?sl_/sw:1; }
   if(g.ec) v*=1-lossAt(g.ec,Math.max(-g.ec.half,Math.min(g.ec.half,(ts-g.ec.tm)/60000)));
   for(const Q of g.Q){ if(!(Q[3]>0)) continue; const D=[Q[0]-P[0],Q[1]-P[1],Q[2]-P[2]], al=D[0]*SM[0]+D[1]*SM[1]+D[2]*SM[2]; if(al<=0) continue; const sep=Math.hypot(D[0]-al*SM[0],D[1]-al*SM[1],D[2]-al*SM[2])/al, aT=Q[3]/Math.hypot(...D); v*=1-discOverlap(aS,aT,sep)/(Math.PI*aS*aS); }
   return Math.max(0,Math.min(1,v)); }

@@ -20,7 +20,7 @@ function openNight(A){
   const e={id:-1,k:'NIGHT',t1:A,t2:A+DAY,tm:A+DAY/2,dur:1440};
   if(FS.cv) fsClose(); cur=e; stopPlay(); zmReset(); dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
   document.getElementById('rangeSel').style.display='none'; document.getElementById('icsBtn').style.display='none';
-  document.getElementById('speedSel').value=String(SPEED);
+  pevRealLab(); document.getElementById('speedSel').value=String(SPEED);
   document.getElementById('zoomSel').style.display='';
   WIDE=[A,A+DAY]; prepWide(e);
   const ow=obsWin(e), d1=A+3600000, d2=A+DAY-3600000;
@@ -43,7 +43,7 @@ function openDetail(e,rangeOverride){
   if(FS.cv) fsClose(); cur=e; stopPlay(); zmReset(); dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
   document.getElementById('rangeSel').style.display=''; document.getElementById('icsBtn').style.display='';
   if(rangeOverride){ RANGE=rangeOverride; try{ localStorage.setItem('phemuRange',RANGE); }catch(_){} }
-  document.getElementById('rangeSel').value=RANGE; document.getElementById('speedSel').value=String(SPEED);
+  document.getElementById('rangeSel').value=RANGE; pevRealLab(); document.getElementById('speedSel').value=String(SPEED);
   WIDE=RANGE==='evt'?null:wideWin(e); if(WIDE) prepWide(e);
   document.getElementById('zoomSel').style.display=WIDE?'':'none';
   const TAGS={OC:t('Occultation'),EC:t('Éclipse'),TR:t('Transit simple'),GTR:t('Grande Tache Rouge'),JE:t('Éclipse par Jupiter')};
@@ -245,7 +245,7 @@ function drawGlobeWide(e,ts){
     let lit=1, st='';
     if(WJE.some(r=>{ const [p,q]=jeInt(r); return r[0]===s&&p<=ts&&ts<=q; })){ lit=0.12; st=' '+t('(dans l’ombre)'); }
     else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); if(l>0.02) st=' '+t('(éclipsé)'); }
-    lit=satLight(s,ts);
+    lit=satLight(s,ts); if(st===' '+t('(dans l’ombre)')&&lit>0.02) st='';
     const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); satBody(x,X,Y,r,s,lit);
     if(lit<0.5){ x.strokeStyle='rgba(207,216,227,.6)'; x.lineWidth=1/ZS; x.setLineDash([2/ZS,2/ZS]); x.beginPath(); x.arc(X,Y,r+2/ZS,0,7); x.stroke(); x.setLineDash([]); x.lineWidth=1; }
     label(x,NAMES[s]+st,X,Y-r-6/ZS,WSATS.has(s)?SCOL[s]:'#c9d2ea',(WSATS.has(s)?'bold ':'')+'12px system-ui'); });
@@ -264,16 +264,20 @@ function stelUrl(e,ts){
   const d=new Date(Math.round(ts/1000)*1000).toISOString().replace('.000Z','Z');
   return `https://stellarium-web.org/skysource/Jupiter?date=${d}&lat=${SITE.lat.toFixed(4)}&lng=${SITE.lon.toFixed(4)}&fov=${fov.toFixed(3)}`;
 }
+/* étiquette de l’animation : l’heure seule à côté de la barre (largeur constante), les informations du phénomène sur une ligne à part en dessous */
+const TLH=document.createElement('div');
+function detLab(){ const h=TLH.innerHTML, i=h.indexOf(' · '), L=document.getElementById('tlabel'), I=document.getElementById('tinfo');
+  if(!L.dataset.edit) L.innerHTML=i>0?h.slice(0,i):h; if(I) I.innerHTML=i>0?h.slice(i+3):''; }
 function drawDetail(){
   const e=cur; if(!e||dl.style.display!=='block') return; if(MARS){ drawDetailMars(); return; } const m=+sl.value; const ts=sliderTime(); DRAW_TS=ts; zmUse(cv1); ZM.on=false;
   document.getElementById('stelBtn').href=stelUrl(e,ts);
   const G=isGlobe(e)||!!WIDE, rel = G ? (ts-e.tm)/60000 : m, am=WIDE?activeMut(ts):null;
   if(e.k==='NIGHT'){ const v=altAt(e,ts), c=v.j<0?'var(--bad)':v.j<JMIN?'var(--warn)':'var(--ok)';
-    document.getElementById('tlabel').innerHTML=`<b>${fDate(ts)} ${fTime(ts,1)}</b> ${TMODE==='ut'?'':`<span class="small">(${fUT(ts,1)})</span>`}`+(am?` · ${escH(title(am))} : ${t('perte {0} %',nf(lossAt(am,(ts-am.tm)/60000)*100,0))}`:'')+` · <span style="color:${c}">${t('Jupiter à {0}',`<b>${nf(v.j,0)}°</b>`)}</span> <span class="small">(${t('Soleil {0}°',nf(v.s,0))})</span>`+(dispAt(v.j)!==null?` · <span style="color:${dispCol(dispAt(v.j))}" title="${t('Dispersion atmosphérique (450–650 nm)')}">${t('dispersion {0}″',nf(dispAt(v.j),1))} (${dispShort(dispAt(v.j))})</span>`:''); }
-  else document.getElementById('tlabel').innerHTML=`<b>${fTime(ts,1)}</b> ${TMODE==='ut'?'':`<span class="small">(${fUT(ts,1)})</span>`} · ${rel>=0?'+':'−'}${nf(Math.abs(rel),1)} min / ${e.k==='GTR'?t('méridien central'):e.k==='JE'?(e.t1===e.t2?t('phénomène'):t('milieu')):isGlobe(e)?t('milieu'):t('maximum')}`
+    TLH.innerHTML=`<b>${fDate(ts)} ${fTime(ts,1)}</b> ${TMODE==='ut'?'':`<span class="small">(${fUT(ts,1)})</span>`}`+(am?` · ${escH(title(am))} : ${t('perte {0} %',nf(lossAt(am,(ts-am.tm)/60000)*100,0))}`:'')+` · <span style="color:${c}">${t('Jupiter à {0}',`<b>${nf(v.j,0)}°</b>`)}</span> <span class="small">(${t('Soleil {0}°',nf(v.s,0))})</span>`+(dispAt(v.j)!==null?` · <span style="color:${dispCol(dispAt(v.j))}" title="${t('Dispersion atmosphérique (450–650 nm)')}">${t('dispersion {0}″',nf(dispAt(v.j),1))} (${dispShort(dispAt(v.j))})</span>`:''); }
+  else TLH.innerHTML=`<b>${fTime(ts,1)}</b> ${TMODE==='ut'?'':`<span class="small">(${fUT(ts,1)})</span>`} · ${rel>=0?'+':'−'}${nf(Math.abs(rel),1)} min / ${e.k==='GTR'?t('méridien central'):e.k==='JE'?(e.t1===e.t2?t('phénomène'):t('milieu')):isGlobe(e)?t('milieu'):t('maximum')}`
     + (!G?` · ${t('perte {0} %',nf(lossAt(e,m)*100,0))}`:am?` · ${escH(title(am))} : ${t('perte {0} %',nf(lossAt(am,(ts-am.tm)/60000)*100,0))}`:'')
     + (()=>{ const v=altAt(e,ts); const c=v.j<0?'var(--bad)':v.j<JMIN?'var(--warn)':'var(--ok)'; return ` · <span style="color:${c}">${t('Jupiter à {0}',`<b>${nf(v.j,0)}°</b>`)}</span> <span class="small">(${t('Soleil {0}°',nf(v.s,0))})</span>`+(dispAt(v.j)!==null?` · <span style="color:${dispCol(dispAt(v.j))}" title="${t('Dispersion atmosphérique (450–650 nm)')}">${t('dispersion {0}″',nf(dispAt(v.j),1))} (${dispShort(dispAt(v.j))})</span>`:''); })();
-  drawAlt(e,ts); const dn=document.getElementById('dispNow'); if(dn) dn.innerHTML=dispNowHTML(ts); const wn=document.getElementById('wxNow'); if(wn) wn.innerHTML=wxNowHTML(ts);
+  detLab(); drawAlt(e,ts); const dn=document.getElementById('dispNow'); if(dn) dn.innerHTML=dispNowHTML(ts); const wn=document.getElementById('wxNow'); if(wn) wn.innerHTML=wxNowHTML(ts);
   if(G){
     const tr=grsTransit(ts);
     if(e.f){ const tr2=spotTransit(e.f,ts); document.getElementById('grsInfo').innerHTML=`${t('Méridien central ({0}) :',SYSS())} <b>${nf(cmSys(ts,LSYS),1)}°</b> · ${escH(spotName(e.f))} : ${nf(lonOut(spotLon(e.f,ts),ts),0)}° · ${tr2<ts?t('passage au méridien central il y a {0}',fDur(Math.abs(tr2-ts)/60000)):t('passage au méridien central dans {0}',fDur(Math.abs(tr2-ts)/60000))} (<b>${fTime(tr2)}</b>)`; } else
@@ -351,7 +355,7 @@ syncReal();
 const playBtn=document.getElementById('playBtn');
 document.getElementById('rangeSel').onchange=ev=>{ if(cur) openDetail(cur,ev.target.value); };
 document.getElementById('zoomSel').value=ZMODE; document.getElementById('zoomSel').onchange=ev=>{ ZMODE=ev.target.value; try{ localStorage.setItem('phemuZoomA',ZMODE); }catch(_){} drawDetail(); };
-document.getElementById('speedSel').onchange=ev=>{ SPEED=parseFloat(ev.target.value)||1; try{ localStorage.setItem('phemuSpeed',String(SPEED)); }catch(_){} };
+document.getElementById('speedSel').onchange=ev=>{ SPEED=ev.target.value==='real'?'real':parseFloat(ev.target.value)||1; try{ localStorage.setItem('phemuSpeed',String(SPEED)); }catch(_){} };
 cv2.addEventListener('click',ev=>{ if(!cur||!(WIDE||isGlobe(cur))) return; const r=cv2.getBoundingClientRect(); const g=WIDE?TLG:null;
   const [a,b]=winOf(cur), pl=g?g.pl:(MHc?Math.min(150,r.width*0.36):150), pr=12; const u=(ev.clientX-r.left-pl)/(r.width-pl-pr); if(u<0||u>1) return;
   stopPlay(); sl.value=Math.max(+sl.min,Math.min(+sl.max,u*(b-a)/60000)); drawDetail(); });
@@ -370,7 +374,7 @@ playBtn.onclick=()=>{ if(play){stopPlay();return;} wlSet('anim',true);
   let pos=+sl.value; if(pos>=+sl.max-1e-6) pos=+sl.min;
   playBtn.textContent=document.body.classList.contains('mobile')?'❚❚':'❚❚ '+t('Pause'); playBtn.title=t('Pause'); let last=performance.now();
   const span=(+sl.max-(+sl.min)); const speed=span/baseDur(span); // 12 s pour un phénomène, jusqu'à ~40 s pour une longue plage ; SPEED lu en direct
-  const step=t=>{ if(t-last<PEV_MINDT){ play=requestAnimationFrame(step); return; } const dt=Math.min(0.1,(t-last)/1000); last=t; pos=(+sl.value)+dt*speed*SPEED;   /* repart de la barre : flèches et curseur pris en compte */
+  const step=t=>{ if(t-last<PEV_MINDT){ play=requestAnimationFrame(step); return; } const dt=Math.min(0.1,(t-last)/1000); last=t; pos=(+sl.value)+dt*(SPEED==='real'?1/60:speed*SPEED);   /* vitesse réelle : la barre est en minutes */   /* repart de la barre : flèches et curseur pris en compte */
     if(pos>=+sl.max){ sl.value=sl.max; drawDetail(); stopPlay(); return; }
     sl.value=pos; drawDetail(); play=requestAnimationFrame(step); };
   sl.value=pos; drawDetail(); play=requestAnimationFrame(step); };

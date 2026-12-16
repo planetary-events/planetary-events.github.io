@@ -132,7 +132,7 @@ function bullMap(kk){ const cv=document.getElementById('bullCv'); if(!cv||!COMEA
   dot([C,C],8,'#ffd23f',M_('Soleil')); dot(P(day.earth[0],day.earth[1]),5,'#2a78d6',M_('Terre')); dot(P(day.mars[0],day.mars[1]),5,'#d03b3b','Mars'); }
 function mSub(e){ const z=` (${tzLabel()})`; if(e.f==='KEY') return `${fDate(e.tm)} · ${fTime(e.tm)}`+z;
   if(e.f==='CRN'||e.f==='CRU') return `${fDate(e.t1)} · ${fTime(e.t1,1)} → ${fTime(e.t2,1)}`+z+(TMODE==='ut'?'':` · ${fUT(e.t1,1)} → ${fUT(e.t2,1)}`);
-  return `${fDate(e.tm)} · ${M_('bien placé {0} → {1}',fTime(e.t1),fTime(e.t2))} · <b>${t('méridien central {0}',fTime(e.tm,1))}</b>`+z+(TMODE==='ut'?'':` · ${M_('MC')} ${fUT(e.tm,1)}`); }
+  return `${fDate(e.tm)} · ${M_('bien placé {0} → {1}',fTime(e.t1),fTime(e.t2))} · <b>${t('méridien central {0}',fTime(e.tm,1))}</b>`+z+(TMODE==='ut'?'':` · ${M_('CM')} ${fUT(e.tm,1)}`); }
 const ltTxt=lt=>lt>12?M_('côté coucher du Soleil'):M_('côté lever du Soleil');
 function mFiltDisp(alt){ if(alt<=1) return null; const tz=Math.tan((90-alt)*RD), n=l=>{ const s2=1/(l*l); return (8342.13+2406030/(130-s2)+15997/(38.9-s2))*1e-8; }, r=l=>n(l)*tz*206265, ref=r(0.5577);
   return [[412,r(0.412)-ref],[434,r(0.434)-ref],[557.7,0],[630,r(0.630)-ref]]; }
@@ -255,7 +255,7 @@ function mPhase(cv,ts,H,det){ const nar=!det&&(cv.clientWidth||600)<470; const {
 function drawDetailMars(){
   const e=cur, ts=sliderTime(); DRAW_TS=ts; document.getElementById('stelBtn').href=stelUrl(e,ts);
   const v=altOf(ts), g=mGeo(ts), c=v.j<0?'var(--bad)':v.j<JMIN?'var(--warn)':'var(--ok)';
-  document.getElementById('tlabel').innerHTML=`<b>${fDate(ts)} ${fTime(ts,1)}</b> ${TMODE==='ut'?'':`<span class="small">(${fUT(ts,1)})</span>`} · <span style="color:${c}">${t('Jupiter à {0}',`<b>${nf(v.j,0)}°</b>`)}</span> <span class="small">(${t('Soleil {0}°',nf(v.s,0))})</span> · ${M_('MC')} <b>${OW(nf(g.CM,0))}</b> · ${M_('diamètre {0}″',nf(g.D,2))} · ${nf(g.k*100,1)} %`+(cmDay(ts)?` · ${M_('alerte aurore')} ${cmBadge(cmDay(ts))}`:'')+(dispAt(v.j)!==null?` · <span style="color:${dispCol(dispAt(v.j))}">${t('dispersion {0}″',nf(dispAt(v.j),1))} (${dispShort(dispAt(v.j))})</span>`:'');
+  TLH.innerHTML=`<b>${fDate(ts)} ${fTime(ts,1)}</b> ${TMODE==='ut'?'':`<span class="small">(${fUT(ts,1)})</span>`} · <span style="color:${c}">${t('Jupiter à {0}',`<b>${nf(v.j,0)}°</b>`)}</span> <span class="small">(${t('Soleil {0}°',nf(v.s,0))})</span> · ${M_('CM')} <b>${OW(nf(g.CM,0))}</b> · ${M_('diamètre {0}″',nf(g.D,2))} · ${nf(g.k*100,1)} %`+(cmDay(ts)?` · ${M_('alerte aurore')} ${cmBadge(cmDay(ts))}`:'')+(dispAt(v.j)!==null?` · <span style="color:${dispCol(dispAt(v.j))}">${t('dispersion {0}″',nf(dispAt(v.j),1))} (${dispShort(dispAt(v.j))})</span>`:''); detLab();
   drawAlt(e,ts); const dn=document.getElementById('dispNow'); if(dn) dn.innerHTML=dispNowHTML(ts); const wn=document.getElementById('wxNow'); if(wn) wn.innerHTML=wxNowHTML(ts);
   { const rb=document.getElementById('realBtn'); rb.style.display=''; rb.classList.add('magBtn'); rb.innerHTML=mMagLabel(); rb.onclick=mMagToggle; rb.title=M_('Alterner la carte réaliste et la carte du champ magnétique du sol'); }
   document.getElementById('v1t').textContent=M_('Mars au télescope (nord en haut, est à gauche)'); document.getElementById('v2t').textContent=M_('Méridien central des formations et zone à aurores côté nuit'); document.getElementById('v3t').textContent=M_('Phase et face nocturne');
@@ -270,7 +270,7 @@ if(MARS){
   renderCards=function(){ const nf2=EV.filter(e=>e.f==='CRN'&&e.t2>NOW&&e.v&&e.v.night).length;
     const c=[[fDate(Date.UTC(2027,1,19,15)),M_('Opposition de Mars')],[fDate(Date.UTC(2027,1,20,8)),M_('Plus courte distance (101 millions de km)')],[nf(13.8,1)+'″',M_('Diamètre maximal')],[nf2,M_('nuits à venir où la zone à aurores est visible côté nuit')],['Ls 65°',M_('saison martienne à l’opposition (printemps nord)')],[M_('déc. → avr.'),M_('campagne aurores et nuages (IASB, COMEA)')]];
     document.getElementById('cards').innerHTML=c.map(x=>`<div class="card"><b>${x[0]}</b><span>${x[1]}</span></div>`).join(''); };
-  const ft=document.getElementById('fType'); if(ft) ft.innerHTML=['SYR','OLY','VAL','ELY','ACI','CRU','CRN','KEY','ALR'].map(f=>`<span class="chip" data-v="${f}"><span class="dot" style="background:${MF[f].c}"></span>${(f==='KEY'||f==='CRN'||f==='CRU'||f==='ALR')?MF[f].n:MF[f].n+' ('+M_('MC')+')'}</span>`).join('');
+  const ft=document.getElementById('fType'); if(ft) ft.innerHTML=['SYR','OLY','VAL','ELY','ACI','CRU','CRN','KEY','ALR'].map(f=>`<span class="chip" data-v="${f}"><span class="dot" style="background:${MF[f].c}"></span>${(f==='KEY'||f==='CRN'||f==='CRU'||f==='ALR')?MF[f].n:MF[f].n+' ('+M_('CM')+')'}</span>`).join('');
   for(const id of ['fDT','fSat','fDf']){ const el=document.getElementById(id); if(el&&el.closest('.fgroup')) el.closest('.fgroup').style.display='none'; }
   const sp=document.getElementById('spotPanel'); if(sp) sp.style.display='none';
   setTimeout(()=>{ const h1=document.querySelector('header h1'); if(h1) h1.textContent=mOut(Date.now())&&Date.now()>MD.e.t0?M_('Mars {0} — phase, face nocturne et méridien central',seasonOf('mars',Date.now())):M_('Mars 2026-2027 — phase, face nocturne, méridien central et campagne aurores et nuages'); },0);

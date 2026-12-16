@@ -66,17 +66,17 @@ function zmZoom(f,px,py){ if(!ZM||!ZM.on||!ZM.geo) return; const G=ZM.geo, z0=ZM
 var FS={cv:null,ph:null,real:false,hist:false,ctx:null,raf:0,ov:''}, FS_IDS=['cv1','cv2','cv3','cv4','jnCv','jnCfg','jnEv','jnAlt','mnCv','mnTl','mnPh','mnAlt'], FS_HI=new Set(['cv1','cv3','jnCv','jnCfg','mnCv']);
 for(const id of FS_IDS){ const c=document.getElementById(id); if(!c) continue; const w=document.createElement('div'); w.className='fsw'; c.parentNode.insertBefore(w,c); w.appendChild(c);
   const b=document.createElement('button'); b.type='button'; b.className='fsBtn'+(FS_HI.has(id)?' hi':''); b.textContent='⛶'; b.title=t('Plein écran'); b.setAttribute('aria-label',b.title); b.onclick=ev=>{ ev.stopPropagation(); FS.cv===c?fsClose():fsOpen(c); }; w.appendChild(b); }
-const fsBox=document.createElement('div'); fsBox.id='fsBox'; fsBox.innerHTML='<div id="fsArea"></div><div id="fsBar"><button type="button" id="fsPlay">▶</button><button type="button" id="fsStop">■</button><select id="fsSpd" class="pevSpd"><option value="0.5">×½</option><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option></select><input type="range" id="fsSl"><span id="fsTime"></span><button type="button" id="fsRg" style="display:none"></button><button type="button" id="fsRot" style="display:none">↻</button><button type="button" id="fsClose">✕</button></div>'; document.body.appendChild(fsBox);
+const fsBox=document.createElement('div'); fsBox.id='fsBox'; fsBox.innerHTML='<div id="fsArea"></div><div id="fsBar"><button type="button" id="fsPlay">▶</button><button type="button" id="fsStop">■</button><select id="fsSpd" class="pevSpd"><option value="0.5">×½</option><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option><option value="real">Vitesse réelle</option></select><button type="button" id="fsLive" class="liveBtn" style="display:none">●</button><input type="range" id="fsSl"><span id="fsTime"></span><button type="button" id="fsRg" style="display:none"></button><button type="button" id="fsRot" style="display:none">↻</button><button type="button" id="fsClose">✕</button></div>'; document.body.appendChild(fsBox);
 function fsCtx(c){ const id=c.id, p=id.startsWith('jn')?'jn':id.startsWith('mn')?'mn':''; return p?{play:p+'Play',stop:p+'Stop',sl:p+'Sl',time:p+'Time',spd:p+'Spd'}:{play:'playBtn',stop:'stopBtn',sl:'slider',time:'tlabel',spd:'speedSel'}; }
 function fsRedraw(){ const c=FS.cv; if(!c) return; const a=document.getElementById('fsArea'); c._fsH=Math.max(120,a.clientHeight); try{ (c._redraw||drawDetail)(); }catch(_){} }
 const pevL2=x=>x.replace(/\s+/g,' ').trim().replace(' · ','\n');   /* plein écran : date et heure, puis les mentions sur une 2e ligne */
 function fsSync(){ if(!FS.cv) return; { const fr=document.getElementById('fsRg'), P=FS.ctx&&/^(jn|mn)/.test(FS.ctx.spd)?FS.ctx.spd.slice(0,2):null, pb=P&&document.getElementById(P+'Rg'); if(!pb){ if(fr.style.display!=='none') fr.style.display='none'; } else { if(fr.style.display==='none') fr.style.display=''; const k=pb.dataset.rg+'|'+P+'|'+LANG; if(fr._k!==k){ fr._k=k; fr.innerHTML=pevRgLab(P==='mn'?'mars':'jupiter',pb.dataset.rg,true); fr.title=pb.title; } } } { const mb=document.getElementById('fsMag'); if(mb){ const on=['mnCv','cv1'].includes(FS.cv.id); if((mb.style.display==='none')===on) mb.style.display=on?'':'none'; } } const C=FS.ctx, o=document.getElementById(C.sl), f=document.getElementById('fsSl'), tm=document.getElementById(C.time), pb=document.getElementById(C.play);
   if(o){ f.min=o.min; f.max=o.max; f.step=o.step||'any'; if(!f._drag) f.value=o.value; { const bd=o.style.getPropertyValue('--band'); if(bd&&f.style.getPropertyValue('--band')!==bd){ f.classList.add('pevBandSl'); f.style.setProperty('--band',bd); } } }
   { const os=document.getElementById(C.spd), fs=document.getElementById('fsSpd'); if(os&&document.activeElement!==fs&&fs.value!==os.value) fs.value=os.value; }
-  { const ft=document.getElementById('fsTime'); if(tm&&!tm.dataset.edit&&!ft.dataset.edit) { ft.textContent=pevL2(tm.textContent); if(tm._samp) pevTimeFit(ft,tm._samp.map(pevL2),'width'); else if(ft._fk){ ft._fk=''; ft.style.width=''; } } } if(pb) document.getElementById('fsPlay').textContent=/⏸|❚/.test(pb.textContent)?'⏸':'▶';
+  { const ft=document.getElementById('fsTime'); if(tm&&!tm.dataset.edit&&!ft.dataset.edit) { const ti=C.time==='tlabel'&&document.getElementById('tinfo'); ft.textContent=pevL2(tm.textContent+(ti&&ti.textContent?' · '+ti.textContent:'')); if(tm._samp) pevTimeFit(ft,tm._samp.map(pevL2),'width'); else if(ft._fk){ ft._fk=''; ft.style.width=''; } } } { const fl=document.getElementById('fsLive'), P=FS.ctx&&/^(jn|mn)Spd$/.test(FS.ctx.spd)?FS.ctx.spd.slice(0,2):null, lb=P&&document.getElementById(P+'Live'); if(lb) fl.classList.toggle('on',lb.classList.contains('on')); } if(pb) document.getElementById('fsPlay').textContent=/⏸|❚/.test(pb.textContent)?'⏸':'▶';
   FS.raf=requestAnimationFrame(fsSync); }
 function fsOpen(c){ if(FS.cv) fsClose(true); texHiLoad(); FS.cv=c; FS.ctx=fsCtx(c); if(ZMS[c.id]){ c.style.touchAction='none'; c.style.cursor='grab'; }
-  { const fs=document.getElementById('fsSpd'), want=/^(jn|mn)Spd$/.test(FS.ctx.spd), has=fs.querySelector('option[value=rt]'); if(want&&!has) fs.add(new Option(t('Temps réel'),'rt')); if(!want&&has) has.remove(); } const w=c.parentNode; FS.ph=document.createComment('fs'); w.parentNode.insertBefore(FS.ph,w); document.getElementById('fsArea').appendChild(w);
+  pevRealLab(); { const fl=document.getElementById('fsLive'), P=/^(jn|mn)Spd$/.test(FS.ctx.spd)?FS.ctx.spd.slice(0,2):null; fl.style.display=P?'':'none'; fl.title=t('Aller à maintenant et suivre l’horloge'); fl.onclick=()=>{ const b=P&&document.getElementById(P+'Live'); if(b) b.click(); }; } const w=c.parentNode; FS.ph=document.createComment('fs'); w.parentNode.insertBefore(FS.ph,w); document.getElementById('fsArea').appendChild(w);
   w.querySelector('.fsBtn').textContent='✕'; w.querySelector('.fsBtn').title=t('Quitter le plein écran'); document.getElementById('fsClose').title=t('Quitter le plein écran'); { const fr=document.getElementById('fsRot'); FS.lock=false; fr.textContent='↻'; fr.title=t('Verrouiller l’orientation'); } document.getElementById('fsSpd').title=t('Vitesse de lecture'); fsBox.classList.add('on'); FS.ov=document.body.style.overflow; document.body.style.overflow='hidden';
   try{ history.pushState({pevFs:1},''); FS.hist=true; }catch(_){ FS.hist=false; }
   const el=fsBox, rq=el.requestFullscreen||el.webkitRequestFullscreen; FS.real=false;
@@ -130,9 +130,11 @@ for(const C of [cv1,document.getElementById('jnCv'),document.getElementById('mnC
 /* ---------- rythme des animations : au plus 60 images/s (30 si la batterie est faible et ne charge pas), avancement selon le temps réellement écoulé ---------- */
 let PEV_MINDT=15.5;
 try{ if(navigator.getBattery) navigator.getBattery().then(b=>{ const u=()=>{ PEV_MINDT=(!b.charging&&b.level<=0.2)?32:15.5; }; u(); b.addEventListener('levelchange',u); b.addEventListener('chargingchange',u); }).catch(()=>{}); }catch(_){}
-function pevSpeed(id,rt){ let v=1; try{ v=parseFloat(localStorage.getItem('pevNightSpeed'))||1; }catch(_){} const el=document.getElementById(id); if(el){ if(rt&&!el.querySelector('option[value=rt]')) el.add(new Option(t('Temps réel'),'rt')); el.value=String(v); el.title=t('Vitesse de lecture'); el._rt=rt||null;
-  el.onchange=()=>{ if(el.value==='rt'){ if(el._rt) el._rt.start(true); return; } try{ localStorage.setItem('pevNightSpeed',el.value); }catch(_){} document.querySelectorAll('select.pevSpd').forEach(o=>{ if(o!==el&&o.value!=='rt') o.value=el.value; }); if(el._rt&&el._rt.on){ el._rt.stop(); el._rt.play(); } }; } }
-function pevSpdStored(){ let v=1; try{ v=parseFloat(localStorage.getItem('pevNightSpeed'))||1; }catch(_){} return String(v); }
+/* « Vitesse réelle » : une seconde d’animation pour une seconde réelle, depuis n’importe quel moment (≠ « ● Maintenant », qui suit l’horloge) */
+function pevRealLab(){ document.querySelectorAll('select option[value=real]').forEach(o=>{ o.textContent=t('Vitesse réelle'); o.title=t('1 seconde d’animation = 1 seconde réelle'); }); }
+function pevSpdStored(){ let v='1'; try{ v=localStorage.getItem('pevNightSpeed')||'1'; }catch(_){} return v==='real'||parseFloat(v)>0?v:'1'; }
+function pevSpeed(id,rt){ const el=document.getElementById(id); if(el){ pevRealLab(); el.value=pevSpdStored(); el.title=t('Vitesse de lecture'); el._rt=rt||null;
+  el.onchange=()=>{ try{ localStorage.setItem('pevNightSpeed',el.value); }catch(_){} document.querySelectorAll('select.pevSpd').forEach(o=>{ if(o!==el&&o.id!=='fsSpd') o.value=el.value; }); if(el._rt&&el._rt.on){ el._rt.stop(); el._rt.play(); } }; } }
 /* ---------- plage de lecture : période d’observation ou 24 h (de midi à midi), bande de couleur sous la barre de temps ---------- */
 function pevRgGet(pl){ try{ return sessionStorage.getItem('pevRg_'+pl)==='24'?'24':'obs'; }catch(_){ return 'obs'; } }
 function pevRgSave(pl,r){ try{ sessionStorage.setItem('pevRg_'+pl,r); }catch(_){} }
@@ -150,9 +152,9 @@ function pevGoTs(o,ts){ o.stopPlay(); let A=o.getA(); const B=nightStartOf(ts); 
 function pevTimeEdit(lab,o){ if(!lab||lab.dataset.edit) return;
   /* éditeur en six cases (jour, mois, année, heure, minute, seconde) : ▲ ▼ et ↑ ↓ appliquent tout de suite ; les chiffres tapés attendent Entrée */
   const {d}=loc(o.ts()); let F={a:d.getUTCFullYear(),m:d.getUTCMonth()+1,j:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes(),s:d.getUTCSeconds()};
-  const ORD=(LANG==='ja'||LANG==='zh')?['a','m','j','h','mi','s']:['j','m','a','h','mi','s'], NM={j:'jour',m:'mois',a:'année',h:'heure',mi:'minute',s:'seconde'}, W={a:4};
+  const ORD=((LANG==='ja'||LANG==='zh')?['a','m','j','h','mi','s']:['j','m','a','h','mi','s']).filter(k=>!o.fields||o.fields.includes(k)), NM={j:'jour',m:'mois',a:'année',h:'heure',mi:'minute',s:'seconde'}, W={a:4};
   const ed=document.createElement('span'); ed.className='pevDT'; ed.title=t('Date et heure exactes (à la seconde)');
-  let h=''; ORD.forEach((k,i)=>{ if(i===3) h+='<span class="pevDS"> </span>'; else if(i) h+=`<span class="pevDS">${i<3?((LANG==='ja'||LANG==='zh')?'-':'/'):':'}</span>`;
+  let h=''; ORD.forEach((k,i)=>{ if(i) h+=k==='h'?'<span class="pevDS"> </span>':`<span class="pevDS">${['j','m','a'].includes(k)?((LANG==='ja'||LANG==='zh')?'-':'/'):':'}</span>`;
     h+=`<span class="pevDC"><button type="button" tabindex="-1" data-k="${k}" data-d="1" aria-label="${t(NM[k])} +1">▲</button><span class="pevDV" tabindex="0" data-v="${k}" role="spinbutton" aria-label="${t(NM[k])}"></span><button type="button" tabindex="-1" data-k="${k}" data-d="-1" aria-label="${t(NM[k])} −1">▼</button></span>`; });
   h+=`<button type="button" class="pevDOk" tabindex="-1" title="${t('Valider (Entrée)')}">✓</button>`; ed.innerHTML=h;
   let buf={}, done=false, raf=0;
@@ -160,12 +162,13 @@ function pevTimeEdit(lab,o){ if(!lab||lab.dataset.edit) return;
   const toTs=G=>{ const u=Date.UTC(G.a,G.m-1,G.j,G.h,G.mi,G.s); let q=u-tzOff(u)*3600000; return u-tzOff(q)*3600000; };
   const typed=()=>{ const G=Object.assign({},F); for(const k in buf){ const v=parseInt(buf[k],10); if(!isNaN(v)) G[k]=v; } buf={};
     const dm=new Date(Date.UTC(G.a,G.m,0)).getUTCDate(); if(G.a<2016||G.a>2035||G.m<1||G.m>12||G.j<1||G.j>dm||G.h>23||G.mi>59||G.s>59) return false; F=G; return true; };
-  const apply=()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ raf=0; pevGoTs(o,toTs(F)); show(); }); };   /* au plus un calcul d’image par trame, même flèche maintenue */
+  const GO=q=>{ if(o.go) o.go(q); else pevGoTs(o,q); }, sync=()=>{ if(!o.go) return; const {d:x}=loc(o.ts()); F={a:x.getUTCFullYear(),m:x.getUTCMonth()+1,j:x.getUTCDate(),h:x.getUTCHours(),mi:x.getUTCMinutes(),s:x.getUTCSeconds()}; };   /* animation d’un phénomène : heure ramenée dans l’intervalle */
+  const apply=()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ raf=0; GO(toTs(F)); sync(); show(); }); };   /* au plus un calcul d’image par trame, même flèche maintenue */
   const step=(k,dd)=>{ if(Object.keys(buf).length) typed(); const G=Object.assign({},F);
     if(k==='a'||k==='m'){ let y=G.a, mo=G.m+(k==='m'?dd:0); y+=(k==='a'?dd:0)+Math.floor((mo-1)/12); mo=((mo-1)%12+12)%12+1; G.a=y; G.m=mo; G.j=Math.min(G.j,new Date(Date.UTC(y,mo,0)).getUTCDate()); }
     else { const u=Date.UTC(G.a,G.m-1,G.j,G.h,G.mi,G.s)+dd*{j:86400000,h:3600000,mi:60000,s:1000}[k], x=new Date(u); Object.assign(G,{a:x.getUTCFullYear(),m:x.getUTCMonth()+1,j:x.getUTCDate(),h:x.getUTCHours(),mi:x.getUTCMinutes(),s:x.getUTCSeconds()}); }
     if(G.a<2016||G.a>2035) return; F=G; show(); apply(); };
-  const fin=ok=>{ if(done) return; done=true; cancelAnimationFrame(raf); clearTimeout(rep); clearInterval(rep2); const go=ok&&Object.keys(buf).length&&typed(); delete lab.dataset.edit; ed.remove(); if(go) pevGoTs(o,toTs(F)); else o.draw(); };
+  const fin=ok=>{ if(done) return; done=true; cancelAnimationFrame(raf); clearTimeout(rep); clearInterval(rep2); const go=ok&&Object.keys(buf).length&&typed(); delete lab.dataset.edit; ed.remove(); if(go) GO(toTs(F)); else o.draw(); };
   lab.dataset.edit='1'; lab.textContent=''; lab.appendChild(ed); show();
   const cells=()=>[...ed.querySelectorAll('.pevDV')], fc=k=>ed.querySelector(`.pevDV[data-v="${k}"]`);
   fc('h').focus();
@@ -189,8 +192,8 @@ function pevTimeLab(id,o){ PEV_TE[id]=o; const lab=document.getElementById(id); 
 function pevRt(o){ const R={on:false,touched:false,iv:0};
   const sync=()=>{ const now=Date.now(); let A=o.getA(); if(A==null||now<A||now>=A+DAY){ o.set(nightStartOf(now)); A=o.getA(); } let w=o.getW(); if(now<w[0]||now>w[1]){ o.wide(); w=o.getW(); }
     o.sl.value=Math.max(0,Math.min(1000,(now-w[0])/(w[1]-w[0])*1000)); o.draw(); };
-  R.start=user=>{ if(user) R.touched=true; o.stopPlay(true); R.on=true; const sp=document.getElementById(o.spd); if(sp) sp.value='rt'; const b=document.getElementById(o.play); b.textContent='⏸'; b.title=t('Pause'); wlSet(o.P,true); try{ pevSetUrl(o.pl,null); }catch(_){} sync(); clearInterval(R.iv); R.iv=setInterval(()=>{ if(R.on&&!document.hidden) sync(); },3000); };
-  R.stop=()=>{ if(!R.on) return; R.on=false; clearInterval(R.iv); R.iv=0; const sp=document.getElementById(o.spd); if(sp&&sp.value==='rt') sp.value=pevSpdStored(); const b=document.getElementById(o.play); b.textContent='▶'; b.title=t('Lecture'); wlSet(o.P,false); try{ o.draw(); }catch(_){} };
+  R.start=user=>{ if(user) R.touched=true; o.stopPlay(true); R.on=true; { const lv=document.getElementById(o.P+'Live'); if(lv) lv.classList.add('on'); } const b=document.getElementById(o.play); b.textContent='⏸'; b.title=t('Pause'); wlSet(o.P,true); try{ pevSetUrl(o.pl,null); }catch(_){} sync(); clearInterval(R.iv); R.iv=setInterval(()=>{ if(R.on&&!document.hidden) sync(); },3000); };
+  R.stop=()=>{ if(!R.on) return; R.on=false; clearInterval(R.iv); R.iv=0; { const lv=document.getElementById(o.P+'Live'); if(lv) lv.classList.remove('on'); } const b=document.getElementById(o.play); b.textContent='▶'; b.title=t('Lecture'); wlSet(o.P,false); try{ o.draw(); }catch(_){} };
   R.play=()=>{ const b=document.getElementById(o.play); if(b&&!pevPlaying({play:o.play})) b.click(); };
   R.up=()=>{ try{ return altOf(Date.now()).j>0; }catch(_){ return false; } };
   R.badge=ts=>{ let h=''; if(R.on) h+=' · ● '+t('temps réel'); try{ const v=altOf(ts); if(v.j<0) h+=' · '+o.below; else if(v.s>-0.8) h+=' · '+t('Soleil levé ({0}°)',nf(v.s,0)); }catch(_){} return h; };
@@ -203,7 +206,7 @@ function pevTimeFit(lab,samp,prop){ if(!lab||!samp||lab.dataset.edit) return; co
   if(!PEV_MS){ PEV_MS=document.createElement('span'); PEV_MS.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap'; document.body.appendChild(PEV_MS); }
   PEV_MS.style.font=cs.font; PEV_MS.style.fontVariantNumeric=cs.fontVariantNumeric; PEV_MS.style.letterSpacing=cs.letterSpacing; let w=0; for(const x of samp.flatMap(y=>y.split('\n'))){ PEV_MS.textContent=x; w=Math.max(w,PEV_MS.getBoundingClientRect().width); }
   lab.style[prop||'minWidth']=`min(${Math.ceil(w)+2}px,100%)`; lab._samp=samp; }
-function pevSpdVal(id){ const el=document.getElementById(id); return el?parseFloat(el.value)||1:1; }
+function pevSpdVal(id,sim){ const el=document.getElementById(id); if(!el) return 1; return el.value==='real'?(sim?1/sim:1):parseFloat(el.value)||1; }
 /* ---------- commandes façon lecteur vidéo : clic = lecture / pause, double-clic = plein écran, barre de temps qui met en pause, clavier ---------- */
 function pevCtl(c){ const id=(c&&c.id)||'', p=id.startsWith('jn')?'jn':id.startsWith('mn')?'mn':''; return p?{play:p+'Play',stop:p+'Stop',sl:p+'Sl',cv:p+'Cv'}:{play:'playBtn',stop:'stopBtn',sl:'slider',cv:'cv1'}; }
 function pevPlaying(C){ const b=document.getElementById(C.play); return !!b&&/⏸|❚/.test(b.textContent); }
@@ -220,7 +223,10 @@ for(const id of ['cv1','cv3','cv4','jnCv','jnCfg','jnEv','jnAlt','mnCv','mnPh','
 /* barre de temps : saisir le curseur met la lecture en pause ; on la relance par un clic sur l’image ou sur ▶ */
 function pevScrub(sl,C){ if(!sl) return; const down=()=>{ sl._drag=true; if(pevPlaying(C)) document.getElementById(C.play).click(); }, up=()=>{ sl._drag=false; };
   sl.addEventListener('pointerdown',down); sl.addEventListener('touchstart',down,{passive:true}); for(const e of ['change','pointerup','pointercancel','touchend','touchcancel','blur']) sl.addEventListener(e,up); }
-pevScrub(sl,pevCtl(cv1)); pevScrub(document.getElementById('jnSl'),pevCtl({id:'jn'})); pevScrub(document.getElementById('mnSl'),pevCtl({id:'mn'}));
+pevScrub(sl,pevCtl(cv1));
+/* animations des phénomènes : heure, minutes et secondes avec ▲ ▼, limitées à l’intervalle de l’animation (le jour suit si le phénomène passe minuit) */
+pevTimeLab('tlabel',{ts:()=>sliderTime(),stopPlay:()=>stopPlay(),draw:()=>drawDetail(),fields:['h','mi','s'],
+  go:q=>{ const lo=+sl.min, hi=+sl.max, base=sliderTime()-(+sl.value)*60000; let v=(q-base)/60000; for(const d of [0,-1440,1440]){ if(v+d>=lo&&v+d<=hi){ v+=d; break; } } stopPlay(); sl.value=Math.max(lo,Math.min(hi,v)); drawDetail(); }}); pevScrub(document.getElementById('jnSl'),pevCtl({id:'jn'})); pevScrub(document.getElementById('mnSl'),pevCtl({id:'mn'}));
 pevScrub(document.getElementById('fsSl'),{get play(){ return FS.ctx?FS.ctx.play:'playBtn'; }});
 function pevVis(c){ const r=c.getBoundingClientRect(); return r.height>0&&r.bottom>60&&r.top<innerHeight-60; }
 /* clavier : espace = lecture / pause, ← → = reculer / avancer, F = plein écran */
@@ -269,6 +275,7 @@ function pevNight(c){ const st=c.st, $=id=>document.getElementById(c.P+id), sl=$
   const go=A=>{ stop(); c.set(A); c.draw(); url(); };
   const range=r=>{ const q=ts(), ch=st.range!==r; st.range=r; if(ch) tonRgUpd(c.pl); pevRgSave(c.pl,r); c.set(st.A,true); toTs(q); pevRgBtn(c.P+'Rg',r); c.draw(); };
   sl.oninput=()=>{ if(st.rt&&st.rt.on) st.rt.stop(); if(st.rt) st.rt.touched=true; c.draw(); }; sl.onchange=url;
+  { const lv=$('Live'); if(lv){ lv.title=t('Aller à maintenant et suivre l’horloge'); lv.onclick=()=>{ if(st.rt.on) st.rt.stop(); else st.rt.start(true); }; } }   /* ● Maintenant : suit l’horloge ; un second clic arrête */
   $('Now').onclick=()=>{ stop(); if(st.range==='24'){ st.range='obs'; pevRgSave(c.pl,'obs'); tonRgUpd(c.pl); pevRgBtn(c.P+'Rg','obs'); } c.set(tonightStart()); c.draw(); pevSetUrl(c.pl,null); };
   $('Date').min='2016-01-01'; $('Date').max='2035-12-31';
   pevDateField($('Date'),(y,m,d)=>{ const q=Date.UTC(y,m-1,d,20)-tzOff(Date.UTC(y,m-1,d,20))*3600000; go(nightStartOf(q)); });
@@ -276,7 +283,7 @@ function pevNight(c){ const st=c.st, $=id=>document.getElementById(c.P+id), sl=$
   $('Prev').title=t('Nuit précédente'); $('Next').title=t('Nuit suivante'); $('Stop').title=t('Arrêter et revenir au début'); $('Link').title=t('Copier un lien vers cette nuit et cette heure');
   $('Play').onclick=()=>{ const b=$('Play'); if(st.rt&&st.rt.on){ stop(); return; } if(st.rt) st.rt.touched=true; if(st.play){ stop(); return; } if(+sl.value>=1000) sl.value=0; b.textContent='⏸'; b.title=t('Pause'); wlSet(c.P,true);
     let last=performance.now(); const step=tm=>{ if(!st.play) return; st.play=requestAnimationFrame(step); if(tm-last<PEV_MINDT) return; const dt=Math.min(100,tm-last); last=tm;
-      const W=st.w[1]-st.w[0], v=+sl.value+dt*c.sim*pevSpdVal(c.P+'Spd')/W*1000;   /* vitesse en temps simulé : la même quelle que soit la plage */
+      const W=st.w[1]-st.w[0], v=+sl.value+dt*c.sim*pevSpdVal(c.P+'Spd',c.sim)/W*1000;   /* vitesse en temps simulé : la même quelle que soit la plage */
       if(v>=1000){ if(st.range==='24'){ const A0=st.A, over=(v-1000)/1000*W; c.set(st.A+DAY,true); if(st.A!==A0){ sl.value=Math.min(1000,over/(st.w[1]-st.w[0])*1000); pevNightFlash(c.P); c.draw(); return; } }   /* plage 24 h : à midi, on passe à la nuit suivante */
         sl.value=1000; c.draw(); stop(); return; }
       sl.value=v; c.draw(); };

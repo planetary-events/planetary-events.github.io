@@ -114,7 +114,7 @@ async function exportAnim(){
   if(!cur||EXPORTING) return; const fmt=RECOPT.fmt, what=RECOPT.what;
   stopPlay(); EXPORTING=true; REC_CANCEL=false; const prog=document.getElementById('recProg'), goB=document.getElementById('recGo'), cB=document.getElementById('recCancel');
   goB.disabled=true; cB.style.display=''; playBtn.disabled=true; wlSet('rec',true); prog.textContent=t('Préparation…');
-  const sMin=+sl.min, sMax=+sl.max, span=sMax-sMin, keep=+sl.value, dur=baseDur(span)/SPEED;
+  const sMin=+sl.min, sMax=+sl.max, span=sMax-sMin, keep=+sl.value, dur=baseDur(span)/(SPEED==='real'?1:SPEED);   /* export : la vitesse réelle serait trop longue, rythme ×1 */
   sl.value=sMin; drawDetail(); const L=recLayout(what); const isGif=fmt==='gif';
   const {sc,W,H}=recSize(L, isGif?(what==='close'?760:1040):(what==='close'?1280:1920), what==='close');
   EXPORT_DPR=Math.min(4,Math.max(window.devicePixelRatio||1,Math.ceil(sc*10)/10)); drawDetail();
