@@ -35,7 +35,9 @@ for f in files:
   for r,fn in rules: s=re.sub(r,fn,s)
   if s!=o: open(f,'w').write(s); print('date →',os.path.basename(f))
 run=lambda c,cwd: subprocess.run(c,shell=True,cwd=cwd,check=True,capture_output=True,text=True).stdout
-print(run('python3 assemble.py',W).strip()); print(run('python3 ../i18n/build_i18n.py',M).strip());   # modèle assemblé à partir de work/src/ run('python3 proto_build.py',M)   # traductions : table unique i18n/textes.txt
+print(run('python3 assemble.py',W).strip())   # modèle assemblé à partir de work/src/
+print(run('python3 ../i18n/build_i18n.py',M).strip())   # traductions : table unique i18n/textes.txt
+run('python3 proto_build.py',M)   # page complète (la ligne était restée en commentaire : la page publiée dépendait d’une construction précédente)
 # sw.js
 sw=f'{M}/pubsite/sw.js'; s=open(sw).read(); cur=re.search(r'pev-v(\d{8})([a-z]*)',s)
 base=f'{Y}{Mo:02d}{D:02d}'

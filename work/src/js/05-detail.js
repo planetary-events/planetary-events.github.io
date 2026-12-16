@@ -48,17 +48,17 @@ function openDetail(e,rangeOverride){
   document.getElementById('zoomSel').style.display=WIDE?'':'none';
   const TAGS={OC:t('Occultation'),EC:t('Éclipse'),TR:t('Transit simple'),GTR:t('Grande Tache Rouge'),JE:t('Éclipse par Jupiter')};
   document.getElementById('dTitle').innerHTML=(e.k==='DT'?'':e.f?`<span class="tag t-${e.f}">${ftag(e.f)}</span> `:`<span class="tag t-${e.k}">${TAGS[e.k]}</span> `)+titleHTML(e);
-  document.getElementById('dSub').innerHTML=(e.k==='JE'?`${fDate(e.t1)} · ${e.tD?t('disparition {0}',fTime(e.tD,1)):t('disparition cachée derrière le globe')+(jeOccOf(e).im?' · '+t('immersion au bord {0}',fTime(jeOccOf(e).im,1)):'')} · ${e.tR?t('réapparition {0}',fTime(e.tR,1)):t('réapparition cachée derrière le globe')+(jeOccOf(e).em?' · '+t('émersion au bord {0}',fTime(jeOccOf(e).em,1)):'')} (${tzLabel()})`:MARS?mSub(e):e.k==='GTR'?`${fDate(e.t1)} · ${t('apparition au bord est {0}',fTime(e.t1))} · <b>${t('méridien central {0}',fTime(e.tm,1))}</b> · ${t('disparition au bord ouest {0}',fTime(e.t2))} (${tzLabel()})`+(TMODE==='ut'?'':` · ${t('CM')} ${fUT(e.tm,1)}`):`${fDate(e.t1)} · ${fTime(e.t1,1)} → ${fTime(e.t2,1)} (${tzLabel()})`+(TMODE==='ut'?'':` · ${fUT(e.t1,1)} → ${fUT(e.t2,1)}`))+` · ${t('site : {0}',SITE.name)}`;
+  document.getElementById('dSub').innerHTML=(e.k==='JE'?`${fDate(e.t1)} · ${e.tD?t('disparition {0}',fTime(e.tD)):t('disparition cachée derrière le globe')+(jeOccOf(e).im?' · '+t('immersion au bord {0}',fTime(jeOccOf(e).im)):'')} · ${e.tR?t('réapparition {0}',fTime(e.tR)):t('réapparition cachée derrière le globe')+(jeOccOf(e).em?' · '+t('émersion au bord {0}',fTime(jeOccOf(e).em)):'')} (${tzLabel()})`:MARS?mSub(e):e.k==='GTR'?`${fDate(e.t1)} · ${t('apparition au bord est {0}',fTime(e.t1))} · <b>${t('méridien central {0}',fTime(e.tm))}</b> · ${t('disparition au bord ouest {0}',fTime(e.t2))} (${tzLabel()})`+(TMODE==='ut'?'':` · ${t('CM')} ${fUT(e.tm)}`):`${fDate(e.t1)} · ${fTime(e.t1)} → ${fTime(e.t2)} (${tzLabel()})`+(TMODE==='ut'?'':` · ${fUT(e.t1)} → ${fUT(e.t2)}`))+` · ${t('site : {0}',SITE.name)}`;
   const v=e.v;
   let facts=[fact(t('Visibilité depuis {0}',SITE.name),`<span class="tag ${v.c}">${v.t}</span>`)];
-  if(e.k==='JE') facts.push(fact(t('Disparition dans l’ombre'),e.tD?`${fTime(e.tD,1)} <span class="small">(${fUT(e.tD,1)})</span>`:t('non visible (derrière le globe)')),
-    fact(t('Réapparition'),e.tR?`${fTime(e.tR,1)} <span class="small">(${fUT(e.tR,1)})</span>`:t('non visible (derrière le globe)')),
-    ...(jeOccOf(e).im?[fact(t('Immersion (entrée derrière le disque)'),`${fTime(jeOccOf(e).im,1)} <span class="small">(${fUT(jeOccOf(e).im,1)})</span>`)]:[]),
-    ...(jeOccOf(e).em?[fact(t('Émersion (sortie de derrière le disque)'),`${fTime(jeOccOf(e).em,1)} <span class="small">(${fUT(jeOccOf(e).em,1)})</span>`)]:[]),
+  if(e.k==='JE') facts.push(fact(t('Disparition dans l’ombre'),e.tD?`${fTime(e.tD)} <span class="small">(${fUT(e.tD)})</span>`:t('non visible (derrière le globe)')),
+    fact(t('Réapparition'),e.tR?`${fTime(e.tR)} <span class="small">(${fUT(e.tR)})</span>`:t('non visible (derrière le globe)')),
+    ...(jeOccOf(e).im?[fact(t('Immersion (entrée derrière le disque)'),`${fTime(jeOccOf(e).im)} <span class="small">(${fUT(jeOccOf(e).im)})</span>`)]:[]),
+    ...(jeOccOf(e).em?[fact(t('Émersion (sortie de derrière le disque)'),`${fTime(jeOccOf(e).em)} <span class="small">(${fUT(jeOccOf(e).em)})</span>`)]:[]),
     fact(t('Hauteur de Jupiter'),e.jup.map(a=>nf(a,0)+'°').filter((v,i,a)=>a.indexOf(v)===i).join(' / ')), fact(t('Hauteur du Soleil'),e.sun.map(a=>nf(a,0)+'°').filter((v,i,a)=>a.indexOf(v)===i).join(' / ')),
     fact(t('Source des heures'),t(e.srcd)), fact(t('Diamètre apparent de Jupiter'),nf(2*rjAt(e.tm),1)+'″'));
   else if(MARS) facts.push(...mFacts(e));
-  else if(e.k==='GTR') facts.push(fact(t('Visible sur le disque'),`${fTime(e.t1)} → ${fTime(e.t2)} <span class="small">(${t('bord est → bord ouest')})</span>`), fact(t('Passage au méridien central'),fTime(e.tm,1)),
+  else if(e.k==='GTR') facts.push(fact(t('Visible sur le disque'),`${fTime(e.t1)} → ${fTime(e.t2)} <span class="small">(${t('bord est → bord ouest')})</span>`), fact(t('Passage au méridien central'),fTime(e.tm)),
     fact(t('Bien placée (±1 h autour du méridien)'),`${fTime(e.tm-3600000)} → ${fTime(e.tm+3600000)}`),
     ...(e.nightwin?[fact(t('Visible de nuit depuis {0}',SITE.name),`${fTime(e.nightwin[0])} → ${fTime(e.nightwin[1])}`)]:[]),
     fact(t('Hauteur de Jupiter (apparition / méridien / disparition)'),e.jup.map(a=>nf(a,0)+'°').join(' / ')), fact(t('Hauteur du Soleil (apparition / méridien / disparition)'),e.sun.map(a=>nf(a,0)+'°').join(' / ')),

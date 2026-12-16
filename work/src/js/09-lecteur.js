@@ -49,7 +49,7 @@ function zmBegin(w,h,cx,cy,R,tg,zmax,fl,zmin){ ZM.geo={w,h,cx,cy,R,fl:fl||FLAT};
   ZM.u=Math.max(-30,Math.min(30,ZM.u)); ZM.v=Math.max(-30,Math.min(30,ZM.v));   /* tout le système des satellites (Callisto ≈ 26 rayons) */
   if(ZM.z>1&&!TEX_HI_ST) texHiLoad();
   return {z:ZM.z,X:cx+ZM.u*R,Y:cy-ZM.v*R}; }
-function zmApply(x,w,h,cx,cy,R,tg,zmax,fl,zmin){ const V=zmBegin(w,h,cx,cy,R,tg,zmax,fl,zmin); ZS=V.z; if(V.z!==1){ x.translate(w/2,h/2); x.scale(V.z,V.z); x.translate(-V.X,-V.Y); } return V; }
+function zmApply(x,w,h,cx,cy,R,tg,zmax,fl,zmin){ const V=zmBegin(w,h,cx,cy,R,tg,zmax,fl,zmin); ZS=V.z; if(V.z!==1||Math.abs(V.X-cx)>0.01||Math.abs(V.Y-cy)>0.01){ x.translate(w/2,h/2); x.scale(V.z,V.z); x.translate(-V.X,-V.Y); } return V; }
 function zmEnd(x,w,h){ x.setTransform(DPR(),0,0,DPR(),0,0); ZS=1; if(ZM.z>1) zmMini(x,w,h); else if(ZM.z<1){ x.textAlign='center'; label(x,'×'+nf(ZM.z,2),w-30,78,'#ffd27a','bold 12px system-ui'); x.textAlign='left'; } }
 /* vignette : disque entier et zone affichée */
 function zmMini(x,w,h){ const G=ZM.geo; if(!G) return; const S=54, ox=w-S-8, oy=h-S-8, k=(S/2-4)/1.25, c0=ox+S/2, c1=oy+S/2;

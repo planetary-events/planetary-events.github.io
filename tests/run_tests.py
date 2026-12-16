@@ -225,6 +225,13 @@ async def t_scenarios(b, U):
     await pg.select_option('#speedSel', 'real'); await pg.evaluate("sl.value=sl.min; drawDetail()"); await pg.click('#playBtn'); await pg.wait_for_timeout(2000); await pg.click('#playBtn')
     d = await pg.evaluate("+sl.value-sl.min"); ok('phénomène : vitesse réelle (≈ 2 s → 2/60 min)', 0.01 < d < 0.06, d)
     await pg.select_option('#speedSel', '1'); ok('phénomène : sans erreur', not pg.errs, pg.errs[:2]); await ctx.close()
+    # plein écran à 1:1 : l’image se déplace et ne se recentre pas en repassant par 1:1
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr&t=2026-12-16T02:00Z')
+    await pg.evaluate("fsOpen(document.getElementById('jnCv'))"); await pg.wait_for_timeout(800)
+    cvh = lambda: pg.evaluate("(()=>{ const c=document.getElementById('jnCv'); const d=c.getContext('2d').getImageData(c.width/2|0,c.height/2|0,1,1).data; return [ZMS.jnCv.z,ZMS.jnCv.u,d[0]+d[1]+d[2]]; })()")
+    a0 = await cvh(); bb = await (await pg.query_selector('#jnCv')).bounding_box()
+    await pg.mouse.move(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2); await pg.mouse.down(); await pg.mouse.move(bb['x'] + bb['width'] * 0.95, bb['y'] + bb['height'] / 2, steps=8); await pg.mouse.up(); await pg.wait_for_timeout(400)
+    a1 = await cvh(); ok('plein écran 1:1 : l’image se déplace', a1[0] == 1 and abs(a1[1]) > 0.5 and abs(a1[2] - a0[2]) > 30, [a0, a1]); await ctx.close()
     # temps réel hors de la période d’observation : « ◐ observable » l’emporte
     for pl, P in (('jupiter', 'jn'), ('mars', 'mn')):
         ctx, pg = await page(b, f'{U}?planet={pl}&lang=fr', now='2026-12-15T11:30:00Z')
