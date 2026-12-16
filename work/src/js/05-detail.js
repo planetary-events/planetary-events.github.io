@@ -239,16 +239,19 @@ function drawGlobeWide(e,ts){
   const {x,w,h}=fitCanvas(cv1,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   const EXT=wExt(ts), ML=moonsLow(ts), R=Math.min(w/2/EXT, h/2/1.45), cx=w/2, cy=h/2, am=activeMut(ts);
   zmApply(x,w,h,cx,cy,R,jTarget(e,ts));
-  jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
-  const onDisc=s=>TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2);
-  ML.forEach((o,i)=>{ const s=i+1; if(o.z<=0){ const P=satXY(s,ts,o); o={...o,x:P[0],y:P[1]}; } if(Math.abs(o.x)>EXT) return; if(o.z>0 && o.x*o.x+(o.y*FLAT)**2<1) return; if(onDisc(s)) return;
+  const onDisc=s=>TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2), LBK=[];
+  /* satellites derrière Jupiter dessinés avant le globe (qui les masque en partie au bord : entrée et sortie d’occultation progressives), les autres après */
+  const drawSat=(o,i)=>{ const s=i+1; if(o.z<=0){ const P=satXY(s,ts,o); o={...o,x:P[0],y:P[1]}; } if(Math.abs(o.x)>EXT) return; if(o.z>0 && Math.hypot(o.x,o.y*FLAT)<1-RKM[s]/RJ*1.1) return; if(onDisc(s)) return;
     let lit=1, st='';
     if(WJE.some(r=>{ const [p,q]=jeInt(r); return r[0]===s&&p<=ts&&ts<=q; })){ lit=0.12; st=' '+t('(dans l’ombre)'); }
     else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); if(l>0.02) st=' '+t('(éclipsé)'); }
     lit=satLight(s,ts); if(st===' '+t('(dans l’ombre)')&&lit>0.02) st='';
     const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); satBody(x,X,Y,r,s,lit);
     if(lit<0.5){ x.strokeStyle='rgba(207,216,227,.6)'; x.lineWidth=1/ZS; x.setLineDash([2/ZS,2/ZS]); x.beginPath(); x.arc(X,Y,r+2/ZS,0,7); x.stroke(); x.setLineDash([]); x.lineWidth=1; }
-    label(x,NAMES[s]+st,X,Y-r-6/ZS,WSATS.has(s)?SCOL[s]:'#c9d2ea',(WSATS.has(s)?'bold ':'')+'12px system-ui'); });
+    const L=[x,NAMES[s]+st,X,Y-r-6/ZS,WSATS.has(s)?SCOL[s]:'#c9d2ea',(WSATS.has(s)?'bold ':'')+'12px system-ui']; if(o.z>0) LBK.push(L); else label(...L); };
+  ML.forEach((o,i)=>{ if(o.z>0) drawSat(o,i); });
+  jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts); LBK.forEach(L=>label(...L));
+  ML.forEach((o,i)=>{ if(o.z<=0) drawSat(o,i); });
   const near=TRL.filter(o=>o.t1<=ts && ts<=o.t2);
   drawShadows(x,cx,cy,R,ts);
   near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);

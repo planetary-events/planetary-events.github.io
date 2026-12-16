@@ -53,7 +53,7 @@ function jnGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x
   jnRot(x,w/2,h/2,rot,()=>{ const cx=0, cy=0;
     const onDisc=s=>TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2);
     // satellites derrière le globe (partiellement visibles au bord)
-    ML.forEach((o,i)=>{ const s=i+1; if(o.z<=0||onDisc(s)) return; if(ZS===1&&Math.abs(o.x)>EXT*1.5) return; if(o.x*o.x+(o.y*FLAT)**2<1) return;
+    ML.forEach((o,i)=>{ const s=i+1; if(o.z<=0||onDisc(s)) return; if(ZS===1&&Math.abs(o.x)>EXT*1.5) return; if(Math.hypot(o.x,o.y*FLAT)<1-RKM[s]/RJ*1.1) return;   /* caché seulement s’il est entièrement derrière : le globe, dessiné ensuite, masque la partie cachée */
       const ecl=jnEcl(s,ts), X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,satLight(s,ts),NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''),'#c9d2ea'); });
     jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
     const near=TRL.filter(o=>o.t1<=ts&&ts<=o.t2);
