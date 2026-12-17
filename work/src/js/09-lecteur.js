@@ -112,8 +112,8 @@ function zmBar(S){ const B=document.createElement('div'); B.className='zbar';
     else if(k==='tg'){ S.follow=true; S.z=S.tg?S.auto:Math.max(S.z,2); zmRedraw(); } }); }
 function zbarUpd(){ const S=ZM; if(!S||!S.bar) return; const B=S.bar, C=S.cv; B.style.display=S.on?'flex':'none'; if(!S.on){ C.style.touchAction=''; C.style.cursor=''; C.title=''; return; }
   B.style.top='26px';
-  const T={out:t('Zoom arrière'),in:t('Zoom avant'),fit:t('Vue entière'),tg:t('Cadrer et suivre le phénomène')}; B.querySelectorAll('button').forEach(b=>{ b.title=T[b.dataset.z]; b.setAttribute('aria-label',T[b.dataset.z]); });
-  B.querySelector('[data-z=tg]').classList.toggle('on',S.follow&&S.z>1&&!!S.tg); B.querySelector('[data-z=tg]').style.display=S.tg?'':'none';
+  const T={out:t('Zoom arrière'),in:t('Zoom avant'),fit:t('Vue entière'),tg:t('Cadrer et suivre l’événement')}; B.querySelectorAll('button').forEach(b=>{ b.title=T[b.dataset.z]; b.setAttribute('aria-label',T[b.dataset.z]); });
+  B.querySelector('[data-z=tg]').classList.toggle('on',S.follow&&S.z>1&&!!S.tg); B.querySelector('[data-z=tg]').style.display=S.tg&&!MARS?'':'none';   /* Mars : le globe est toujours centré, ce bouton n’apporte rien */
   B.querySelector('[data-z=out]').disabled=S.z<=S.zmin+1e-3; B.querySelector('[data-z=in]').disabled=S.z>=S.zmax-1e-3;
   C.style.touchAction=(S.z!==1||FS.cv===C)?'none':'pan-y'; C.style.cursor=(S.z!==1||FS.cv===C)?'grab':'pointer'; C.title=t('Clic : lecture / pause · double-clic : plein écran · molette ou pincement : zoom · glisser : déplacer'); }
 for(const C of [cv1,document.getElementById('jnCv'),document.getElementById('mnCv')]){ if(!C) continue; const rd=C===cv1?null:()=>{ if(C._redraw) C._redraw(); };
