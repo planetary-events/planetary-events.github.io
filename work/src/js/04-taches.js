@@ -37,7 +37,7 @@ function cm2(jd){ const r=Math.PI/180, d=jd-2451545.0;
  return [((w1%360)+360)%360, ((w2%360)+360)%360];
 }
 
-function cmII(ts){ return cm2(ts/86400000+2440587.5+69.2/86400)[1]; }
+function cmII(ts){ return cm2(ts/86400000+2440587.5+69.184/86400)[1]; }
 // Valeurs par défaut saisies en Système III (mesures sur cartes ALPO-Japan / WinJUPOS, 2 sept. – 5 déc. 2026), converties en Système II
 // avec la même relation que cmSys() : L3 − L2 = −118° le 10 déc. 2025, +0,26667°/jour ; DL2 = DL3 − 8,0°/30 j
 const DEFV=20261208;
@@ -82,7 +82,7 @@ function drOut(d2){ return LSYS===3?d2+D3M:d2; }
 function drIn(d){ return LSYS===3?d-D3M:d; }
 const SYSN=()=>LSYS===3?t('Système III'):t('Système II'), SYSS=()=>LSYS===3?t('Syst. III'):t('Syst. II'), LTAG=()=>LSYS===3?'L3':'L2';
 // méridiens centraux des Systèmes I et III à partir du Système II
-function cmSys(ts,sys){ const d=ts/86400000+2440587.5+69.2/86400-2451545, c2=cmII(ts);
+function cmSys(ts,sys){ const d=ts/86400000+2440587.5+69.184/86400-2451545, c2=cmII(ts);
   if(sys===1) return ((c2+23.75+7.63*d)%360+360)%360;          // Meeus, ch. 43 : ω1 − ω2
   if(sys===3) return ((c2-118+0.26667*((ts-Date.UTC(2025,11,10,12))/DAY))%360+360)%360; // BAA : L3 − L2 = −118° le 10 déc. 2025, DL3 = DL2 + 8,0°/30 j
   return c2; }

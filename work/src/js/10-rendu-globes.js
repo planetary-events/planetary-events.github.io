@@ -240,7 +240,7 @@ function drawTimelineW(e,ts){
   for(let q=Math.ceil(a/stp)*stp;q<=b;q+=stp) x.fillText(fTime(q),X(q),h-6);
   x.strokeStyle='#ffd27a'; x.lineWidth=1.5; x.beginPath(); x.moveTo(X(ts),2); x.lineTo(X(ts),h-20); x.stroke(); x.lineWidth=1;
 }
-function moonsLow(ts){ const r=Math.PI/180, d=ts/86400000+2440587.5+69.2/86400-2451545.0;
+function moonsLow(ts){ const r=Math.PI/180, d=ts/86400000+2440587.5+69.184/86400-2451545.0;
   const V=172.74+0.00111588*d, M=357.529+0.9856003*d, N=20.020+0.0830853*d+0.329*Math.sin(V*r), J=66.115+0.9025179*d-0.329*Math.sin(V*r);
   const A=1.915*Math.sin(M*r)+0.020*Math.sin(2*M*r), B=5.555*Math.sin(N*r)+0.168*Math.sin(2*N*r), K=J+A-B;
   const R=1.00014-0.01671*Math.cos(M*r)-0.00014*Math.cos(2*M*r), rr=5.20872-0.25208*Math.cos(N*r)-0.00611*Math.cos(2*N*r);
@@ -268,7 +268,7 @@ function mcorrAt(ts){ const M=MCORR; if(!M) return null; const k=(ts-M.t0)/M.ste
 /* Positions des satellites galiléens : théorie E5 complète (Lieske ; Meeus, Astronomical Algorithms ch. 44, haute précision),
    traduite de PyMeeus (JupiterMoons). Soleil et Jupiter (géométriques, écliptique de la date) tirés des tables longues.
    Renvoie pour chaque satellite [X, Y, Z] en rayons équatoriaux de Jupiter (X vers l'ouest, Y vers le nord, Z > 0 : satellite plus loin que Jupiter). solar : vu du Soleil (pour les ombres). */
-function e5Sat(ts,solar){ const JDE=ts/86400000+2440587.5+69.2/86400;
+function e5Sat(ts,solar){ const JDE=ts/86400000+2440587.5+69.184/86400;
   const dS=(ts-LTAB.t0)/86400000; let O=ltI('sO',ts)*RD, beta=ltI('sB',ts)*RD, R=solar?0:ltI('sR',ts);
   let DELTA=5, x=0,y=0,z=0,tau=0;
   for(let it=0;it<6;it++){ tau=0.0057755183*DELTA; const q=ts-tau*86400000, l=ltI('jl',q)*RD, b=ltI('jb',q)*RD, r=ltI('jr',q);

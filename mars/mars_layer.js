@@ -18,7 +18,7 @@ if(MARS){
 const mOut=ts=>{ const E=MD.e; return !!LTAB&&(ts<E.t0||ts>E.t0+E.step*(E.n-1)); };
 function mIL(key,ts,ang){ if(key==='q') return mIL('D',ts)*(1-mIL('k',ts)); if(key==='i') return Math.acos(Math.max(-1,Math.min(1,2*mIL('k',ts)-1)))/RD;
   if(key==='LT') return (12+((mIL('dSC',ts,1)+540)%360-180)/15)%24;
-  if(key==='Ls'){ const dt=ts/86400000+2440587.5+69.2/86400-2451545.0, M=(19.3871+0.52402073*dt)*RD, a=270.3871+0.524038496*dt;
+  if(key==='Ls'){ const dt=ts/86400000+2440587.5+69.184/86400-2451545.0, M=(19.3871+0.52402073*dt)*RD, a=270.3871+0.524038496*dt;
     const nu=(10.691+3e-7*dt)*Math.sin(M)+0.623*Math.sin(2*M)+0.050*Math.sin(3*M)+0.005*Math.sin(4*M)+0.0005*Math.sin(5*M); return ((a+nu)%360+360)%360; }
   const LK={ra:'mra',dec:'mdec',sra:'sra',sdec:'sdec'}, v=ltI(LK[key]||'m_'+key,ts); return ang?((v%360)+360)%360:v; }
 function mI(key,ts,ang){ if(mOut(ts)) return mIL(key,ts,ang); const E=MD.e, k=(ts-E.t0)/E.step, i=Math.max(0,Math.min(E.n-2,Math.floor(k))), u=Math.max(0,Math.min(1,k-i)); let a=E[key][i], b=E[key][i+1];

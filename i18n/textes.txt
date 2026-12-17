@@ -6677,14 +6677,14 @@ zh: <b>示意图</b>：木星赤道水平，北在上，西在右（肉眼所见
 pt: <b>Esquemas</b>: equador de Júpiter horizontal, Norte para cima, Oeste à direita (visão a olho nu; um telescópio pode inverter a imagem). Os tamanhos relativos dos satélites são respeitados.
 
 @ h:m15
-en: Times shown in the site’s time zone (daylight saving time included) or in UT, as you choose; UT is recalled in brackets. ΔT = TT − UT ≈ 69 s.
-nl: Tijden weergegeven in de tijdzone van de plaats (zomertijd inbegrepen) of in UT, naar keuze; UT staat telkens tussen haakjes. ΔT = TT − UT ≈ 69 s.
-de: Zeiten in der Zeitzone des Ortes (einschließlich Sommerzeit) oder in UT, nach Wahl; UT steht jeweils in Klammern. ΔT = TT − UT ≈ 69 s.
-ja: 時刻は観測地のタイムゾーン（夏時間を含む）またはUTで表示でき、UTは括弧内にも示します。ΔT = TT − UT ≈ 69秒。
-es: Horas mostradas en el huso horario del lugar (horario de verano incluido) o en TU, a elegir; el TU se recuerda entre paréntesis. ΔT = TT − TU ≈ 69 s.
-it: Orari mostrati nel fuso orario del luogo (ora legale inclusa) o in TU, a scelta; il TU è ricordato tra parentesi. ΔT = TT − TU ≈ 69 s.
-zh: 时间可按观测地时区（含夏令时）或UT显示；括号中同时给出UT。ΔT = TT − UT ≈ 69秒。
-pt: Horários exibidos no fuso horário do local (horário de verão incluído) ou em TU, à escolha; o TU é lembrado entre parênteses. ΔT = TT − TU ≈ 69 s.
+en: Times shown in the site’s time zone (daylight saving time included) or in UT, as you choose; UT is recalled in brackets. Times are in UTC (UT), like the IMCCE ephemerides; internal calculations use Terrestrial Time: TT − UTC = 69.184 s (37 s of leap seconds + 32.184 s).
+nl: Tijden weergegeven in de tijdzone van de plaats (zomertijd inbegrepen) of in UT, naar keuze; UT staat telkens tussen haakjes. De tijden zijn in UTC (UT), zoals de efemeriden van het IMCCE; de interne berekeningen gebruiken de terrestrische tijd: TT − UTC = 69,184 s (37 s schrikkelseconden + 32,184 s).
+de: Zeiten in der Zeitzone des Ortes (einschließlich Sommerzeit) oder in UT, nach Wahl; UT steht jeweils in Klammern. Die Zeiten sind in UTC (UT), wie die Ephemeriden des IMCCE; die internen Berechnungen verwenden die Terrestrische Zeit: TT − UTC = 69,184 s (37 s Schaltsekunden + 32,184 s).
+ja: 時刻は観測地のタイムゾーン（夏時間を含む）またはUTで表示でき、UTは括弧内にも示します。時刻はIMCCEの暦と同じくUTC（世界時）です。内部計算には地球時を使います：TT − UTC = 69.184秒（うるう秒37秒 + 32.184秒）。
+es: Horas mostradas en el huso horario del lugar (horario de verano incluido) o en TU, a elegir; el TU se recuerda entre paréntesis. Las horas están en UTC (TU), como las efemérides del IMCCE; los cálculos internos usan el tiempo terrestre: TT − UTC = 69,184 s (37 s de segundos intercalares + 32,184 s).
+it: Orari mostrati nel fuso orario del luogo (ora legale inclusa) o in TU, a scelta; il TU è ricordato tra parentesi. Gli orari sono in UTC (TU), come le effemeridi dell’IMCCE; i calcoli interni usano il tempo terrestre: TT − UTC = 69,184 s (37 s di secondi intercalari + 32,184 s).
+zh: 时间可按观测地时区（含夏令时）或UT显示；括号中同时给出UT。时间为UTC（世界时），与IMCCE星历一致；内部计算使用地球时：TT − UTC = 69.184秒（37秒闰秒 + 32.184秒）。
+pt: Horários exibidos no fuso horário do local (horário de verão incluído) ou em TU, à escolha; o TU é lembrado entre parênteses. As horas estão em UTC (TU), como as efemérides do IMCCE; os cálculos internos usam o tempo terrestre: TT − UTC = 69,184 s (37 s de segundos intercalares + 32,184 s).
 
 @ h:m16
 en: IMCCE PHEMU 2026-2027 observing campaign: <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — PHEMU campaign</a> (send observations to: phemu.imcce@obspm.fr).
