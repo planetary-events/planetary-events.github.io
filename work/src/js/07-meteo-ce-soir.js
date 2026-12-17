@@ -50,7 +50,7 @@ function wxCmpEff(){ if(!WXCMP) return ''; if(WXCMP===WXMOD) return ''; if(WXMOD
 try{ WXM=JSON.parse(localStorage.getItem('phemuWx2')||'{}')||{}; }catch(_){ WXM={}; }
 const wxKey=()=>`${SITE.lat.toFixed(2)},${SITE.lon.toFixed(2)}`;
 const wxName=m=>m==='region'&&WXM.region&&WXM.region.id?t('Automatique : {0}',t(WXID_NAME[WXM.region.id]||WXM.region.id)):t(WXMODELS[m].n);
-function wxValid(m=WXMOD){ const W=WXM[m]; return !!(W&&W.k===wxKey()&&W.h&&W.h.length); }
+function wxValid(m=WXMOD){ const W=WXM[m]; return !!(W&&W.k===wxKey()&&W.h&&W.h.length&&W.h[0].length>=9); }   /* ancien cache sans pluie ni humidité → rechargé */
 async function wxFetch(m){
   const res=await wxFetch1(m);
   // modèle régional à courte échéance : prolongé par ECMWF (jusqu'à ~15 jours)
@@ -59,11 +59,11 @@ async function wxFetch(m){
   return res; }
 async function wxFetch1(m){
   for(const id of (m==='region'?regionIds():WXMODELS[m].ids)){
-    const u=`https://api.open-meteo.com/v1/forecast?latitude=${SITE.lat}&longitude=${SITE.lon}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_250hPa,wind_speed_300hPa&wind_speed_unit=ms&timezone=GMT&timeformat=unixtime&forecast_days=16&models=${id}`;
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${SITE.lat}&longitude=${SITE.lon}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_250hPa,wind_speed_300hPa,precipitation_probability,precipitation,relative_humidity_2m&wind_speed_unit=ms&timezone=GMT&timeformat=unixtime&forecast_days=16&models=${id}`;
     let r; try{ r=await fetch(u); }catch(_){ throw 'net'; } if(!r.ok) continue;
     const j=await r.json(), H=j.hourly; if(!H||!H.time) continue;
     const g=(n,i)=>{ const a=H[n]||H[n+'_'+id]; return a?a[i]:null; };
-    let p300=0; const h=H.time.map((tt,i)=>{ let w=g('wind_speed_250hPa',i); if(w==null){ w=g('wind_speed_300hPa',i); if(w!=null) p300++; } return [tt*1000,g('cloud_cover',i),g('cloud_cover_low',i),g('cloud_cover_mid',i),g('cloud_cover_high',i),w]; });
+    let p300=0; const h=H.time.map((tt,i)=>{ let w=g('wind_speed_250hPa',i); if(w==null){ w=g('wind_speed_300hPa',i); if(w!=null) p300++; } return [tt*1000,g('cloud_cover',i),g('cloud_cover_low',i),g('cloud_cover_mid',i),g('cloud_cover_high',i),w,g('precipitation_probability',i),g('precipitation',i),g('relative_humidity_2m',i)]; });
     // on coupe la fin sans aucune donnée (modèles à courte échéance)
     while(h.length&&h[h.length-1][1]==null&&h[h.length-1][5]==null) h.pop();
     if(!h.slice(0,24).some(x=>x[1]!=null)) continue;   // modèle sans données ici (hors domaine) → suivant
@@ -82,11 +82,22 @@ async function wxLoad(force){
 }
 function wxAt(ts,m=WXMOD){ if(!wxValid(m)) return null; const h=WXM[m].h, k=(ts-h[0][0])/3600000; if(k<0||k>h.length-1) return null;
   const i=Math.min(h.length-2,Math.floor(k)), u=k-i, f=c=>h[i][c]==null||h[i+1][c]==null?(h[i][c]??h[i+1][c]??null):h[i][c]+(h[i+1][c]-h[i][c])*u;
-  const r={c:f(1),cl:f(2),cm:f(3),ch:f(4),j:f(5)}; return r.c==null&&r.j==null?null:r; }
+  const r={c:f(1),cl:f(2),cm:f(3),ch:f(4),j:f(5),p:f(6),pr:f(7),hu:f(8)}; return r.c==null&&r.j==null?null:r; }
+/* pluie : probabilité (%) si le modèle la fournit, sinon quantité prévue (mm/h) ; humidité relative à 2 m */
+const rainV=w=>!w?null:w.p!=null?w.p:w.pr!=null?Math.min(100,w.pr*50):null;
+const rainCol=w=>{ const v=rainV(w); return v==null?'#1b2340':`rgba(90,169,255,${(0.08+0.85*v/100).toFixed(2)})`; };
+const rainTxt=w=>!w?'–':w.p!=null?nf(w.p,0)+' %':w.pr!=null?nf(w.pr,1)+' mm':'–';
+const humCol=h=>h==null?'#1b2340':h>=95?'#ff6b6b':h>=85?'#f2c94c':'#2f7d78';
+const humTxt=h=>h==null?'–':nf(h,0)+' %';
+function wxRH(S){ const p=S.map(s=>s.p).filter(v=>v!=null), r=S.map(s=>s.pr).filter(v=>v!=null), h=S.map(s=>s.hu).filter(v=>v!=null);
+  return {p:p.length?Math.max(...p):null, pr:r.length?Math.max(...r):null, hl:h.length?Math.min(...h):null, hh:h.length?Math.max(...h):null}; }
+function rhHTML(q){ if(!q) return ''; const rp=q.p!=null?t('pluie max {0}',nf(q.p,0)+' %'):q.pr!=null?t('pluie max {0}',nf(q.pr,1)+' mm/h'):'';
+  const hu=q.hl!=null?`<span style="color:${humCol(q.hh)}">${t('humidité {0}',q.hl===q.hh||Math.round(q.hl)===Math.round(q.hh)?nf(q.hh,0)+' %':nf(q.hl,0)+'–'+nf(q.hh,0)+' %')}</span>`:'';
+  return [rp?`<span style="color:#7fbfff">${rp}</span>`:'',hu].filter(Boolean).join(' · '); }
 const jetCol=j=>j==null?'#3a4466':j<20?'#4fd18b':j<35?'#f2c94c':'#ff6b6b';
 const jetTxt=j=>j==null?'–':j<20?t('seeing probablement bon'):j<35?t('seeing probablement moyen'):t('seeing probablement médiocre');
 function wxSummary(a,b,m=WXMOD){ const S=[]; for(let q=a;q<=b;q+=1800000){ const w=wxAt(q,m); if(w) S.push(w); } if(!S.length) return null;
-  const mm=k=>{ const v=S.map(s=>s[k]).filter(x=>x!=null); return v.length?v.reduce((p,q)=>p+q,0)/v.length:null; }; const r={c:mm('c'),cl:mm('cl'),cm:mm('cm'),ch:mm('ch'),j:mm('j'),n:S.length}; return r.c==null?null:r; }
+  const mm=k=>{ const v=S.map(s=>s[k]).filter(x=>x!=null); return v.length?v.reduce((p,q)=>p+q,0)/v.length:null; }; const r={c:mm('c'),cl:mm('cl'),cm:mm('cm'),ch:mm('ch'),j:mm('j'),n:S.length,rh:wxRH(S)}; return r.c==null?null:r; }
 function wxVerdict(s){ if(!s||s.c==null) return ['',''];
   if(s.c>70) return [t('couvert'),'#ff6b6b']; if(s.c>35) return [t('nuageux, trouées possibles'),'#f2c94c'];
   return [s.c>15?t('peu nuageux'):t('dégagé'),'#4fd18b']; }
@@ -94,18 +105,19 @@ function wxAgree(s1,s2){ if(!s1||!s2) return ''; const dc=Math.abs(s1.c-s2.c), d
   return dc<=20&&dj<=10?`<span style="color:#4fd18b">✓ ${t('modèles d’accord')}</span>`:dc<=40?`<span style="color:#f2c94c">≈ ${t('modèles en partie d’accord')}</span>`:`<span style="color:#ff8a6b">✗ ${t('modèles en désaccord : prévision incertaine')}</span>`; }
 const f0=v=>v==null?'–':nf(v,0);
 function wxFact(a,b){ const s=wxSummary(a,b); if(!s) return ''; const [v,c]=wxVerdict(s);
-  let h=`<span class="small">${wxName(WXMOD)}</span><br><span style="color:${c}">☁ ${f0(s.c)} % — ${v}</span> <span class="small">(${t('bas {0} % · moyens {1} % · hauts {2} %',f0(s.cl),f0(s.cm),f0(s.ch))})</span><br><span style="color:${jetCol(s.j)}">${t('jet-stream 250 hPa : {0} m/s',f0(s.j))} — ${jetTxt(s.j)}</span>`;
+  let h=`<span class="small">${wxName(WXMOD)}</span><br><span style="color:${c}">☁ ${f0(s.c)} % — ${v}</span> <span class="small">(${t('bas {0} % · moyens {1} % · hauts {2} %',f0(s.cl),f0(s.cm),f0(s.ch))})</span><br><span style="color:${jetCol(s.j)}">${t('jet-stream 250 hPa : {0} m/s',f0(s.j))} — ${jetTxt(s.j)}</span>`+(rhHTML(s.rh)?'<br>'+rhHTML(s.rh):'');
   const CE=wxCmpEff(); if(CE){ const s2=wxSummary(a,b,CE); h+=`<br><span class="small">${wxName(CE)} : ${s2?`☁ ${f0(s2.c)} % · ${t('jet {0} m/s',f0(s2.j))}`:t('pas de prévision à cette date')}</span> ${wxAgree(s,s2)}`; }
   h+=`<br><span id="wxNow">${wxNowHTML(sliderTime())}</span>`;
   return fact(t('Météo prévue (Open-Meteo)'),h); }
 function wxNowHTML(ts){ const w=wxAt(ts); if(!w) return '';
   const bar=(v,lab)=>`<span class="wxl"><i style="width:${Math.round(v??0)}%"></i></span> ${lab} ${f0(v)} %`;
-  return `<span class="small">${t('à {0}',fTime(ts))} :</span> <b>☁ ${f0(w.c)} %</b><span class="wxls">${bar(w.ch,t('hauts'))}${bar(w.cm,t('moyens'))}${bar(w.cl,t('bas'))}</span><span style="color:${jetCol(w.j)}">${t('jet {0} m/s',f0(w.j))}</span>`; }
-function wxStrips(ow,m,jet){ let a='',b=''; const hrs=Math.max(1,Math.round((ow[1]-ow[0])/3600000));
+  return `<span class="small">${t('à {0}',fTime(ts))} :</span> <b>☁ ${f0(w.c)} %</b><span class="wxls">${bar(w.ch,t('hauts'))}${bar(w.cm,t('moyens'))}${bar(w.cl,t('bas'))}</span><span style="color:${jetCol(w.j)}">${t('jet {0} m/s',f0(w.j))}</span> · <span style="color:#7fbfff">${t('pluie {0}',rainTxt(w))}</span> · <span style="color:${humCol(w.hu)}">${t('humidité {0}',humTxt(w.hu))}</span>`; }
+function wxStrips(ow,m,jet){ let a='',b='',c='',d=''; const hrs=Math.max(1,Math.round((ow[1]-ow[0])/3600000));
   for(let k=0;k<hrs;k++){ const ts=ow[0]+(k+0.5)*(ow[1]-ow[0])/hrs, w=wxAt(ts,m), cc=w&&w.c!=null?w.c:null;
     a+=`<i style="background:${cc==null?'#1b2340':`rgba(215,222,236,${(0.08+0.85*cc/100).toFixed(2)})`}" title="${fTime(ts)} ☁ ${cc==null?'–':Math.round(cc)+' %'}"></i>`;
-    if(jet) b+=`<i style="background:${jetCol(w&&w.j)}" title="${t('jet {0} m/s',w&&w.j!=null?Math.round(w.j):'–')}"></i>`; }
-  return `<div class="wxstrip">${a}</div>`+(jet?`<div class="wxstrip jet">${b}</div>`:''); }
+    if(jet){ b+=`<i style="background:${jetCol(w&&w.j)}" title="${t('jet {0} m/s',w&&w.j!=null?Math.round(w.j):'–')}"></i>`;
+      c+=`<i style="background:${rainCol(w)}" title="${fTime(ts)} ${t('pluie {0}',rainTxt(w))}"></i>`; d+=`<i style="background:${humCol(w&&w.hu)}" title="${fTime(ts)} ${t('humidité {0}',humTxt(w&&w.hu))}"></i>`; } }
+  return `<div class="wxstrip">${a}</div>`+(jet?`<div class="wxstrip jet">${b}</div><div class="wxstrip jet">${c}</div><div class="wxstrip jet">${d}</div>`:''); }
 
 /* ---------- encart « Ce soir » : météo heure par heure de la nuit, événements, animation ---------- */
 /* nuit choisie dans « … cette nuit » (par planète) : l’encart Conditions la suit */
@@ -150,14 +162,13 @@ function dirVal(D,pi,key,ts){ const o=D.data[pi]; if(!o||!o.t.length) return nul
 function renderTonight(loading){
   const el=document.getElementById('tonBody'); if(!el) return;
   const A=tonA(), ow=obsWin({tm:A+DAY/2}), d1=A+3600000, d2=A+DAY-3600000, isTon=A===tonightStart();
-  let h=`<div class="tonHead"><div><b class="tonT">🌙 ${isTon?t('Conditions cette nuit'):t('Conditions, soirée du {0}',pevEveDate(A))}</b> <span class="small">${t('nuit du {0} au {1}',fDay(d1),fDay(d2))} · ${ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1])):t('Jupiter n’est pas observable cette nuit-là depuis ce site.')}</span>%%SYN%%</div>
-    <button class="btn" id="tonAnim">▶ ${t('Animation de la nuit')}</button></div>`;
+  let h=`<div class="tonHead"><div><b class="tonT">🌙 ${isTon?t('Conditions cette nuit'):t('Conditions, soirée du {0}',pevEveDate(A))}</b> <span class="small">${t('nuit du {0} au {1}',fDay(d1),fDay(d2))} · ${ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1])):t('Jupiter n’est pas observable cette nuit-là depuis ce site.')}</span>%%SYN%%</div></div>`;
   let cols=[], dirOK=false;
   if(!wxValid()) h+=`<div class="small">${loading?t('Chargement des prévisions…'):WXERR||t('Prévisions indisponibles (pas de connexion ?)')}</div>`;
   else {
     const D=WXD&&WXD.k===[SITE.lat,SITE.lon,A,WXM[WXMOD].id,tonRg()].join('|')?WXD:null, P=D?D.P:dirPlan(A);
     dirOK=!!(D&&D.data.length);
-    cols=P.plan.map(o=>{ const m=o.q+1800000, w=wxAt(m), c={q:o.q,alt:o.alt,az:o.az,up:o.alt>=3,obs:!!(ow&&m>=ow[0]-1800000&&m<=ow[1]+1800000),j:w?w.j:null,dir:false};
+    cols=P.plan.map(o=>{ const m=o.q+1800000, w=wxAt(m), c={q:o.q,alt:o.alt,az:o.az,up:o.alt>=3,obs:!!(ow&&m>=ow[0]-1800000&&m<=ow[1]+1800000),j:w?w.j:null,w,hu:w?w.hu:null,dir:false};
       for(let L=0;L<3;L++){ const pi=o.row[L]; let v=null; if(dirOK&&pi>=0){ v=dirVal(D,pi,LAYK[L],m); if(v!=null) c.dir=true; } if(v==null&&w) v=w[LAYK[L]]; c[LAYK[L]]=v; }
       c.c=[c.ch,c.cm,c.cl].some(v=>v!=null)?Math.max(c.ch??0,c.cm??0,c.cl??0):(w?w.c:null); return c; });
     // meilleure fenêtre pendant la visibilité de Jupiter : plus longue suite d'heures avec ≤ 30 % de nuages
@@ -166,7 +177,8 @@ function renderTonight(loading){
     let syn='';
     if(ow&&ob.length){ if(best){ const a=Math.max(cols[best.a].q,ow[0]), b=Math.min(cols[best.b].q+3600000,ow[1]); syn=`<b style="color:#4fd18b">☀ ${t('Meilleure fenêtre : {0} – {1}',fTime(a),fTime(b))}</b>`; }
       else { const mn=Math.min(...ob.map(o=>o.c)); const [v,c]=wxVerdict({c:mn}); syn=`<b style="color:${c}">☁ ${t('nuages au moins {0} % toute la nuit',f0(mn))}</b>`; }
-      if(jm!=null) syn+=` · <span style="color:${jetCol(jm)}">${t('jet-stream {0} m/s',f0(jm))}</span>`; }
+      if(jm!=null) syn+=` · <span style="color:${jetCol(jm)}">${t('jet-stream {0} m/s',f0(jm))}</span>`;
+      { const r=rhHTML(wxRH(cols.filter(o=>o.obs&&o.w).map(o=>o.w))); if(r) syn+=' · '+r; } }
     h=h.replace('%%SYN%%',syn?` <span class="tonSyn">· ${syn}</span>`:''); // synthèse sur la ligne du titre (gain d’une ligne)
     if(cols.some(o=>o.c!=null||o.j!=null)) h+=`<canvas id="tonCv" class="tonCv"></canvas><div class="small tonTip" id="tonTip"></div>`;
     else { cols=[]; h+=`<div class="small tonNoWx">☁ ${t('Pas de prévision météo pour cette date')}</div>`; }
@@ -177,17 +189,16 @@ function renderTonight(loading){
     if(!pevSeason(A+DAY/2)&&(tonPl()==='mars'||GEN.A!==A)) h+=`<div class="tonEv"><span class="small">${t('Hors saison : phénomènes non listés')}</span></div>`; else
     h+=`<div class="tonEv">${evs.length?evs.map(q=>`<a href="#" data-i="${EV.indexOf(q)}">${sh(q)}</a>`).join(' <span class="tsep">·</span> '):`<span class="small">${t('aucun phénomène majeur')}</span>`}</div>`; }
   el.innerHTML=h.replace('%%SYN%%','');
-  document.getElementById('tonAnim').onclick=()=>openNight(A);
   el.querySelectorAll('.tonEv a').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(EV[+a.dataset.i]); });
   try{ if(window.jnRefresh) window.jnRefresh(); }catch(_){}
   const cv=document.getElementById('tonCv'); if(cv&&cols.length) drawTonCv(cv,cols,ow,dirOK);
 }
 function tonTipTxt(o,dirOK){ if(!o) return '';
-  return `<b>${fTime(o.q)}</b> · ☁ ${t('hauts')} ${f0(o.ch)} % · ${t('moyens')} ${f0(o.cm)} % · ${t('bas')} ${f0(o.cl)} % · ${t('jet {0} m/s',f0(o.j))} · `+
+  return `<b>${fTime(o.q)}</b> · ☁ ${t('hauts')} ${f0(o.ch)} % · ${t('moyens')} ${f0(o.cm)} % · ${t('bas')} ${f0(o.cl)} % · ${t('jet {0} m/s',f0(o.j))} · ${t('pluie {0}',rainTxt(o.w))} · ${t('humidité {0}',humTxt(o.hu))} · `+
     (o.up?`${t('Jupiter à {0}',nf(o.alt,0)+'°')} ${t('azimut {0}°',nf(o.az,0))}${o.dir?'':' ('+t('à la verticale')+')'}`:t('Jupiter couché')); }
 function drawTonCv(cv,cols,ow,dirOK){
   const mob=document.body.classList.contains('mobile'), rh=mob?6:7, gap=2, top=12, jetH=13, pl=mob?44:58;
-  const H=top+3*(rh+gap)+jetH+2; const {x,w}=fitCanvas(cv,H); const n=cols.length, cw=(w-pl)/n;
+  const H=top+3*(rh+gap)+3*(jetH+gap)+2; const {x,w}=fitCanvas(cv,H); const n=cols.length, cw=(w-pl)/n;
   x.clearRect(0,0,w,H); x.font=(mob?'8.5':'9.5')+'px system-ui'; x.textBaseline='middle';
   // heures
   const stp=cw<22?(cw<12?3:2):1; x.textAlign='center'; x.fillStyle='#9aa7c7';
@@ -200,9 +211,16 @@ function drawTonCv(cv,cols,ow,dirOK){
   const yj=top+3*(rh+gap)+jetH/2, js=cw<14?2:1; x.fillStyle='#9aa7c7'; x.fillText(t('jet m/s'),pl-4,yj); x.textAlign='center';
   cols.forEach((o,k)=>{ x.fillStyle=o.j==null?'#1b2340':jetCol(o.j); x.fillRect(pl+k*cw+0.5,yj-jetH/2+1,cw-1,jetH-2);
     if(o.j!=null&&!(k%js)){ x.fillStyle='#0b1020'; x.fillText(String(Math.round(o.j)),pl+(k+0.5)*cw,yj+0.5); } });
+  // pluie (% ou mm/h) et humidité relative (%)
+  const yp=yj+jetH+gap, yh=yp+jetH+gap; x.textAlign='right'; x.fillStyle='#9aa7c7'; x.fillText(cols.some(o=>o.w&&o.w.p!=null)?t('pluie %'):t('pluie mm'),pl-4,yp); x.fillText(t('humidité %'),pl-4,yh); x.textAlign='center';
+  cols.forEach((o,k)=>{ const X0=pl+k*cw+0.5, cx=pl+(k+0.5)*cw;
+    x.fillStyle=rainCol(o.w); x.fillRect(X0,yp-jetH/2+1,cw-1,jetH-2);
+    const rv=o.w?(o.w.p!=null?Math.round(o.w.p):o.w.pr!=null?nf(o.w.pr,1):null):null; if(rv!=null&&!(k%js)){ x.fillStyle=rainV(o.w)>45?'#0b1020':'#cfe3ff'; x.fillText(String(rv),cx,yp+0.5); }
+    x.fillStyle=humCol(o.hu); x.fillRect(X0,yh-jetH/2+1,cw-1,jetH-2);
+    if(o.hu!=null&&!(k%js)){ x.fillStyle=o.hu>=85?'#0b1020':'#e8f4f2'; x.fillText(String(Math.round(o.hu)),cx,yh+0.5); } });
   // fenêtre d'observation de Jupiter soulignée (les teintes restent les mêmes sur toute la nuit)
   if(ow){ const t0=cols[0].q, X=q=>pl+(q-t0)/3600000*cw; x.fillStyle='#ffd27a'; x.fillRect(Math.max(pl,X(ow[0])),top-2,Math.max(2,Math.min(w,X(ow[1]))-Math.max(pl,X(ow[0]))),1.5); }
-  const tip=document.getElementById('tonTip'), def=(dirOK?t('☁ nuages dans la direction de Jupiter'):t('☁ nuages à la verticale du site'))+(mob?'':' · '+t('couverture : hauts > 6 km, moyens 2–6 km, bas < 2 km ; jet-stream < 20 m/s favorable, > 35 m/s défavorable')+' · '+wxName(WXMOD));
+  const tip=document.getElementById('tonTip'), def=(dirOK?t('☁ nuages dans la direction de Jupiter'):t('☁ nuages à la verticale du site'))+(mob?'':' · '+t('couverture : hauts > 6 km, moyens 2–6 km, bas < 2 km ; jet-stream < 20 m/s favorable, > 35 m/s défavorable')+' · '+t('humidité : jaune ≥ 85 %, rouge ≥ 95 %')+' · '+wxName(WXMOD));
   tip.innerHTML=def;
   const pick=ev=>{ const r=cv.getBoundingClientRect(), k=Math.floor((ev.clientX-r.left-pl)/cw); return k>=0&&k<n?cols[k]:null; };
   cv.onpointermove=ev=>{ const o=pick(ev); tip.innerHTML=o?tonTipTxt(o,dirOK):def; };
@@ -247,7 +265,7 @@ function renderWx(loading){
       body=`<div class="small">${t('Jupiter observable')} ${fTime(ow[0])}–${fTime(ow[1])}</div>`+wxStrips(ow,WXMOD,true);
       if(!s) body+=`<div class="small">${t('pas de prévision à cette date')}</div>`;
       else body+=`<div><b style="color:${c}">☁ ${f0(s.c)} %</b> <span class="small">${v}</span></div>
-        <div style="color:${jetCol(s.j)}">${t('jet {0} m/s',f0(s.j))} <span class="small">· ${jetTxt(s.j)}</span></div>`;
+        <div style="color:${jetCol(s.j)}">${t('jet {0} m/s',f0(s.j))} <span class="small">· ${jetTxt(s.j)}</span></div>`+(rhHTML(s.rh)?`<div class="small">${rhHTML(s.rh)}</div>`:'');
       const filled=FILL&&ow[0]>FILL; if(filled) body+=`<div class="small wxfill">${t('prévision ECMWF (au-delà de l’échéance du modèle régional)')}</div>`;
       if(cmp&&!(filled&&CE==='ecmwf')){ const s2=wxSummary(ow[0],ow[1],CE); body+=`<div class="small wxcmp">${wxName(CE)}</div>`+(wxValid(CE)?wxStrips(ow,CE,false):'')+
         `<div class="small">${s2?`☁ ${f0(s2.c)} % · ${t('jet {0} m/s',f0(s2.j))}`:t('pas de prévision à cette date')}</div>`+(s&&s2?`<div class="small">${wxAgree(s,s2)}</div>`:''); } }

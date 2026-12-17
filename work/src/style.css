@@ -333,3 +333,6 @@ body.mobile #bullDet[open] .bsChev{transform:rotate(180deg)}
 .bsSq{display:inline-flex;gap:2px}.bsSq i{display:inline-block;width:13px;height:13px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
 .bsSq i.p{opacity:.65}.bsSq i.c{box-shadow:0 0 0 2px #111,0 0 0 3px #fff}
 .mnBullGo{text-decoration:none;cursor:pointer}
+
+/* barre de lecture de « … cette nuit » fixée en haut de l’écran tant qu’on est dans l’encart (comme sur smartphone) */
+.jnslider,.mnslider{position:sticky;top:0;z-index:6;background:var(--panel);margin-left:-6px;margin-right:-6px;padding:6px;border-radius:0 0 6px 6px}
