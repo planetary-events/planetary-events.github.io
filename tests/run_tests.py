@@ -225,6 +225,14 @@ async def t_scenarios(b, U):
     await pg.select_option('#speedSel', 'real'); await pg.evaluate("sl.value=sl.min; drawDetail()"); await pg.click('#playBtn'); await pg.wait_for_timeout(2000); await pg.click('#playBtn')
     d = await pg.evaluate("+sl.value-sl.min"); ok('phénomène : vitesse réelle (≈ 2 s → 2/60 min)', 0.01 < d < 0.06, d)
     await pg.select_option('#speedSel', '1'); ok('phénomène : sans erreur', not pg.errs, pg.errs[:2]); await ctx.close()
+    # Mars : plage limitée à « Mars observable » et « Nuit entière »
+    ctx, pg = await page(b, f'{U}?planet=mars&lang=fr'); await pg.wait_for_timeout(1500)
+    r = await pg.evaluate("(()=>{ RANGE='seq'; openDetail(EV.find(q=>q.f==='SYR'&&q.t2>NOW)); return [[...document.querySelectorAll('#rangeSel option')].map(o=>o.value).join(','), RANGE]; })()")
+    ok('Mars : plage observable / nuit entière seulement', r == ['obs,night', 'obs'], r); await ctx.close()
+    # ordre de profondeur : Europe (plus proche) dessinée après Ganymède le 20/12 à 04:01 UT
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr'); await pg.wait_for_timeout(1500)
+    r = await pg.evaluate("zOrd(moonsLow(Date.UTC(2026,11,20,4,1))).map(([o,i])=>i+1).join('')")
+    ok('satellites : ordre de dessin du plus lointain au plus proche', r.index('3') < r.index('2'), r); await ctx.close()
     # plein écran à 1:1 : l’image se déplace et ne se recentre pas en repassant par 1:1
     ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr&t=2026-12-16T02:00Z')
     await pg.evaluate("fsOpen(document.getElementById('jnCv'))"); await pg.wait_for_timeout(800)

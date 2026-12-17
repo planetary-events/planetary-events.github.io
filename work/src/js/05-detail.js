@@ -43,6 +43,7 @@ function openDetail(e,rangeOverride){
   if(FS.cv) fsClose(); cur=e; stopPlay(); zmReset(); dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
   document.getElementById('rangeSel').style.display=''; document.getElementById('icsBtn').style.display='';
   if(rangeOverride){ RANGE=rangeOverride; try{ localStorage.setItem('phemuRange',RANGE); }catch(_){} }
+  if(MARS&&!/^(obs|night)$/.test(RANGE)) RANGE='obs';
   document.getElementById('rangeSel').value=RANGE; pevRealLab(); document.getElementById('speedSel').value=String(SPEED);
   WIDE=RANGE==='evt'?null:wideWin(e); if(WIDE) prepWide(e);
   document.getElementById('zoomSel').style.display=WIDE?'':'none';
