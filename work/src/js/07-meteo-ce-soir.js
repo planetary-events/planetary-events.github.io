@@ -85,7 +85,9 @@ function wxAt(ts,m=WXMOD){ if(!wxValid(m)) return null; const h=WXM[m].h, k=(ts-
   const r={c:f(1),cl:f(2),cm:f(3),ch:f(4),j:f(5),p:f(6),pr:f(7),hu:f(8)}; return r.c==null&&r.j==null?null:r; }
 /* pluie : probabilité (%) si le modèle la fournit, sinon quantité prévue (mm/h) ; humidité relative à 2 m */
 const rainV=w=>!w?null:w.p!=null?w.p:w.pr!=null?Math.min(100,w.pr*50):null;
-const rainCol=w=>{ const v=rainV(w); return v==null?'#1b2340':`rgba(90,169,255,${(0.08+0.85*v/100).toFixed(2)})`; };
+/* pluie : noir (0 %) → bleu → blanc (100 %) */
+const rainCol=w=>{ const v=rainV(w); if(v==null) return '#1b2340'; const u=Math.max(0,Math.min(1,v/100)), A=[0,0,0], B=[40,110,255], C=[255,255,255], m=(a,b,s)=>a.map((x,i)=>Math.round(x+(b[i]-x)*s));
+  return 'rgb('+(u<0.5?m(A,B,u*2):m(B,C,(u-0.5)*2)).join(',')+')'; };
 const rainTxt=w=>!w?'–':w.p!=null?nf(w.p,0)+' %':w.pr!=null?nf(w.pr,1)+' mm':'–';
 const humCol=h=>h==null?'#1b2340':h>=95?'#ff6b6b':h>=85?'#f2c94c':'#2f7d78';
 const humTxt=h=>h==null?'–':nf(h,0)+' %';
@@ -172,11 +174,11 @@ function renderTonight(loading){
       for(let L=0;L<3;L++){ const pi=o.row[L]; let v=null; if(dirOK&&pi>=0){ v=dirVal(D,pi,LAYK[L],m); if(v!=null) c.dir=true; } if(v==null&&w) v=w[LAYK[L]]; c[LAYK[L]]=v; }
       c.c=[c.ch,c.cm,c.cl].some(v=>v!=null)?Math.max(c.ch??0,c.cm??0,c.cl??0):(w?w.c:null); return c; });
     // meilleure fenêtre pendant la visibilité de Jupiter : plus longue suite d'heures avec ≤ 30 % de nuages
-    let best=null, run=null; cols.forEach((o,k)=>{ const ok=o.obs&&o.c!=null&&o.c<=30; if(ok){ run=run||{a:k,b:k}; run.b=k; if(!best||run.b-run.a>best.b-best.a) best={...run}; } else run=null; });
+    let best=null, run=null; cols.forEach((o,k)=>{ const ok=o.obs&&o.c!=null&&o.c<=30&&!(rainV(o.w)>=20);   /* pas de bonne fenêtre avec un risque de pluie de 20 % ou plus */ if(ok){ run=run||{a:k,b:k}; run.b=k; if(!best||run.b-run.a>best.b-best.a) best={...run}; } else run=null; });
     const ob=cols.filter(o=>o.obs&&o.c!=null), jets=cols.filter(o=>o.obs&&o.j!=null).map(o=>o.j), jm=jets.length?jets.reduce((p,q)=>p+q,0)/jets.length:null;
     let syn='';
     if(ow&&ob.length){ if(best){ const a=Math.max(cols[best.a].q,ow[0]), b=Math.min(cols[best.b].q+3600000,ow[1]); syn=`<b style="color:#4fd18b">☀ ${t('Meilleure fenêtre : {0} – {1}',fTime(a),fTime(b))}</b>`; }
-      else { const mn=Math.min(...ob.map(o=>o.c)); const [v,c]=wxVerdict({c:mn}); syn=`<b style="color:${c}">☁ ${t('nuages au moins {0} % toute la nuit',f0(mn))}</b>`; }
+      else { const mn=Math.min(...ob.map(o=>o.c)); const [v,c]=wxVerdict({c:mn}); syn=mn<=30?`<b style="color:#7fbfff">☂ ${t('risque de pluie ≥ 20 % aux heures dégagées')}</b>`:`<b style="color:${c}">☁ ${t('nuages au moins {0} % toute la nuit',f0(mn))}</b>`; }
       if(jm!=null) syn+=` · <span style="color:${jetCol(jm)}">${t('jet-stream {0} m/s',f0(jm))}</span>`;
       { const r=rhHTML(wxRH(cols.filter(o=>o.obs&&o.w).map(o=>o.w))); if(r) syn+=' · '+r; } }
     h=h.replace('%%SYN%%',syn?` <span class="tonSyn">· ${syn}</span>`:''); // synthèse sur la ligne du titre (gain d’une ligne)
@@ -215,7 +217,7 @@ function drawTonCv(cv,cols,ow,dirOK){
   const yp=yj+jetH+gap, yh=yp+jetH+gap; x.textAlign='right'; x.fillStyle='#9aa7c7'; x.fillText(cols.some(o=>o.w&&o.w.p!=null)?t('pluie %'):t('pluie mm'),pl-4,yp); x.fillText(t('humidité %'),pl-4,yh); x.textAlign='center';
   cols.forEach((o,k)=>{ const X0=pl+k*cw+0.5, cx=pl+(k+0.5)*cw;
     x.fillStyle=rainCol(o.w); x.fillRect(X0,yp-jetH/2+1,cw-1,jetH-2);
-    const rv=o.w?(o.w.p!=null?Math.round(o.w.p):o.w.pr!=null?nf(o.w.pr,1):null):null; if(rv!=null&&!(k%js)){ x.fillStyle=rainV(o.w)>45?'#0b1020':'#cfe3ff'; x.fillText(String(rv),cx,yp+0.5); }
+    const rv=o.w?(o.w.p!=null?Math.round(o.w.p):o.w.pr!=null?nf(o.w.pr,1):null):null; if(rv!=null&&!(k%js)){ x.fillStyle=rainV(o.w)>60?'#0b1020':'#ffffff'; x.fillText(String(rv),cx,yp+0.5); }
     x.fillStyle=humCol(o.hu); x.fillRect(X0,yh-jetH/2+1,cw-1,jetH-2);
     if(o.hu!=null&&!(k%js)){ x.fillStyle=o.hu>=85?'#0b1020':'#e8f4f2'; x.fillText(String(Math.round(o.hu)),cx,yh+0.5); } });
   // fenêtre d'observation de Jupiter soulignée (les teintes restent les mêmes sur toute la nuit)
