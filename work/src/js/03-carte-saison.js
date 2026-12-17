@@ -8,9 +8,9 @@ let bgCache=null, geom=null, hits=[];
 const PAD={l:44,r:10,t:18,b:26};
 let FOCUS=null;
 function nightStartOf(ts){ const off=tzOff(ts)*3600000; const l=ts+off-12*3600000; return Math.floor(l/DAY)*DAY+12*3600000-off; }
-function focusRange(){ const a=nightStartOf(NOW); return {a, b:a+3*DAY, nd:3, today:true}; }
+function focusRange(n){ const a=tonightStart(); n=n||3; return {a, b:a+n*DAY, nd:n, today:n===3, week:n===7}; }   /* à partir de « cette nuit », même règle que « Jupiter cette nuit » */
 // prochaine nuit : de midi à midi (heure du site) — la période en cours après midi, la suivante avant midi
-function nextNightRange(){ const lh=((NOW+tzOff(NOW)*3600000)/3600000)%24; const a=nightStartOf(NOW)+(lh<12?DAY:0); return {a, b:a+DAY, nd:1, today:false, next:true, zv:'w1'}; }
+function nextNightRange(){ const a=tonightStart(); return {a, b:a+DAY, nd:1, today:false, next:true, zv:'w1'}; }   /* « Cette nuit » : la nuit en cours tant qu’elle n’est pas terminée, puis la suivante */
 function dateNoon(v){ const [y,m,d]=v.split('-').map(Number); const t=Date.UTC(y,m-1,d,12); return t-tzOff(t)*3600000; }
 function isoLocal(ts){ const {d}=loc(ts); return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate()); }
 function chartLayout(){
@@ -177,14 +177,14 @@ function nightAt(ev){ if(!geom||geom.pxd<20) return null; /* seulement quand les
 cv.addEventListener('click',ev=>{ const e=hitAt(ev); if(e){tip.style.display='none'; openDetail(e); return;} const A=nightAt(ev); if(A!==null){ tip.style.display='none'; openNight(A); } });
 document.getElementById('zoom').onchange=ev=>{ const v=ev.target.value;
   if(v==='w1'&&!FOCUS){ setFocus(nextNightRange()); return; }
-  if(v.startsWith('w')){ const n=+v.slice(1); let a=FOCUS?FOCUS.a:nightStartOf(NOW); if(a<T0||a>=T0+NDAYS*DAY) a=T0; a=Math.min(a,T0+(NDAYS-n)*DAY); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:v}); }
+  if(v.startsWith('w')){ const n=+v.slice(1); let a=FOCUS?FOCUS.a:tonightStart(); if(a<T0||a>=T0+NDAYS*DAY) a=T0; a=Math.min(a,T0+(NDAYS-n)*DAY); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:v}); }
   else if(FOCUS) setFocus(null); else { geom=null; drawChart(); scrollToday(); saveF(); } };
 function shiftFocus(dir){ if(!FOCUS) return; const n=FOCUS.nd; let a=FOCUS.a+dir*n*DAY; a=Math.max(T0,Math.min(a,T0+(NDAYS-n)*DAY)); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:FOCUS.zv||'custom'}); }
 function scrollToday(){ if(!geom) return; const [dn]=xy(NOW); wrap.scrollLeft=Math.max(0,PAD.l+dn*geom.pxd-wrap.clientWidth*0.25); }
 const todayBtn=document.getElementById('todayBtn'), dFrom=document.getElementById('dFrom'), dTo=document.getElementById('dTo'), seasonBtn=document.getElementById('seasonBtn');
 dFrom.min=dTo.min='2026-05-09'; dFrom.max=dTo.max='2027-08-13';
 function setFocus(r,quiet){
-  FOCUS=r; todayBtn.classList.toggle('on',!!(r&&r.today)); document.getElementById('nextBtn').classList.toggle('on',!!(r&&r.next)); seasonBtn.style.display=r?'':'none';
+  FOCUS=r; todayBtn.classList.toggle('on',!!(r&&r.today)); document.getElementById('nextBtn').classList.toggle('on',!!(r&&r.next)); document.getElementById('weekBtn').classList.toggle('on',!!(r&&r.week)); seasonBtn.style.display=r?'':'none';
   const zs=document.getElementById('zoom'); zs.value = r ? (r.zv||'custom') : (String(zs.value).startsWith('w')||zs.value==='custom' ? '0' : zs.value);
   document.getElementById('zPrev').style.display=document.getElementById('zNext').style.display=r?'':'none';
   document.getElementById('cPrev').classList.toggle('on',!!r); document.getElementById('cNext').classList.toggle('on',!!r);
@@ -194,7 +194,8 @@ function setFocus(r,quiet){
   geom=null; refresh(); if(!r) scrollToday(); else wrap.scrollLeft=0;
   if(r&&!quiet) document.getElementById('chartWrap').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-todayBtn.onclick=()=>setFocus(Object.assign(focusRange(),{zv:'w3'}));
+todayBtn.onclick=()=>setFocus(Object.assign(focusRange(3),{zv:'w3'}));
+document.getElementById('weekBtn').onclick=()=>setFocus(Object.assign(focusRange(7),{zv:'w7'}));
 document.getElementById('nextBtn').onclick=()=>setFocus(nextNightRange());
 document.getElementById('zPrev').onclick=()=>shiftFocus(-1); document.getElementById('zNext').onclick=()=>shiftFocus(1);
 document.getElementById('cPrev').onclick=()=>shiftFocus(-1); document.getElementById('cNext').onclick=()=>shiftFocus(1);

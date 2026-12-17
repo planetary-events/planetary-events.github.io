@@ -153,7 +153,7 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
 /*@JS_END@*//* ---------- démarrage ---------- */
 let pref=null; try{pref=localStorage.getItem('phemuMobile');}catch(_){}
 buildCats(); buildTR(); buildJE(); dtFC(); buildGTR(); computeMutIn(); EV.forEach(e=>{ if(e._split) visEv(e); });
-if(PF&&PF.zoom&&/^(0|4|8|16)$/.test(PF.zoom)) document.getElementById('zoom').value=PF.zoom;
+if(PF&&PF.zoom&&/^0$/.test(PF.zoom)) document.getElementById('zoom').value=PF.zoom;
 applySite(false);
 try{ if(!localStorage.getItem('phemuSite')) document.getElementById('siteCur').insertAdjacentHTML('beforeend','<div style="color:var(--accent,#ffd27a);margin-top:2px">'+t('Première visite ? Cliquez sur « 📍 Ma position » ou cherchez votre localité.')+'</div>'); }catch(_){}
 setTimeout(obsSend,1500);
