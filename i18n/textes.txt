@@ -6798,6 +6798,26 @@ pt: Arraste o cursor para acompanhar a rotação de Júpiter: {0} aparece na bor
 
 [mars]
 
+@ Cibles
+en: Targets
+nl: Doelen
+de: Ziele
+es: Objetivos
+it: Obiettivi
+pt: Alvos
+ja: 観測対象
+zh: 观测目标
+
+@ Visibilité
+en: Visibility
+nl: Zichtbaarheid
+de: Sichtbarkeit
+es: Visibilidad
+it: Visibilità
+pt: Visibilidade
+ja: 可視期間
+zh: 可见时段
+
 @ {0}° O
 en: {0}° W
 nl: {0}° W

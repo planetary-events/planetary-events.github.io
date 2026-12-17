@@ -53,17 +53,17 @@ function jnGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x
   jnRot(x,w/2,h/2,rot,()=>{ const cx=0, cy=0;
     const onDisc=s=>TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2);
     // satellites derrière le globe (partiellement visibles au bord)
-    ML.forEach((o,i)=>{ const s=i+1; if(o.z<=0||onDisc(s)) return; if(ZS===1&&!(ZM.u||ZM.v)&&Math.abs(o.x)>EXT*1.5) return; if(Math.hypot(o.x,o.y*FLAT)<1-RKM[s]/RJ*1.1) return;   /* caché seulement s’il est entièrement derrière : le globe, dessiné ensuite, masque la partie cachée */
+    zOrd(ML).forEach(([o,i])=>{ const s=i+1; if(o.z<=0||onDisc(s)) return; if(ZS===1&&!(ZM.u||ZM.v)&&Math.abs(o.x)>EXT*1.5) return; if(Math.hypot(o.x,o.y*FLAT)<1-RKM[s]/RJ*1.1) return;   /* caché seulement s’il est entièrement derrière : le globe, dessiné ensuite, masque la partie cachée */
       const ecl=jnEcl(s,ts), X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,satLight(s,ts),NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''),'#c9d2ea'); });
     jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
     const near=TRL.filter(o=>o.t1<=ts&&ts<=o.t2);
     drawShadows(x,cx,cy,R,ts);
-    ML.forEach((o,i)=>{ const s=i+1; if(o.z>0||onDisc(s)) return; const P=satXY(s,ts,o), X=cx+P[0]*R, Y=cy-P[1]*R; if(ZS===1&&!(ZM.u||ZM.v)&&Math.abs(P[0])>EXT*1.5) return;
+    zOrd(ML).forEach(([o,i])=>{ const s=i+1; if(o.z>0||onDisc(s)) return; const P=satXY(s,ts,o), X=cx+P[0]*R, Y=cy-P[1]*R; if(ZS===1&&!(ZM.u||ZM.v)&&Math.abs(P[0])>EXT*1.5) return;
       let lit=1, st=''; if(jnEcl(s,ts)){ lit=0.12; st=' '+t('(dans l’ombre)'); }
       else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); if(l>0.02) st=' '+t('(éclipsé)'); }
       lit=satLight(s,ts); if(st===' '+t('(dans l’ombre)')&&lit>0.02) st='';
       const r=Math.max(2.5/ZS,RKM[s]/RJ*R); jnSat(x,X,Y,r,s,lit<0.02?0:lit,NAMES[s]+st,'#c9d2ea'); });
-    near.filter(o=>!o.sh).sort((p,q)=>p.s-q.s).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);
+    near.filter(o=>!o.sh).sort((p,q)=>ML[q.s-1].z-ML[p.s-1].z).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);
       satBody(x,X,Y,r,o.s); x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; label(x,NAMES[o.s],X,Y-r-6/ZS,SCOL[o.s],'bold 12px system-ui'); });
     near.filter(o=>o.sh).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,'#ffe9c9','11.5px system-ui'); }); });
   zmEnd(x,w,h); zbarUpd();
@@ -74,7 +74,7 @@ function jnCfg(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCfg'), {x,
   jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
   S.forEach(o=>{ if(o.sh){ x.fillStyle='#000'; x.beginPath(); x.arc(cx+o.sh[0]*R,cy-o.sh[1]*R,Math.max(1.5,R*0.05),0,7); x.fill(); } });
   const LB=[];
-  S.forEach((o,i)=>{ const s=i+1; if(o.h) return; if(o.z>0&&o.x*o.x+(o.y*FLAT)**2<1) return; const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(4,RKM[s]/RJ*R*1.6);
+  zOrd(S).forEach(([o,i])=>{ const s=i+1; if(o.h) return; if(o.z>0&&o.x*o.x+(o.y*FLAT)**2<1) return; const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(4,RKM[s]/RJ*R*1.6);
     const ecl=jnEcl(s,ts);
     if(ecl){ x.strokeStyle='rgba(207,216,227,.6)'; x.setLineDash([2,2]); x.beginPath(); x.arc(X,Y,r+1,0,7); x.stroke(); x.setLineDash([]); } else satBody(x,X,Y,r,s,o.e?0.2:1);
     if(R<30&&Math.hypot(o.x,o.y)<1.8) return; const tx=NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''); x.font='11.5px system-ui'; const tw=x.measureText(tx).width;

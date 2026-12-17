@@ -233,3 +233,6 @@ function renderCards(){
   document.getElementById('cards').innerHTML=c.map(x=>`<div class="card"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 }
 
+
+// ordre de dessin des satellites : du plus lointain au plus proche (z croissant vers l’arrière), pour que le satellite qui passe devant soit dessiné par-dessus
+function zOrd(A){ return A.map((o,i)=>[o,i]).sort((p,q)=>q[0].z-p[0].z); }
