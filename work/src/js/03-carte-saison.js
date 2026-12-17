@@ -174,7 +174,7 @@ cv.addEventListener('mouseleave',()=>tip.style.display='none');
 function nightAt(ev){ if(!geom||geom.pxd<20) return null; /* seulement quand les nuits sont bien distinctes */ const r=cv.getBoundingClientRect(), mx=ev.clientX-r.left, my=ev.clientY-r.top;
   if(mx<PAD.l||my<PAD.t||my>PAD.t+geom.ph) return null; const di=Math.floor((mx-PAD.l)/geom.pxd+geom.xoff); if(di<0||di>=NDAYS) return null;
   const A=nightStartOf((di+day0Local)*DAY+DAY-tzOff(T0+di*DAY)*3600000); return (A<T0-DAY||A>T0+NDAYS*DAY)?null:A; }
-cv.addEventListener('click',ev=>{ const e=hitAt(ev); if(e){tip.style.display='none'; openDetail(e); return;} const A=nightAt(ev); if(A!==null){ tip.style.display='none'; openNight(A); } });
+cv.addEventListener('click',ev=>{ const e=hitAt(ev); if(e){tip.style.display='none'; openDetail(e); return;} const A=nightAt(ev); if(A!==null){ tip.style.display='none'; tonGo(A); const p=document.getElementById(MARS?'mnPanel':'jnPanel'); if(p) p.scrollIntoView({behavior:'smooth',block:'start'}); } });
 document.getElementById('zoom').onchange=ev=>{ const v=ev.target.value;
   if(v==='w1'&&!FOCUS){ setFocus(nextNightRange()); return; }
   if(v.startsWith('w')){ const n=+v.slice(1); let a=FOCUS?FOCUS.a:tonightStart(); if(a<T0||a>=T0+NDAYS*DAY) a=T0; a=Math.min(a,T0+(NDAYS-n)*DAY); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:v}); }

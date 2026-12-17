@@ -106,10 +106,8 @@ function wxVerdict(s){ if(!s||s.c==null) return ['',''];
 function wxAgree(s1,s2){ if(!s1||!s2) return ''; const dc=Math.abs(s1.c-s2.c), dj=(s1.j!=null&&s2.j!=null)?Math.abs(s1.j-s2.j):0;
   return dc<=20&&dj<=10?`<span style="color:#4fd18b">✓ ${t('modèles d’accord')}</span>`:dc<=40?`<span style="color:#f2c94c">≈ ${t('modèles en partie d’accord')}</span>`:`<span style="color:#ff8a6b">✗ ${t('modèles en désaccord : prévision incertaine')}</span>`; }
 const f0=v=>v==null?'–':nf(v,0);
-function wxFact(a,b){ const s=wxSummary(a,b); if(!s) return ''; const [v,c]=wxVerdict(s);
-  let h=`<span class="small">${wxName(WXMOD)}</span><br><span style="color:${c}">☁ ${f0(s.c)} % — ${v}</span> <span class="small">(${t('bas {0} % · moyens {1} % · hauts {2} %',f0(s.cl),f0(s.cm),f0(s.ch))})</span><br><span style="color:${jetCol(s.j)}">${t('jet-stream 250 hPa : {0} m/s',f0(s.j))} — ${jetTxt(s.j)}</span>`+(rhHTML(s.rh)?'<br>'+rhHTML(s.rh):'');
-  const CE=wxCmpEff(); if(CE){ const s2=wxSummary(a,b,CE); h+=`<br><span class="small">${wxName(CE)} : ${s2?`☁ ${f0(s2.c)} % · ${t('jet {0} m/s',f0(s2.j))}`:t('pas de prévision à cette date')}</span> ${wxAgree(s,s2)}`; }
-  h+=`<br><span id="wxNow">${wxNowHTML(sliderTime())}</span>`;
+function wxFact(a,b){ const s=wxSummary(a,b); if(!s) return ''; const [v,c]=wxVerdict(s), CE=wxCmpEff(), s2=CE?wxSummary(a,b,CE):null;   /* une ligne : le détail heure par heure est dans le graphique de hauteur */
+  const h=`<span style="color:${c}">☁ ${f0(s.c)} % — ${v}</span> · <span style="color:${jetCol(s.j)}">${t('jet {0} m/s',f0(s.j))}</span>`+(rhHTML(s.rh)?' · '+rhHTML(s.rh):'')+(CE?` · ${s2?wxAgree(s,s2):''}`:'')+` <span class="small">(${wxName(WXMOD)})</span>`;
   return fact(t('Météo prévue (Open-Meteo)'),h); }
 function wxNowHTML(ts){ const w=wxAt(ts); if(!w) return '';
   const bar=(v,lab)=>`<span class="wxl"><i style="width:${Math.round(v??0)}%"></i></span> ${lab} ${f0(v)} %`;
@@ -185,13 +183,8 @@ function renderTonight(loading){
     if(cols.some(o=>o.c!=null||o.j!=null)) h+=`<canvas id="tonCv" class="tonCv"></canvas><div class="small tonTip" id="tonTip"></div>`;
     else { cols=[]; h+=`<div class="small tonNoWx">☁ ${t('Pas de prévision météo pour cette date')}</div>`; }
   }
-  if(ow){ if(EV.some(q=>q.k==='DT'&&!q.cats)) buildCats();
-    const tk=q=>MARS?((q.f==='CRN'||q.f==='CRU')?q.t1:q.tm):q.k==='GTR'?q.tm:q.t1,   /* heure affichée : sert au tri et, en plage 24 h, à la fenêtre */ evs=(tonPl()==='jupiter'?jnEVs(A):EV).filter(q=>(!q.f||(MARS&&q.f!=='KEY'))&&(q.t2>ow[0]&&q.t1<ow[1]||tonRg()==='24'&&tk(q)>=A&&tk(q)<A+DAY&&tonUp(tk(q)))).sort((p,q)=>tk(p)-tk(q));
-    const sh=q=>MARS?`<b>${fTime((q.f==='CRN'||q.f==='CRU')?q.t1:q.tm)}</b> ${escH((q.f==='CRN'||q.f==='CRU')?MF[q.f].n:MF[q.f].n+' ('+M_('CM')+')')}`:q.k==='GTR'?`<b>${fTime(q.tm)}</b> ${t('GTR')} <span class="small">(${t('méridien central')})</span>`:`<b>${fTime(dT1(q))}</b> ${escH(title(q))}`;
-    if(!pevSeason(A+DAY/2)&&(tonPl()==='mars'||GEN.A!==A)) h+=`<div class="tonEv"><span class="small">${t('Hors saison : phénomènes non listés')}</span></div>`; else
-    h+=`<div class="tonEv">${evs.length?evs.map(q=>`<a href="#" data-i="${EV.indexOf(q)}">${sh(q)}</a>`).join(' <span class="tsep">·</span> '):`<span class="small">${t('aucun phénomène majeur')}</span>`}</div>`; }
+  /* les événements de la nuit ne sont plus listés ici : ils sont dans « … cette nuit » */
   el.innerHTML=h.replace('%%SYN%%','');
-  el.querySelectorAll('.tonEv a').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(EV[+a.dataset.i]); });
   try{ if(window.jnRefresh) window.jnRefresh(); }catch(_){}
   const cv=document.getElementById('tonCv'); if(cv&&cols.length) drawTonCv(cv,cols,ow,dirOK);
 }
@@ -260,7 +253,6 @@ function renderWx(loading){
   const FILL=WXM[WXMOD].fill||0;
   for(let n=0;n<8&&A+DAY/2<end;n++,A+=DAY){
     const ow=obsWin({tm:A+DAY/2}), d1=A+3600000, d2=A+DAY-3600000;
-    const evn=EV.filter(q=>q.k!=='GTR'&&q.t2>A&&q.t1<A+DAY&&(!ow||(q.t2>ow[0]&&q.t1<ow[1]))&&(MARS?q.f==='CRN':(q.k==='OC'||q.k==='EC'||q.k==='DT'||q.k==='JE'))).length;
     let body;
     if(!ow) body=`<div class="small">${t('Jupiter non observable')}</div>`;
     else { const s=wxSummary(ow[0],ow[1]); const [v,c]=wxVerdict(s);
@@ -271,7 +263,7 @@ function renderWx(loading){
       const filled=FILL&&ow[0]>FILL; if(filled) body+=`<div class="small wxfill">${t('prévision ECMWF (au-delà de l’échéance du modèle régional)')}</div>`;
       if(cmp&&!(filled&&CE==='ecmwf')){ const s2=wxSummary(ow[0],ow[1],CE); body+=`<div class="small wxcmp">${wxName(CE)}</div>`+(wxValid(CE)?wxStrips(ow,CE,false):'')+
         `<div class="small">${s2?`☁ ${f0(s2.c)} % · ${t('jet {0} m/s',f0(s2.j))}`:t('pas de prévision à cette date')}</div>`+(s&&s2?`<div class="small">${wxAgree(s,s2)}</div>`:''); } }
-    cards.push(`<div class="wxcard${A===tonA()?' wxSel':''}" data-night="${A}" title="${t('Afficher cette nuit')}"><div class="wxh">${fDay(d1)} → ${fDay(d2)}</div>${body}<div class="small wxev">${evn?t('{0} phénomène(s) à voir',evn):t('aucun phénomène majeur')} · <a href="#">▶ ${t('animation')}</a></div></div>`); }
+    cards.push(`<div class="wxcard${A===tonA()?' wxSel':''}" data-night="${A}" title="${t('Afficher cette nuit')}"><div class="wxh">${fDay(d1)} → ${fDay(d2)}</div>${body}</div>`); }
   const age=Math.round((Date.now()-WXM[WXMOD].ft)/60000), p3=WXM[WXMOD].p300||(cmp&&WXM[CE]&&WXM[CE].p300);
   const nw=Date.now(), w1=wxAt(nw), w2=cmp?wxAt(nw,CE):null;
   const nowTxt=(w,m)=>w?`<b>${wxName(m)}</b> : ☁ ${f0(w.c)} % <span class="small">(${t('bas {0} %',f0(w.cl))})</span>`:'';
@@ -283,8 +275,7 @@ function renderWx(loading){
     ` · <a href="https://www.ventusky.com/?p=${SITE.lat.toFixed(2)};${SITE.lon.toFixed(2)};7&l=wind-200hpa" target="_blank" rel="noopener">${t('Vent à 12 000 m (Ventusky)')} ↗</a>`+
     ` · <a href="${inB(SITE.lat,SITE.lon,34,72,-25,45)?'https://www.skippysky.com.au/Europe/':inB(SITE.lat,SITE.lon,-45,-10,110,155)?'https://www.skippysky.com.au/Australia/':'https://www.skippysky.com.au/'}" target="_blank" rel="noopener" title="${t('Choisir « seeing » dans la rangée des cartes')}">${t('Seeing (SkippySky)')} ↗</a>`+`</div>`;
   el.innerHTML=ctl+nowLine+links+`<div class="wxgrid">${cards.join('')}</div><div class="small" style="margin-top:6px">${t('Prévisions Open-Meteo pour {0}, mises à jour il y a {1} min.',SITE.name,age)} ${WXERR?'· '+WXERR:''} <a href="#" id="wxRef">↻ ${t('Actualiser')}</a> · ${t('Jet-stream (vent à ~10 km) : < 20 m/s favorable, 20–35 m/s moyen, > 35 m/s défavorable à la netteté planétaire.')}${p3?' '+t('Pour un modèle sans niveau 250 hPa, le vent à 300 hPa est utilisé.'):''} ${t('Au-delà de 5 à 7 jours, les prévisions de nuages ne sont qu’indicatives.')}</div>`;
-  el.querySelectorAll('.wxcard').forEach(c=>{ c.querySelector('a').onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); openNight(+c.dataset.night); };
-    c.onclick=()=>{ tonGo(+c.dataset.night); const tp=document.getElementById('tonPanel'); if(tp) tp.scrollIntoView({behavior:'smooth',block:'start'}); }; });
+  el.querySelectorAll('.wxcard').forEach(c=>{ c.onclick=()=>{ tonGo(+c.dataset.night); const tp=document.getElementById('tonPanel'); if(tp) tp.scrollIntoView({behavior:'smooth',block:'start'}); }; });
   document.getElementById('wxRef').onclick=ev=>{ ev.preventDefault(); wxLoad(true); };
   wxBind();
 }
