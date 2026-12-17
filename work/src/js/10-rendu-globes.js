@@ -175,7 +175,6 @@ function drawMoon(x,o,s,cx,cy,R,inv){
   const r=Math.max(2.5/ZS,RKM[s]/RJ*R);
   if(o.h) return; // caché derrière Jupiter
   satBody(x,X,Y,r,s,satLight(s,DRAW_TS));
-  if(o.z<=0 && o.x*o.x+(o.y*FLAT)**2<1){ x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; }
   label(x,NAMES[s]+(o.e?' '+t('(éclipsé)'):''),X,Y-r-6/ZS,inv.has(s)?SCOL[s]:'#8f9bb8',(inv.has(s)?'bold ':'')+'12px system-ui');
 }
 function drawSystem(c,S,inv,H){
@@ -648,7 +647,7 @@ function drawGlobePlain(e,ts){
   const near=TRL.filter(o=>o.t1-25*60000<=ts && ts<=o.t2+25*60000);
   drawShadows(x,cx,cy,R,ts);
   near.filter(o=>!o.sh).sort((p,q)=>ML[q.s-1].z-ML[p.s-1].z).forEach(o=>{ const [px,py]=trPos(o,ts); if(Math.abs(px)>2.5&&(ZS>=1&&!(ZM.u||ZM.v))) return; const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);
-    satBody(x,X,Y,r,o.s); if(o.t1<=ts&&ts<=o.t2){ x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=1/ZS; x.beginPath(); x.arc(X,Y,r,0,7); x.stroke(); x.lineWidth=1; }
+    satBody(x,X,Y,r,o.s); 
     label(x,NAMES[o.s],X,Y-r-6/ZS,o===e?SCOL[o.s]:'#c9d2ea',(o===e?'bold ':'')+'12px system-ui'); });
   near.filter(o=>o.sh && o.t1<=ts && ts<=o.t2).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,o===e?'#ffe9c9':'#d8cbb8',(o===e?'bold ':'')+'11.5px system-ui'); });
   zmEnd(x,w,h);
