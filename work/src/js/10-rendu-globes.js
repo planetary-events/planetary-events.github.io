@@ -153,7 +153,7 @@ function drawGlobe(e,ts){
   const S=interpScene(e,ts); const ext=2.6;
   /* positions des satellites recalculées à l’instant exact (comme « Jupiter cette nuit ») : les images précalculées du phénomène sont espacées
      et leur indicateur « caché » basculait d’un coup — un satellite derrière Jupiter n’est caché que s’il l’est entièrement, le globe masque le reste */
-  { const ML=moonsLow(ts); S.forEach((o,i)=>{ const m=ML[i]; if(!m) return; let X=m.x, Y=m.y; if(m.z<=0){ const P=satXY(i+1,ts,m); X=P[0]; Y=P[1]; }
+  { const ML=moonsLow(ts); S.forEach((o,i)=>{ const m=ML[i]; if(!m) return; let X=m.x, Y=m.y; { const P=satXY(i+1,ts,m); X=P[0]; Y=P[1]; }
       o.x=X; o.y=Y; o.z=m.z; o.h=m.z>0&&Math.hypot(X,Y*FLAT)<1-RKM[i+1]/RJ*1.1; }); } const R=Math.min(w/2/ext, h/2/1.45); const cx=w/2, cy=h/2;
   zmApply(x,w,h,cx,cy,R,jTarget(e,ts));
   const inv=sats(e);
@@ -577,7 +577,17 @@ function sceneLow(ts){ const S=moonsLow(ts);
 // transit, puis atténué linéairement sur 90 min avant l'entrée et après la sortie, pour un mouvement continu sans saut au bord du disque.
 const TRW=90*60000;
 function trCorr(o){ if(o._d) return o._d; const f=tt=>{ const m=moonsLow(tt)[o.s-1], p=trPos(o,tt); return [p[0]-m.x,p[1]-m.y]; }; return (o._d=[f(o.t1),f(o.t2)]); }
-function satXY(s,ts,m){ m=m||moonsLow(ts)[s-1]; let dx=0,dy=0;
+/* Pendant une occultation mutuelle (± 10 min), le satellite occulté est placé par rapport à l’occultant avec la géométrie du gros plan
+   (heures IMCCE) : sans cela, les erreurs individuelles de position (≈ 100–200 km) décalent le contact visible de plusieurs dizaines de secondes. */
+let OCL=null;
+function mutCorr(s,ts){ if(!OCL) OCL=EV.filter(e=>e.k==='OC'&&e.fr&&e.fr.length>1); const W=600000;
+  for(const e of OCL){ if(e.b!==s||ts<e.t1-W||ts>e.t2+W) continue;
+    const w=ts<e.t1?1-(e.t1-ts)/W:ts>e.t2?1-(ts-e.t2)/W:1, tc=Math.max(e.t1,Math.min(e.t2,ts)), f=frameAt(e,Math.max(-e.half,Math.min(e.half,(tc-e.tm)/60000)));
+    const M=moonsLow(tc), A=satXY0(e.a,tc,M[e.a-1]), B=satXY0(s,tc,M[s-1]);
+    return [(A[0]-f[0]/RJ-B[0])*w,(A[1]-f[1]/RJ-B[1])*w]; }
+  return null; }
+function satXY(s,ts,m){ const P=satXY0(s,ts,m), c=mutCorr(s,ts); return c?[P[0]+c[0],P[1]+c[1]]:P; }
+function satXY0(s,ts,m){ m=m||moonsLow(ts)[s-1]; let dx=0,dy=0;
   for(const o of TRL){ if(o.sh||o.s!==s||ts<o.t1-TRW||ts>o.t2+TRW) continue; const [a,b]=trCorr(o);
     if(ts<o.t1){ const w=1-(o.t1-ts)/TRW; dx=a[0]*w; dy=a[1]*w; }
     else if(ts>o.t2){ const w=1-(ts-o.t2)/TRW; dx=b[0]*w; dy=b[1]*w; }
@@ -636,7 +646,7 @@ function drawGlobePlain(e,ts){
   const ext=e.k==='JE'?Math.max(2.6,Math.abs(ML[e.s-1].x)+0.9):2.6; const R=Math.min(w/2/ext, h/2/1.45); const cx=w/2, cy=h/2;
   zmApply(x,w,h,cx,cy,R,jTarget(e,ts));
   /* tous les satellites, pas seulement ceux du phénomène : ceux de derrière avant le globe (sortie d’occultation progressive), les autres après */
-  const LBK=[]; zOrd(ML).forEach(([o,i])=>{ const s=i+1; if(o.z<=0||(Math.abs(o.x)>ext&&(ZS>=1&&!(ZM.u||ZM.v)))||Math.hypot(o.x,o.y*FLAT)<1-RKM[s]/RJ*1.1) return; const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R), l=satLight(s,ts);
+  const LBK=[]; zOrd(ML).forEach(([o,i])=>{ const s=i+1; if(o.z>0){ const P=satXY(s,ts,o); o={...o,x:P[0],y:P[1]}; } if(o.z<=0||(Math.abs(o.x)>ext&&(ZS>=1&&!(ZM.u||ZM.v)))||Math.hypot(o.x,o.y*FLAT)<1-RKM[s]/RJ*1.1) return; const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R), l=satLight(s,ts);
     satBody(x,X,Y,r,s,l); LBK.push([x,NAMES[s]+(l<0.02?' '+t('(dans l’ombre)'):''),X,Y-r-6/ZS,'#c9d2ea','12px system-ui']); });
   jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts); LBK.forEach(L=>label(...L));
   { zOrd(ML).forEach(([o,i])=>{ const s=i+1; if(o.z>0) return; { const P=satXY(s,ts,o); o={...o,x:P[0],y:P[1]}; } if(Math.abs(o.x)>ext&&(ZS>=1&&!(ZM.u||ZM.v))) return; if(TRL.some(q=>!q.sh&&q.s===s&&q.t1-25*60000<=ts&&ts<=q.t2+25*60000)) return;
@@ -646,7 +656,7 @@ function drawGlobePlain(e,ts){
       label(x,NAMES[s]+(dark?' '+t('(dans l’ombre)'):''),X,Y-r-6/ZS,e.k==='JE'&&s===e.s?SCOL[s]:'#c9d2ea',(e.k==='JE'&&s===e.s?'bold ':'')+'12px system-ui'); }); }
   const near=TRL.filter(o=>o.t1-25*60000<=ts && ts<=o.t2+25*60000);
   drawShadows(x,cx,cy,R,ts);
-  near.filter(o=>!o.sh).sort((p,q)=>ML[q.s-1].z-ML[p.s-1].z).forEach(o=>{ const [px,py]=trPos(o,ts); if(Math.abs(px)>2.5&&(ZS>=1&&!(ZM.u||ZM.v))) return; const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);
+  near.filter(o=>!o.sh).sort((p,q)=>ML[q.s-1].z-ML[p.s-1].z).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); if(Math.abs(px)>2.5&&(ZS>=1&&!(ZM.u||ZM.v))) return; const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);
     satBody(x,X,Y,r,o.s); 
     label(x,NAMES[o.s],X,Y-r-6/ZS,o===e?SCOL[o.s]:'#c9d2ea',(o===e?'bold ':'')+'12px system-ui'); });
   near.filter(o=>o.sh && o.t1<=ts && ts<=o.t2).forEach((o,i)=>{ const [px,py]=trPos(o,ts); label(x,t('ombre {0}',NAMES_DE[o.s]),cx+px*R,cy-py*R+(i%2?-10:18)/ZS,o===e?'#ffe9c9':'#d8cbb8',(o===e?'bold ':'')+'11.5px system-ui'); });

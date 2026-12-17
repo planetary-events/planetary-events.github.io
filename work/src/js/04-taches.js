@@ -4,6 +4,14 @@ function overlap(r1,r2,d){ if(d>=r1+r2) return 0; if(d<=Math.abs(r1-r2)) return 
   const c=0.5*Math.sqrt((-d+r1+r2)*(d+r1-r2)*(d-r1+r2)*(d+r1+r2)); return a+b-c; }
 function ffrac(i,j){ const fi=10**(-0.4*VMAG[i]), fj=10**(-0.4*VMAG[j]); return fj/(fi+fj); }
 function frameAt(e,m){ // m minutes depuis le milieu (géométrie)
+  if(e.k==='OC'&&e.t1&&e.t2){ const K=ocMap(e); if(K) m=K[0]+(m-K[1])*K[2]; }
+  return frameRaw(e,m); }
+/* Occultation : la géométrie des images est recalée sur les heures IMCCE (premier et dernier contact = t1 et t2),
+   car le contact calculé par les images peut différer de quelques dizaines de secondes. */
+function ocMap(e){ if(e._om!==undefined) return e._om; e._om=null; const D=RKM[e.a]+RKM[e.b], d=m=>{ const f=frameRaw(e,m); return Math.hypot(f[0],f[1]); };
+  let c1=null,c2=null; for(let m=-e.half;m<=e.half;m+=0.01){ if(d(m)<=D){ c1=m; break; } } for(let m=e.half;m>=-e.half;m-=0.01){ if(d(m)<=D){ c2=m; break; } }
+  const m1=(e.t1-e.tm)/60000, m2=(e.t2-e.tm)/60000; if(c1!=null&&c2!=null&&c2>c1&&m2>m1&&c1>-e.half+0.02&&c2<e.half-0.02) e._om=[c1,m1,(c2-c1)/(m2-m1)]; return e._om; }
+function frameRaw(e,m){
   const f=e.fr, k=m+e.half, i=Math.max(0,Math.min(f.length-2,Math.floor(k))), u=Math.max(0,Math.min(1,k-i));
   return [f[i][0]+(f[i+1][0]-f[i][0])*u, f[i][1]+(f[i+1][1]-f[i][1])*u];
 }

@@ -243,7 +243,7 @@ function drawGlobeWide(e,ts){
   zmApply(x,w,h,cx,cy,R,jTarget(e,ts));
   const onDisc=s=>TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2), LBK=[];
   /* satellites derrière Jupiter dessinés avant le globe (qui les masque en partie au bord : entrée et sortie d’occultation progressives), les autres après */
-  const drawSat=(o,i)=>{ const s=i+1; if(o.z<=0){ const P=satXY(s,ts,o); o={...o,x:P[0],y:P[1]}; } if(Math.abs(o.x)>EXT&&(ZS>=1&&!(ZM.u||ZM.v))) return; if(o.z>0 && Math.hypot(o.x,o.y*FLAT)<1-RKM[s]/RJ*1.1) return; if(onDisc(s)) return;
+  const drawSat=(o,i)=>{ const s=i+1; { const P=satXY(s,ts,o); o={...o,x:P[0],y:P[1]}; } if(Math.abs(o.x)>EXT&&(ZS>=1&&!(ZM.u||ZM.v))) return; if(o.z>0 && Math.hypot(o.x,o.y*FLAT)<1-RKM[s]/RJ*1.1) return; if(onDisc(s)) return;
     let lit=1, st='';
     if(WJE.some(r=>{ const [p,q]=jeInt(r); return r[0]===s&&p<=ts&&ts<=q; })){ lit=0.12; st=' '+t('(dans l’ombre)'); }
     else if(am&&am.k==='EC'&&am.b===s){ const l=lossAt(am,(ts-am.tm)/60000); if(l>0.02) st=' '+t('(éclipsé)'); }
