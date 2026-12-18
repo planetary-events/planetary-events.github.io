@@ -5,7 +5,7 @@
 //           sans base D1, le service continue de fonctionner comme avant avec KV seul)
 //
 //   POST /add    corps JSON {lat, lon, name, cc}  → ajoute ou compte un lieu (arrondi à 0,1°)
-//   POST /visit  corps JSON {m, a, lat?, lon?}  → une visite du jour (m = 1 : première du mois, a = 1 : première fois) ;
+//   POST /visit  corps JSON {m, a, lat?, lon?, me?}  → une visite du jour (m = 1 : première du mois, a = 1 : première fois) ;
 //                 lat/lon (lieu de la carte) : met à jour la date de dernière visite de ce lieu
 //                 le pays vient de Cloudflare (request.cf.country) ; rien d’autre n’est lu ni gardé
 //   GET  /sites  → {"sites":[[lat, lon, nom, pays, nombre], ...], "total": n,
@@ -153,15 +153,17 @@ export default {
       let b = {}; try { b = await req.json(); } catch (_) {}
       const cc = clean((req.cf && req.cf.country) || 'XX', 2).toUpperCase() || 'XX', d = today();
       const up = p => env.DB.prepare('INSERT INTO visits (p, cc, n) VALUES (?, ?, 1) ON CONFLICT (p, cc) DO UPDATE SET n = n + 1').bind(p, cc);
-      const st = [up('D' + d)];
-      if (b.m) st.push(up('M' + d.slice(0, 7)));
-      if (b.a) st.push(up('ALL'));
+      // me = 1 : appareil de l’auteur non compté → seule la date de dernière visite du lieu est mise à jour
+      const st = b.me ? [] : [up('D' + d)];
+      if (b.m && !b.me) st.push(up('M' + d.slice(0, 7)));
+      if (b.a && !b.me) st.push(up('ALL'));
       // date de dernière visite du lieu de la carte (lieu arrondi à 0,1°, déjà enregistré ; aucun comptage par lieu)
       const lat = Number(b.lat), lon = Number(b.lon);
       if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
         const k = (Math.round(lat * 10) / 10).toFixed(1) + ',' + (Math.round(lon * 10) / 10).toFixed(1);
         st.push(env.DB.prepare('UPDATE sites SET lv = ? WHERE k = ?').bind(d, k));
       }
+      if (!st.length) return json(req, { ok: true });
       await env.DB.batch(st);
       return json(req, { ok: true });
     }

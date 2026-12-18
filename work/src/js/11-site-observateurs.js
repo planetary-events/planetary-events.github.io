@@ -96,8 +96,11 @@ function chooseSite(s){
 const OBS_API_RAW='/*OBSAPI*/', OBS_API=OBS_API_RAW.startsWith('/*')?'':OBS_API_RAW; // adresse du Worker, ex. 'https://phemu-obs.exemple.workers.dev' (vide = fonction masquée)
 let OBS_SHARE=true; try{ const v=localStorage.getItem('phemuObsShare'); if(v!==null) OBS_SHARE=v==='1'; }catch(_){}
 const obsKey=()=>(Math.round(SITE.lat*10)/10).toFixed(1)+','+(Math.round(SITE.lon*10)/10).toFixed(1);
-/* appareils de l’auteur : ?moi=1 une fois sur chaque appareil (?moi=0 pour annuler) → ni lieu ni visite envoyés */
-let OBS_ME=false; try{ const q=new URLSearchParams(location.search).get('moi'); if(q==='1') localStorage.setItem('phemuMoi','1'); else if(q==='0') localStorage.removeItem('phemuMoi'); OBS_ME=localStorage.getItem('phemuMoi')==='1'; }catch(_){}
+/* appareils de l’auteur (réglage en bas de page, ou ?moi=1 / ?moi=compte / ?moi=0 une fois) :
+   '1' = auteur non compté (la date de dernière visite du site est mise à jour, le compteur non) ;
+   'compte' = auteur compté au plus une fois par jour ; aucun = visiteur ordinaire. Les appareils de l’auteur n’envoient pas de lieu. */
+let OBS_MOI=''; try{ const q=new URLSearchParams(location.search).get('moi'); if(q==='1'||q==='compte') localStorage.setItem('phemuMoi',q); else if(q==='0') localStorage.removeItem('phemuMoi'); OBS_MOI=localStorage.getItem('phemuMoi')||''; }catch(_){}
+let OBS_ME=!!OBS_MOI;
 const OBS_DNT=navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true;   /* « ne pas me suivre » du navigateur : pas de compte de visite */
 function obsSentList(){ let L=[]; try{ L=JSON.parse(localStorage.getItem('phemuObsSentL')||'[]'); const o=localStorage.getItem('phemuObsSent'); if(o&&!L.includes(o)) L.push(o); }catch(_){} return Array.isArray(L)?L:[]; }
 function obsSend(){
@@ -111,9 +114,9 @@ function obsSend(){
 }
 /* compteur de visiteurs : au plus un signal par jour et par appareil, sans contenu (le pays est déduit par Cloudflare, rien n’est gardé d’autre) */
 function obsVisit(){
-  if(!OBS_API||OBS_ME||OBS_DNT) return; let last=''; try{ last=localStorage.getItem('phemuVis')||''; }catch(_){ return; }
+  if(!OBS_API||(OBS_DNT&&!OBS_ME)) return; let last=''; try{ last=localStorage.getItem('phemuVis')||''; }catch(_){ return; }
   const d=new Date().toISOString().slice(0,10); if(last===d) return;
-  fetch(OBS_API.replace(/\/$/,'')+'/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({m:last.slice(0,7)!==d.slice(0,7)?1:0,a:last?0:1},(OBS_SHARE&&obsSentList().includes(obsKey()))?{lat:SITE.lat,lon:SITE.lon}:{})),keepalive:true})   /* lieu joint seulement s’il figure déjà sur la carte : date de dernière visite du site */
+  fetch(OBS_API.replace(/\/$/,'')+'/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({m:last.slice(0,7)!==d.slice(0,7)?1:0,a:last?0:1},OBS_MOI==='1'?{me:1}:{},(OBS_ME||(OBS_SHARE&&obsSentList().includes(obsKey())))?{lat:SITE.lat,lon:SITE.lon}:{})),keepalive:true})   /* lieu joint seulement s’il figure déjà sur la carte : date de dernière visite du site */
     .then(r=>{ if(r.ok){ try{ localStorage.setItem('phemuVis',d); }catch(_){} } }).catch(()=>{});
 }
 function loadCss(h){ return new Promise((ok,ko)=>{ const l=document.createElement('link'); l.rel='stylesheet'; l.href=h; l.onload=ok; l.onerror=ko; document.head.appendChild(l); }); }
@@ -144,7 +147,7 @@ async function obsOpenMap(ev){
       L.circleMarker([q.la,q.lo],{radius:6,color:me?'#1f9d55':'#b5651d',weight:1.5,fillColor:me?'#45d483':'#f5a142',fillOpacity:.75})
         .bindTooltip(`<b>${esc(q.nm||fmtCoord(q.la,q.lo))}</b>${q.cc?' ('+esc(ccName(q.cc))+')':''}${q.lv?'<br>'+t('dernière visite le {0}',fDate(Date.parse(q.lv+'T12:00:00Z'))):''}${me?'<br><i>'+t('Votre site')+'</i>':''}`,{direction:'top',offset:[0,-4],opacity:0.95}).addTo(obsLMap); }
     const ncc=new Set(S.map(q=>q.cc).filter(Boolean)).size;
-    cnt.textContent=(S.length>1?t('{0} sites d’observation dans {1} pays',S.length,ncc):t('{0} site d’observation dans {1} pays',S.length,ncc))+(OBS_ME?' · '+t('cet appareil n’est pas compté'):'');
+    cnt.textContent=(S.length>1?t('{0} sites d’observation dans {1} pays',S.length,ncc):t('{0} site d’observation dans {1} pays',S.length,ncc))+(OBS_MOI==='1'?' · '+t('cet appareil n’est pas compté'):OBS_MOI==='compte'?' · '+t('cet appareil compte au plus une visite par jour'):'');
     visInit();
     setTimeout(()=>obsLMap.invalidateSize(),60);
   }catch(_){ if(!obsLMap){ box.textContent=t('Carte indisponible (pas de connexion ?)'); } }
@@ -184,6 +187,8 @@ function obsCloseMap(){ document.getElementById('obsMap').style.display='none'; 
 if(OBS_API){
   document.getElementById('obsLine').style.display=''; try{ updMini(); }catch(_){}
   document.getElementById('obsOpen2').style.display=''; setTimeout(obsVisit,2500);
+  { const sel=document.getElementById('obsMoi'); if(sel){ sel.parentNode.style.display=''; sel.value=OBS_MOI||'v';
+      sel.onchange=()=>{ try{ if(sel.value==='v') localStorage.removeItem('phemuMoi'); else localStorage.setItem('phemuMoi',sel.value); }catch(_){} OBS_MOI=sel.value==='v'?'':sel.value; OBS_ME=!!OBS_MOI; try{ localStorage.removeItem('phemuVis'); }catch(_){} obsVisit(); }; } }
   const cb=document.getElementById('obsShare'); cb.checked=OBS_SHARE;
   cb.onchange=()=>{ OBS_SHARE=cb.checked; try{ localStorage.setItem('phemuObsShare',OBS_SHARE?'1':'0'); }catch(_){} obsSend(); };
   document.getElementById('obsOpen').onclick=obsOpenMap; document.getElementById('obsOpen2').onclick=obsOpenMap;

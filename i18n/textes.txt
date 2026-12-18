@@ -7136,6 +7136,56 @@ it: sconosciuto
 zh: 未知
 pt: desconhecido
 
+@ Cet appareil :
+en: This device:
+nl: Dit toestel:
+de: Dieses Gerät:
+ja: この端末：
+es: Este dispositivo:
+it: Questo dispositivo:
+zh: 本设备：
+pt: Este dispositivo:
+
+@ visiteur
+en: visitor
+nl: bezoeker
+de: Besucher
+ja: 訪問者
+es: visitante
+it: visitatore
+zh: 访客
+pt: visitante
+
+@ auteur, compté 1×/jour
+en: author, counted once a day
+nl: auteur, 1×/dag geteld
+de: Autor, 1×/Tag gezählt
+ja: 作者（1日1回まで数える）
+es: autor, contado 1×/día
+it: autore, contato 1×/giorno
+zh: 作者，每天最多计一次
+pt: autor, contado 1×/dia
+
+@ auteur, non compté
+en: author, not counted
+nl: auteur, niet geteld
+de: Autor, nicht gezählt
+ja: 作者（数えない）
+es: autor, no contado
+it: autore, non contato
+zh: 作者，不计入
+pt: autor, não contado
+
+@ cet appareil compte au plus une visite par jour
+en: this device counts at most one visit a day
+nl: dit toestel telt hoogstens één bezoek per dag
+de: dieses Gerät zählt höchstens einen Besuch pro Tag
+ja: この端末は1日最大1回の訪問として数えます
+es: este dispositivo cuenta como máximo una visita al día
+it: questo dispositivo conta al massimo una visita al giorno
+zh: 本设备每天最多计一次访问
+pt: este dispositivo conta no máximo uma visita por dia
+
 [mars]
 
 @ Cibles
