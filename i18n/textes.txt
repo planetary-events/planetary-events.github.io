@@ -7186,6 +7186,246 @@ it: questo dispositivo conta al massimo una visita al giorno
 zh: 本设备每天最多计一次访问
 pt: este dispositivo conta no máximo uma visita por dia
 
+@ du même côté de Jupiter
+en: on the same side of Jupiter
+nl: aan dezelfde kant van Jupiter
+de: auf derselben Seite von Jupiter
+ja: 木星の同じ側
+es: del mismo lado de Júpiter
+it: dallo stesso lato di Giove
+zh: 在木星同一侧
+pt: do mesmo lado de Júpiter
+
+@ de l’autre côté de Jupiter
+en: on the other side of Jupiter
+nl: aan de andere kant van Jupiter
+de: auf der anderen Seite von Jupiter
+ja: 木星の反対側
+es: al otro lado de Júpiter
+it: dall’altro lato di Giove
+zh: 在木星另一侧
+pt: do outro lado de Júpiter
+
+@ Enregistrer de {0} à {1}
+en: Record from {0} to {1}
+nl: Opnemen van {0} tot {1}
+de: Aufnehmen von {0} bis {1}
+ja: {0}から{1}まで記録
+es: Grabar de {0} a {1}
+it: Registrare dalle {0} alle {1}
+zh: 从{0}记录到{1}
+pt: Gravar das {0} às {1}
+
+@ pour avoir un palier de référence avant et après le phénomène.
+en: to get a reference level before and after the event.
+nl: om een referentieniveau vóór en na het verschijnsel te hebben.
+de: um vor und nach dem Ereignis ein Referenzniveau zu haben.
+ja: 現象の前後に基準となる平坦部を得るため。
+es: para tener un nivel de referencia antes y después del fenómeno.
+it: per avere un livello di riferimento prima e dopo il fenomeno.
+zh: 以便在现象前后获得参考平台。
+pt: para ter um patamar de referência antes e depois do fenómeno.
+
+@ Cadrage
+en: Framing
+nl: Kadrering
+de: Bildausschnitt
+ja: 構図
+es: Encuadre
+it: Inquadratura
+zh: 取景
+pt: Enquadramento
+
+@ garder {0}, {1} et {2} dans le champ, soit environ {3} dans l’axe des satellites ; tourner la caméra pour aligner le grand côté du capteur sur cet axe.
+en: keep {0}, {1} and {2} in the field, about {3} along the line of the satellites; rotate the camera to align the long side of the sensor with that line.
+nl: houd {0}, {1} en {2} in beeld, ongeveer {3} langs de lijn van de manen; draai de camera zodat de lange zijde van de sensor langs die lijn ligt.
+de: {0}, {1} und {2} im Bildfeld halten, etwa {3} entlang der Linie der Monde; die Kamera so drehen, dass die lange Sensorseite auf dieser Linie liegt.
+ja: {0}、{1}、{2}を視野に入れる（衛星の並ぶ方向に約{3}）。センサーの長辺をこの方向に合わせてカメラを回す。
+es: mantener {0}, {1} y {2} en el campo, unos {3} en el eje de los satélites; girar la cámara para alinear el lado largo del sensor con ese eje.
+it: tenere {0}, {1} e {2} nel campo, circa {3} lungo l’asse dei satelliti; ruotare la camera per allineare il lato lungo del sensore con quell’asse.
+zh: 让{0}、{1}和{2}都在视场内，卫星连线方向约需{3}；旋转相机，使传感器长边与该方向一致。
+pt: manter {0}, {1} e {2} no campo, cerca de {3} no eixo dos satélites; rodar a câmara para alinhar o lado maior do sensor com esse eixo.
+
+@ garder {0} et {1} dans le champ.
+en: keep {0} and {1} in the field.
+nl: houd {0} en {1} in beeld.
+de: {0} und {1} im Bildfeld halten.
+ja: {0}と{1}を視野に入れる。
+es: mantener {0} y {1} en el campo.
+it: tenere {0} e {1} nel campo.
+zh: 让{0}和{1}都在视场内。
+pt: manter {0} e {1} no campo.
+
+@ Jupiter peut saturer, jamais les satellites.
+en: Jupiter may saturate, the satellites never.
+nl: Jupiter mag verzadigen, de manen nooit.
+de: Jupiter darf sättigen, die Monde nie.
+ja: 木星は飽和してもよいが、衛星は決して飽和させない。
+es: Júpiter puede saturar, los satélites nunca.
+it: Giove può saturare, i satelliti mai.
+zh: 木星可以饱和，卫星绝不能饱和。
+pt: Júpiter pode saturar, os satélites nunca.
+
+@ Satellite de référence : {0}
+en: Reference satellite: {0}
+nl: Referentiemaan: {0}
+de: Referenzmond: {0}
+ja: 基準衛星：{0}
+es: Satélite de referencia: {0}
+it: Satellite di riferimento: {0}
+zh: 参考卫星：{0}
+pt: Satélite de referência: {0}
+
+@ à {0} de {1}, {2}.
+en: {0} from {1}, {2}.
+nl: op {0} van {1}, {2}.
+de: {0} von {1} entfernt, {2}.
+ja: {1}から{0}、{2}。
+es: a {0} de {1}, {2}.
+it: a {0} da {1}, {2}.
+zh: 距{1} {0}，{2}。
+pt: a {0} de {1}, {2}.
+
+@ Il corrige les variations de transparence : diviser le flux de {0} + {1} par celui de {2}.
+en: It corrects changes in transparency: divide the flux of {0} + {1} by that of {2}.
+nl: Hij corrigeert variaties in doorzicht: deel de flux van {0} + {1} door die van {2}.
+de: Er gleicht Schwankungen der Durchsicht aus: den Fluss von {0} + {1} durch den von {2} teilen.
+ja: 透明度の変動を補正する：{0}＋{1}の光量を{2}の光量で割る。
+es: Corrige las variaciones de transparencia: dividir el flujo de {0} + {1} por el de {2}.
+it: Corregge le variazioni di trasparenza: dividere il flusso di {0} + {1} per quello di {2}.
+zh: 用于修正透明度变化：将{0}＋{1}的流量除以{2}的流量。
+pt: Corrige as variações de transparência: dividir o fluxo de {0} + {1} pelo de {2}.
+
+@ Satellite de référence
+en: Reference satellite
+nl: Referentiemaan
+de: Referenzmond
+ja: 基準衛星
+es: Satélite de referencia
+it: Satellite di riferimento
+zh: 参考卫星
+pt: Satélite de referência
+
+@ aucun autre satellite bien placé : mesurer sans référence ou avec un satellite plus éloigné.
+en: no other satellite well placed: measure without a reference or with a more distant satellite.
+nl: geen andere maan goed geplaatst: meet zonder referentie of met een verder verwijderde maan.
+de: kein anderer Mond günstig: ohne Referenz oder mit einem weiter entfernten Mond messen.
+ja: ほかに適した衛星がない：基準なし、またはより離れた衛星で測定する。
+es: ningún otro satélite bien situado: medir sin referencia o con un satélite más alejado.
+it: nessun altro satellite ben posizionato: misurare senza riferimento o con un satellite più lontano.
+zh: 没有其他位置合适的卫星：可不用参考，或用更远的卫星测量。
+pt: nenhum outro satélite bem colocado: medir sem referência ou com um satélite mais afastado.
+
+@ Filtre
+en: Filter
+nl: Filter
+de: Filter
+ja: フィルター
+es: Filtro
+it: Filtro
+zh: 滤镜
+pt: Filtro
+
+@ filtre méthane 889 nm conseillé : {0} est à {1} rayons du centre de Jupiter et le filtre atténue fortement sa lumière.
+en: 889 nm methane filter recommended: {0} is {1} radii from Jupiter’s centre and the filter strongly dims Jupiter’s light.
+nl: methaanfilter 889 nm aanbevolen: {0} staat op {1} stralen van het centrum van Jupiter en het filter dempt het licht van Jupiter sterk.
+de: Methanfilter 889 nm empfohlen: {0} steht {1} Radien vom Jupitermittelpunkt entfernt, und der Filter dämpft Jupiters Licht stark.
+ja: 889 nmメタンフィルター推奨：{0}は木星中心から{1}半径にあり、フィルターが木星の光を大きく弱める。
+es: filtro de metano de 889 nm recomendado: {0} está a {1} radios del centro de Júpiter y el filtro atenúa mucho su luz.
+it: filtro al metano 889 nm consigliato: {0} è a {1} raggi dal centro di Giove e il filtro ne attenua molto la luce.
+zh: 建议使用889 nm甲烷滤镜：{0}距木星中心{1}个半径，滤镜可大幅减弱木星的光。
+pt: filtro de metano de 889 nm recomendado: {0} está a {1} raios do centro de Júpiter e o filtro atenua muito a sua luz.
+
+@ filtre méthane 889 nm facultatif : {0} est à {1} rayons du centre de Jupiter.
+en: 889 nm methane filter optional: {0} is {1} radii from Jupiter’s centre.
+nl: methaanfilter 889 nm facultatief: {0} staat op {1} stralen van het centrum van Jupiter.
+de: Methanfilter 889 nm optional: {0} steht {1} Radien vom Jupitermittelpunkt entfernt.
+ja: 889 nmメタンフィルターは任意：{0}は木星中心から{1}半径にある。
+es: filtro de metano de 889 nm opcional: {0} está a {1} radios del centro de Júpiter.
+it: filtro al metano 889 nm facoltativo: {0} è a {1} raggi dal centro di Giove.
+zh: 889 nm甲烷滤镜可选：{0}距木星中心{1}个半径。
+pt: filtro de metano de 889 nm facultativo: {0} está a {1} raios do centro de Júpiter.
+
+@ Réglages
+en: Settings
+nl: Instellingen
+de: Einstellungen
+ja: 設定
+es: Ajustes
+it: Impostazioni
+zh: 设置
+pt: Definições
+
+@ poses courtes (0,1 à 1 s) ou vidéo ; gain, pose et offset fixés pendant tout l’enregistrement, aucun réglage automatique ; fichiers SER ou FITS non compressés.
+en: short exposures (0.1 to 1 s) or video; gain, exposure and offset fixed for the whole recording, no automatic setting; uncompressed SER or FITS files.
+nl: korte belichtingen (0,1 tot 1 s) of video; gain, belichting en offset vast tijdens de hele opname, geen automatische instelling; ongecomprimeerde SER- of FITS-bestanden.
+de: kurze Belichtungen (0,1 bis 1 s) oder Video; Gain, Belichtung und Offset während der ganzen Aufnahme fest, keine Automatik; unkomprimierte SER- oder FITS-Dateien.
+ja: 短時間露出（0.1～1秒）または動画。ゲイン・露出・オフセットは記録中ずっと固定し、自動設定は使わない。非圧縮のSERまたはFITSファイル。
+es: exposiciones cortas (0,1 a 1 s) o vídeo; ganancia, exposición y offset fijos durante toda la grabación, ningún ajuste automático; archivos SER o FITS sin comprimir.
+it: pose brevi (da 0,1 a 1 s) o video; guadagno, posa e offset fissi per tutta la registrazione, nessuna regolazione automatica; file SER o FITS non compressi.
+zh: 短曝光（0.1～1秒）或视频；整个记录期间固定增益、曝光和偏置，不用任何自动设置；使用未压缩的SER或FITS文件。
+pt: exposições curtas (0,1 a 1 s) ou vídeo; ganho, exposição e offset fixos durante toda a gravação, sem ajustes automáticos; ficheiros SER ou FITS não comprimidos.
+
+@ Horodatage
+en: Timing
+nl: Tijdregistratie
+de: Zeitstempel
+ja: 時刻記録
+es: Marcas de tiempo
+it: Marcatura temporale
+zh: 时间戳
+pt: Marcação de tempo
+
+@ synchroniser l’horloge de l’ordinateur sur le temps universel (NTP ou GPS) à 0,1 s près.
+en: synchronise the computer clock to Universal Time (NTP or GPS) to within 0.1 s.
+nl: synchroniseer de computerklok met de wereldtijd (NTP of GPS) tot op 0,1 s.
+de: die Computeruhr auf 0,1 s genau mit der Weltzeit synchronisieren (NTP oder GPS).
+ja: パソコンの時計を世界時に0.1秒以内で同期する（NTPまたはGPS）。
+es: sincronizar el reloj del ordenador con el tiempo universal (NTP o GPS) con precisión de 0,1 s.
+it: sincronizzare l’orologio del computer sul tempo universale (NTP o GPS) entro 0,1 s.
+zh: 将电脑时钟与世界时同步（NTP或GPS），误差在0.1秒以内。
+pt: sincronizar o relógio do computador com o tempo universal (NTP ou GPS) com precisão de 0,1 s.
+
+@ Pour une éclipse, les heures de début et de fin comptent plus que la photométrie fine.
+en: For an eclipse, the start and end times matter more than fine photometry.
+nl: Bij een verduistering zijn de begin- en eindtijden belangrijker dan nauwkeurige fotometrie.
+de: Bei einer Verfinsterung zählen Anfangs- und Endzeit mehr als feine Photometrie.
+ja: 食では、精密な測光より開始・終了時刻が重要。
+es: En un eclipse, las horas de inicio y fin importan más que la fotometría fina.
+it: Per un’eclisse, gli orari di inizio e fine contano più della fotometria fine.
+zh: 对于食，开始和结束时间比精细测光更重要。
+pt: Num eclipse, as horas de início e fim contam mais do que a fotometria fina.
+
+@ Mesure
+en: Measurement
+nl: Meting
+de: Messung
+ja: 測定
+es: Medida
+it: Misura
+zh: 测量
+pt: Medição
+
+@ photométrie d’ouverture, avec le fond de ciel pris tout près de chaque satellite pour retirer le halo de Jupiter (par exemple avec PyMovie).
+en: aperture photometry, with the sky background taken very close to each satellite to remove Jupiter’s glare (for example with PyMovie).
+nl: apertuurfotometrie, met de hemelachtergrond vlak bij elke maan om de gloed van Jupiter te verwijderen (bijvoorbeeld met PyMovie).
+de: Aperturphotometrie, mit dem Himmelshintergrund dicht an jedem Mond, um Jupiters Streulicht abzuziehen (zum Beispiel mit PyMovie).
+ja: 開口測光。木星の光のにじみを除くため、各衛星のすぐ近くで背景を測る（例：PyMovie）。
+es: fotometría de apertura, con el fondo de cielo tomado muy cerca de cada satélite para eliminar el halo de Júpiter (por ejemplo con PyMovie).
+it: fotometria d’apertura, con il fondo cielo preso molto vicino a ogni satellite per togliere l’alone di Giove (per esempio con PyMovie).
+zh: 孔径测光，在每颗卫星近旁取天空背景，以去除木星的光晕（例如使用PyMovie）。
+pt: fotometria de abertura, com o fundo do céu medido muito perto de cada satélite para retirar o halo de Júpiter (por exemplo com o PyMovie).
+
+@ Mesure photométrique (caméra CMOS, campagne PHEMU)
+en: Photometric measurement (CMOS camera, PHEMU campaign)
+nl: Fotometrische meting (CMOS-camera, PHEMU-campagne)
+de: Photometrische Messung (CMOS-Kamera, PHEMU-Kampagne)
+ja: 測光（CMOSカメラ、PHEMUキャンペーン）
+es: Medida fotométrica (cámara CMOS, campaña PHEMU)
+it: Misura fotometrica (camera CMOS, campagna PHEMU)
+zh: 测光（CMOS相机，PHEMU观测活动）
+pt: Medição fotométrica (câmara CMOS, campanha PHEMU)
+
 [mars]
 
 @ Cibles
