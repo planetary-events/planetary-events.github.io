@@ -143,9 +143,10 @@ export default {
       const la = Math.round(lat * 10) / 10, lo = Math.round(lon * 10) / 10, k = la.toFixed(1) + ',' + lo.toFixed(1);
       const nb = ((await env.DB.prepare('SELECT COUNT(*) AS n FROM sites').first()) || {}).n || 0;
       if (nb >= MAX_SITES && !(await env.DB.prepare('SELECT 1 FROM sites WHERE k = ?').bind(k).first())) return json(req, { ok: false, error: 'full' }, 507);
-      await env.DB.prepare(`INSERT INTO sites (k, lat, lon, name, cc, n, first, last) VALUES (?, ?, ?, ?, ?, 1, ?, ?)
-        ON CONFLICT (k) DO UPDATE SET n = n + 1, last = excluded.last`)
-        .bind(k, la, lo, clean(b.name, 60), clean(b.cc, 2).toUpperCase(), today(), today()).run();
+      // le choix d’un lieu est aussi une visite de ce lieu : sa date de dernière visite devient aujourd’hui
+      await env.DB.prepare(`INSERT INTO sites (k, lat, lon, name, cc, n, first, last, lv) VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?)
+        ON CONFLICT (k) DO UPDATE SET n = n + 1, last = excluded.last, lv = excluded.lv`)
+        .bind(k, la, lo, clean(b.name, 60), clean(b.cc, 2).toUpperCase(), today(), today(), today()).run();
       return json(req, { ok: true });
     }
 
