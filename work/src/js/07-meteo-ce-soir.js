@@ -107,7 +107,7 @@ function wxAgree(s1,s2){ if(!s1||!s2) return ''; const dc=Math.abs(s1.c-s2.c), d
   return dc<=20&&dj<=10?`<span style="color:#4fd18b">✓ ${t('modèles d’accord')}</span>`:dc<=40?`<span style="color:#f2c94c">≈ ${t('modèles en partie d’accord')}</span>`:`<span style="color:#ff8a6b">✗ ${t('modèles en désaccord : prévision incertaine')}</span>`; }
 const f0=v=>v==null?'–':nf(v,0);
 function wxFact(a,b){ const s=wxSummary(a,b); if(!s) return ''; const [v,c]=wxVerdict(s), CE=wxCmpEff(), s2=CE?wxSummary(a,b,CE):null;   /* une ligne : le détail heure par heure est dans le graphique de hauteur */
-  const h=`<span style="color:${c}">☁ ${f0(s.c)} % — ${v}</span> · <span style="color:${jetCol(s.j)}">${t('jet {0} m/s',f0(s.j))}</span>`+(rhHTML(s.rh)?' · '+rhHTML(s.rh):'')+(CE?` · ${s2?wxAgree(s,s2):''}`:'')+` <span class="small">(${wxName(WXMOD)})</span>`;
+  const h=[`<span style="color:${c}">☁ ${f0(s.c)} % — ${v}</span>`,`<span style="color:${jetCol(s.j)}">${t('jet {0} m/s',f0(s.j))}</span>`,...(rhHTML(s.rh)?rhHTML(s.rh).split(' · '):[]),...(CE&&s2?[wxAgree(s,s2)]:[])].join('<br>')+` <span class="small">(${wxName(WXMOD)})</span>`;   /* un élément par ligne : pas de puce orpheline */
   return fact(t('Météo prévue (Open-Meteo)'),h); }
 function wxNowHTML(ts){ const w=wxAt(ts); if(!w) return '';
   const bar=(v,lab)=>`<span class="wxl"><i style="width:${Math.round(v??0)}%"></i></span> ${lab} ${f0(v)} %`;
@@ -297,7 +297,7 @@ function phemuFact(e){
   const fov=best?Math.ceil((best.d+40)/30)/2:1;   /* champ utile (minutes d’arc) : cible ↔ référence + marge, arrondi à 0,5′ */
   const rT=Math.hypot(tg.x,tg.y*FLAT), near=rT<3;   /* distance de la cible au centre de Jupiter, en rayons */
   const L=[];
-  L.push(`<b>${t('Enregistrer de {0} à {1}',fTime(a),fTime(b))}</b>${uR(a,b,' – ')}, ${t('pour avoir un palier de référence avant et après le phénomène.')}`);
+  L.push(`<b>${t('Enregistrer de {0} à {1}',fTime(a),fTime(b))}</b>${uRp(a,b,' – ')}, ${t('pour avoir un palier de référence avant et après le phénomène.')}`);
   L.push(`<b>${t('Cadrage')}</b> : `+(best?t('garder {0}, {1} et {2} dans le champ, soit environ {3} dans l’axe des satellites ; tourner la caméra pour aligner le grand côté du capteur sur cet axe.',NA,NB,NAMES[best.s],`<b>${nf(fov,1)}′</b>`):t('garder {0} et {1} dans le champ.',NA,NB))+' '+t('Jupiter peut saturer, jamais les satellites.'));
   L.push(best?`<b>${t('Satellite de référence : {0}',NAMES[best.s])}</b>, ${t('à {0} de {1}, {2}.',am(best.d),NB,side)} ${t('Il corrige les variations de transparence : diviser le flux de {0} + {1} par celui de {2}.',NA,NB,NAMES[best.s])}`:`<b>${t('Satellite de référence')}</b> : ${t('aucun autre satellite bien placé : mesurer sans référence ou avec un satellite plus éloigné.')}`);
   L.push(`<b>${t('Filtre')}</b> : `+(near?t('filtre méthane 889 nm conseillé : {0} est à {1} rayons du centre de Jupiter et le filtre atténue fortement sa lumière.',NB,nf(rT,1)):t('filtre méthane 889 nm facultatif : {0} est à {1} rayons du centre de Jupiter.',NB,nf(rT,1))));
@@ -305,7 +305,7 @@ function phemuFact(e){
   L.push(`<b>${t('Horodatage')}</b> : ${t('synchroniser l’horloge de l’ordinateur sur le temps universel (NTP ou GPS) à 0,1 s près.')}`+(e.k==='EC'?' '+t('Pour une éclipse, les heures de début et de fin comptent plus que la photométrie fine.'):''));
   L.push(`<b>${t('Mesure')}</b> : ${t('photométrie d’ouverture, avec le fond de ciel pris tout près de chaque satellite pour retirer le halo de Jupiter (par exemple avec PyMovie).')}`);
   L.push(`<a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">${t('Campagne PHEMU de l’IMCCE')} ↗</a> — ${t('identifiant d’observateur et envoi des mesures : {0}','<a href="mailto:phemu@imcce.fr">phemu@imcce.fr</a>')}`);
-  return fact(t('Mesure photométrique (caméra CMOS, campagne PHEMU)'),`<span class="small" style="font-weight:400;line-height:1.5">• ${L.map(x=>LANG==='fr'?x.replace(/\b(de|à) (?=[AEIOUÉ])/g,(m,w)=>w==='de'?'d’':m):x).join('<br>• ')}</span>`); }   /* élision : « d’Europe », « d’Io » */
+  return fact(t('Mesure photométrique (caméra CMOS, campagne PHEMU)'),`<span class="small" style="font-weight:400;line-height:1.5">• ${L.map(x=>LANG==='fr'?x.replace(/\b(de|à) (?=[AEIOUÉ])/g,(m,w)=>w==='de'?'d’':m):x).join('<br>• ')}</span>`).replace('class="fact"','class="fact wide"'); }   /* élision : « d’Europe », « d’Io » ; case large */
 
 /* ===== Agenda groupé ===== */
 function icsEvent(e){ const desc=(e.k==='DT'?e.objs.map(o=>dtObjTxt(o)+' '+fTime(dT1(o))+'-'+fTime(dT2(o))).join(' / '):e.df!==undefined?`${t('Chute d’éclat')} ${e.df} %, ${t('impact')} ${e.imp}`:title(e))+` — ${SITE.name} : ${e.v.t}, `+t('Jupiter {0}° · Soleil {1}°',e.jup[1],e.sun[1]);

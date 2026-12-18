@@ -6,6 +6,15 @@ dl.addEventListener('click',ev=>{ if(ev.target===dl) closeDetail(); });
 addEventListener('keydown',ev=>{ if(ev.key==='Escape') closeDetail(); });
 function closeDetail(){ REC_CANCEL=true; dl.style.display='none'; stopPlay(); document.body.style.overflow=''; }
 function fact(l,v){ return `<div class="fact"><span>${l}</span><b>${v}</b></div>`; }
+/* grille des fiches : la case la plus chargée de la dernière ligne prend les colonnes restantes ; les cases « wide » font au moins 2 colonnes */
+function factFill(){ const g=document.getElementById('dFacts'); if(!g) return; const F=[...g.children]; F.forEach(f=>f.style.gridColumn='');
+  if(document.body.classList.contains('mobile')) return;
+  const n=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length; if(n<2) return;
+  F.forEach(f=>{ if(f.classList.contains('wide')) f.style.gridColumn='span 2'; });
+  let col=0, row=[]; for(const f of F){ const sp=f.classList.contains('wide')?2:1; if(col+sp>n){ col=0; row=[]; } row.push(f); col+=sp; if(col===n){ col=0; row=[]; } }
+  if(!row.length||col===0) return; const big=row.reduce((p,q)=>q.textContent.length>p.textContent.length?q:p), sp=big.classList.contains('wide')?2:1;
+  big.style.gridColumn='span '+(sp+n-col); }
+addEventListener('resize',()=>{ clearTimeout(factFill._t); factFill._t=setTimeout(factFill,150); });
 let EXPORT_DPR=0; function DPR(){ return EXPORT_DPR||window.devicePixelRatio||1; }
 function fitCanvas(c,h){ if(window.FS&&FS.cv&&c!==FS.cv&&c.closest&&!c.closest('#fsBox')&&FS_IDS.includes(c.id)){ if(!fitCanvas.D){ const d=document.createElement('canvas'); d.width=d.height=1; fitCanvas.D=d.getContext('2d'); } fitCanvas.D.setTransform(1,0,0,1,0,0); return {x:fitCanvas.D,w:40,h:40}; }   /* fenêtre cachée par le plein écran : dessin minuscule, sans calcul inutile */
   if(c._fsH) h=c._fsH; const dpr=DPR(); const w=c.clientWidth||c.parentNode.clientWidth-16; c.width=w*dpr; c.height=h*dpr; c.style.height=h+'px'; c._cw=w; const x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return {x,w,h}; }
@@ -30,7 +39,7 @@ function openNight(A){
   const facts=[fact(t('Phénomènes de la nuit'),list.length?list.map(q=>`<a href="#" data-open="${q.id}">${title(q)}</a> <span class="small">${q.t1===q.t2?fTU(dT1(q)):fRg(dT1(q),dT2(q),'–')} · <span class="tag ${q.v.c}">${q.v.t}</span></span>`).join('<br>'):t('aucun'))];
   if(ow) facts.unshift(fact(t('Jupiter observable'),`${fRg(ow[0],ow[1],' → ')}`));
   if(ow){ let bt=ow[0],ba=-99; for(let q=ow[0];q<=ow[1];q+=600000){ const v=altOf(q).j; if(v>ba){ba=v;bt=q;} } facts.splice(1,0,dispFact(A,A+DAY)); facts.push(wxFact(ow[0],ow[1])); }
-  document.getElementById('dFacts').innerHTML=facts.join('');
+  document.getElementById('dFacts').innerHTML=facts.join(''); factFill();
   document.querySelectorAll('#dFacts a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(EV[+a.dataset.open]); });
   document.getElementById('grsRow').style.display='flex'; syncGRSInputs();
   sl.min=0; sl.max=Math.round(DAY/60000); sl.step='any'; sl.value=ow?Math.round((ow[0]-A)/60000):0;
@@ -90,7 +99,7 @@ function openDetail(e,rangeOverride){
     facts.push(fact(t('Objets sur le disque'),e.objs.map(o=>`${dtObjTxt(o)} <span class="small">${fRg(dT1(o),dT2(o),'–')}</span>`).join('<br>')));
   }
   facts.splice(Math.min(1,facts.length),0,dispFact(...winOf(e))); facts.push(phemuFact(e),wxFact(e.t1-1800000,e.t2+1800000));
-  document.getElementById('dFacts').innerHTML=facts.join('');
+  document.getElementById('dFacts').innerHTML=facts.join(''); factFill();
   document.querySelectorAll('#dFacts a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(EV[+a.dataset.open]); });
   document.getElementById('grsRow').style.display = (!MARS&&(isGlobe(e)||WIDE))?'flex':'none';
   if(isGlobe(e)||WIDE) syncGRSInputs();
