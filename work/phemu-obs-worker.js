@@ -1,4 +1,4 @@
-// Carte des observateurs et compteur de visiteurs — page « Planetary Events » (Xavier Meex)
+// Carte des sites d’observation et compteur de visites — page « Planetary Events » (Xavier Meex)
 // Cloudflare Worker. Liaisons :
 //   DB    : base D1 (recommandée — compteurs sans perte ; tables créées automatiquement)
 //   SITES : ancien stockage KV (lu une seule fois pour reprendre les lieux déjà enregistrés ;
@@ -9,6 +9,7 @@
 //                 le pays vient de Cloudflare (request.cf.country) ; rien d’autre n’est lu ni gardé
 //   GET  /sites  → {"sites":[[lat, lon, nom, pays, nombre], ...], "total": n,
 //                   "visits":{"today": n, "month": n, "all": n, "since": "AAAA-MM-JJ", "countries": n}}
+//   GET  /visits?from=AAAA-MM-JJ&to=AAAA-MM-JJ → {"days":[["AAAA-MM-JJ", pays, n], ...], "since": ...}
 //   GET  /comea  → bulletin Mars Aurora du COMEA (mars.comea.space, avec l'accord du COMEA)
 //
 // Aucune adresse IP ni aucun identifiant n'est enregistré : seulement le lieu arrondi (≈ 10 km),
@@ -103,11 +104,21 @@ export default {
         return json(req, { ok: true });
       }
       if (post && url.pathname === '/visit') return json(req, { ok: false, error: 'no database' }, 503);
+      if (url.pathname === '/visits') return json(req, { ok: false, error: 'no database' }, 503);
       return json(req, { ok: false, error: 'not found' }, 404);
     }
 
     /* ---------- avec base D1 ---------- */
     await ready(env);
+
+    // visites par jour et par pays sur une période (au plus 800 jours) : {"days":[["AAAA-MM-JJ","BE",n], ...], "since":"AAAA-MM-JJ"}
+    if (req.method === 'GET' && url.pathname === '/visits') {
+      const re = /^\d{4}-\d{2}-\d{2}$/, f = url.searchParams.get('from') || '', t = url.searchParams.get('to') || '';
+      if (!re.test(f) || !re.test(t) || f > t || (Date.parse(t) - Date.parse(f)) / 864e5 > 800) return json(req, { ok: false, error: 'dates' }, 400);
+      const r = await env.DB.prepare('SELECT p, cc, n FROM visits WHERE p >= ? AND p <= ? ORDER BY p').bind('D' + f, 'D' + t).all();
+      const since = ((await env.DB.prepare("SELECT v FROM meta WHERE k = 'since'").first()) || {}).v || today();
+      return json(req, { days: r.results.map(x => [x.p.slice(1), x.cc, x.n]), since }, 200, { 'Cache-Control': 'public, max-age=300' });
+    }
 
     if (req.method === 'GET' && url.pathname === '/sites') {
       const r = await env.DB.prepare('SELECT lat, lon, name, cc, n FROM sites').all();

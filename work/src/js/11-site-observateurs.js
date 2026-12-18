@@ -135,18 +135,48 @@ async function obsOpenMap(ev){
       L.geoJSON({type:'Feature',geometry:{type:'MultiLineString',coordinates:WD.borders}},{style:{color:'#3a4c80',weight:0.6,opacity:0.9},interactive:false}).addTo(obsLMap);
       obsLMap.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>'); }
     else obsLMap.eachLayer(l=>{ if(l instanceof L.CircleMarker) obsLMap.removeLayer(l); });
-    const mine=obsKey(); const sites=data.sites||[];
-    for(const [la,lo,nm,cc,n] of sites){
-      const me=(la.toFixed(1)+','+lo.toFixed(1))===mine;
-      const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-      L.circleMarker([la,lo],{radius:5+3*Math.log2(n),color:me?'#1f9d55':'#b5651d',weight:1.5,fillColor:me?'#45d483':'#f5a142',fillOpacity:.75})
-        .bindTooltip(`<b>${esc(nm||fmtCoord(la,lo))}</b>${cc?' ('+esc(ccName(cc))+')':''}<br>${n>1?t('{0} observateurs',n):t('{0} observateur',n)}${me?'<br><i>'+t('Votre site')+'</i>':''}`,{direction:'top',offset:[0,-4],opacity:0.95}).addTo(obsLMap); // nom du lieu au survol (un appui sur smartphone)
-    }
-    const V=data.visits; cnt.textContent=t('Lieux : {0} · observateurs : {1}',sites.length,data.total||0)
-      +(V&&V.all?' · '+t('visiteurs ce mois : {0} · depuis le {1} : {2}, {3} pays',V.month||0,fDate(Date.parse(V.since+'T12:00:00Z')),V.all,V.countries||0):'')+(OBS_ME?' · '+t('cet appareil n’est pas compté'):'');
+    /* sites : les lieux à moins de 10 km sont regroupés autour du premier lieu enregistré (pas de nombre d’observateurs : on ne sait pas compter des personnes) */
+    const mine=obsKey(), [mla,mlo]=mine.split(',').map(Number), km=(a,b,c,d)=>{ const r=Math.PI/180, x=(d-b)*r*Math.cos((a+c)/2*r), y=(c-a)*r; return 6371*Math.hypot(x,y); };
+    const S=[]; for(const [la,lo,nm,cc] of (data.sites||[])){ const g=S.find(q=>km(q.la,q.lo,la,lo)<12);   /* 10 km + marge d’arrondi : deux cases voisines de 0,1° (11 km nord-sud) fusionnent */ if(g){ if(!g.nm&&nm){ g.nm=nm; g.cc=cc; } continue; } S.push({la,lo,nm,cc}); }
+    const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+    for(const q of S){ const me=Number.isFinite(mla)&&km(q.la,q.lo,mla,mlo)<12;
+      L.circleMarker([q.la,q.lo],{radius:6,color:me?'#1f9d55':'#b5651d',weight:1.5,fillColor:me?'#45d483':'#f5a142',fillOpacity:.75})
+        .bindTooltip(`<b>${esc(q.nm||fmtCoord(q.la,q.lo))}</b>${q.cc?' ('+esc(ccName(q.cc))+')':''}${me?'<br><i>'+t('Votre site')+'</i>':''}`,{direction:'top',offset:[0,-4],opacity:0.95}).addTo(obsLMap); }
+    const ncc=new Set(S.map(q=>q.cc).filter(Boolean)).size;
+    cnt.textContent=(S.length>1?t('{0} sites d’observation dans {1} pays',S.length,ncc):t('{0} site d’observation dans {1} pays',S.length,ncc))+(OBS_ME?' · '+t('cet appareil n’est pas compté'):'');
+    visInit();
     setTimeout(()=>obsLMap.invalidateSize(),60);
   }catch(_){ if(!obsLMap){ box.textContent=t('Carte indisponible (pas de connexion ?)'); } }
 }
+/* visites par période : un appareil compte au plus une fois par jour ; données à partir de la mise en service du compteur */
+const VIS={a:null,b:null,days:null};
+function visIso(ts){ return new Date(ts).toISOString().slice(0,10); }
+function visInit(){ const f=document.getElementById('visFrom'), to=document.getElementById('visTo'); if(!f||f.dataset.ok) return visLoad(); f.dataset.ok='1';
+  const today=visIso(Date.now()); to.value=today; to.max=today; f.max=today; f.value=visIso(Date.now()-29*DAY);
+  document.getElementById('visGo').onclick=()=>visLoad();
+  document.querySelectorAll('#visQuick [data-r]').forEach(bt=>bt.onclick=()=>{ const r=bt.dataset.r, now=Date.now(); to.value=today;
+    if(r==='7') f.value=visIso(now-6*DAY); else if(r==='30') f.value=visIso(now-29*DAY); else if(r==='sai'){ const [a]=pevWin(MARS?'mars':'jupiter'); f.value=visIso(Math.min(a+3600000,now)); } else f.value=VIS.since||'2026-01-01';
+    visLoad(); });
+  document.getElementById('visCv').onclick=ev=>{ const g=VIS.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), i=Math.floor((ev.clientX-r.left-g.pl)/g.bw); visDay(g.ds[i]); };
+  visLoad(); }
+async function visLoad(){ const a=document.getElementById('visFrom').value, b=document.getElementById('visTo').value, out=document.getElementById('visSum'); if(!a||!b||a>b){ out.textContent=t('Choisissez une période valide.'); return; }
+  out.textContent=t('Chargement…');
+  try{ const d=await fetch(OBS_API.replace(/\/$/,'')+`/visits?from=${a}&to=${b}`,{cache:'no-store'}).then(r=>{ if(!r.ok) throw 0; return r.json(); });
+    VIS.since=d.since; VIS.a=a; VIS.b=b; VIS.rows=d.days||[]; visDraw(); }
+  catch(_){ out.textContent=t('Statistiques de visites indisponibles pour le moment.'); } }
+function visDraw(){ const cv=document.getElementById('visCv'), out=document.getElementById('visSum'), {a,b,rows}=VIS;
+  const ds=[]; for(let q=Date.parse(a+'T12:00:00Z');q<=Date.parse(b+'T12:00:00Z');q+=DAY) ds.push(visIso(q));
+  const per={}, cc={}; let tot=0; for(const [d,c,n] of rows){ per[d]=(per[d]||0)+n; cc[c]=(cc[c]||0)+n; tot+=n; }
+  const {x,w,h}=fitCanvas(cv,120), pl=34, pb=18, bw=(w-pl-4)/ds.length, mx=Math.max(1,...ds.map(d=>per[d]||0));
+  x.fillStyle='#03050c'; x.fillRect(0,0,w,h); x.font='11px system-ui'; x.fillStyle='#9aa7c7'; x.textAlign='right'; x.fillText(String(mx),pl-4,12); x.fillText('0',pl-4,h-pb);
+  ds.forEach((d,i)=>{ const v=per[d]||0, bh=(h-pb-8)*v/mx; x.fillStyle=d<(VIS.since||'')?'#1b2340':'#5aa9ff'; x.fillRect(pl+i*bw+0.5,h-pb-bh,Math.max(1,bw-1),bh); });
+  x.textAlign='center'; const stp=Math.ceil(ds.length/8); ds.forEach((d,i)=>{ if(i%stp===0) x.fillText(fDay(Date.parse(d+'T12:00:00Z')),pl+(i+0.5)*bw,h-4); });
+  VIS.geo={pl,bw,ds};
+  const top=Object.entries(cc).filter(([c])=>c!=='XX').sort((p,q)=>q[1]-p[1]).slice(0,6).map(([c,n])=>`${ccName(c)} ${n}`).join(' · ');
+  out.innerHTML=`<b>${t('{0} visites',tot)}</b> · ${t('du {0} au {1}',fDate(Date.parse(a+'T12:00:00Z')),fDate(Date.parse(b+'T12:00:00Z')))} · ${t('{0} pays',Object.keys(cc).filter(c=>c!=='XX').length)}`+(top?`<br><span class="small">${top}</span>`:'')+(VIS.since&&a<VIS.since?`<br><span class="small">${t('Compteur en service depuis le {0}.',fDate(Date.parse(VIS.since+'T12:00:00Z')))}</span>`:'');
+  document.getElementById('visDay').textContent=''; }
+function visDay(d){ if(!d) return; const L=(VIS.rows||[]).filter(r=>r[0]===d).sort((p,q)=>q[2]-p[2]), n=L.reduce((s,r)=>s+r[2],0);
+  document.getElementById('visDay').textContent=`${fDate(Date.parse(d+'T12:00:00Z'))} : ${t('{0} visites',n)}`+(L.length?' — '+L.map(r=>(r[1]==='XX'?'?':ccName(r[1]))+' '+r[2]).join(' · '):''); }
 function obsCloseMap(){ document.getElementById('obsMap').style.display='none'; document.body.style.overflow=''; }
 if(OBS_API){
   document.getElementById('obsLine').style.display=''; try{ updMini(); }catch(_){}
