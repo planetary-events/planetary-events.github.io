@@ -181,7 +181,7 @@ document.getElementById('jmin').onchange=ev=>{ JMIN=+ev.target.value; saveSite()
 document.getElementById('sunmax').onchange=ev=>{ SUNMAX=+ev.target.value; SUN_SAVED=true; saveSite(); F.vis=visFromSun(SUNMAX); document.getElementById('fVis').value=F.vis; try{ saveF(); }catch(_){}
   applySite(true); updMini(); try{ if(window.jnRefresh) window.jnRefresh(); if(window.mnRefresh) window.mnRefresh(); }catch(_){} };
 document.getElementById('tmode').onchange=ev=>{ TMODE=ev.target.value; saveSite(); applySite(true); updMini(); };
-function applySite(redraw){
+function applySite(redraw){ try{ tzTitles(); }catch(_){}
   tzCache.clear(); computeDays();
   document.querySelectorAll('.siteName').forEach(el=>el.textContent=SITE.name);
   document.querySelectorAll('.jminTxt').forEach(el=>el.textContent=JMIN);

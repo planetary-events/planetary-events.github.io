@@ -67,7 +67,7 @@ function mBuild(){ EV.length=NBASE+NTR; const a=T0, b=T0+NDAYS*DAY, hw=30/MROT*D
   for(const f of ['CRN','CRU']) for(const w of win[f]) if(w.t2-w.t1>=20*60000) EV.push({id:EV.length,k:'GTR',f,t1:w.t1,t2:w.t2,tm:f==='CRN'?(w.t1+w.t2)/2:w.tm,dur:(w.t2-w.t1)/60000,src:'calc'});
   for(const e of MD.ev) EV.push({id:EV.length,k:'GTR',f:'KEY',t1:e.t,t2:e.t,tm:e.t,dur:0,src:'calc',name:M_(e.n,...(e.a||[]).map(v=>nf(v[0],v[1])))});
 }
-function mTitle(e){ if(e.f==='CRU') return M_('Zone à aurores face à la Terre ({0}–{1})',fTime(e.t1),fTime(e.t2)); if(e.f==='CRN') return M_('Zone à aurores visible du côté nuit de Mars ({0}–{1})',fTime(e.t1),fTime(e.t2)); if(e.f==='KEY') return e.name; return M_('{0} au méridien central ({1})',MF[e.f].n,fTime(e.tm)); }
+function mTitle(e){ if(e.f==='CRU') return M_('Zone à aurores face à la Terre ({0}–{1})',fTUp(e.t1),fTUp(e.t2)); if(e.f==='CRN') return M_('Zone à aurores visible du côté nuit de Mars ({0}–{1})',fTUp(e.t1),fTUp(e.t2)); if(e.f==='KEY') return e.name; return M_('{0} au méridien central ({1})',MF[e.f].n,fTUp(e.tm)); }
 /* ===== Bulletin d'alerte aurores du COMEA (mars.comea.space), relayé par le serveur de la page et gardé en mémoire pour le mode hors réseau ===== */
 let COMEA=null; const CMC={calm:'#d3e8d3',normal:'#eef2b8',active:'#fbd08a',high:'#ee8f83'};
 const cmName=l=>({calm:M_('calme'),normal:M_('normal'),active:M_('actif'),high:M_('élevé')})[l];
@@ -130,18 +130,18 @@ function bullMap(kk){ const cv=document.getElementById('bullCv'); if(!cv||!COMEA
   const P=(lon,r)=>[C+r*sc*Math.cos(lon*RD),C-r*sc*Math.sin(lon*RD)];
   const dot=(p,s,col,lab)=>{ x.beginPath(); x.arc(p[0],p[1],s,0,7); x.fillStyle=col; x.fill(); x.lineWidth=1.5; x.strokeStyle='#111'; x.stroke(); x.font='12px system-ui'; x.textAlign='left'; x.lineWidth=3; x.lineJoin='round'; x.strokeStyle='#fff'; x.strokeText(lab,p[0]+s+4,p[1]-s); x.fillStyle='#111'; x.fillText(lab,p[0]+s+4,p[1]-s); };
   dot([C,C],8,'#ffd23f',M_('Soleil')); dot(P(day.earth[0],day.earth[1]),5,'#2a78d6',M_('Terre')); dot(P(day.mars[0],day.mars[1]),5,'#d03b3b','Mars'); }
-function mSub(e){ const z=` (${tzLabel()})`; if(e.f==='KEY') return `${fDate(e.tm)} · ${fTime(e.tm)}`+z;
-  if(e.f==='CRN'||e.f==='CRU') return `${fDate(e.t1)} · ${fTime(e.t1,1)} → ${fTime(e.t2,1)}`+z+(TMODE==='ut'?'':` · ${fUT(e.t1,1)} → ${fUT(e.t2,1)}`);
-  return `${fDate(e.tm)} · ${M_('bien placé {0} → {1}',fTime(e.t1),fTime(e.t2))} · <b>${t('méridien central {0}',fTime(e.tm,1))}</b>`+z+(TMODE==='ut'?'':` · ${M_('CM')} ${fUT(e.tm,1)}`); }
+function mSub(e){ const z=tzU(); if(e.f==='KEY') return `${fDate(e.tm)} · ${fTU(e.tm)}`+z;
+  if(e.f==='CRN'||e.f==='CRU') return `${fDate(e.t1)} · ${fRg(e.t1,e.t2)}`+z;
+  return `${fDate(e.tm)} · ${M_('bien placé {0} → {1}',fTime(e.t1),fTime(e.t2))}${uR(e.t1,e.t2)} · <b>${t('méridien central {0}',fTU(e.tm))}</b>`+z; }
 const ltTxt=lt=>lt>12?M_('côté coucher du Soleil'):M_('côté lever du Soleil');
 function mFiltDisp(alt){ if(alt<=1) return null; const tz=Math.tan((90-alt)*RD), n=l=>{ const s2=1/(l*l); return (8342.13+2406030/(130-s2)+15997/(38.9-s2))*1e-8; }, r=l=>n(l)*tz*206265, ref=r(0.5577);
   return [[412,r(0.412)-ref],[434,r(0.434)-ref],[557.7,0],[630,r(0.630)-ref]]; }
 function mFacts(e){ const g=mGeo(e.tm), L=[];
   if(e.f==='KEY'){ L.push(fact(M_('Événement'),escH(e.name)), fact(M_('Diamètre apparent'),nf(g.D,2)+'″'), fact(M_('Fraction éclairée · défaut'),`${nf(g.k*100,1)} % · ${nf(g.q,2)}″`), fact(M_('Saison martienne'),`Ls ${nf(g.Ls,1)}°`), fact(M_('Magnitude · distance'),`${nf(g.mag,2)} · ${nf(g.dist,3)} ${M_('ua')}`)); return L; }
-  if(e.f==='CRU') L.push(fact(M_('Zone à aurores face à la Terre'),`${fTime(e.t1)} → ${fTime(e.t2)} <span class="small">(${fDur(e.dur)}) · ${M_('au moins 40 % de la zone sur le disque visible ; le mieux placée à {0}',fTime(e.tm))}</span>`));
-  else if(e.f==='CRN') L.push(fact(M_('Zone à aurores visible côté nuit'),`${fTime(e.t1)} → ${fTime(e.t2)} <span class="small">(${fDur(e.dur)})</span>`), fact(M_('Pourquoi cette zone'),M_('Le sol de Terra Cimmeria et Terra Sirenum (≈ 110–240° O, 20–85° S) est fortement magnétique. Ces « champs magnétiques crustaux » guident les particules du vent solaire : c’est là, du côté nuit de Mars, que les aurores discrètes sont le plus souvent observées par les sondes.')));
-  else L.push(fact(M_('Au méridien central'),fTime(e.tm,1)), fact(M_('Bien placé (±30° du méridien)'),`${fTime(e.tm-30/MROT*DAY)} → ${fTime(e.tm+30/MROT*DAY)}`), fact(M_('Visible sur le disque éclairé'),`${fTime(e.t1)} → ${fTime(e.t2)}`), fact(M_('Formation'),`${MF[e.f].n} · ${OW(MF[e.f].lon)} · ${MF[e.f].lat}°`));
-  if(e.nightwin) L.push(fact(t('Visible de nuit depuis {0}',SITE.name),`${fTime(e.nightwin[0])} → ${fTime(e.nightwin[1])}`));
+  if(e.f==='CRU') L.push(fact(M_('Zone à aurores face à la Terre'),`${fRg(e.t1,e.t2,' → ')} <span class="small">(${fDur(e.dur)}) · ${M_('au moins 40 % de la zone sur le disque visible ; le mieux placée à {0}',fTU(e.tm))}</span>`));
+  else if(e.f==='CRN') L.push(fact(M_('Zone à aurores visible côté nuit'),`${fRg(e.t1,e.t2,' → ')} <span class="small">(${fDur(e.dur)})</span>`), fact(M_('Pourquoi cette zone'),M_('Le sol de Terra Cimmeria et Terra Sirenum (≈ 110–240° O, 20–85° S) est fortement magnétique. Ces « champs magnétiques crustaux » guident les particules du vent solaire : c’est là, du côté nuit de Mars, que les aurores discrètes sont le plus souvent observées par les sondes.')));
+  else L.push(fact(M_('Au méridien central'),fTU(e.tm,1)), fact(M_('Bien placé (±30° du méridien)'),`${fRg(e.tm-30/MROT*DAY,e.tm+30/MROT*DAY,' → ')}`), fact(M_('Visible sur le disque éclairé'),`${fRg(e.t1,e.t2,' → ')}`), fact(M_('Formation'),`${MF[e.f].n} · ${OW(MF[e.f].lon)} · ${MF[e.f].lat}°`));
+  if(e.nightwin) L.push(fact(t('Visible de nuit depuis {0}',SITE.name),`${fRg(e.nightwin[0],e.nightwin[1],' → ')}`));
   L.push(fact(M_('Hauteur de Mars (début / milieu / fin)'),(e.jup||[]).map(a=>nf(a,0)+'°').join(' / ')),
     fact(M_('Diamètre · fraction éclairée'),`${nf(g.D,2)}″ · ${nf(g.k*100,1)} %`), fact(M_('Défaut d’éclairement (face nocturne)'),nf(g.q,2)+'″'),
     fact(M_('Nuages d’altitude (≈ 90 km) · aurores (140–160 km) au-delà du limbe nocturne'),`${nf(90/MRM*g.D/2,2)}″ · ${nf(140/MRM*g.D/2,2)}–${nf(160/MRM*g.D/2,2)}″`), fact(M_('Terminateur visible'),M_('{0} · limbe nocturne vers {1}°',ltTxt(g.LT),nf((g.chi+180)%360,0))),

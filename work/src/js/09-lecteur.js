@@ -199,7 +199,7 @@ function pevRt(o){ const R={on:false,touched:false,iv:0};
   R.up=()=>{ try{ return altOf(Date.now()).j>0; }catch(_){ return false; } };
   R.badge=ts=>{ let h=''; if(R.on) h+=' · ● '+t('temps réel'); try{ const v=altOf(ts); if(v.j<0) h+=' · '+o.below; else if(v.s>-0.8) h+=' · '+t('Soleil levé ({0}°)',nf(v.s,0)); }catch(_){} return h; };
   /* largeur réservée : la plus longue date possible (tous les mois, tous les jours de la semaine) — elle ne change plus au passage de minuit */
-  R.samples=()=>{ if(R._smp&&R._smpL===LANG) return R._smp; const L=[]; for(let m=0;m<12;m++) for(let d=0;d<7;d++){ const q=Date.UTC(2026,m,20+d,22,59,59), b=`${fDate(q)} ${fTime(q,true)} · ● ${t('temps réel')} · `; L.push(b+t('Soleil levé ({0}°)',nf(-12,0)),b+o.below); } R._smpL=LANG; return (R._smp=L); };
+  R.samples=()=>{ if(R._smp&&R._smpL===LANG+TMODE) return R._smp; const L=[]; for(let m=0;m<12;m++) for(let d=0;d<7;d++){ const q=Date.UTC(2026,m,20+d,22,59,59), b=`${fDate(q)} ${fTUp(q,true)} · ● ${t('temps réel')} · `; L.push(b+t('Soleil levé ({0}°)',nf(-12,0)),b+o.below); } R._smpL=LANG+TMODE; return (R._smp=L); };
   R.auto=()=>{ if(!PEV_T&&R.up()) R.start(false); setInterval(()=>{ if(!R.on&&!R.touched&&!PEV_T&&!pevPlaying({play:o.play})&&!document.hidden&&R.up()) R.start(false); },60000); };
   return R; }
 /* largeur réservée à l’heure affichée à côté de la barre de temps : la barre garde sa longueur quand une mention apparaît ou disparaît (temps réel, Soleil levé, sous l’horizon) */

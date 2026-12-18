@@ -60,10 +60,10 @@
     <div class="jnslider"><span class="dnav"><button class="btn" id="jnPrev" title="Nuit précédente">‹</button><input type="date" id="jnDate"><button class="btn" id="jnNext" title="Nuit suivante">›</button></span><button class="btn" id="jnPlay" title="Lecture">▶</button><button class="btn" id="jnStop" title="Arrêter et revenir au début">■</button><select class="btn pevSpd" id="jnSpd"><option value="0.5">×½</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option><option value="real">Vitesse réelle</option></select><button class="btn liveBtn" id="jnLive" title="Aller à maintenant et suivre l’horloge">●<span class="lnkTxt"> <span>Maintenant</span></span></button><button class="btn rgBtn" id="jnRg">24 h</button><button class="btn lnkBtn" id="jnLink" title="Copier un lien vers cette nuit et cette heure">🔗<span class="lnkTxt"> <span>Lien</span></span></button><input type="range" id="jnSl" min="0" max="1000" step="any" value="0"><span class="small" id="jnTime"></span></div>
     <div class="jngrid"><div class="jnglobe"><canvas id="jnCv"></canvas></div>
       <div id="jnRight"><div class="jnkv" id="jnKv"></div><div class="jnvt">Configuration générale</div><canvas id="jnCfg"></canvas></div></div>
-    <div class="jnvt">Événements de la nuit <span class="jnsub">— tous les phénomènes, même non cochés dans les filtres · cliquez sur une ligne pour ouvrir l’animation détaillée</span></div>
+    <div class="jnvt" data-tzt>Événements de la nuit <span class="jnsub">— tous les phénomènes, même non cochés dans les filtres · cliquez sur une ligne pour ouvrir l’animation détaillée</span></div>
     <canvas id="jnEv"></canvas>
     <div class="small jnleg" id="jnLeg">barre = durée du phénomène · trait épais = passage au méridien central (GTR, ovale BA) · fond plus clair = Jupiter observable · trait jaune = heure affichée sur le globe</div>
-    <div class="jnvt">Hauteur de Jupiter au-dessus de l’horizon, conditions d’observation</div>
+    <div class="jnvt" data-tzt>Hauteur de Jupiter au-dessus de l’horizon, conditions d’observation</div>
     <canvas id="jnAlt"></canvas>
   </div>
 
@@ -257,7 +257,7 @@
   </div>
 </div>
 <footer class="foot">
-  <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 17 décembre 2026<br>
+  <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 18 décembre 2026<br>
   Données : IMCCE / Observatoire de Paris (MULTI-SAT, éphémérides des phénomènes des satellites galiléens) · BAA / JUPOS (Grande Tache Rouge) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · théorie E5 (Lieske) et méthodes de J. Meeus · cartes de surface : Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong ; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0 ; ItzImcool, CC BY 4.0 ; J. van Vliet, CC BY-SA ; FarGetaNik, CC BY-NC-SA)</span><br>
   <a href="#" id="obsOpen2" style="display:none;margin-right:14px">🌍 Carte des observateurs</a><a href="#" id="resetAll">Réinitialiser tous les réglages mémorisés</a>
 </footer>
@@ -295,7 +295,7 @@
         <div class="viz"><h3 id="v3t">Le système de Jupiter</h3><canvas id="cv3" width="560" height="200"></canvas></div>
       </div>
     </div>
-    <div class="viz" style="margin-top:12px"><h3 id="v4t">Hauteur de Jupiter au-dessus de l’horizon — <span class="siteName">Liège</span></h3><canvas id="cv4" width="900" height="130"></canvas></div>
+    <div class="viz" style="margin-top:12px"><h3 id="v4t" data-tzt>Hauteur de Jupiter au-dessus de l’horizon — <span class="siteName">Liège</span></h3><canvas id="cv4" width="900" height="130"></canvas></div>
     <div class="facts" style="margin-top:12px" id="dFacts"></div>
     <div class="grsrow" id="grsRow">
       <label class="nowrap"><input type="checkbox" id="grsShow"> Grande Tache Rouge (GTR)</label>

@@ -64,6 +64,10 @@ function tzOff(ts){
   tzCache.set(key,v); return v;
 }
 const UTL=['fr','es','it','pt'].includes(LANG)?'TU':'UT';
+const tzU=()=>TMODE==='ut'?` (${UTL})`:'';   /* le fuseau n’est plus rappelé quand le TU suit entre parenthèses */
+/* titres des graphiques à axe horaire : « (heure locale) » ou « (TU) » selon le choix */
+function tzTitles(){ const s=' ('+(TMODE==='ut'?t('abscisse en TU'):t('abscisse en heure locale'))+')';
+  document.querySelectorAll('[data-tzt]').forEach(el=>{ let sp=el.querySelector(':scope>.tzT'); if(!sp){ sp=document.createElement('span'); sp.className='tzT'; el.insertBefore(sp,el.querySelector(':scope>.jnsub')); } sp.textContent=s+(el.querySelector(':scope>.jnsub')?' ':''); }); }
 function tzLabel(){ if(TMODE==='ut') return UTL; if(SITE.tz==='Europe/Brussels') return t('heure belge'); return t('heure locale ({0})',SITE.tz.replace(/_/g,' ')); }
 const p2=n=>String(n).padStart(2,'0');
 let JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'], MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
@@ -77,7 +81,15 @@ let DSHORT=null; try{ DSHORT=new Intl.DateTimeFormat(LOCALE,{weekday:'short',day
 function fDay(ts){ const {d}=loc(ts); return DSHORT?DSHORT.format(d):`${JOURS[d.getUTCDay()]} ${d.getUTCDate()}`; }
 function fDate(ts){ const {d}=loc(ts); if(DFMT) return DFMT.format(d); return `${JOURS[d.getUTCDay()]} ${d.getUTCDate()} ${MOIS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }
 function fTime(ts,sec){ const {d}=loc(ts); return `${p2(d.getUTCHours())}${LANG==='fr'?'h':':'}${p2(d.getUTCMinutes())}`+(sec?`:${p2(d.getUTCSeconds())}`:''); }
-function fUT(ts,sec){ const d=new Date(ts); return `${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`+(sec?`:${p2(d.getUTCSeconds())}`:'')+' '+UTL; }
+function fUT0(ts,sec){ const d=new Date(ts); return `${p2(d.getUTCHours())}${LANG==='fr'?'h':':'}${p2(d.getUTCMinutes())}`+(sec?`:${p2(d.getUTCSeconds())}`:''); }
+function fUT(ts,sec){ return fUT0(ts,sec)+' '+UTL; }
+/* Heure locale suivie du TU entre parenthèses (en mode TU : seulement le TU). Variantes « p » = texte brut (canvas, infobulles, titres). */
+const uTp=(ts,sec)=>TMODE==='ut'?'':` (${fUT(ts,sec)})`;
+const uT=(ts,sec)=>TMODE==='ut'?'':` <span class="small utc">(${fUT(ts,sec)})</span>`;
+const fTUp=(ts,sec)=>fTime(ts,sec)+uTp(ts,sec), fTU=(ts,sec)=>fTime(ts,sec)+uT(ts,sec);
+const uRp=(a,b,sep=' → ')=>TMODE==='ut'?'':` (${fUT0(a)}${sep}${fUT0(b)} ${UTL})`;
+const uR=(a,b,sep=' → ')=>TMODE==='ut'?'':` <span class="small utc">(${fUT0(a)}${sep}${fUT0(b)} ${UTL})</span>`;
+const fRgp=(a,b,sep=' → ')=>fTime(a)+sep+fTime(b)+uRp(a,b,sep), fRg=(a,b,sep=' → ')=>fTime(a)+sep+fTime(b)+uR(a,b,sep);
 function fDur(m){ if(m<60) return (m<10?m.toFixed(1):Math.round(m))+' min'; const h=Math.floor(m/60); return `${h} h ${p2(Math.round(m-60*h))}`; }
 const nf=(x,d=1)=>x.toLocaleString(LOCALE,{minimumFractionDigits:d,maximumFractionDigits:d});
 
@@ -172,16 +184,16 @@ function catTxt(e){ const C=e.cats.length>1?e.cats.filter(c=>c!=='mixte'):e.cats
 function title(e){
   if(e.k==='DT') return catTxt(e);
   if(e.k==='TR') return e.sh?t('Ombre {0} sur Jupiter',NAMES_DE[e.s]):t('Transit {0}',NAMES_DE[e.s]);
-  if(e.k==='GTR'&&e.f) return t('{0} visible (méridien central à {1})',spotName(e.f),fTime(e.tm));
-  if(e.k==='GTR') return t('Grande Tache Rouge visible (méridien central à {0})',fTime(e.tm));
+  if(e.k==='GTR'&&e.f) return t('{0} visible (méridien central à {1})',spotName(e.f),fTUp(e.tm));
+  if(e.k==='GTR') return t('Grande Tache Rouge visible (méridien central à {0})',fTUp(e.tm));
   if(e.k==='JE') return t('Éclipse {0} par Jupiter ({1})',NAMES_DE[e.s],jeTxt(e));
   return e.k==='OC'? t('{0} occulte {1}',NAMES[e.a],NAMES[e.b]) : t('{0} éclipse {1}',NAMES[e.a],NAMES[e.b]);
 }
 function titleHTML(e){
   if(e.k==='JE') return t('{0} éclipsé par Jupiter',`<span class="sat s${e.s}">${NAMES[e.s]}</span>`)+` <span class="small">(${jeTxt(e)})</span>`;
   if(e.k==='TR') return e.sh?t('Ombre {0} sur Jupiter',`<span class="sat s${e.s}">${NAMES_DE[e.s]}</span>`):t('Transit {0}',`<span class="sat s${e.s}">${NAMES_DE[e.s]}</span>`);
-  if(e.k==='GTR'&&e.f) return t('{0} visible',`<b>${escH(spotName(e.f))}</b>`)+` · <b>${t('méridien central à {0}',fTime(e.tm))}</b> <span class="small">(${LTAG()} ${nf(lonOut(spotLon(e.f,e.tm),e.tm),0)}° · ${nf(SPOTS[e.f].lat,1)}°)</span>`;
-  if(e.k==='GTR') return t('Grande Tache Rouge visible')+` · <b>${t('méridien central à {0}',fTime(e.tm))}</b> <span class="small">(${LTAG()} ${nf(lonOut(grsL(e.tm),e.tm),0)}°)</span>`;
+  if(e.k==='GTR'&&e.f) return t('{0} visible',`<b>${escH(spotName(e.f))}</b>`)+` · <b>${t('méridien central à {0}',fTU(e.tm))}</b> <span class="small">(${LTAG()} ${nf(lonOut(spotLon(e.f,e.tm),e.tm),0)}° · ${nf(SPOTS[e.f].lat,1)}°)</span>`;
+  if(e.k==='GTR') return t('Grande Tache Rouge visible')+` · <b>${t('méridien central à {0}',fTU(e.tm))}</b> <span class="small">(${LTAG()} ${nf(lonOut(grsL(e.tm),e.tm),0)}°)</span>`;
   if(e.k==='DT'){
     const sats=[...new Set(e.objs.map(o=>o.s))].sort();
     return `${catTxt(e)} <span class="small">(${sats.map(s=>`<span class="sat s${s}">${NAMES[s]}</span>`).join(', ')})</span>`;

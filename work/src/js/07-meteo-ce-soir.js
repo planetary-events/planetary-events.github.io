@@ -21,8 +21,8 @@ function dispFact(a,b){ let lo=null,hi=null; const st=Math.max(60000,(b-a)/80);
   // étendue limitée aux instants réellement observables (Soleil < −6°, Jupiter au-dessus de la hauteur minimale) ; sinon, tout instant où Jupiter dépasse 2°
   for(const strict of [true,false]){ for(let q=a;q<=b;q+=st){ const v=altOf(q), d=dispAt(v.j); if(d===null) continue; if(strict&&(v.s>-6||v.j<Math.max(JMIN,2))) continue; if(!lo||d<lo.d) lo={d,al:v.j,q}; if(!hi||d>hi.d) hi={d,al:v.j,q}; } if(lo) break; }
   const rng=!lo?'':hi.d-lo.d<0.1?t('stable sur toute la plage'):t('sur la plage : de {0} à {1}',
-      `<span style="color:${dispCol(lo.d)}">${nf(lo.d,1)}″</span> (${fTime(lo.q)}, ${nf(lo.al,0)}°, ${dispShort(lo.d)})`,
-      `<span style="color:${dispCol(hi.d)}">${nf(hi.d,1)}″</span> (${fTime(hi.q)}, ${nf(hi.al,0)}°, ${dispShort(hi.d)})`);
+      `<span style="color:${dispCol(lo.d)}">${nf(lo.d,1)}″</span> (${fTU(lo.q)}, ${nf(lo.al,0)}°, ${dispShort(lo.d)})`,
+      `<span style="color:${dispCol(hi.d)}">${nf(hi.d,1)}″</span> (${fTU(hi.q)}, ${nf(hi.al,0)}°, ${dispShort(hi.d)})`);
   return fact(t('Dispersion atmosphérique (450–650 nm)'),`<span id="dispNow">${dispNowHTML(sliderTime())}</span><br><span class="small" style="font-weight:400">${rng}${rng?' · ':''}${t('diamètre de Jupiter {0}″',nf(2*jRadAs((a+b)/2),1))}</span>`); }
 /* ===== Météo Open-Meteo : nuages + vent à 250 hPa (jet-stream), choix du modèle et comparaison ===== */
 const WXMODELS={region:{n:'Automatique (meilleur modèle régional)',ids:null},auto:{n:'Open-Meteo (modèle le plus fin disponible)',ids:['best_match']},arome:{n:'Météo-France AROME / ARPEGE',ids:['meteofrance_seamless']},
@@ -111,7 +111,7 @@ function wxFact(a,b){ const s=wxSummary(a,b); if(!s) return ''; const [v,c]=wxVe
   return fact(t('Météo prévue (Open-Meteo)'),h); }
 function wxNowHTML(ts){ const w=wxAt(ts); if(!w) return '';
   const bar=(v,lab)=>`<span class="wxl"><i style="width:${Math.round(v??0)}%"></i></span> ${lab} ${f0(v)} %`;
-  return `<span class="small">${t('à {0}',fTime(ts))} :</span> <b>☁ ${f0(w.c)} %</b><span class="wxls">${bar(w.ch,t('hauts'))}${bar(w.cm,t('moyens'))}${bar(w.cl,t('bas'))}</span><span style="color:${jetCol(w.j)}">${t('jet {0} m/s',f0(w.j))}</span> · <span style="color:#7fbfff">${t('pluie {0}',rainTxt(w))}</span> · <span style="color:${humCol(w.hu)}">${t('humidité {0}',humTxt(w.hu))}</span>`; }
+  return `<span class="small">${t('à {0}',fTU(ts))} :</span> <b>☁ ${f0(w.c)} %</b><span class="wxls">${bar(w.ch,t('hauts'))}${bar(w.cm,t('moyens'))}${bar(w.cl,t('bas'))}</span><span style="color:${jetCol(w.j)}">${t('jet {0} m/s',f0(w.j))}</span> · <span style="color:#7fbfff">${t('pluie {0}',rainTxt(w))}</span> · <span style="color:${humCol(w.hu)}">${t('humidité {0}',humTxt(w.hu))}</span>`; }
 function wxStrips(ow,m,jet){ let a='',b='',c='',d=''; const hrs=Math.max(1,Math.round((ow[1]-ow[0])/3600000));
   for(let k=0;k<hrs;k++){ const ts=ow[0]+(k+0.5)*(ow[1]-ow[0])/hrs, w=wxAt(ts,m), cc=w&&w.c!=null?w.c:null;
     a+=`<i style="background:${cc==null?'#1b2340':`rgba(215,222,236,${(0.08+0.85*cc/100).toFixed(2)})`}" title="${fTime(ts)} ☁ ${cc==null?'–':Math.round(cc)+' %'}"></i>`;
@@ -162,7 +162,7 @@ function dirVal(D,pi,key,ts){ const o=D.data[pi]; if(!o||!o.t.length) return nul
 function renderTonight(loading){
   const el=document.getElementById('tonBody'); if(!el) return;
   const A=tonA(), ow=obsWin({tm:A+DAY/2}), d1=A+3600000, d2=A+DAY-3600000, isTon=A===tonightStart();
-  let h=`<div class="tonHead"><div><b class="tonT">🌙 ${isTon?t('Conditions cette nuit'):t('Conditions, soirée du {0}',pevEveDate(A))}</b> <span class="small">${t('nuit du {0} au {1}',fDay(d1),fDay(d2))} · ${ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1])):t('Jupiter n’est pas observable cette nuit-là depuis ce site.')}</span>%%SYN%%</div></div>`;
+  let h=`<div class="tonHead"><div><b class="tonT">🌙 ${isTon?t('Conditions cette nuit'):t('Conditions, soirée du {0}',pevEveDate(A))}</b> <span class="small">${t('nuit du {0} au {1}',fDay(d1),fDay(d2))} · ${ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1]))+uR(ow[0],ow[1]):t('Jupiter n’est pas observable cette nuit-là depuis ce site.')}</span>%%SYN%%</div></div>`;
   let cols=[], dirOK=false;
   if(!wxValid()) h+=`<div class="small">${loading?t('Chargement des prévisions…'):WXERR||t('Prévisions indisponibles (pas de connexion ?)')}</div>`;
   else {
@@ -175,7 +175,7 @@ function renderTonight(loading){
     let best=null, run=null; cols.forEach((o,k)=>{ const ok=o.obs&&o.c!=null&&o.c<=30&&!(rainV(o.w)>=20);   /* pas de bonne fenêtre avec un risque de pluie de 20 % ou plus */ if(ok){ run=run||{a:k,b:k}; run.b=k; if(!best||run.b-run.a>best.b-best.a) best={...run}; } else run=null; });
     const ob=cols.filter(o=>o.obs&&o.c!=null), jets=cols.filter(o=>o.obs&&o.j!=null).map(o=>o.j), jm=jets.length?jets.reduce((p,q)=>p+q,0)/jets.length:null;
     let syn='';
-    if(ow&&ob.length){ if(best){ const a=Math.max(cols[best.a].q,ow[0]), b=Math.min(cols[best.b].q+3600000,ow[1]); syn=`<b style="color:#4fd18b">☀ ${t('Meilleure fenêtre : {0} – {1}',fTime(a),fTime(b))}</b>`; }
+    if(ow&&ob.length){ if(best){ const a=Math.max(cols[best.a].q,ow[0]), b=Math.min(cols[best.b].q+3600000,ow[1]); syn=`<b style="color:#4fd18b">☀ ${t('Meilleure fenêtre : {0} – {1}',fTime(a),fTime(b)+uR(a,b,' – '))}</b>`; }
       else { const mn=Math.min(...ob.map(o=>o.c)); const [v,c]=wxVerdict({c:mn}); syn=mn<=30?`<b style="color:#7fbfff">☂ ${t('risque de pluie ≥ 20 % aux heures dégagées')}</b>`:`<b style="color:${c}">☁ ${t('nuages au moins {0} % toute la nuit',f0(mn))}</b>`; }
       if(jm!=null) syn+=` · <span style="color:${jetCol(jm)}">${t('jet-stream {0} m/s',f0(jm))}</span>`;
       { const r=rhHTML(wxRH(cols.filter(o=>o.obs&&o.w).map(o=>o.w))); if(r) syn+=' · '+r; } }
@@ -189,7 +189,7 @@ function renderTonight(loading){
   const cv=document.getElementById('tonCv'); if(cv&&cols.length) drawTonCv(cv,cols,ow,dirOK);
 }
 function tonTipTxt(o,dirOK){ if(!o) return '';
-  return `<b>${fTime(o.q)}</b> · ☁ ${t('hauts')} ${f0(o.ch)} % · ${t('moyens')} ${f0(o.cm)} % · ${t('bas')} ${f0(o.cl)} % · ${t('jet {0} m/s',f0(o.j))} · ${t('pluie {0}',rainTxt(o.w))} · ${t('humidité {0}',humTxt(o.hu))} · `+
+  return `<b>${fTU(o.q)}</b> · ☁ ${t('hauts')} ${f0(o.ch)} % · ${t('moyens')} ${f0(o.cm)} % · ${t('bas')} ${f0(o.cl)} % · ${t('jet {0} m/s',f0(o.j))} · ${t('pluie {0}',rainTxt(o.w))} · ${t('humidité {0}',humTxt(o.hu))} · `+
     (o.up?`${t('Jupiter à {0}',nf(o.alt,0)+'°')} ${t('azimut {0}°',nf(o.az,0))}${o.dir?'':' ('+t('à la verticale')+')'}`:t('Jupiter couché')); }
 function drawTonCv(cv,cols,ow,dirOK){
   const mob=document.body.classList.contains('mobile'), rh=mob?6:7, gap=2, top=12, jetH=13, pl=mob?44:58;
@@ -256,7 +256,7 @@ function renderWx(loading){
     let body;
     if(!ow) body=`<div class="small">${t('Jupiter non observable')}</div>`;
     else { const s=wxSummary(ow[0],ow[1]); const [v,c]=wxVerdict(s);
-      body=`<div class="small">${t('Jupiter observable')} ${fTime(ow[0])}–${fTime(ow[1])}</div>`+wxStrips(ow,WXMOD,true);
+      body=`<div class="small">${t('Jupiter observable')} ${fRg(ow[0],ow[1],'–')}</div>`+wxStrips(ow,WXMOD,true);
       if(!s) body+=`<div class="small">${t('pas de prévision à cette date')}</div>`;
       else body+=`<div><b style="color:${c}">☁ ${f0(s.c)} %</b> <span class="small">${v}</span></div>
         <div style="color:${jetCol(s.j)}">${t('jet {0} m/s',f0(s.j))} <span class="small">· ${jetTxt(s.j)}</span></div>`+(rhHTML(s.rh)?`<div class="small">${rhHTML(s.rh)}</div>`:'');
@@ -268,7 +268,7 @@ function renderWx(loading){
   const nw=Date.now(), w1=wxAt(nw), w2=cmp?wxAt(nw,CE):null;
   const nowTxt=(w,m)=>w?`<b>${wxName(m)}</b> : ☁ ${f0(w.c)} % <span class="small">(${t('bas {0} %',f0(w.cl))})</span>`:'';
   const s1=w1&&{c:w1.c,j:w1.j}, s2=w2&&{c:w2.c,j:w2.j};
-  const nowLine=w1?`<div class="wxnow">🕒 ${t('Maintenant')} (${fTime(nw)}) : ${nowTxt(w1,WXMOD)}${w2?' · '+nowTxt(w2,CE)+' '+wxAgree(s1,s2):''}</div>`:'';
+  const nowLine=w1?`<div class="wxnow">🕒 ${t('Maintenant')} (${fTU(nw)}) : ${nowTxt(w1,WXMOD)}${w2?' · '+nowTxt(w2,CE)+' '+wxAgree(s1,s2):''}</div>`:'';
   const aromeBE=inB(SITE.lat,SITE.lon,49.4,51.6,2.5,6.5), aromeFR=inB(SITE.lat,SITE.lon,41,55.5,-6,16);
   const links=`<div class="small wxlinks">🛰 <a href="https://zoom.earth/maps/satellite/#view=${SITE.lat.toFixed(2)},${SITE.lon.toFixed(2)},7z" target="_blank" rel="noopener">${t('Image satellite (Zoom Earth)')} ↗</a>`+
     (aromeFR?` · <a href="https://www.meteociel.fr/modeles/arome.php?mode=138${aromeBE?'&map=5':''}" target="_blank" rel="noopener">${t('Carte AROME des couches nuageuses (Meteociel)')} ↗</a>`:'')+
@@ -294,7 +294,7 @@ function phemuFact(e){
     const d=Math.hypot(o.x-tg.x,o.y-tg.y)*ras; if(!best||d<best.d) best={s,d}; }
   const ref=best?t('satellite de référence conseillé : {0} (à {1} de {2})',`<b>${NAMES[best.s]}</b>`,best.d>=90?nf(best.d/60,1)+'′':nf(best.d,0)+'″',NAMES[e.b]):t('aucun autre satellite bien placé : mesurer sans référence ou avec un satellite plus éloigné');
   return fact(t('Mesure photométrique (campagne PHEMU)'),`<span class="small" style="font-weight:400;line-height:1.5">
-    • ${t('enregistrer de {0} à {1}',`<b>${fTime(a)}</b>`,`<b>${fTime(b)}</b>`)} (${fUT(a)} – ${fUT(b)}), ${t('pour avoir un palier de référence avant et après')}<br>
+    • ${t('enregistrer de {0} à {1}',`<b>${fTime(a)}</b>`,`<b>${fTime(b)}</b>`)} ${uR(a,b,' – ')}, ${t('pour avoir un palier de référence avant et après')}<br>
     • ${t('vidéo ou au moins une image toutes les 1 à 2 s, sans saturer ; garder {0} et {1} dans le champ',NAMES[e.a],NAMES[e.b])}<br>
     • ${ref}<br>
     • ${t('horodatage : synchroniser l’horloge sur le temps universel (NTP ou GPS) à 0,1 s près')}<br>
