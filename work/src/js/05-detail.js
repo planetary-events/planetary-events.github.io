@@ -165,9 +165,9 @@ function drawAlt(e,ts,cvId,win,HH){
     const rh=MHc?5:8, gap=MHc?6:9, rows=[['ch',2],['cm',2+gap],['cl',2+2*gap]], jy=2+rows.length*gap+1;
     for(let k=0;k<n;k++){ const w=wxAt((smp[k][0]+smp[k+1][0])/2); if(!w) continue; const x0=X(smp[k][0]), dx=X(smp[k+1][0])-x0+0.6;
       for(const [key,y] of rows){ const v=w[key]; x.fillStyle=v==null?'#1b2340':`rgba(215,222,236,${(0.06+0.88*v/100).toFixed(2)})`; x.fillRect(x0,y,dx,rh); }
-      x.fillStyle=jetCol(w.j); x.fillRect(x0,jy,dx,rh-2); x.fillStyle=rainCol(w); x.fillRect(x0,jy+gap,dx,rh-2); x.fillStyle=humCol(w.hu); x.fillRect(x0,jy+2*gap,dx,rh-2); }
+      x.fillStyle=rainCol(w); x.fillRect(x0,jy,dx,rh-2); x.fillStyle=humCol(w.hu); x.fillRect(x0,jy+gap,dx,rh-2); x.fillStyle=jetCol(w.j); x.fillRect(x0,jy+2*gap,dx,rh-2); }
     x.font=(MHc?'7':'9')+'px system-ui'; x.textAlign='right'; x.fillStyle='#9aa7c7'; x.textBaseline='middle';
-    rows.forEach(([key,y],i)=>x.fillText('☁ '+[t('hauts'),t('moyens'),t('bas')][i],pl-4,y+rh/2)); x.fillText(t('jet'),pl-4,jy+(rh-2)/2); x.fillText(t('pluie'),pl-4,jy+gap+(rh-2)/2); x.fillText(t('humidité'),pl-4,jy+2*gap+(rh-2)/2); x.textBaseline='alphabetic'; }
+    rows.forEach(([key,y],i)=>x.fillText('☁ '+[t('hauts'),t('moyens'),t('bas')][i],pl-4,y+rh/2)); x.fillText(t('pluie'),pl-4,jy+(rh-2)/2); x.fillText(t('humidité'),pl-4,jy+gap+(rh-2)/2); x.fillText(t('jet'),pl-4,jy+2*gap+(rh-2)/2); x.textBaseline='alphabetic'; }
   x.strokeStyle='#ffd27a'; x.lineWidth=2.2; x.beginPath(); smp.forEach(([t,v],k)=>{ k?x.lineTo(X(t),Y(v.j)):x.moveTo(X(t),Y(v.j)); }); x.stroke(); x.lineWidth=1;
   // graduations horaires
   x.fillStyle='#9aa7c7'; x.textAlign='center'; const st=tickStep((tb-ta)/60000,w-pl-pr);

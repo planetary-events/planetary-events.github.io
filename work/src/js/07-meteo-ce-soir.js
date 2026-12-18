@@ -117,7 +117,7 @@ function wxStrips(ow,m,jet){ let a='',b='',c='',d=''; const hrs=Math.max(1,Math.
     a+=`<i style="background:${cc==null?'#1b2340':`rgba(215,222,236,${(0.08+0.85*cc/100).toFixed(2)})`}" title="${fTime(ts)} ☁ ${cc==null?'–':Math.round(cc)+' %'}"></i>`;
     if(jet){ b+=`<i style="background:${jetCol(w&&w.j)}" title="${t('jet {0} m/s',w&&w.j!=null?Math.round(w.j):'–')}"></i>`;
       c+=`<i style="background:${rainCol(w)}" title="${fTime(ts)} ${t('pluie {0}',rainTxt(w))}"></i>`; d+=`<i style="background:${humCol(w&&w.hu)}" title="${fTime(ts)} ${t('humidité {0}',humTxt(w&&w.hu))}"></i>`; } }
-  return `<div class="wxstrip">${a}</div>`+(jet?`<div class="wxstrip jet">${b}</div><div class="wxstrip jet">${c}</div><div class="wxstrip jet">${d}</div>`:''); }
+  return `<div class="wxstrip">${a}</div>`+(jet?`<div class="wxstrip jet">${c}</div><div class="wxstrip jet">${d}</div><div class="wxstrip jet">${b}</div>`:''); }
 
 /* ---------- encart « Ce soir » : météo heure par heure de la nuit, événements, animation ---------- */
 /* nuit choisie dans « … cette nuit » (par planète) : l’encart Conditions la suit */
@@ -203,11 +203,11 @@ function drawTonCv(cv,cols,ow,dirOK){
   ['hauts','moyens','bas'].forEach((lb,L)=>{ const y=top+L*(rh+gap); x.fillStyle='#9aa7c7'; x.fillText('☁ '+t(lb),pl-4,y+rh/2);
     cols.forEach((o,k)=>{ const v=o[LAYK[L]]; x.fillStyle=v==null?'#1b2340':`rgba(215,222,236,${(0.06+0.88*v/100).toFixed(2)})`; x.fillRect(pl+k*cw+0.5,y,cw-1,rh); }); });
   // jet-stream en m/s
-  const yj=top+3*(rh+gap)+jetH/2, js=cw<14?2:1; x.fillStyle='#9aa7c7'; x.fillText(t('jet m/s'),pl-4,yj); x.textAlign='center';
+  const yj=top+3*(rh+gap)+jetH/2+2*(jetH+gap), js=cw<14?2:1; x.fillStyle='#9aa7c7'; x.fillText(t('jet m/s'),pl-4,yj); x.textAlign='center';
   cols.forEach((o,k)=>{ x.fillStyle=o.j==null?'#1b2340':jetCol(o.j); x.fillRect(pl+k*cw+0.5,yj-jetH/2+1,cw-1,jetH-2);
     if(o.j!=null&&!(k%js)){ x.fillStyle='#0b1020'; x.fillText(String(Math.round(o.j)),pl+(k+0.5)*cw,yj+0.5); } });
   // pluie (% ou mm/h) et humidité relative (%)
-  const yp=yj+jetH+gap, yh=yp+jetH+gap; x.textAlign='right'; x.fillStyle='#9aa7c7'; x.fillText(cols.some(o=>o.w&&o.w.p!=null)?t('pluie %'):t('pluie mm'),pl-4,yp); x.fillText(t('humidité %'),pl-4,yh); x.textAlign='center';
+  const yp=top+3*(rh+gap)+jetH/2, yh=yp+jetH+gap; x.textAlign='right'; x.fillStyle='#9aa7c7'; x.fillText(cols.some(o=>o.w&&o.w.p!=null)?t('pluie %'):t('pluie mm'),pl-4,yp); x.fillText(t('humidité %'),pl-4,yh); x.textAlign='center';
   cols.forEach((o,k)=>{ const X0=pl+k*cw+0.5, cx=pl+(k+0.5)*cw;
     x.fillStyle=rainCol(o.w); x.fillRect(X0,yp-jetH/2+1,cw-1,jetH-2);
     const rv=o.w?(o.w.p!=null?Math.round(o.w.p):o.w.pr!=null?nf(o.w.pr,1):null):null; if(rv!=null&&!(k%js)){ x.fillStyle=rainV(o.w)>60?'#0b1020':'#ffffff'; x.fillText(String(rv),cx,yp+0.5); }
