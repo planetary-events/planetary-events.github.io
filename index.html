@@ -3838,8 +3838,8 @@ function obsCloseMap(){ document.getElementById('obsMap').style.display='none'; 
 if(OBS_API){
   document.getElementById('obsLine').style.display=''; try{ updMini(); }catch(_){}
   document.getElementById('obsOpen2').style.display=''; setTimeout(obsVisit,2500);
-  { const sel=document.getElementById('obsMoi'); if(sel){ sel.parentNode.style.display=''; sel.value=OBS_MOI||'v';
-      sel.onchange=()=>{ try{ if(sel.value==='v') localStorage.removeItem('phemuMoi'); else localStorage.setItem('phemuMoi',sel.value); }catch(_){} OBS_MOI=sel.value==='v'?'':sel.value; OBS_ME=!!OBS_MOI; try{ localStorage.removeItem('phemuVis'); }catch(_){} obsVisit(); }; } }
+  { const sel=document.getElementById('obsMoi'); if(sel&&OBS_MOI){ sel.parentNode.style.display='';   /* visible seulement sur un appareil déjà réglé par lien (?moi=1 ou ?moi=compte) */ sel.value=OBS_MOI||'v';
+      sel.onchange=()=>{ try{ if(sel.value==='v'){ localStorage.removeItem('phemuMoi'); sel.parentNode.style.display='none'; } else localStorage.setItem('phemuMoi',sel.value); }catch(_){} OBS_MOI=sel.value==='v'?'':sel.value; OBS_ME=!!OBS_MOI; try{ localStorage.removeItem('phemuVis'); }catch(_){} obsVisit(); }; } }
   const cb=document.getElementById('obsShare'); cb.checked=OBS_SHARE;
   cb.onchange=()=>{ OBS_SHARE=cb.checked; try{ localStorage.setItem('phemuObsShare',OBS_SHARE?'1':'0'); }catch(_){} obsSend(); };
   document.getElementById('obsOpen').onclick=obsOpenMap; document.getElementById('obsOpen2').onclick=obsOpenMap;
