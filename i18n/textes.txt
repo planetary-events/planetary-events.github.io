@@ -3106,15 +3106,15 @@ it: (luogo arrotondato a ~10 km, anonimo)
 zh: （地点精确到约10公里，匿名）
 pt: (local arredondado a ~10 km, anônimo)
 
-@ 🌍 Carte des observateurs
-en: 🌍 Observers' map
-nl: 🌍 Kaart van waarnemers
-de: 🌍 Beobachterkarte
-ja: 🌍 観測者マップ
-es: 🌍 Mapa de observadores
-it: 🌍 Mappa degli osservatori
-zh: 🌍 观测者地图
-pt: 🌍 Mapa de observadores
+@ 🌍 Carte des sites d’observation
+en: 🌍 Map of observing sites
+nl: 🌍 Kaart van waarneemplaatsen
+de: 🌍 Karte der Beobachtungsorte
+ja: 🌍 観測地マップ
+es: 🌍 Mapa de lugares de observación
+it: 🌍 Mappa dei siti di osservazione
+zh: 🌍 观测地点地图
+pt: 🌍 Mapa dos locais de observação
 
 @ Carte des sites d’observation
 en: Map of observing sites
@@ -6457,14 +6457,14 @@ zh: <b>日历与 PHEMU 测量</b>：“列表日历（.ics）”生成一个包�
 pt: <b>Agenda e medições PHEMU</b>: «Agenda da lista (.ics)» cria um único arquivo com todos os próximos fenômenos da lista filtrada, para importar no Google Agenda, Outlook ou Calendário da Apple. Para cada ocultação ou eclipse mútuo, a ficha traz uma ajuda para a medição fotométrica da campanha PHEMU do IMCCE: intervalo de gravação (com margem de 10 a 30 minutos antes e depois para medir o nível de referência), cadência, satélite de referência mais próximo que não esteja envolvido, nem na frente ou atrás de Júpiter, nem na sua sombra, dicas de carimbo de tempo e o link para a campanha (identificador de observador e envio das medições para phemu@imcce.fr).
 
 @ h:m27
-en: <b>App and offline use</b>: on the published site, the page can be installed as an app (“📲 Install” button when the browser offers it, or “Add to home screen” on smartphones, “Share → Add to Home Screen” on iPhone). It then remains usable offline, with the last version viewed. Each time it is opened with a connection, the page is reloaded from the site, so the app automatically follows updates. Without a network, the weather, online search and observer map are not available.
-nl: <b>App en offline</b>: op de gepubliceerde site kan de pagina als app worden geïnstalleerd (knop „📲 Installeren” als de browser het aanbiedt, of „Toevoegen aan startscherm” op smartphones, „Deel → Zet op beginscherm” op iPhone). Ze blijft dan zonder verbinding bruikbaar, met de laatst bekeken versie. Telkens ze met een verbinding wordt geopend, wordt de pagina opnieuw van de site geladen: de app volgt dus automatisch de updates. Zonder netwerk zijn het weer, het online zoeken en de kaart van de waarnemers niet beschikbaar.
-de: <b>App und Offline-Nutzung</b>: Auf der veröffentlichten Seite lässt sich die Seite als App installieren (Schaltfläche „📲 Installieren“, wenn der Browser es anbietet, oder „Zum Startbildschirm hinzufügen“ auf Smartphones, „Teilen → Zum Home-Bildschirm“ auf dem iPhone). Sie bleibt dann ohne Verbindung nutzbar, mit der zuletzt angesehenen Version. Bei jedem Öffnen mit Verbindung wird die Seite neu von der Website geladen: Die App folgt also automatisch den Aktualisierungen. Ohne Netz sind Wetter, Online-Suche und Beobachterkarte nicht verfügbar.
-ja: <b>アプリとオフライン利用</b>：公開サイトでは、このページをアプリとしてインストールできます（ブラウザが提案したときの「📲 インストール」ボタン、スマートフォンでは「ホーム画面に追加」、iPhoneでは「共有 → ホーム画面に追加」）。その後は最後に表示した版をオフラインでも使えます。接続がある状態で開くたびにページはサイトから再読み込みされるため、アプリは自動的に更新に追従します。オフラインでは天気、オンライン検索、観測者マップは使えません。
-es: <b>Aplicación y uso sin conexión</b>: en el sitio publicado, la página puede instalarse como una aplicación (botón «📲 Instalar» cuando el navegador lo propone, o «Añadir a pantalla de inicio» en el móvil, «Compartir → Añadir a pantalla de inicio» en iPhone). Sigue entonces siendo utilizable sin conexión, con la última versión consultada. Cada vez que se abre con conexión, la página se vuelve a cargar desde el sitio: la aplicación sigue, por tanto, las actualizaciones automáticamente. Sin red, el tiempo, la búsqueda en línea y el mapa de observadores no están disponibles.
-it: <b>App e uso offline</b>: sul sito pubblicato, la pagina può essere installata come app (pulsante «📲 Installa» quando il browser lo propone, oppure «Aggiungi a schermata Home» sugli smartphone, «Condividi → Aggiungi alla schermata Home» su iPhone). Resta così utilizzabile senza connessione, con l’ultima versione consultata. Ogni volta che viene aperta con una connessione, la pagina viene ricaricata dal sito: l’app segue quindi automaticamente gli aggiornamenti. Senza rete, meteo, ricerca online e mappa degli osservatori non sono disponibili.
-zh: <b>应用与离线使用</b>：在已发布的网站上，可将页面安装为应用（浏览器提示时点“📲 安装”，手机上选“添加到主屏幕”，iPhone 上选“分享 → 添加到主屏幕”）。之后即可离线使用最后浏览的版本。每次联网打开时页面都会从网站重新加载，因此应用会自动跟随更新。离线时天气、在线搜索和观测者地图不可用。
-pt: <b>Aplicativo e uso offline</b>: no site publicado, a página pode ser instalada como aplicativo (botão «📲 Instalar» quando o navegador oferecer, ou «Adicionar à tela inicial» no celular, «Compartilhar → Adicionar à Tela de Início» no iPhone). Ela continua então utilizável sem conexão, com a última versão consultada. Cada vez que é aberta com conexão, a página é recarregada do site: o aplicativo acompanha, portanto, as atualizações automaticamente. Sem rede, o tempo, a busca on-line e o mapa de observadores não ficam disponíveis.
+en: <b>App and offline use</b>: on the published site, the page can be installed as an app (“📲 Install” button when the browser offers it, or “Add to home screen” on smartphones, “Share → Add to Home Screen” on iPhone). It then remains usable offline, with the last version viewed. Each time it is opened with a connection, the page is reloaded from the site, so the app automatically follows updates. Without a network, the weather, online search and map of observing sites are not available.
+nl: <b>App en offline</b>: op de gepubliceerde site kan de pagina als app worden geïnstalleerd (knop „📲 Installeren” als de browser het aanbiedt, of „Toevoegen aan startscherm” op smartphones, „Deel → Zet op beginscherm” op iPhone). Ze blijft dan zonder verbinding bruikbaar, met de laatst bekeken versie. Telkens ze met een verbinding wordt geopend, wordt de pagina opnieuw van de site geladen: de app volgt dus automatisch de updates. Zonder netwerk zijn het weer, het online zoeken en de kaart van waarneemplaatsen niet beschikbaar.
+de: <b>App und Offline-Nutzung</b>: Auf der veröffentlichten Seite lässt sich die Seite als App installieren (Schaltfläche „📲 Installieren“, wenn der Browser es anbietet, oder „Zum Startbildschirm hinzufügen“ auf Smartphones, „Teilen → Zum Home-Bildschirm“ auf dem iPhone). Sie bleibt dann ohne Verbindung nutzbar, mit der zuletzt angesehenen Version. Bei jedem Öffnen mit Verbindung wird die Seite neu von der Website geladen: Die App folgt also automatisch den Aktualisierungen. Ohne Netz sind Wetter, Online-Suche und die Karte der Beobachtungsorte nicht verfügbar.
+ja: <b>アプリとオフライン利用</b>：公開サイトでは、このページをアプリとしてインストールできます（ブラウザが提案したときの「📲 インストール」ボタン、スマートフォンでは「ホーム画面に追加」、iPhoneでは「共有 → ホーム画面に追加」）。その後は最後に表示した版をオフラインでも使えます。接続がある状態で開くたびにページはサイトから再読み込みされるため、アプリは自動的に更新に追従します。オフラインでは天気、オンライン検索、観測地マップは使えません。
+es: <b>Aplicación y uso sin conexión</b>: en el sitio publicado, la página puede instalarse como una aplicación (botón «📲 Instalar» cuando el navegador lo propone, o «Añadir a pantalla de inicio» en el móvil, «Compartir → Añadir a pantalla de inicio» en iPhone). Sigue entonces siendo utilizable sin conexión, con la última versión consultada. Cada vez que se abre con conexión, la página se vuelve a cargar desde el sitio: la aplicación sigue, por tanto, las actualizaciones automáticamente. Sin red, el tiempo, la búsqueda en línea y el mapa de lugares de observación no están disponibles.
+it: <b>App e uso offline</b>: sul sito pubblicato, la pagina può essere installata come app (pulsante «📲 Installa» quando il browser lo propone, oppure «Aggiungi a schermata Home» sugli smartphone, «Condividi → Aggiungi alla schermata Home» su iPhone). Resta così utilizzabile senza connessione, con l’ultima versione consultata. Ogni volta che viene aperta con una connessione, la pagina viene ricaricata dal sito: l’app segue quindi automaticamente gli aggiornamenti. Senza rete, meteo, ricerca online e mappa dei siti di osservazione non sono disponibili.
+zh: <b>应用与离线使用</b>：在已发布的网站上，可将页面安装为应用（浏览器提示时点“📲 安装”，手机上选“添加到主屏幕”，iPhone 上选“分享 → 添加到主屏幕”）。之后即可离线使用最后浏览的版本。每次联网打开时页面都会从网站重新加载，因此应用会自动跟随更新。离线时天气、在线搜索和观测地点地图不可用。
+pt: <b>Aplicativo e uso offline</b>: no site publicado, a página pode ser instalada como aplicativo (botão «📲 Instalar» quando o navegador oferecer, ou «Adicionar à tela inicial» no celular, «Compartilhar → Adicionar à Tela de Início» no iPhone). Ela continua então utilizável sem conexão, com a última versão consultada. Cada vez que é aberta com conexão, a página é recarregada do site: o aplicativo acompanha, portanto, as atualizações automaticamente. Sem rede, o tempo, a busca on-line e o mapa dos locais de observação não ficam disponíveis.
 
 @ h:m28
 en: <b>Longitude system</b>: Jovian longitudes can be given in System II (mean rotation of the temperate latitudes, long the observers’ reference) or in System III (rotation of the magnetic field measured by radio, now used in BAA, ALPO and WinJUPOS reports). The “Longitudes in” menu (“Spots and objects” panel and GRS sheets) chooses the system displayed and entered for the GRS, oval BA, the custom object and the central meridian; System III is the default and the choice is remembered. Calculations are still made in System II and then converted with L3 − L2 = −118° on 10 December 2025 and a relative drift of +8.0° per 30 days (BAA); a drift entered in System III is therefore about 8.1°/month larger than in System II. Values already saved are kept and simply shown in the chosen system.
