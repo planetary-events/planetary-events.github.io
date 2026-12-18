@@ -137,10 +137,10 @@ async function obsOpenMap(ev){
     else obsLMap.eachLayer(l=>{ if(l instanceof L.CircleMarker) obsLMap.removeLayer(l); });
     /* sites : les lieux à moins de 10 km sont regroupés autour du premier lieu enregistré (pas de nombre d’observateurs : on ne sait pas compter des personnes) */
     const mine=obsKey(), [mla,mlo]=mine.split(',').map(Number), km=(a,b,c,d)=>{ const r=Math.PI/180, x=(d-b)*r*Math.cos((a+c)/2*r), y=(c-a)*r; return 6371*Math.hypot(x,y); };
-    const S=[]; for(const [la,lo,nm,cc] of (data.sites||[])){ const g=S.find(q=>km(q.la,q.lo,la,lo)<12);   /* 10 km + marge d’arrondi : deux cases voisines de 0,1° (11 km nord-sud) fusionnent */ if(g){ if(nm&&!g.nms.includes(nm)) g.nms.push(nm); if(!g.cc&&cc) g.cc=cc; continue; } S.push({la,lo,nms:nm?[nm]:[],cc}); }
-    for(const q of S){ const own=Number.isFinite(mla)&&km(q.la,q.lo,mla,mlo)<12&&SITE.name&&!/^[-\d]/.test(SITE.name)?SITE.name.split(',')[0]:''; if(own){ q.nms=[own,...q.nms.filter(n=>n!==own)]; } q.nm=q.nms.slice(0,4).join(' · ')+(q.nms.length>4?' …':''); }   /* tous les noms regroupés, le vôtre en premier */
+    const S=[]; for(const [la,lo,nm,cc] of (data.sites||[])){ const nn=x=>norm(String(x||'').split(',')[0]), g=S.find(q=>km(q.la,q.lo,la,lo)<12&&(!nm||!q.nms.length||q.nms.some(n=>nn(n)===nn(nm))));   /* même localité (ou lieu sans nom) : deux localités choisies différentes restent deux sites */   /* 10 km + marge d’arrondi : deux cases voisines de 0,1° (11 km nord-sud) fusionnent */ const key=la.toFixed(1)+','+lo.toFixed(1); if(g){ if(nm&&!g.nms.includes(nm)) g.nms.push(nm); if(!g.cc&&cc) g.cc=cc; g.keys.push(key); continue; } S.push({la,lo,nms:nm?[nm]:[],cc,keys:[key]}); }
+    for(const q of S) q.nm=q.nms.slice(0,4).join(' · ')+(q.nms.length>4?' …':'');
     const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-    for(const q of S){ const me=Number.isFinite(mla)&&km(q.la,q.lo,mla,mlo)<12;
+    for(const q of S){ const me=q.keys.includes(mine);
       L.circleMarker([q.la,q.lo],{radius:6,color:me?'#1f9d55':'#b5651d',weight:1.5,fillColor:me?'#45d483':'#f5a142',fillOpacity:.75})
         .bindTooltip(`<b>${esc(q.nm||fmtCoord(q.la,q.lo))}</b>${q.cc?' ('+esc(ccName(q.cc))+')':''}${me?'<br><i>'+t('Votre site')+'</i>':''}`,{direction:'top',offset:[0,-4],opacity:0.95}).addTo(obsLMap); }
     const ncc=new Set(S.map(q=>q.cc).filter(Boolean)).size;
