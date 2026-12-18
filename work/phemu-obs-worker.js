@@ -5,7 +5,8 @@
 //           sans base D1, le service continue de fonctionner comme avant avec KV seul)
 //
 //   POST /add    corps JSON {lat, lon, name, cc}  → ajoute ou compte un lieu (arrondi à 0,1°)
-//   POST /visit  corps JSON {m, a}  → une visite du jour (m = 1 : première du mois, a = 1 : première fois)
+//   POST /visit  corps JSON {m, a, lat?, lon?}  → une visite du jour (m = 1 : première du mois, a = 1 : première fois) ;
+//                 lat/lon (lieu de la carte) : met à jour la date de dernière visite de ce lieu
 //                 le pays vient de Cloudflare (request.cf.country) ; rien d’autre n’est lu ni gardé
 //   GET  /sites  → {"sites":[[lat, lon, nom, pays, nombre], ...], "total": n,
 //                   "visits":{"today": n, "month": n, "all": n, "since": "AAAA-MM-JJ", "countries": n}}
@@ -47,6 +48,8 @@ async function ready(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS visits (p TEXT, cc TEXT, n INTEGER, PRIMARY KEY (p, cc))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)'),
   ]);
+  // colonne « dernière visite » des lieux (ajoutée une fois ; ignorée si elle existe déjà)
+  try { await env.DB.prepare('ALTER TABLE sites ADD COLUMN lv TEXT').run(); } catch (_) {}
   // reprise unique des lieux de l'ancien stockage KV
   const done = await env.DB.prepare("SELECT v FROM meta WHERE k = 'kv'").first();
   if (!done && env.SITES) {
@@ -121,8 +124,8 @@ export default {
     }
 
     if (req.method === 'GET' && url.pathname === '/sites') {
-      const r = await env.DB.prepare('SELECT lat, lon, name, cc, n FROM sites').all();
-      const sites = r.results.map(s => [s.lat, s.lon, s.name, s.cc, s.n]);
+      const r = await env.DB.prepare('SELECT lat, lon, name, cc, n, lv FROM sites').all();
+      const sites = r.results.map(s => [s.lat, s.lon, s.name, s.cc, s.n, s.lv || '']);
       const d = today(), m = d.slice(0, 7);
       const sum = async p => ((await env.DB.prepare('SELECT COALESCE(SUM(n), 0) AS n FROM visits WHERE p = ?').bind(p).first()) || {}).n || 0;
       const nc = ((await env.DB.prepare("SELECT COUNT(*) AS n FROM visits WHERE p = 'ALL' AND cc <> 'XX'").first()) || {}).n || 0;
@@ -153,6 +156,12 @@ export default {
       const st = [up('D' + d)];
       if (b.m) st.push(up('M' + d.slice(0, 7)));
       if (b.a) st.push(up('ALL'));
+      // date de dernière visite du lieu de la carte (lieu arrondi à 0,1°, déjà enregistré ; aucun comptage par lieu)
+      const lat = Number(b.lat), lon = Number(b.lon);
+      if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+        const k = (Math.round(lat * 10) / 10).toFixed(1) + ',' + (Math.round(lon * 10) / 10).toFixed(1);
+        st.push(env.DB.prepare('UPDATE sites SET lv = ? WHERE k = ?').bind(d, k));
+      }
       await env.DB.batch(st);
       return json(req, { ok: true });
     }

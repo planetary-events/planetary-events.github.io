@@ -336,3 +336,6 @@ body.mobile #bullDet[open] .bsChev{transform:rotate(180deg)}
 
 /* barre de lecture de « … cette nuit » fixée en haut de l’écran tant qu’on est dans l’encart (comme sur smartphone) */
 .jnslider,.mnslider{position:sticky;top:0;z-index:6;background:var(--panel);margin-left:-6px;margin-right:-6px;padding:6px;border-radius:0 0 6px 6px}
+
+/* tableau des visites par pays */
+.visT{border-collapse:collapse;margin-top:8px;font-size:13px;width:auto!important;min-width:260px}.visT th,.visT td{padding:3px 12px 3px 0;border-bottom:1px solid var(--line,#1f2a4a);text-align:left}.visT td:last-child,.visT th:last-child{text-align:right;font-variant-numeric:tabular-nums}.visT th{color:var(--muted);font-weight:600}
