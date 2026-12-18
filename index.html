@@ -1688,6 +1688,15 @@ dl.addEventListener('click',ev=>{ if(ev.target===dl) closeDetail(); });
 addEventListener('keydown',ev=>{ if(ev.key==='Escape') closeDetail(); });
 function closeDetail(){ REC_CANCEL=true; dl.style.display='none'; stopPlay(); document.body.style.overflow=''; }
 function fact(l,v){ return `<div class="fact"><span>${l}</span><b>${v}</b></div>`; }
+/* grille des fiches : la case la plus chargée de la dernière ligne prend les colonnes restantes ; les cases « wide » font au moins 2 colonnes */
+function factFill(){ const g=document.getElementById('dFacts'); if(!g) return; const F=[...g.children]; F.forEach(f=>f.style.gridColumn='');
+  if(document.body.classList.contains('mobile')) return;
+  const n=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length; if(n<2) return;
+  F.forEach(f=>{ if(f.classList.contains('wide')) f.style.gridColumn='span 2'; });
+  let col=0, row=[]; for(const f of F){ const sp=f.classList.contains('wide')?2:1; if(col+sp>n){ col=0; row=[]; } row.push(f); col+=sp; if(col===n){ col=0; row=[]; } }
+  if(!row.length||col===0) return; const big=row.reduce((p,q)=>q.textContent.length>p.textContent.length?q:p), sp=big.classList.contains('wide')?2:1;
+  big.style.gridColumn='span '+(sp+n-col); }
+addEventListener('resize',()=>{ clearTimeout(factFill._t); factFill._t=setTimeout(factFill,150); });
 let EXPORT_DPR=0; function DPR(){ return EXPORT_DPR||window.devicePixelRatio||1; }
 function fitCanvas(c,h){ if(window.FS&&FS.cv&&c!==FS.cv&&c.closest&&!c.closest('#fsBox')&&FS_IDS.includes(c.id)){ if(!fitCanvas.D){ const d=document.createElement('canvas'); d.width=d.height=1; fitCanvas.D=d.getContext('2d'); } fitCanvas.D.setTransform(1,0,0,1,0,0); return {x:fitCanvas.D,w:40,h:40}; }   /* fenêtre cachée par le plein écran : dessin minuscule, sans calcul inutile */
   if(c._fsH) h=c._fsH; const dpr=DPR(); const w=c.clientWidth||c.parentNode.clientWidth-16; c.width=w*dpr; c.height=h*dpr; c.style.height=h+'px'; c._cw=w; const x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return {x,w,h}; }
@@ -1712,7 +1721,7 @@ function openNight(A){
   const facts=[fact(t('Phénomènes de la nuit'),list.length?list.map(q=>`<a href="#" data-open="${q.id}">${title(q)}</a> <span class="small">${q.t1===q.t2?fTU(dT1(q)):fRg(dT1(q),dT2(q),'–')} · <span class="tag ${q.v.c}">${q.v.t}</span></span>`).join('<br>'):t('aucun'))];
   if(ow) facts.unshift(fact(t('Jupiter observable'),`${fRg(ow[0],ow[1],' → ')}`));
   if(ow){ let bt=ow[0],ba=-99; for(let q=ow[0];q<=ow[1];q+=600000){ const v=altOf(q).j; if(v>ba){ba=v;bt=q;} } facts.splice(1,0,dispFact(A,A+DAY)); facts.push(wxFact(ow[0],ow[1])); }
-  document.getElementById('dFacts').innerHTML=facts.join('');
+  document.getElementById('dFacts').innerHTML=facts.join(''); factFill();
   document.querySelectorAll('#dFacts a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(EV[+a.dataset.open]); });
   document.getElementById('grsRow').style.display='flex'; syncGRSInputs();
   sl.min=0; sl.max=Math.round(DAY/60000); sl.step='any'; sl.value=ow?Math.round((ow[0]-A)/60000):0;
@@ -1772,7 +1781,7 @@ function openDetail(e,rangeOverride){
     facts.push(fact(t('Objets sur le disque'),e.objs.map(o=>`${dtObjTxt(o)} <span class="small">${fRg(dT1(o),dT2(o),'–')}</span>`).join('<br>')));
   }
   facts.splice(Math.min(1,facts.length),0,dispFact(...winOf(e))); facts.push(phemuFact(e),wxFact(e.t1-1800000,e.t2+1800000));
-  document.getElementById('dFacts').innerHTML=facts.join('');
+  document.getElementById('dFacts').innerHTML=facts.join(''); factFill();
   document.querySelectorAll('#dFacts a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(EV[+a.dataset.open]); });
   document.getElementById('grsRow').style.display = (!MARS&&(isGlobe(e)||WIDE))?'flex':'none';
   if(isGlobe(e)||WIDE) syncGRSInputs();
@@ -2364,7 +2373,7 @@ function wxAgree(s1,s2){ if(!s1||!s2) return ''; const dc=Math.abs(s1.c-s2.c), d
   return dc<=20&&dj<=10?`<span style="color:#4fd18b">✓ ${t('modèles d’accord')}</span>`:dc<=40?`<span style="color:#f2c94c">≈ ${t('modèles en partie d’accord')}</span>`:`<span style="color:#ff8a6b">✗ ${t('modèles en désaccord : prévision incertaine')}</span>`; }
 const f0=v=>v==null?'–':nf(v,0);
 function wxFact(a,b){ const s=wxSummary(a,b); if(!s) return ''; const [v,c]=wxVerdict(s), CE=wxCmpEff(), s2=CE?wxSummary(a,b,CE):null;   /* une ligne : le détail heure par heure est dans le graphique de hauteur */
-  const h=`<span style="color:${c}">☁ ${f0(s.c)} % — ${v}</span> · <span style="color:${jetCol(s.j)}">${t('jet {0} m/s',f0(s.j))}</span>`+(rhHTML(s.rh)?' · '+rhHTML(s.rh):'')+(CE?` · ${s2?wxAgree(s,s2):''}`:'')+` <span class="small">(${wxName(WXMOD)})</span>`;
+  const h=[`<span style="color:${c}">☁ ${f0(s.c)} % — ${v}</span>`,`<span style="color:${jetCol(s.j)}">${t('jet {0} m/s',f0(s.j))}</span>`,...(rhHTML(s.rh)?rhHTML(s.rh).split(' · '):[]),...(CE&&s2?[wxAgree(s,s2)]:[])].join('<br>')+` <span class="small">(${wxName(WXMOD)})</span>`;   /* un élément par ligne : pas de puce orpheline */
   return fact(t('Météo prévue (Open-Meteo)'),h); }
 function wxNowHTML(ts){ const w=wxAt(ts); if(!w) return '';
   const bar=(v,lab)=>`<span class="wxl"><i style="width:${Math.round(v??0)}%"></i></span> ${lab} ${f0(v)} %`;
@@ -2554,7 +2563,7 @@ function phemuFact(e){
   const fov=best?Math.ceil((best.d+40)/30)/2:1;   /* champ utile (minutes d’arc) : cible ↔ référence + marge, arrondi à 0,5′ */
   const rT=Math.hypot(tg.x,tg.y*FLAT), near=rT<3;   /* distance de la cible au centre de Jupiter, en rayons */
   const L=[];
-  L.push(`<b>${t('Enregistrer de {0} à {1}',fTime(a),fTime(b))}</b>${uR(a,b,' – ')}, ${t('pour avoir un palier de référence avant et après le phénomène.')}`);
+  L.push(`<b>${t('Enregistrer de {0} à {1}',fTime(a),fTime(b))}</b>${uRp(a,b,' – ')}, ${t('pour avoir un palier de référence avant et après le phénomène.')}`);
   L.push(`<b>${t('Cadrage')}</b> : `+(best?t('garder {0}, {1} et {2} dans le champ, soit environ {3} dans l’axe des satellites ; tourner la caméra pour aligner le grand côté du capteur sur cet axe.',NA,NB,NAMES[best.s],`<b>${nf(fov,1)}′</b>`):t('garder {0} et {1} dans le champ.',NA,NB))+' '+t('Jupiter peut saturer, jamais les satellites.'));
   L.push(best?`<b>${t('Satellite de référence : {0}',NAMES[best.s])}</b>, ${t('à {0} de {1}, {2}.',am(best.d),NB,side)} ${t('Il corrige les variations de transparence : diviser le flux de {0} + {1} par celui de {2}.',NA,NB,NAMES[best.s])}`:`<b>${t('Satellite de référence')}</b> : ${t('aucun autre satellite bien placé : mesurer sans référence ou avec un satellite plus éloigné.')}`);
   L.push(`<b>${t('Filtre')}</b> : `+(near?t('filtre méthane 889 nm conseillé : {0} est à {1} rayons du centre de Jupiter et le filtre atténue fortement sa lumière.',NB,nf(rT,1)):t('filtre méthane 889 nm facultatif : {0} est à {1} rayons du centre de Jupiter.',NB,nf(rT,1))));
@@ -2562,7 +2571,7 @@ function phemuFact(e){
   L.push(`<b>${t('Horodatage')}</b> : ${t('synchroniser l’horloge de l’ordinateur sur le temps universel (NTP ou GPS) à 0,1 s près.')}`+(e.k==='EC'?' '+t('Pour une éclipse, les heures de début et de fin comptent plus que la photométrie fine.'):''));
   L.push(`<b>${t('Mesure')}</b> : ${t('photométrie d’ouverture, avec le fond de ciel pris tout près de chaque satellite pour retirer le halo de Jupiter (par exemple avec PyMovie).')}`);
   L.push(`<a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">${t('Campagne PHEMU de l’IMCCE')} ↗</a> — ${t('identifiant d’observateur et envoi des mesures : {0}','<a href="mailto:phemu@imcce.fr">phemu@imcce.fr</a>')}`);
-  return fact(t('Mesure photométrique (caméra CMOS, campagne PHEMU)'),`<span class="small" style="font-weight:400;line-height:1.5">• ${L.map(x=>LANG==='fr'?x.replace(/\b(de|à) (?=[AEIOUÉ])/g,(m,w)=>w==='de'?'d’':m):x).join('<br>• ')}</span>`); }   /* élision : « d’Europe », « d’Io » */
+  return fact(t('Mesure photométrique (caméra CMOS, campagne PHEMU)'),`<span class="small" style="font-weight:400;line-height:1.5">• ${L.map(x=>LANG==='fr'?x.replace(/\b(de|à) (?=[AEIOUÉ])/g,(m,w)=>w==='de'?'d’':m):x).join('<br>• ')}</span>`).replace('class="fact"','class="fact wide"'); }   /* élision : « d’Europe », « d’Io » ; case large */
 
 /* ===== Agenda groupé ===== */
 function icsEvent(e){ const desc=(e.k==='DT'?e.objs.map(o=>dtObjTxt(o)+' '+fTime(dT1(o))+'-'+fTime(dT2(o))).join(' / '):e.df!==undefined?`${t('Chute d’éclat')} ${e.df} %, ${t('impact')} ${e.imp}`:title(e))+` — ${SITE.name} : ${e.v.t}, `+t('Jupiter {0}° · Soleil {1}°',e.jup[1],e.sun[1]);
