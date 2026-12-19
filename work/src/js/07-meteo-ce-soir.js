@@ -305,6 +305,7 @@ function phemuFact(e){
   L.push(`<b>${t('Horodatage')}</b> : ${t('synchroniser l’horloge de l’ordinateur sur le temps universel (NTP ou GPS) à 0,1 s près.')}`+(e.k==='EC'?' '+t('Pour une éclipse, les heures de début et de fin comptent plus que la photométrie fine.'):''));
   L.push(`<b>${t('Mesure')}</b> : ${t('photométrie d’ouverture, avec le fond de ciel pris tout près de chaque satellite pour retirer le halo de Jupiter (par exemple avec PyMovie).')}`);
   L.push(`<a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">${t('Campagne PHEMU de l’IMCCE')} ↗</a> — ${t('identifiant d’observateur et envoi des mesures : {0}','<a href="mailto:phemu@imcce.fr">phemu@imcce.fr</a>')}`);
+  L.push(`<a href="https://gemini.obspm.fr/wp-content/uploads/2026/07/20260625_Arlot_PHEMU_Ver6-reduced.pdf" target="_blank" rel="noopener">${t('Guide de la campagne 2026-2027 (J.-E. Arlot et al., 2026, en anglais)')} ↗</a>`);
   return fact(t('Mesure photométrique (caméra CMOS, campagne PHEMU)'),`<span class="small" style="font-weight:400;line-height:1.5">• ${L.map(x=>LANG==='fr'?x.replace(/\b(de|à) (?=[AEIOUÉ])/g,(m,w)=>w==='de'?'d’':m):x).join('<br>• ')}</span>`).replace('class="fact"','class="fact wide"'); }   /* élision : « d’Europe », « d’Io » ; case large */
 
 /* ===== Agenda groupé ===== */
