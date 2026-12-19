@@ -1,32 +1,50 @@
 /* ---------- filtres ---------- */
-const F={types:new Set(MARS?['SYR','OLY','CRU','CRN','KEY','ALR']:['OC','EC','DT']),dt:new Set(['ombres','satellites','mixte','triple']),sats:new Set([1,2,3,4]),vis:'night',future:true,from:null,to:null,df:0};
+const F_TYPES=MARS?['SYR','OLY','CRU','CRN','KEY','ALR']:['OC','EC','DT'], F_DT=['ombres','satellites','mixte','triple'];
+const F={types:new Set(F_TYPES),dt:new Set(F_DT),sats:new Set([1,2,3,4]),vis:'night',future:true,from:null,to:null,front:false};
+/* filtres et tri gardés pour la visite seulement (mémoire de session : conservés en passant de Jupiter à Mars, remis à zéro à la visite suivante) ;
+   le zoom et la vue du calendrier restent mémorisés durablement */
+const FKEY=MARS?'pevMarsFilters':'phemuFilters';
 function chipGroup(id,set,conv){
   document.querySelectorAll('#'+id+' .chip').forEach(ch=>ch.addEventListener('click',()=>{
     const v=conv(ch.dataset.v);
     if(v==='OBJ'&&!SPOTS.OBJ){ const d=document.getElementById('spotDet'); d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>document.getElementById('obName').focus({preventScroll:true}),400); return; } if(set.has(v)){set.delete(v);ch.classList.remove('on');}else{set.add(v);ch.classList.add('on');} refresh();
   }));
 }
-let PF=null; try{ PF=JSON.parse(localStorage.getItem(MARS?'pevMarsFilters':'phemuFilters')||'null'); }catch(_){}
+let PF=null; try{ PF=JSON.parse(sessionStorage.getItem(FKEY)||'null'); if(!PF){ const o=JSON.parse(localStorage.getItem(FKEY)||'null'); if(o) PF={zoom:o.zoom,focus:o.focus}; } }catch(_){}
 if(PF){ try{ if(PF.types){ F.types.clear(); PF.types.forEach(v=>F.types.add(v)); } if(PF.dt){ F.dt.clear(); PF.dt.forEach(v=>F.dt.add(v)); } if(PF.sats){ F.sats.clear(); PF.sats.forEach(v=>F.sats.add(+v)); }
-  if(PF.vis) F.vis=PF.vis; if(typeof PF.future==='boolean') F.future=PF.future; if(PF.df!==undefined) F.df=+PF.df; }catch(_){} }
+  if(PF.vis) F.vis=PF.vis; if(typeof PF.future==='boolean') F.future=PF.future; if(PF.front) F.front=true; }catch(_){} }
 function syncChips(id,set,conv){ document.querySelectorAll('#'+id+' .chip').forEach(ch=>ch.classList.toggle('on',set.has(conv(ch.dataset.v)))); }
 syncChips('fType',F.types,x=>x); syncChips('fDT',F.dt,x=>x); syncChips('fSat',F.sats,x=>+x);
 if(!SUN_SAVED) F.vis=visFromSun(SUNMAX); // tant que le réglage du Soleil n'a pas été choisi, le filtre suit sa valeur par défaut
-document.getElementById('fVis').value=F.vis; document.getElementById('fDf').value=String(F.df); document.getElementById('fFuture').classList.toggle('on',F.future);
+document.getElementById('fVis').value=F.vis; document.getElementById('fFuture').classList.toggle('on',F.future); document.getElementById('fFront').classList.toggle('on',F.front);
 chipGroup('fType',F.types,x=>x); chipGroup('fDT',F.dt,x=>x); chipGroup('fSat',F.sats,x=>+x);
 document.getElementById('fVis').onchange=e=>{F.vis=e.target.value;refresh();};
-document.getElementById('fDf').onchange=e=>{F.df=+e.target.value;refresh();};
 const fut=document.getElementById('fFuture'); fut.onclick=()=>{F.future=!F.future;fut.classList.toggle('on',F.future);refresh();};
 const fFrom=document.getElementById('fFrom'), fTo=document.getElementById('fTo');
-// listes des mois de la saison, nommés dans la langue de la page (le sélecteur natif de mois suivrait la langue du navigateur)
-{ const MF=new Intl.DateTimeFormat(LOCALE,{month:'long',year:'numeric',timeZone:'UTC'}); let o='';
-  for(let y=2026,m=(MARS?9:4);y<2027||(y===2027&&m<=(MARS?5:7));m++){ if(m>11){ m=0; y++; } const v=y+'-'+String(m+1).padStart(2,'0'); let n=MF.format(Date.UTC(y,m,15)); n=n.charAt(0).toUpperCase()+n.slice(1); o+=`<option value="${v}">${n}</option>`; }
-  fFrom.innerHTML=fTo.innerHTML=o; }
-fFrom.value=MARS?'2026-10':'2026-05'; fTo.value=MARS?'2027-06':'2027-08';
-if(PF){ if(PF.from) fFrom.value=PF.from; if(PF.to) fTo.value=PF.to; }
-if(!fFrom.value) fFrom.value=MARS?'2026-10':'2026-05'; if(!fTo.value) fTo.value=MARS?'2027-06':'2027-08';
-function monthTs(v,end){ if(!v) return null; const [y,m]=v.split('-').map(Number); return end?Date.UTC(y,m,1):Date.UTC(y,m-1,1); }
-fFrom.onchange=fTo.onchange=()=>refresh();
+/* période : dates à encoder (format du navigateur), bornées à la saison */
+const SEAS=MARS?['2026-10-01','2027-06-30']:['2026-05-01','2027-08-31'];
+[fFrom,fTo].forEach(x=>{ x.min=SEAS[0]; x.max=SEAS[1]; });
+fFrom.value=(PF&&/^\d{4}-\d\d-\d\d$/.test(PF.from||''))?PF.from:SEAS[0]; fTo.value=(PF&&/^\d{4}-\d\d-\d\d$/.test(PF.to||''))?PF.to:SEAS[1];
+/* filtres numériques : champ vide = pas de limite ; virgule ou point acceptés */
+const FN={dur:['fDurA','fDurB'],df:['fDfA','fDfB'],imp:['fImpA','fImpB'],dl:['fDlA','fDlB']};
+for(const k in FN) FN[k].forEach((id,i)=>{ const v=PF&&PF.num&&PF.num[k]&&PF.num[k][i]; if(v!=null&&v!=='') document.getElementById(id).value=v; });
+function numV(id){ const el=document.getElementById(id), s=el.value.trim().replace(',','.'); if(!s) return null; const n=Number(s); return Number.isFinite(n)?n:NaN; }
+let NUM={};
+function readNum(){ NUM={}; let bad=false;
+  for(const k in FN){ const [ia,ib]=FN[k], a=numV(ia), b=numV(ib), A=document.getElementById(ia), B=document.getElementById(ib);
+    const ko=Number.isNaN(a)||Number.isNaN(b)||(a!=null&&b!=null&&a>b); A.classList.toggle('bad',ko); B.classList.toggle('bad',ko); if(ko){ bad=true; continue; }
+    if(a!=null||b!=null) NUM[k]=[a,b]; }
+  const dk=fFrom.value&&fTo.value&&fFrom.value>fTo.value; fFrom.classList.toggle('bad',!!dk); fTo.classList.toggle('bad',!!dk);
+  [fFrom,fTo].forEach(x=>{ if(x.value&&(x.value<SEAS[0]||x.value>SEAS[1])){ x.value=x.value<SEAS[0]?SEAS[0]:SEAS[1]; } });
+  const n=document.getElementById('fNote'); if(n){ n.textContent=(NUM.df||NUM.imp||NUM.dl||F.front)?t('transits simples et passages de la GTR masqués (pas de valeur pour ce filtre)'):''; } return !bad; }
+let fT=null; const fRef=()=>{ clearTimeout(fT); fT=setTimeout(()=>{ readNum(); refresh(); },350); };
+document.querySelectorAll('.fNum').forEach(x=>x.oninput=fRef); fFrom.onchange=fTo.onchange=fRef;
+document.getElementById('fFront').onclick=ev=>{ F.front=!F.front; ev.currentTarget.classList.toggle('on',F.front); readNum(); refresh(); };
+if(MARS) document.querySelectorAll('.jOnly').forEach(x=>x.style.display='none');
+readNum();
+const dayKey=ts=>loc(ts).d.toISOString().slice(0,10);   /* date du début, dans le fuseau affiché */
+const inR=(v,r)=>!r||(v!=null&&!Number.isNaN(v)&&(r[0]==null||v>=r[0])&&(r[1]==null||v<=r[1]));
+const dlOf=e=>(e.hidp||e.dl===undefined)?null:e.dl;
 
 function computeShown(){
   const S=EV.filter(e=>pass(e)); const set=new Set(S); for(const e of EV) e.tw=false;
@@ -44,9 +62,9 @@ function pass(e,noVis){
   if(FOCUS){ if(e.t2<FOCUS.a||e.t1>FOCUS.b) return false; }
   else {
     if(F.future && e.t2<NOW) return false;
-    const a=monthTs(fFrom.value), b=monthTs(fTo.value,true);
-    if(a && e.t2<a) return false; if(b && e.t1>=b) return false; }
-  if(F.df>0 && (e.df===undefined || e.df<F.df)) return false;
+    const dk=dayKey(e.t1); if(!(fFrom.value&&fTo.value&&fFrom.value>fTo.value)){ if(fFrom.value&&dk<fFrom.value) return false; if(fTo.value&&dk>fTo.value) return false; } }
+  if(!inR(e.dur,NUM.dur)||!inR(e.df,NUM.df)||!inR(e.imp,NUM.imp)||!inR(dlOf(e),NUM.dl)) return false;
+  if(F.front&&!(dlOf(e)!=null&&e.dl<0)) return false;
   return true;
 }
 
@@ -56,17 +74,31 @@ function srcCell(e){ if(e.e5) return `IMCCE<br><span title="${t('Écart de mon c
 function e5Fact(e){
   if(!e.e5) return e.src==='IMCCE' && (e.k==='OC'||e.k==='EC'||e.k==='TR') ? fact(t('Vérification par mon calcul (E5)'),t('non retrouvé')) : '';
   return fact(t('Vérification par mon calcul (E5)'),`${t('début')} ${fTU(e.e5[0],1)} <span class="small">(${sgnMin(e.e5[0]-e.t1)})</span><br>${t('fin')} ${fTU(e.e5[1],1)} <span class="small">(${sgnMin(e.e5[1]-e.t2)})</span>${e.e5.length>2?`<br>${t('impact')} ${nf(e.e5[2],2)} <span class="small">(IMCCE ${nf(e.imp,2)})</span>`:''}`); }
-let sortKey=(PF&&PF.sk)||'t1', sortDir=(PF&&PF.sd)||1, shown=[];
-function saveF(){ try{ localStorage.setItem(MARS?'pevMarsFilters':'phemuFilters',JSON.stringify({types:[...F.types],dt:[...F.dt],sats:[...F.sats],vis:F.vis,future:F.future,df:F.df,from:fFrom.value,to:fTo.value,sk:sortKey,sd:sortDir,zoom:document.getElementById('zoom').value,focus:(typeof FOCUS!=='undefined'&&FOCUS)?{today:!!FOCUS.today,next:!!FOCUS.next,zv:FOCUS.zv||'custom',a:FOCUS.a,b:FOCUS.b,nd:FOCUS.nd}:null})); }catch(_){} }
-document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{ const k=th.dataset.s; if(sortKey===k) sortDir=-sortDir; else {sortKey=k;sortDir=1;} renderTable(); saveF(); });
+const SORTS=['t1','dur','df','imp','dl'], SDEF={t1:1,dur:-1,df:-1,imp:1,dl:1};   /* premier sens : chronologique, plus longs, plus fortes chutes, plus centraux, devant le disque d’abord */
+let sortKey=(PF&&SORTS.includes(PF.sk))?PF.sk:'t1', sortDir=(PF&&PF.sk&&SORTS.includes(PF.sk)&&PF.sd)||1, shown=[];
+function saveF(){ try{ const num={}; for(const k in FN) num[k]=FN[k].map(id=>document.getElementById(id).value); const zoomV=document.getElementById('zoom').value; sessionStorage.setItem(FKEY,JSON.stringify({types:[...F.types],dt:[...F.dt],sats:[...F.sats],vis:F.vis,future:F.future,front:F.front,num,from:fFrom.value,to:fTo.value,sk:sortKey,sd:sortDir,zoom:document.getElementById('zoom').value,focus:(typeof FOCUS!=='undefined'&&FOCUS)?{today:!!FOCUS.today,next:!!FOCUS.next,zv:FOCUS.zv||'custom',a:FOCUS.a,b:FOCUS.b,nd:FOCUS.nd}:null})); const o=JSON.parse(sessionStorage.getItem(FKEY)); localStorage.setItem(FKEY,JSON.stringify({zoom:o.zoom,focus:o.focus})); }catch(_){} }
+function setSort(k,d){ if(!SORTS.includes(k)) return; if(d) sortDir=d; else if(sortKey===k) sortDir=-sortDir; else { sortKey=k; sortDir=SDEF[k]; } renderTable(); saveF(); }
+document.querySelectorAll('#tbl th[data-s]').forEach(th=>{ th.title=t('Trier'); th.onclick=()=>setSort(th.dataset.s); });
+document.getElementById('sortSel').onchange=e=>{ sortKey=e.target.value; sortDir=SDEF[sortKey]; renderTable(); saveF(); };
+document.getElementById('sortDirB').onclick=()=>setSort(sortKey,-sortDir);
+document.getElementById('sortChrono').onclick=ev=>{ ev.preventDefault(); sortKey='t1'; sortDir=1; renderTable(); saveF(); };
+document.getElementById('fReset').onclick=ev=>{ ev.preventDefault();
+  F.types=new Set(F_TYPES); F.dt=new Set(F_DT); F.sats=new Set([1,2,3,4]); F.vis=SUN_SAVED?'night':visFromSun(SUNMAX); F.future=true; F.front=false;
+  syncChips('fType',F.types,x=>x); syncChips('fDT',F.dt,x=>x); syncChips('fSat',F.sats,x=>+x);
+  document.getElementById('fVis').value=F.vis; document.getElementById('fFuture').classList.add('on'); document.getElementById('fFront').classList.remove('on');
+  document.querySelectorAll('.fNum').forEach(x=>x.value=''); fFrom.value=SEAS[0]; fTo.value=SEAS[1]; sortKey='t1'; sortDir=1;
+  try{ sessionStorage.removeItem(FKEY); }catch(_){} readNum(); refresh(); };
 function renderTable(){ try{ updMini(); }catch(_){}
 
-  const kf={k:e=>e.k, src:e=>e.src, vis:e=>-e.vis, df:e=>e.df===undefined?-1:e.df, imp:e=>e.imp===undefined?9:e.imp, dc:e=>e.dc===undefined?-1:e.dc};
-  const f=kf[sortKey]||(e=>e[sortKey]);
-  shown.sort((x,y)=>{const a=f(x),b=f(y); return (a<b?-1:a>b?1:0)*sortDir || x.t1-y.t1;});
+  const kf={t1:e=>e.t1, dur:e=>e.dur, df:e=>e.df, imp:e=>e.imp, dl:dlOf}, f=kf[sortKey]||(e=>e.t1);
+  shown.sort((x,y)=>{ const a=f(x),b=f(y), na=a==null||Number.isNaN(a), nb=b==null||Number.isNaN(b); if(na||nb) return na&&nb?x.t1-y.t1:na?1:-1;   /* valeurs manquantes toujours en fin de liste */
+    return (a<b?-1:a>b?1:0)*sortDir || x.t1-y.t1; });
+  document.querySelectorAll('#tbl th[data-s]').forEach(th=>{ th.classList.toggle('srt-a',th.dataset.s===sortKey&&sortDir>0); th.classList.toggle('srt-d',th.dataset.s===sortKey&&sortDir<0); });
+  document.getElementById('sortSel').value=sortKey; document.getElementById('sortDirB').textContent=sortDir>0?'▲':'▼';
+  document.getElementById('sortInfo').style.display=(sortKey!=='t1'||sortDir!==1)?'':'none';
   const rows=shown.map(e=>{
     const tag=e.f?`<span class="tag t-${e.f}">${ftag(e.f)}</span>`:`<span class="tag t-${e.k}">${t(({OC:'Occultation',EC:'Éclipse',DT:'Double transit',TR:'Transit',GTR:'GTR',JE:'Éclipse par Jupiter'})[e.k])}</span>`;
-    const dist = e.dc===undefined?'—':`${nf(e.dc,0)}″ <span class="small">(${t('limbe')} ${e.dl<0?t('devant le disque'):nf(e.dl,0)+'″'})</span>`;
+    const dist = e.dc===undefined?'—':`${t('{0} du centre',nf(e.dc,0)+'″')}<br><span class="small">${e.hidp?t('partiellement masqué par Jupiter'):e.dl<0?nf(e.dl,0)+'″ · '+t('devant le disque'):t('à {0} du bord',nf(e.dl,0)+'″')}</span>`;
     return `<tr data-id="${e.id}" class="${e.t2<NOW?'past':''}${e.tw?' tw':''}">
       <td class="c-main nowrap"><b>${fDate(dT1(e))}</b><br>${e.t1===e.t2?t('à {0}',fTime(dT1(e)))+uT(dT1(e)):fRg(dT1(e),dT2(e))}</td>
       <td>${tag} ${titleHTML(e)}${(e.mutIn&&e.mutIn.length)?`<div class="mutin">${e.mutIn.map(m=>`+ <span class="tag t-${m.k}">${m.k==='OC'?t('Occultation'):t('Éclipse')}</span> <a href="#" data-open="${m.id}">${title(m)}</a> ${fTime(dT1(m))}–${fTime(dT2(m))} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span>`).join('<br>')}</div>`:''}${e.hidp?`<div class="mutin twnote">⚠ ${hidTxt(e)}</div>`:''}${e.tw?`<div class="mutin twnote">${t('au crépuscule nautique : hors du filtre « de nuit », affiché à titre indicatif')}</div>`:''}${e.inDT?`<div class="mutin">${t('pendant un {0}',`<a href="#" data-open="${e.inDT.id}">${t('double transit')}</a>`)}</div>`:''}${e.k!=='GTR'&&seqWorth(e)?`<div class="mutin"><a href="#" data-seq="${e.id}">▶ ${t('séquence de la nuit')}</a></div>`:''}</td>

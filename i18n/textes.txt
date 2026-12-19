@@ -6547,14 +6547,14 @@ zh: <b>互掩互食现象</b>：在木星分点（2026年12月16日）前后，�
 pt: <b>Fenômenos mútuos</b>: em torno do equinócio de Júpiter (16 de dezembro de 2026), a Terra e o Sol atravessam o plano orbital dos satélites galileanos. Um satélite pode então passar na frente de outro (<b>ocultação</b>) ou projetar sua sombra sobre outro (<b>eclipse</b>). Códigos: T = total, A = anular, P = parcial, p = apenas pela penumbra.
 
 @ h:m2
-en: <b>Events hidden by Jupiter</b>: mutual events during which the occulted or eclipsed satellite is behind Jupiter’s globe or inside its shadow, or during which the eclipsing satellite is itself in Jupiter’s shadow (so that it casts no shadow), have been removed when this masking covers at least half of the event (24 cases over the season, 3 of them on the night of 2–3 December 2026). The 5 partly hidden cases are kept with a warning. This check uses the computed geometry, which reproduces the shadow and globe ingresses and egresses published by the IMCCE to within 2 min.
-nl: <b>Door Jupiter verborgen verschijnselen</b>: onderlinge verschijnselen waarbij de bedekte of verduisterde maan achter de bol van Jupiter staat of in zijn schaduw, of waarbij de verduisterende maan zelf in de schaduw van Jupiter staat (en dus geen schaduw werpt), zijn verwijderd wanneer dit minstens de helft van het verschijnsel beslaat (24 gevallen in het seizoen, waarvan 3 in de nacht van 2 op 3 december 2026). De 5 gedeeltelijk verborgen gevallen blijven staan met een waarschuwing. Deze controle gebruikt de berekende geometrie, die de door het IMCCE gepubliceerde in- en uittreden van schaduw en bol tot op 2 min weergeeft.
-de: <b>Von Jupiter verdeckte Erscheinungen</b>: Gegenseitige Erscheinungen, bei denen der bedeckte oder verfinsterte Mond hinter der Jupiterkugel oder in ihrem Schatten steht, oder bei denen der verfinsternde Mond selbst im Jupiterschatten liegt (und daher keinen Schatten wirft), wurden entfernt, wenn diese Verdeckung mindestens die Hälfte des Ereignisses betrifft (24 Fälle in der Saison, davon 3 in der Nacht vom 2. auf den 3. Dezember 2026). Die 5 teilweise verdeckten Fälle bleiben mit einem Hinweis erhalten. Diese Prüfung nutzt die berechnete Geometrie, die die vom IMCCE veröffentlichten Ein- und Austritte in Schatten und Kugel auf unter 2 min genau wiedergibt.
-ja: <b>木星に隠される現象</b>：掩蔽・食を受ける衛星が木星本体の裏側や木星の影の中にある場合、または食を起こす衛星自身が木星の影の中にある場合（そのため影を落とさない）、その状態が現象の半分以上を占める相互現象は一覧から除いています（シーズン中24件、うち3件は2026年12月2〜3日の夜）。一部だけ隠される5件は注意書き付きで残しています。この判定には計算した幾何を使っており、IMCCEが公表する影や木星本体への出入りの時刻を2分以内で再現しています。
-es: <b>Fenómenos ocultos por Júpiter</b>: se han eliminado los fenómenos mutuos en los que el satélite ocultado o eclipsado está detrás del globo de Júpiter o dentro de su sombra, o en los que el satélite que eclipsa está él mismo en la sombra de Júpiter (y por tanto no proyecta sombra), cuando esto cubre al menos la mitad del fenómeno (24 casos en la temporada, 3 de ellos la noche del 2 al 3 de diciembre de 2026). Los 5 casos parcialmente ocultos se conservan con un aviso. Esta comprobación usa la geometría calculada, que reproduce con menos de 2 min de diferencia las entradas y salidas de la sombra y del globo publicadas por el IMCCE.
-it: <b>Fenomeni nascosti da Giove</b>: sono stati eliminati i fenomeni mutui in cui il satellite occultato o eclissato si trova dietro il globo di Giove o nella sua ombra, o in cui il satellite che eclissa è esso stesso nell’ombra di Giove (e quindi non proietta ombra), quando ciò riguarda almeno metà del fenomeno (24 casi nella stagione, di cui 3 nella notte tra il 2 e il 3 dicembre 2026). I 5 casi nascosti solo in parte sono conservati con un avviso. Questa verifica usa la geometria calcolata, che riproduce entro 2 min gli ingressi e le uscite dall’ombra e dal globo pubblicati dall’IMCCE.
-zh: <b>被木星遮挡的天象</b>：若被掩或被食的卫星位于木星本体后方或木星影中，或造成食的卫星本身处于木星影中（因而不投影），且这种情况占天象时长的一半以上，则已从列表中删除（本季共24例，其中3例在2026年12月2日至3日夜间）。5个部分被遮挡的天象保留并附注提示。此检查基于计算的几何关系，它与IMCCE公布的进出影和进出木星本体时刻相差不超过2分钟。
-pt: <b>Fenômenos ocultos por Júpiter</b>: foram removidos os fenômenos mútuos em que o satélite ocultado ou eclipsado está atrás do globo de Júpiter ou dentro da sua sombra, ou em que o satélite que eclipsa está ele próprio na sombra de Júpiter (e portanto não projeta sombra), quando isso cobre pelo menos metade do fenômeno (24 casos na temporada, 3 deles na noite de 2 para 3 de dezembro de 2026). Os 5 casos parcialmente ocultos são mantidos com um aviso. Essa verificação usa a geometria calculada, que reproduz com menos de 2 min de diferença as entradas e saídas da sombra e do globo publicadas pelo IMCCE.
+en: <b>Events hidden by Jupiter</b>: mutual events during which the occulted or eclipsed satellite stays behind Jupiter’s globe or in its shadow from start to finish, or during which the eclipsing satellite itself stays in Jupiter’s shadow (it then casts no shadow), have been removed (21 cases this season). The 8 events that are only partly hidden are kept, with a warning that gives the observable part (for example “only the end is observable”). This check uses the computed geometry, which reproduces the shadow and globe ingresses and egresses published by the IMCCE to within 2 min.
+nl: <b>Door Jupiter verborgen verschijnselen</b>: onderlinge verschijnselen waarbij de bedekte of verduisterde maan van begin tot eind achter de bol van Jupiter of in zijn schaduw blijft, of waarbij de verduisterende maan zelf in de schaduw van Jupiter blijft (ze werpt dan geen schaduw), zijn verwijderd (21 gevallen dit seizoen). De 8 verschijnselen die slechts gedeeltelijk verborgen zijn, blijven behouden, met een waarschuwing die het waarneembare deel aangeeft (bijvoorbeeld „alleen het einde is waarneembaar”). Deze controle gebruikt de berekende geometrie, die de door het IMCCE gepubliceerde in- en uittredes van schaduw en bol tot op 2 min nauwkeurig weergeeft.
+de: <b>Von Jupiter verdeckte Ereignisse</b>: Gegenseitige Ereignisse, bei denen der bedeckte oder verfinsterte Mond von Anfang bis Ende hinter der Jupiterkugel oder in ihrem Schatten bleibt, oder bei denen der verfinsternde Mond selbst im Jupiterschatten bleibt (er wirft dann keinen Schatten), wurden entfernt (21 Fälle in dieser Saison). Die 8 nur teilweise verdeckten Ereignisse bleiben erhalten, mit einem Hinweis auf den beobachtbaren Teil (zum Beispiel „nur das Ende ist beobachtbar“). Diese Prüfung nutzt die berechnete Geometrie, die die vom IMCCE veröffentlichten Ein- und Austritte aus Schatten und Kugel auf 2 min genau wiedergibt.
+ja: <b>木星に隠される現象</b>：隠される（または食となる）衛星が最初から最後まで木星本体の裏側か木星の影の中にある相互現象、または食を起こす衛星自身が木星の影の中にある相互現象（この場合影を落とさない）は除外しました（今シーズン21件）。一部だけ隠される8件の現象は残し、観測可能な部分（例：「終わりだけ観測可能」）を示す注意を付けています。この判定は計算した幾何に基づき、IMCCEが公表する影と本体への出入りを2分以内で再現します。
+es: <b>Fenómenos ocultos por Júpiter</b>: los fenómenos mutuos durante los cuales el satélite ocultado o eclipsado permanece detrás del globo de Júpiter o en su sombra de principio a fin, o durante los cuales el propio satélite que eclipsa permanece en la sombra de Júpiter (no proyecta entonces sombra), se han retirado (21 casos en la temporada). Los 8 fenómenos ocultos solo en parte se conservan, con un aviso que indica la parte observable (por ejemplo «solo el final es observable»). Este control usa la geometría calculada, que reproduce con menos de 2 min las entradas y salidas de sombra y de globo publicadas por el IMCCE.
+it: <b>Fenomeni nascosti da Giove</b>: i fenomeni mutui durante i quali il satellite occultato o eclissato resta dietro il globo di Giove o nella sua ombra dall’inizio alla fine, o durante i quali lo stesso satellite che eclissa resta nell’ombra di Giove (non proietta allora ombra), sono stati rimossi (21 casi nella stagione). Gli 8 fenomeni nascosti solo in parte sono conservati, con un avviso che indica la parte osservabile (per esempio «solo la fine è osservabile»). Questo controllo usa la geometria calcolata, che riproduce entro 2 min gli ingressi e le uscite da ombra e globo pubblicati dall’IMCCE.
+zh: <b>被木星遮挡的现象</b>：被掩或被食的卫星从头到尾都位于木星球体后方或其影子中，或造成食的卫星本身一直处于木星影子中（此时不投下影子）的互掩互食现象已被删除（本季21例）。仅部分被遮挡的8个现象予以保留，并附有说明可观测部分的提示（例如“只能观测到结尾”）。该检查使用计算的几何关系，与IMCCE公布的进出影子和球体的时刻相差不到2分钟。
+pt: <b>Fenómenos ocultos por Júpiter</b>: os fenómenos mútuos durante os quais o satélite ocultado ou eclipsado fica atrás do globo de Júpiter ou na sua sombra do início ao fim, ou durante os quais o próprio satélite que eclipsa fica na sombra de Júpiter (não projeta então sombra), foram retirados (21 casos na temporada). Os 8 fenómenos ocultos só em parte são mantidos, com um aviso que indica a parte observável (por exemplo «só o fim é observável»). Este controlo usa a geometria calculada, que reproduz a menos de 2 min as entradas e saídas de sombra e de globo publicadas pelo IMCCE.
 
 @ h:m3
 en: <b>Brightness drop</b>: loss of light of both satellites measured together (Δm in magnitudes, from MULTI-SAT), converted into a percentage. The light curve of an eclipse, however, shows the eclipsed satellite alone.
@@ -7435,6 +7435,196 @@ es: Guía de la campaña 2026-2027 (J.-E. Arlot et al., 2026, en inglés)
 it: Guida della campagna 2026-2027 (J.-E. Arlot et al., 2026, in inglese)
 zh: 2026–2027年观测活动指南（J.-E. Arlot 等，2026，英文）
 pt: Guia da campanha 2026-2027 (J.-E. Arlot et al., 2026, em inglês)
+
+@ Durée (min)
+en: Duration (min)
+nl: Duur (min)
+de: Dauer (min)
+ja: 継続時間（分）
+es: Duración (min)
+it: Durata (min)
+zh: 持续时间（分钟）
+pt: Duração (min)
+
+@ Chute d’éclat (%)
+en: Brightness drop (%)
+nl: Helderheidsdaling (%)
+de: Helligkeitsabfall (%)
+ja: 減光（%）
+es: Caída de brillo (%)
+it: Calo di luminosità (%)
+zh: 亮度下降（%）
+pt: Queda de brilho (%)
+
+@ Impact (0 central – 1 rasant)
+en: Impact (0 central – 1 grazing)
+nl: Impact (0 centraal – 1 scherend)
+de: Stoßparameter (0 zentral – 1 streifend)
+ja: 衝突係数（0 中心 – 1 かすめる）
+es: Impacto (0 central – 1 rasante)
+it: Impatto (0 centrale – 1 radente)
+zh: 碰撞参数（0 中心 – 1 掠过）
+pt: Impacto (0 central – 1 rasante)
+
+@ Distance au bord du disque (″, négative devant le disque)
+en: Distance from the disc edge (″, negative in front of the disc)
+nl: Afstand tot de rand van de schijf (″, negatief vóór de schijf)
+de: Abstand zum Scheibenrand (″, negativ vor der Scheibe)
+ja: 円盤の縁からの距離（″、円盤の手前は負）
+es: Distancia al borde del disco (″, negativa delante del disco)
+it: Distanza dal bordo del disco (″, negativa davanti al disco)
+zh: 到圆盘边缘的距离（″，在圆盘前方为负）
+pt: Distância ao bordo do disco (″, negativa à frente do disco)
+
+@ Devant le disque seulement
+en: In front of the disc only
+nl: Alleen vóór de schijf
+de: Nur vor der Scheibe
+ja: 円盤の手前のみ
+es: Solo delante del disco
+it: Solo davanti al disco
+zh: 仅限圆盘前方
+pt: Só à frente do disco
+
+@ ↺ Réinitialiser filtres et tri
+en: ↺ Reset filters and sorting
+nl: ↺ Filters en sortering herstellen
+de: ↺ Filter und Sortierung zurücksetzen
+ja: ↺ フィルターと並べ替えをリセット
+es: ↺ Restablecer filtros y orden
+it: ↺ Ripristina filtri e ordinamento
+zh: ↺ 重置筛选和排序
+pt: ↺ Repor filtros e ordenação
+
+@ Trier par
+en: Sort by
+nl: Sorteren op
+de: Sortieren nach
+ja: 並べ替え
+es: Ordenar por
+it: Ordina per
+zh: 排序方式
+pt: Ordenar por
+
+@ ↺ ordre chronologique
+en: ↺ chronological order
+nl: ↺ chronologische volgorde
+de: ↺ chronologische Reihenfolge
+ja: ↺ 時系列順
+es: ↺ orden cronológico
+it: ↺ ordine cronologico
+zh: ↺ 按时间顺序
+pt: ↺ ordem cronológica
+
+@ Trier
+en: Sort
+nl: Sorteren
+de: Sortieren
+ja: 並べ替え
+es: Ordenar
+it: Ordina
+zh: 排序
+pt: Ordenar
+
+@ transits simples et passages de la GTR masqués (pas de valeur pour ce filtre)
+en: single transits and GRS transits hidden (no value for this filter)
+nl: enkele overgangen en GRV-doorgangen verborgen (geen waarde voor dit filter)
+de: einfache Durchgänge und GRF-Durchgänge ausgeblendet (kein Wert für diesen Filter)
+ja: 単独の通過と大赤斑の通過は非表示（このフィルターの値なし）
+es: tránsitos simples y pasos de la GMR ocultos (sin valor para este filtro)
+it: transiti semplici e passaggi della GMR nascosti (nessun valore per questo filtro)
+zh: 单次凌和大红斑过中央经线已隐藏（此筛选无数值）
+pt: trânsitos simples e passagens da GMV ocultos (sem valor para este filtro)
+
+@ {0} du centre
+en: {0} from the centre
+nl: {0} van het centrum
+de: {0} vom Mittelpunkt
+ja: 中心から{0}
+es: {0} del centro
+it: {0} dal centro
+zh: 距中心{0}
+pt: {0} do centro
+
+@ à {0} du bord
+en: {0} from the edge
+nl: op {0} van de rand
+de: {0} vom Rand
+ja: 縁から{0}
+es: a {0} del borde
+it: a {0} dal bordo
+zh: 距边缘{0}
+pt: a {0} do bordo
+
+@ partiellement masqué par Jupiter
+en: partly hidden by Jupiter
+nl: gedeeltelijk door Jupiter verborgen
+de: teilweise von Jupiter verdeckt
+ja: 木星に一部隠される
+es: parcialmente oculto por Júpiter
+it: parzialmente nascosto da Giove
+zh: 部分被木星遮挡
+pt: parcialmente oculto por Júpiter
+
+@ {0} dans l’ombre de Jupiter
+en: {0} in Jupiter’s shadow
+nl: {0} in de schaduw van Jupiter
+de: {0} im Schatten Jupiters
+ja: {0}が木星の影の中
+es: {0} en la sombra de Júpiter
+it: {0} nell’ombra di Giove
+zh: {0}在木星的影子中
+pt: {0} na sombra de Júpiter
+
+@ {0} derrière le globe de Jupiter
+en: {0} behind Jupiter’s globe
+nl: {0} achter de bol van Jupiter
+de: {0} hinter der Jupiterkugel
+ja: {0}が木星本体の裏側
+es: {0} detrás del globo de Júpiter
+it: {0} dietro il globo di Giove
+zh: {0}在木星球体后方
+pt: {0} atrás do globo de Júpiter
+
+@ {0} pendant {1} % du phénomène
+en: {0} during {1} % of the event
+nl: {0} gedurende {1} % van het verschijnsel
+de: {0} während {1} % des Ereignisses
+ja: 現象の{1} %の間 {0}
+es: {0} durante el {1} % del fenómeno
+it: {0} per il {1} % del fenomeno
+zh: 在现象的{1} %期间{0}
+pt: {0} durante {1} % do fenómeno
+
+@ masqué ({0}) jusqu’à {1} : seule la fin est observable
+en: hidden ({0}) until {1}: only the end is observable
+nl: verborgen ({0}) tot {1}: alleen het einde is waarneembaar
+de: verdeckt ({0}) bis {1}: nur das Ende ist beobachtbar
+ja: {1}まで隠される（{0}）：終わりだけ観測可能
+es: oculto ({0}) hasta {1}: solo el final es observable
+it: nascosto ({0}) fino alle {1}: solo la fine è osservabile
+zh: 被遮挡（{0}）至{1}：只能观测到结尾
+pt: oculto ({0}) até {1}: só o fim é observável
+
+@ masqué ({0}) à partir de {1} : seul le début est observable
+en: hidden ({0}) from {1}: only the beginning is observable
+nl: verborgen ({0}) vanaf {1}: alleen het begin is waarneembaar
+de: verdeckt ({0}) ab {1}: nur der Anfang ist beobachtbar
+ja: {1}から隠される（{0}）：始まりだけ観測可能
+es: oculto ({0}) a partir de {1}: solo el inicio es observable
+it: nascosto ({0}) dalle {1}: solo l’inizio è osservabile
+zh: 自{1}起被遮挡（{0}）：只能观测到开头
+pt: oculto ({0}) a partir de {1}: só o início é observável
+
+@ masqué ({0}) de {1} à {2}
+en: hidden ({0}) from {1} to {2}
+nl: verborgen ({0}) van {1} tot {2}
+de: verdeckt ({0}) von {1} bis {2}
+ja: {1}から{2}まで隠される（{0}）
+es: oculto ({0}) de {1} a {2}
+it: nascosto ({0}) dalle {1} alle {2}
+zh: {1}至{2}被遮挡（{0}）
+pt: oculto ({0}) de {1} a {2}
 
 [mars]
 

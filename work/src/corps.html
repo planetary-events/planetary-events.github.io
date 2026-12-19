@@ -138,13 +138,23 @@
       </div>
       <div class="fgroup"><label>Période</label>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <select id="fFrom"></select> <span class="small">→</span> <select id="fTo"></select>
+          <input type="date" id="fFrom" class="fIn"> <span class="small">→</span> <input type="date" id="fTo" class="fIn">
           <span class="chip on" id="fFuture">À venir seulement</span>
         </div>
       </div>
-      <div class="fgroup"><label>Chute d'éclat min.</label>
-        <select id="fDf"><option value="0">toutes</option><option value="5">≥ 5 %</option><option value="15">≥ 15 %</option><option value="30">≥ 30 %</option><option value="50">≥ 50 %</option></select>
+      <div class="fgroup jOnly"><label>Durée (min)</label>
+        <div class="fRange"><input inputmode="decimal" id="fDurA" class="fNum" placeholder="min"> – <input inputmode="decimal" id="fDurB" class="fNum" placeholder="max"></div>
       </div>
+      <div class="fgroup jOnly"><label>Chute d’éclat (%)</label>
+        <div class="fRange"><input inputmode="decimal" id="fDfA" class="fNum" placeholder="min"> – <input inputmode="decimal" id="fDfB" class="fNum" placeholder="max"></div>
+      </div>
+      <div class="fgroup jOnly"><label>Impact (0 central – 1 rasant)</label>
+        <div class="fRange"><input inputmode="decimal" id="fImpA" class="fNum" placeholder="min"> – <input inputmode="decimal" id="fImpB" class="fNum" placeholder="max"></div>
+      </div>
+      <div class="fgroup jOnly"><label>Distance au bord du disque (″, négative devant le disque)</label>
+        <div class="fRange"><input inputmode="decimal" id="fDlA" class="fNum" placeholder="min"> – <input inputmode="decimal" id="fDlB" class="fNum" placeholder="max"> <span class="chip" id="fFront">Devant le disque seulement</span></div>
+      </div>
+      <div class="fgroup" style="align-self:end"><div id="fNote" class="small" style="margin-bottom:4px"></div><a href="#" id="fReset">↺ Réinitialiser filtres et tri</a></div>
     </div>
   </div>
 
@@ -190,12 +200,14 @@
 
   <div class="panel">
     <h2>Liste des événements<span id="count"></span></h2>
+    <div id="sortBar"><span class="small">Trier par</span> <select id="sortSel"><option value="t1">Date &amp; heure</option><option value="dur">Durée</option><option value="df">Chute d'éclat</option><option value="imp">Impact</option><option value="dl">Distance à Jupiter</option></select> <button class="btn" id="sortDirB" style="padding:2px 8px">▲</button></div>
+    <div class="small" id="sortInfo" style="display:none;margin:0 0 6px"><a href="#" id="sortChrono">↺ ordre chronologique</a></div>
     <div class="tablewrap">
       <table id="tbl">
         <thead><tr>
-          <th data-s="t1" id="thT1">Date &amp; heure</th><th data-s="k">Phénomène</th><th data-s="dur">Durée</th>
-          <th data-s="df">Chute d'éclat</th><th data-s="imp">Impact</th><th data-s="dc">Distance à Jupiter</th>
-          <th data-s="vis">Visibilité</th><th data-s="src">Source</th></tr></thead>
+          <th data-s="t1" id="thT1">Date &amp; heure</th><th>Phénomène</th><th data-s="dur">Durée</th>
+          <th data-s="df">Chute d'éclat</th><th data-s="imp">Impact</th><th data-s="dl">Distance à Jupiter</th>
+          <th>Visibilité</th><th>Source</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -208,7 +220,7 @@
       <summary>Comment lire cette page — méthodes et sources</summary>
       <ul>
         <li data-h="m1"><b>Phénomènes mutuels</b> : autour de l'équinoxe de Jupiter (16 décembre 2026), la Terre et le Soleil passent dans le plan des orbites des satellites galiléens. Un satellite peut alors passer devant un autre (<b>occultation</b>) ou projeter son ombre sur un autre (<b>éclipse</b>). Codes : T = totale, A = annulaire, P = partielle, p = par la pénombre seulement.</li>
-        <li data-h="m2"><b>Phénomènes masqués par Jupiter</b> : les phénomènes mutuels pendant lesquels le satellite occulté ou éclipsé est caché derrière le globe de Jupiter ou plongé dans son ombre, ou pendant lesquels le satellite éclipsant est lui-même dans l’ombre de Jupiter (il ne projette alors pas d’ombre), ont été retirés lorsque ce masquage couvre au moins la moitié du phénomène (24 cas sur la saison, dont 3 dans la nuit du 2 au 3 décembre 2026). Les 5 cas masqués en partie sont conservés avec un avertissement. Ce contrôle utilise la géométrie calculée, qui reproduit à moins de 2 min les entrées et sorties d’ombre et de globe publiées par l’IMCCE.</li>
+        <li data-h="m2"><b>Phénomènes masqués par Jupiter</b> : les phénomènes mutuels pendant lesquels le satellite occulté ou éclipsé reste caché derrière le globe de Jupiter ou plongé dans son ombre du début à la fin, ou pendant lesquels le satellite éclipsant reste lui-même dans l’ombre de Jupiter (il ne projette alors pas d’ombre), ont été retirés (21 cas sur la saison). Les 8 phénomènes masqués en partie seulement sont conservés, avec un avertissement qui indique la partie observable (par exemple « seule la fin est observable »). Ce contrôle utilise la géométrie calculée, qui reproduit à moins de 2 min les entrées et sorties d’ombre et de globe publiées par l’IMCCE.</li>
         <li data-h="m3"><b>Chute d’éclat</b> : perte de lumière des deux satellites mesurés ensemble (Δm en magnitudes, selon MULTI-SAT), convertie en pourcentage. La courbe de lumière d’une éclipse montre en revanche le seul satellite éclipsé.</li>
         <li data-h="m4"><b>Impact</b> : 0 = passage central, 1 = rasant.</li>
         <li data-h="m5"><b>Distance à Jupiter</b> : distance angulaire du satellite occulté ou éclipsé au centre de Jupiter, puis au limbe (bord du disque). Une valeur négative au limbe signifie que le satellite est devant le disque de Jupiter, donc difficile à mesurer.</li>

@@ -81,7 +81,11 @@ let DSHORT=null; try{ DSHORT=new Intl.DateTimeFormat(LOCALE,{weekday:'short',day
 function fDay(ts){ const {d}=loc(ts); return DSHORT?DSHORT.format(d):`${JOURS[d.getUTCDay()]} ${d.getUTCDate()}`; }
 function fDate(ts){ const {d}=loc(ts); if(DFMT) return DFMT.format(d); return `${JOURS[d.getUTCDay()]} ${d.getUTCDate()} ${MOIS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }
 function fTime(ts,sec){ const {d}=loc(ts); return `${p2(d.getUTCHours())}${LANG==='fr'?'h':':'}${p2(d.getUTCMinutes())}`+(sec?`:${p2(d.getUTCSeconds())}`:''); }
-function fUT0(ts,sec){ const d=new Date(ts); return `${p2(d.getUTCHours())}${LANG==='fr'?'h':':'}${p2(d.getUTCMinutes())}`+(sec?`:${p2(d.getUTCSeconds())}`:''); }
+/* heure TU ; précédée de la date TU quand celle-ci n’est pas la même qu’en heure locale (ex. 23h30 locale le 19 = 22h30 TU le 19, mais 00h30 le 20 = 23h30 TU le 19) */
+let FDUT=null;
+function fUT0(ts,sec){ const d=new Date(ts), h=`${p2(d.getUTCHours())}${LANG==='fr'?'h':':'}${p2(d.getUTCMinutes())}`+(sec?`:${p2(d.getUTCSeconds())}`:'');
+  if(TMODE==='ut'||loc(ts).d.toISOString().slice(0,10)===d.toISOString().slice(0,10)) return h;
+  if(!FDUT||FDUT.l!==LANG){ FDUT={l:LANG,f:new Intl.DateTimeFormat(LOCALE,{day:'numeric',month:'short',timeZone:'UTC'})}; } return FDUT.f.format(d)+' '+h; }
 function fUT(ts,sec){ return fUT0(ts,sec)+' '+UTL; }
 /* Heure locale suivie du TU entre parenthèses (en mode TU : seulement le TU). Variantes « p » = texte brut (canvas, infobulles, titres). */
 const uTp=(ts,sec)=>TMODE==='ut'?'':` (${fUT(ts,sec)})`;
@@ -230,7 +234,12 @@ function computeMutIn(){ const MU=EV.filter(m=>m.k==='OC'||m.k==='EC');
   for(const e of EV){ if(e.k==='DT'||e.k==='TR'){ e.mutIn=MU.filter(m=>m.t2>e.t1&&m.t1<e.t2); } }
   for(const m of MU){ m.inDT=EV.find(e=>e.k==='DT'&&m.t2>e.t1&&m.t1<e.t2)||null; } }
 function regenGTR(){ buildGTR(); recomputeVis(); shown=computeShown(); renderTable(); drawChart(); }
-function hidTxt(e){ return e.hidw.startsWith('satellite')? t('{0} est dans l’ombre de Jupiter pendant {1} % du phénomène',NAMES[e.a],e.hidp) : t('{0} est derrière le globe de Jupiter pendant {1} % du phénomène',NAMES[e.b],e.hidp); }
+/* masquage partiel par Jupiter : cause et partie observable */
+function hidTxt(e){ const c=e.hidw.startsWith('satellite')?t('{0} dans l’ombre de Jupiter',NAMES[e.a]):e.hidw.startsWith('dans')?t('{0} dans l’ombre de Jupiter',NAMES[e.b]):t('{0} derrière le globe de Jupiter',NAMES[e.b]);
+  if(e.hidA==null) return t('{0} pendant {1} % du phénomène',c,e.hidp); const m=(e.t2-e.t1)*0.03;
+  if(e.hidA<=e.t1+m) return t('masqué ({0}) jusqu’à {1} : seule la fin est observable',c,fTU(e.hidB));
+  if(e.hidB>=e.t2-m) return t('masqué ({0}) à partir de {1} : seul le début est observable',c,fTU(e.hidA));
+  return t('masqué ({0}) de {1} à {2}',c,fTU(e.hidA),fTU(e.hidB)); }
 function dtObjTxt(o){ return o.k==='T'?t('Transit {0}',NAMES_DE[o.s]):t('Ombre {0}',NAMES_DE[o.s]); }
 
 /* ---------- cartes de synthèse ---------- */

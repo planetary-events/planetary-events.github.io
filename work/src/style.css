@@ -339,3 +339,10 @@ body.mobile #bullDet[open] .bsChev{transform:rotate(180deg)}
 
 /* tableau des visites par pays */
 .visT{border-collapse:collapse;margin-top:8px;font-size:13px;width:auto!important;min-width:260px}.visT th,.visT td{padding:3px 12px 3px 0;border-bottom:1px solid var(--line,#1f2a4a);text-align:left}.visT td:last-child,.visT th:last-child{text-align:right;font-variant-numeric:tabular-nums}.visT th{color:var(--muted);font-weight:600}
+
+/* liste : filtres précis et tri */
+.fNum{width:5.2em}.fIn,.fNum{background:var(--panel2);color:var(--fg);border:1px solid var(--line,#2a355a);border-radius:6px;padding:3px 6px;font:inherit;font-size:13px}
+.fNum.bad,.fIn.bad{border-color:#ff6b6b;color:#ff6b6b}.fRange{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+#tbl th[data-s]{cursor:pointer;user-select:none}#tbl th[data-s]::after{content:' ↕';opacity:.35;font-size:.85em}
+#tbl th.srt-a::after{content:' ▲';opacity:1}#tbl th.srt-d::after{content:' ▼';opacity:1}
+#sortBar{display:none;gap:6px;align-items:center;margin:0 0 8px;flex-wrap:wrap}body.mobile #sortBar{display:flex}
