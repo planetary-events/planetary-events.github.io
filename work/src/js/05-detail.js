@@ -157,7 +157,7 @@ function winOf(e){ if(WIDE&&e===cur) return WIDE; if(e.k==='DT') return [e.fs, e
 function skyCol(s){ return s>-0.8?'#4a5a86': s>-6?'#30406c': s>-12?'#22305a':'#0a1024'; }
 function drawAlt(e,ts,cvId,win,HH){
   const [ta,tb]=win||winOf(e); const hasWx=!!(wxAt(ta)||wxAt(tb)||wxAt((ta+tb)/2));
-  const c=document.getElementById(cvId||'cv4'); const {x,w,h}=fitCanvas(c,HH||((MHc&&!cvId)?MHc.c4:(hasWx?168:115))); const pl=MHc?40:50,pr=12,pt=hasWx?(MHc?45:60):10,pb=22;
+  const c=document.getElementById(cvId||'cv4'); const {x,w,h}=fitCanvas(c,HH||((MHc&&!cvId)?MHc.c4:(hasWx?177:115))); const pl=MHc?40:50,pr=12,pt=hasWx?(MHc?45:69):10,pb=22;
   const n=60, smp=[]; for(let k=0;k<=n;k++){ const t=ta+(tb-ta)*k/n; smp.push([t,altAt(e,t)]); }
   const js=smp.map(p=>p[1].j); let lo=Math.min(-10,Math.floor((Math.min(...js)-4)/10)*10), hi=Math.max(20,Math.ceil((Math.max(...js)+4)/10)*10);
   const X=t=>pl+(t-ta)/(tb-ta)*(w-pl-pr), Y=a=>pt+(hi-a)/(hi-lo)*(h-pt-pb);
@@ -174,9 +174,9 @@ function drawAlt(e,ts,cvId,win,HH){
     const rh=MHc?5:8, gap=MHc?6:9, rows=[['ch',2],['cm',2+gap],['cl',2+2*gap]], jy=2+rows.length*gap+1;
     for(let k=0;k<n;k++){ const w=wxAt((smp[k][0]+smp[k+1][0])/2); if(!w) continue; const x0=X(smp[k][0]), dx=X(smp[k+1][0])-x0+0.6;
       for(const [key,y] of rows){ const v=w[key]; x.fillStyle=v==null?'#1b2340':`rgba(215,222,236,${(0.06+0.88*v/100).toFixed(2)})`; x.fillRect(x0,y,dx,rh); }
-      x.fillStyle=rainCol(w); x.fillRect(x0,jy,dx,rh-2); x.fillStyle=humCol(w.hu); x.fillRect(x0,jy+gap,dx,rh-2); x.fillStyle=jetCol(w.j); x.fillRect(x0,jy+2*gap,dx,rh-2); }
+      x.fillStyle=rainCol(w); x.fillRect(x0,jy,dx,rh-2); x.fillStyle=humCol(w.hu); x.fillRect(x0,jy+gap,dx,rh-2); x.fillStyle=windCol(w); x.fillRect(x0,jy+2*gap,dx,rh-2); x.fillStyle=jetCol(w.j); x.fillRect(x0,jy+3*gap,dx,rh-2); }
     x.font=(MHc?'7':'9')+'px system-ui'; x.textAlign='right'; x.fillStyle='#9aa7c7'; x.textBaseline='middle';
-    rows.forEach(([key,y],i)=>x.fillText('☁ '+[t('hauts'),t('moyens'),t('bas')][i],pl-4,y+rh/2)); x.fillText(t('pluie'),pl-4,jy+(rh-2)/2); x.fillText(t('humidité'),pl-4,jy+gap+(rh-2)/2); x.fillText(t('jet'),pl-4,jy+2*gap+(rh-2)/2); x.textBaseline='alphabetic'; }
+    rows.forEach(([key,y],i)=>x.fillText('☁ '+[t('hauts'),t('moyens'),t('bas')][i],pl-4,y+rh/2)); x.fillText(t('pluie'),pl-4,jy+(rh-2)/2); x.fillText(t('humidité'),pl-4,jy+gap+(rh-2)/2); x.fillText(t('rafales'),pl-4,jy+2*gap+(rh-2)/2); x.fillText(t('jet'),pl-4,jy+3*gap+(rh-2)/2); x.textBaseline='alphabetic'; }
   x.strokeStyle='#ffd27a'; x.lineWidth=2.2; x.beginPath(); smp.forEach(([t,v],k)=>{ k?x.lineTo(X(t),Y(v.j)):x.moveTo(X(t),Y(v.j)); }); x.stroke(); x.lineWidth=1;
   // graduations horaires
   x.fillStyle='#9aa7c7'; x.textAlign='center'; const st=tickStep((tb-ta)/60000,w-pl-pr);
@@ -186,7 +186,7 @@ function drawAlt(e,ts,cvId,win,HH){
   x.strokeStyle='#fff'; x.beginPath(); x.moveTo(cx,hasWx?0:pt); x.lineTo(cx,h-pb); x.stroke();
   x.fillStyle=v.j<0?'#ff6b6b':v.j<JMIN?'#f2c94c':'#4fd18b'; x.beginPath(); x.arc(cx,cy,5,0,7); x.fill(); x.strokeStyle='#03050c'; x.stroke();
   const dsp=dispAt(v.j), ww=wxAt(ts);
-  const p1=t('Jupiter {0}° · Soleil {1}°',nf(v.j,1),nf(v.s,0)), p2=(dsp!==null?t('dispersion {0}″',nf(dsp,1)):'')+(ww&&ww.c!=null?(dsp!==null?' · ':'')+`☁ ${Math.round(ww.c)} %`:'')+(ww&&rainV(ww)!=null?' · '+t('pluie {0}',rainTxt(ww)):'')+(ww&&ww.hu!=null?' · '+t('humidité {0}',humTxt(ww.hu)):'');
+  const p1=t('Jupiter {0}° · Soleil {1}°',nf(v.j,1),nf(v.s,0)), p2=(dsp!==null?t('dispersion {0}″',nf(dsp,1)):'')+(ww&&ww.c!=null?(dsp!==null?' · ':'')+`☁ ${Math.round(ww.c)} %`:'')+(ww&&rainV(ww)!=null?' · '+t('pluie {0}',rainTxt(ww)):'')+(ww&&ww.hu!=null?' · '+t('humidité {0}',humTxt(ww.hu)):'')+(ww&&ww.g!=null?' · '+t('rafales {0} km/h',f0(ww.g)):'');
   x.font=(MHc?'bold 11px':'bold 12px')+' system-ui';
   const one=p1+(p2?' · '+p2:''), lines=x.measureText(one).width<=w-pl-pr-20?[one]:(p2?[p1,p2]:[p1]);
   const tw=Math.max(...lines.map(s=>x.measureText(s).width)), lh=MHc?12:14; let lx=cx+9; if(lx+tw>w-pr) lx=cx-9-tw; lx=Math.max(2,Math.min(lx,w-pr-tw));

@@ -7626,6 +7626,76 @@ it: nascosto ({0}) dalle {1} alle {2}
 zh: {1}至{2}被遮挡（{0}）
 pt: oculto ({0}) de {1} a {2}
 
+@ {0} km/h, rafales {1} km/h
+en: {0} km/h, gusts {1} km/h
+nl: {0} km/u, windstoten {1} km/u
+de: {0} km/h, Böen {1} km/h
+ja: {0} km/h、突風 {1} km/h
+es: {0} km/h, rachas {1} km/h
+it: {0} km/h, raffiche {1} km/h
+zh: {0} km/h，阵风 {1} km/h
+pt: {0} km/h, rajadas {1} km/h
+
+@ vent {0}
+en: wind {0}
+nl: wind {0}
+de: Wind {0}
+ja: 風 {0}
+es: viento {0}
+it: vento {0}
+zh: 风 {0}
+pt: vento {0}
+
+@ vent max {0}
+en: max wind {0}
+nl: max. wind {0}
+de: Wind max. {0}
+ja: 最大風速 {0}
+es: viento máx. {0}
+it: vento max {0}
+zh: 最大风 {0}
+pt: vento máx. {0}
+
+@ rafales
+en: gusts
+nl: windstoten
+de: Böen
+ja: 突風
+es: rachas
+it: raffiche
+zh: 阵风
+pt: rajadas
+
+@ rafales km/h
+en: gusts km/h
+nl: windstoten km/u
+de: Böen km/h
+ja: 突風 km/h
+es: rachas km/h
+it: raffiche km/h
+zh: 阵风 km/h
+pt: rajadas km/h
+
+@ rafales {0} km/h
+en: gusts {0} km/h
+nl: windstoten {0} km/u
+de: Böen {0} km/h
+ja: 突風 {0} km/h
+es: rachas {0} km/h
+it: raffiche {0} km/h
+zh: 阵风 {0} km/h
+pt: rajadas {0} km/h
+
+@ vent estimé à hauteur du télescope (≈ 2 m) : vert < 8 km/h et rafales ≤ 15 km/h, rouge > 18 km/h ou rafales > 25 km/h
+en: wind estimated at telescope height (≈ 2 m): green < 8 km/h and gusts ≤ 15 km/h, red > 18 km/h or gusts > 25 km/h
+nl: wind geschat op telescoophoogte (≈ 2 m): groen < 8 km/u en windstoten ≤ 15 km/u, rood > 18 km/u of windstoten > 25 km/u
+de: Wind geschätzt in Teleskophöhe (≈ 2 m): grün < 8 km/h und Böen ≤ 15 km/h, rot > 18 km/h oder Böen > 25 km/h
+ja: 望遠鏡の高さ（約2 m）での推定風速：緑 < 8 km/h かつ突風 ≤ 15 km/h、赤 > 18 km/h または突風 > 25 km/h
+es: viento estimado a la altura del telescopio (≈ 2 m): verde < 8 km/h y rachas ≤ 15 km/h, rojo > 18 km/h o rachas > 25 km/h
+it: vento stimato all’altezza del telescopio (≈ 2 m): verde < 8 km/h e raffiche ≤ 15 km/h, rosso > 18 km/h o raffiche > 25 km/h
+zh: 望远镜高度（约 2 米）的估算风速：绿色 < 8 km/h 且阵风 ≤ 15 km/h，红色 > 18 km/h 或阵风 > 25 km/h
+pt: vento estimado à altura do telescópio (≈ 2 m): verde < 8 km/h e rajadas ≤ 15 km/h, vermelho > 18 km/h ou rajadas > 25 km/h
+
 [mars]
 
 @ Cibles
