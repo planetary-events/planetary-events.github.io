@@ -40,7 +40,7 @@ function cm2(jd){ const r=Math.PI/180, d=jd-2451545.0;
 function cmII(ts){ return cm2(ts/86400000+2440587.5+69.184/86400)[1]; }
 // Valeurs par défaut saisies en Système III (mesures sur cartes ALPO-Japan / WinJUPOS, 2 sept. – 5 déc. 2026), converties en Système II
 // avec la même relation que cmSys() : L3 − L2 = −118° le 10 déc. 2025, +0,26667°/jour ; DL2 = DL3 − 8,0°/30 j
-const DEFV=20261208;
+const DEFV=20261220;
 function fromL3(L3,DL3,t0,extra){ const d=-118+0.26667*((t0-Date.UTC(2025,11,10,12))/86400000);
   return Object.assign({L0:((L3-d)%360+360)%360,t0:t0,drift:DL3-8.0*30.4375/30,v:DEFV},extra); }
 // GTR : L3 = 75,0° le 1er déc. 2026 (0 h TU), +0,310°/jour en L3 (35 mesures)
@@ -62,8 +62,9 @@ const wrap180=a=>((a+540)%360)-180;
 function grsTransit(ts){ // passage au méridien central le plus proche
   const dl=wrap180(grsL(ts)-cmII(ts)); return ts+dl/870.27*DAY; }
 /* ---------- ovale BA et objet personnalisé ---------- */
-// Ovale BA : L3 = 140,0° le 1er déc. 2026, −0,135°/jour en L3 (25 mesures, cartes ALPO-Japan / WinJUPOS), latitude 33,5° S (BAA)
-const BA_DEF=fromL3(140.0,-0.135*30.4375,Date.UTC(2026,11,1),{lat:-33.5,show:true});
+// Ovale BA : dérive −0,135°/jour en L3 (25 mesures, 2 sept. – 5 déc. 2026, cartes ALPO-Japan / WinJUPOS) ; position recalée à L3 = 136,4° le 15 déc. 2026
+// (4 images au filtre méthane du 3 au 15 déc., planches ALPO-Japan), latitude 33,5° S (BAA)
+const BA_DEF=fromL3(136.4,-0.135*30.4375,Date.UTC(2026,11,15),{lat:-33.5,show:true});
 let SPOTS={BA:Object.assign({},BA_DEF),OBJ:null};
 try{ const s=JSON.parse(localStorage.getItem('phemuSpots')||'null'); if(s){ if(s.BA&&s.BA.v===DEFV) SPOTS.BA=Object.assign(SPOTS.BA,s.BA); else if(s.BA&&typeof s.BA.show==='boolean') SPOTS.BA.show=s.BA.show; if(s.OBJ) SPOTS.OBJ=s.OBJ; } }catch(_){}
 function saveSpots(){ try{ localStorage.setItem('phemuSpots',JSON.stringify(SPOTS)); }catch(_){} }
