@@ -82,8 +82,9 @@ function drawClose(e,m,cv,Hc){
   const L=1000*sc; x.strokeStyle='#9aa7c7'; x.beginPath(); x.moveTo(12,h-14); x.lineTo(12+L,h-14); x.stroke(); x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='left'; x.fillText('1000 km',14+L,h-10);
   x.textAlign='right'; x.fillText(t('N ↑   O →'),w-10,16);
 }
-function label(x,t,X,Y,c,font){ { const m=x.getTransform(), d=DPR(); if(Math.abs(m.a-d)>1e-3||Math.abs(m.d-d)>1e-3||m.b||m.c){ const p=m.transformPoint({x:X,y:Y}); x.save(); x.setTransform(d,0,0,d,0,0); label(x,t,p.x/d,p.y/d,c,font); x.restore(); return; } }
-  x.font=font||'12.5px system-ui'; x.textAlign='center'; x.lineJoin='round'; x.lineWidth=3.5; x.strokeStyle='rgba(3,5,12,.9)'; x.strokeText(t,X,Y); x.fillStyle=c||'#dfe6f7'; x.fillText(t,X,Y); x.lineWidth=1; }
+/* al : alignement ('center' par défaut, 'left'/'right' pour une étiquette posée à côté d'un objet), dx : décalage horizontal en pixels d'écran */
+function label(x,t,X,Y,c,font,al,dx){ { const m=x.getTransform(), d=DPR(); if(Math.abs(m.a-d)>1e-3||Math.abs(m.d-d)>1e-3||m.b||m.c){ const p=m.transformPoint({x:X,y:Y}); x.save(); x.setTransform(d,0,0,d,0,0); label(x,t,p.x/d,p.y/d,c,font,al,dx); x.restore(); return; } }
+  X+=dx||0; if(al) x.textBaseline='middle'; x.font=font||'12.5px system-ui'; x.textAlign=al||'center'; x.lineJoin='round'; x.lineWidth=3.5; x.strokeStyle='rgba(3,5,12,.9)'; x.strokeText(t,X,Y); x.fillStyle=c||'#dfe6f7'; x.fillText(t,X,Y); x.lineWidth=1; x.textBaseline='alphabetic'; }
 
 function drawCurve(e,m){
   const {x,w,h}=fitCanvas(cv2,MHc?MHc.c2:170);

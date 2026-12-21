@@ -105,8 +105,10 @@ function drawSpotShape(x,cx,cy,R,ts,L,lat,st){
   for(let k=0;k<=48;k++){ const th=k/48*2*Math.PI; const [X,Y]=P(L+st.a*Math.cos(th),lat+st.b*Math.sin(th)); k?x.lineTo(X,Y):x.moveTo(X,Y); }
   x.closePath(); if(REAL&&TEX.j){ x.setLineDash([3/ZS,2/ZS]); x.strokeStyle=st.dash; x.lineWidth=1.3/ZS; x.stroke(); x.setLineDash([]); }
   else { x.fillStyle=st.fill; x.fill(); x.strokeStyle=st.str; x.lineWidth=1.2/ZS; x.stroke(); } x.lineWidth=1; x.restore();
-  if(Math.cos((w-L)*r)>0.05){ const [X,Y]=P(L,lat); label(x,st.lab,X,Y+(lat<0?1:-1)*R*0.12,st.col,'bold 11px system-ui'); }
+  if(Math.cos((w-L)*r)>0.05) sideLabel(x,P,cx,L,lat,st.a,st.lab,st.col,'bold 11px system-ui');
 }
+/* étiquette posée à côté de l'ovale, à sa latitude, du côté du centre du disque : jamais sous l'ovale, où elle se confondait avec l'objet voisin (GTR / BA) */
+function sideLabel(x,P,cx,L,lat,a,txt,col,font){ const [X0]=P(L,lat), left=X0>cx; const [X,Y]=P(L+(left?a:-a),lat); label(x,txt,X,Y,col,font,left?'right':'left',left?-5:5); }
 function drawGRS0(x,cx,cy,R,ts){
   if(!GRS.show) return;
   const w=cmII(ts), L=grsL(ts), r=Math.PI/180;
@@ -119,6 +121,6 @@ function drawGRS0(x,cx,cy,R,ts){
   x.closePath(); if(REAL&&TEX.j){ x.setLineDash([3/ZS,2/ZS]); x.strokeStyle='rgba(255,170,140,.9)'; x.lineWidth=1.2/ZS; x.stroke(); x.setLineDash([]); x.lineWidth=1; }
   else { x.fillStyle='rgba(196,96,64,.82)'; x.fill(); x.strokeStyle='rgba(110,40,28,.75)'; x.lineWidth=1.2/ZS; x.stroke(); x.lineWidth=1; }
   x.restore();
-  if(Math.cos((w-L)*r)>0.05){ const [X,Y]=P(L,-22); label(x,t('GTR'),X,Y+R*0.16,'#ffb39c','bold 11.5px system-ui'); }
+  if(Math.cos((w-L)*r)>0.05) sideLabel(x,P,cx,L,-22,5.8,t('GTR'),'#ffb39c','bold 11.5px system-ui');
 }
 
