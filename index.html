@@ -477,6 +477,10 @@ body.mobile #bullDet[open] .bsChev{transform:rotate(180deg)}
     <div class="jnvt" id="jnCfgT">Configuration générale</div><canvas id="jnCfg"></canvas>
   </div>
 
+  <div class="panel" id="wxPanel">
+    <details id="wxDet"><summary><b>☁ Météo et seeing des prochaines nuits</b> <span class="small">— nuages et jet-stream pendant la visibilité de Jupiter (Open-Meteo)</span><span class="sbtn">Ouvrir</span></summary>
+    <div id="wxBody" style="margin-top:8px"></div></details>
+  </div>
   <div class="panel" id="spotPanel">
     <details id="spotDet"><summary><b>🔴 Taches et objets sur Jupiter</b> <span class="small">— GTR, ovale BA, objet personnalisé (outbreak, impact…)</span><span class="sbtn">Ouvrir</span></summary>
     <div class="lsysrow"><label class="nowrap">Longitudes en <select class="lsysSel"><option value="3">Système III</option><option value="2">Système II</option></select></label> <span class="small">— Système III : rotation du champ magnétique (radio), référence actuelle ; Système II : ancienne référence des latitudes tempérées</span></div>
@@ -603,10 +607,6 @@ body.mobile #bullDet[open] .bsChev{transform:rotate(180deg)}
     </div>
   </div>
 
-  <div class="panel" id="wxPanel">
-    <details id="wxDet"><summary><b>☁ Météo et seeing des prochaines nuits</b> <span class="small">— nuages et jet-stream pendant la visibilité de Jupiter (Open-Meteo)</span><span class="sbtn">Ouvrir</span></summary>
-    <div id="wxBody" style="margin-top:8px"></div></details>
-  </div>
 
   <div class="panel">
     <h2>Liste des événements<span id="count"></span></h2>
@@ -2696,6 +2696,9 @@ document.getElementById('icsAllBtn').onclick=()=>{ const L=shown.filter(e=>e.t2>
   const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PHEMU 2026-2027//FR','X-WR-CALNAME:'+t('Jupiter 2026-2027 — {0}',SITE.name),...L.map(icsEvent),'END:VCALENDAR'].join('\r\n');
   dlBlob(s,planetSlug()+'_2026-2027_'+siteSlug()+'.ics','text/calendar'); };
 
+
+/* cadre « Météo et seeing des prochaines nuits » : replié par défaut, l'état ouvert / fermé est retenu par navigateur */
+try{ const d=document.getElementById('wxDet'); if(d){ if(localStorage.getItem('phemuWxDet')==='1') d.open=true; d.addEventListener('toggle',()=>{ try{ localStorage.setItem('phemuWxDet',d.open?'1':'0'); }catch(_){} }); } }catch(_){}
 /* ===== Application installable / hors ligne (uniquement sur le site publié) ===== */
 let INSTP=null;
 if(location.protocol==='https:'||location.hostname==='localhost'){
@@ -4196,6 +4199,7 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
   document.body.classList.toggle('mars',MARS);
   if(!MARS) return;
   document.getElementById('campPanel').style.display='';
+  { const wx=document.getElementById('wxPanel'), cp=document.getElementById('campPanel'); if(wx&&cp) cp.after(wx); }   // météo des prochaines nuits sous le bulletin de la campagne, avant la sélection
   try{ document.getElementById('metaDesc').setAttribute('content',M_('Mars 2026-2027 : phase et face nocturne, méridien central, zone à aurores, saison martienne, météo dans la direction de Mars et bulletin d’alerte de la campagne d’observation des aurores et nuages martiens.')); const cl=document.querySelector('link[rel=canonical]'); if(cl) cl.href='https://planetary-events.github.io/?planet=mars'; }catch(_){}
   // « Mars cette nuit » : globe animé de la nuit choisie
   const mn={A:null,w:null,play:null,range:pevRgGet('mars')}, mnCv=document.getElementById('mnCv'), mnSl=document.getElementById('mnSl');
