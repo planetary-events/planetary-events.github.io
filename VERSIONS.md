@@ -12,3 +12,4 @@ Pour retrouver l'état d'un jour : sur GitHub, branche `sources`, « Commits »,
 | 2026-12-19 | 0cd9081 | pev-v20261219f | lien vers le guide de la campagne PHEMU 2026-2027 (Arlot et al.) ; filtres et tri de la liste, masquage, date TU ; icônes recolorisées ; vent et rafales |
 | 2026-12-20 | 8f15179 | pev-v20261220a | ovale BA recalé (L3 = 136,4° le 15/12) |
 | 2026-12-21 | 652b9b9 | pev-v20261221a | étiquettes GTR / BA à côté de leur ovale |
+| 2026-12-23 | 2f64cbe | pev-v20261223d | météo : légende, t° / rosée / buée, 14 nuits ; cases redondantes retirées |
