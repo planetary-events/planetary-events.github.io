@@ -16,7 +16,7 @@
     nav.querySelectorAll('button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k&&b.id!=='pevSite'));
     if(k==='nuits'){ const d=$('wxDet'); if(d&&!d.open) d.open=true; }
     if(!noHash) history.replaceState(null,'',location.pathname+location.search+'#'+H[k]);
-    site(); try{ window.dispatchEvent(new Event('resize')); }catch(_){} }
+    site(); try{ window.dispatchEvent(new Event('resize')); }catch(_){} if(k==='phen') try{ drawChart(); }catch(_){} }
   window.pevView=show;
   nav.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(b){ show(b.dataset.v); scrollTo({top:0}); } });
   /* un lien interne (ouvrir une nuit, un phénomène) qui vise un cadre d'une autre vue bascule d'abord sur cette vue */

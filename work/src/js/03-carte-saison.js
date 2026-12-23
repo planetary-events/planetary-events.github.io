@@ -102,6 +102,7 @@ function drawLabels(x,g,LB){
 }
 function drawChart(){
   const g=chartLayout(); const dpr=window.devicePixelRatio||1;
+  if(!(g.W>0&&g.H>0)) return;   // calendrier caché (vue « Phénomènes » non affichée) : redessiné à l'affichage
   if(!geom||geom.W!==g.W||geom.H!==g.H){ bgCache=drawBg(g); }
   if(geom&&(geom.focus!==g.focus||geom.xoff!==g.xoff)) bgCache=drawBg(g);
   geom=g; cv.width=g.W*dpr; cv.height=g.H*dpr; cv.style.width=g.W+'px'; cv.style.height=g.H+'px';
