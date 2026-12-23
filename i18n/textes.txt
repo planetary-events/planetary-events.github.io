@@ -7836,6 +7836,46 @@ it: temp.: giallo se lo scarto dal punto di rugiada è < 3 °C, rosso < 2 °C (r
 zh: 气温：与露点之差 < 3 °C 为黄色，< 2 °C 为红色（结露风险）
 pt: temp.: amarelo se a diferença para o ponto de orvalho for < 3 °C, vermelho < 2 °C (risco de orvalho)
 
+@ rosée {0}
+en: dew point {0}
+nl: dauwpunt {0}
+de: Taupunkt {0}
+ja: 露点 {0}
+es: punto de rocío {0}
+it: punto di rugiada {0}
+zh: 露点 {0}
+pt: ponto de orvalho {0}
+
+@ très incertain (> 10 jours)
+en: very uncertain (> 10 days)
+nl: zeer onzeker (> 10 dagen)
+de: sehr unsicher (> 10 Tage)
+ja: 非常に不確か（10日超）
+es: muy incierto (> 10 días)
+it: molto incerto (> 10 giorni)
+zh: 很不确定（>10天）
+pt: muito incerto (> 10 dias)
+
+@ tendance (> 5 jours)
+en: trend (> 5 days)
+nl: trend (> 5 dagen)
+de: Trend (> 5 Tage)
+ja: 傾向（5日超）
+es: tendencia (> 5 días)
+it: tendenza (> 5 giorni)
+zh: 趋势（>5天）
+pt: tendência (> 5 dias)
+
+@ Au-delà de 5 jours, la fiabilité baisse nettement ; au-delà de 10 jours, ce n’est plus qu’une tendance.
+en: Beyond 5 days, reliability drops sharply; beyond 10 days, it is only a trend.
+nl: Na meer dan 5 dagen neemt de betrouwbaarheid sterk af; na meer dan 10 dagen is het slechts een trend.
+de: Über 5 Tage hinaus sinkt die Zuverlässigkeit deutlich; über 10 Tage hinaus ist es nur noch ein Trend.
+ja: 5日より先は信頼性が大きく下がり、10日より先は傾向にすぎません。
+es: Más allá de 5 días, la fiabilidad baja claramente; más allá de 10 días, solo es una tendencia.
+it: Oltre 5 giorni l’affidabilità cala nettamente; oltre 10 giorni è solo una tendenza.
+zh: 5天以后可靠性明显下降；10天以后仅为趋势。
+pt: Além de 5 dias, a confiabilidade cai bastante; além de 10 dias, é apenas uma tendência.
+
 [mars]
 
 @ Cibles

@@ -97,18 +97,19 @@ const WV2=0.6, WG2=0.75;
 const windLev=w=>!w||(w.v==null&&w.g==null)?-1:((w.g??0)>25||(w.v??0)>18)?2:((w.g??0)>15||(w.v??0)>=8)?1:0;
 const windCol=w=>['#1b2340','#4fd18b','#f2c94c','#ff6b6b'][windLev(w)+1];
 /* température à 2 m et risque de buée sur la lame de fermeture : écart au point de rosée < 3 °C jaune, < 2 °C rouge */
+const dg=v=>nf(Math.round(v)||0,0);   /* degrés entiers, sans « -0 » */
 const dewLev=w=>!w||w.te==null||w.td==null?-1:(w.te-w.td)<2?2:(w.te-w.td)<3?1:0;
 const tempCol=w=>['#1b2340','#33507a','#f2c94c','#ff6b6b'][dewLev(w)+1];
-const tempTxt=w=>!w||w.te==null?'–':nf(w.te,0)+' °C'+(dewLev(w)>0?' · '+t('buée possible'):'');
+const tempTxt=w=>!w||w.te==null?'–':dg(w.te)+' °C'+(w.td!=null?' · '+t('rosée {0}',dg(w.td)+' °C'):'')+(dewLev(w)>0?' · '+t('buée possible'):'');
 const windTxt=w=>!w||(w.v==null&&w.g==null)?'–':t('{0} km/h, rafales {1} km/h',f0(w.v),f0(w.g));
 function wxRH(S){ const p=S.map(s=>s.p).filter(v=>v!=null), r=S.map(s=>s.pr).filter(v=>v!=null), h=S.map(s=>s.hu).filter(v=>v!=null);
   const vv=S.map(s=>s.v).filter(v=>v!=null), gg=S.map(s=>s.g).filter(v=>v!=null);
-  const tt=S.filter(s=>s.te!=null), dl=Math.max(-1,...S.map(dewLev));
-  return {t1:tt.length?tt[0].te:null, t2:tt.length?tt[tt.length-1].te:null, dl, v:vv.length?Math.max(...vv):null, g:gg.length?Math.max(...gg):null, p:p.length?Math.max(...p):null, pr:r.length?Math.max(...r):null, hl:h.length?Math.min(...h):null, hh:h.length?Math.max(...h):null}; }
+  const tt=S.filter(s=>s.te!=null), dl=Math.max(-1,...S.map(dewLev)), dd=S.map(s=>s.td).filter(v=>v!=null);
+  return {dmax:dd.length?Math.max(...dd):null, t1:tt.length?tt[0].te:null, t2:tt.length?tt[tt.length-1].te:null, dl, v:vv.length?Math.max(...vv):null, g:gg.length?Math.max(...gg):null, p:p.length?Math.max(...p):null, pr:r.length?Math.max(...r):null, hl:h.length?Math.min(...h):null, hh:h.length?Math.max(...h):null}; }
 function rhHTML(q){ if(!q) return ''; const rp=q.p!=null?t('pluie max {0}',nf(q.p,0)+' %'):q.pr!=null?t('pluie max {0}',nf(q.pr,1)+' mm/h'):'';
   const hu=q.hl!=null?`<span style="color:${humCol(q.hh)}">${t('humidité {0}',q.hl===q.hh||Math.round(q.hl)===Math.round(q.hh)?nf(q.hh,0)+' %':nf(q.hl,0)+'–'+nf(q.hh,0)+' %')}</span>`:'';
   const wd=q.v!=null||q.g!=null?`<span style="color:${windCol(q)}">${t('vent max {0}',windTxt(q))}</span>`:'';
-  const te=q.t1!=null?`<span style="color:${q.dl>0?['','#f2c94c','#ff6b6b'][q.dl]:'#9fc3ef'}">${t('t° {0}',Math.round(q.t1)===Math.round(q.t2)?nf(q.t1,0)+' °C':nf(q.t1,0)+' → '+nf(q.t2,0)+' °C')}${q.dl>0?' · '+t('buée possible'):''}</span>`:'';
+  const te=q.t1!=null?`<span style="color:${q.dl>0?['','#f2c94c','#ff6b6b'][q.dl]:'#9fc3ef'}">${t('t° {0}',Math.round(q.t1)===Math.round(q.t2)?dg(q.t1)+' °C':dg(q.t1)+' → '+dg(q.t2)+' °C')}${q.dmax!=null?' · '+t('rosée {0}',dg(q.dmax)+' °C'):''}${q.dl>0?' · '+t('buée possible'):''}</span>`:'';
   return [rp?`<span style="color:#7fbfff">${rp}</span>`:'',hu,te,wd].filter(Boolean).join(' · '); }
 const jetCol=j=>j==null?'#3a4466':j<20?'#4fd18b':j<35?'#f2c94c':'#ff6b6b';
 const jetTxt=j=>j==null?'–':j<20?t('seeing probablement bon'):j<35?t('seeing probablement moyen'):t('seeing probablement médiocre');
@@ -240,7 +241,7 @@ function drawTonCv(cv,cols,ow,dirOK){
     x.fillStyle=humCol(o.hu); x.fillRect(X0,yh-jetH/2+1,cw-1,jetH-2);
     if(o.hu!=null&&!(k%js)){ x.fillStyle=o.hu>=85?'#0b1020':'#e8f4f2'; x.fillText(String(Math.round(o.hu)),cx,yh+0.5); }
     x.fillStyle=tempCol(o.w); x.fillRect(X0,yt-jetH/2+1,cw-1,jetH-2);
-    if(o.w&&o.w.te!=null&&!(k%js)){ x.fillStyle=dewLev(o.w)>0?'#0b1020':'#e8f4f2'; x.fillText(String(Math.round(o.w.te)),cx,yt+0.5); }
+    if(o.w&&o.w.te!=null&&!(k%js)){ x.fillStyle=dewLev(o.w)>0?'#0b1020':'#e8f4f2'; x.fillText(dg(o.w.te),cx,yt+0.5); }
     x.fillStyle=windCol(o.w); x.fillRect(X0,yv-jetH/2+1,cw-1,jetH-2);
     if(o.w&&o.w.g!=null&&!(k%js)){ x.fillStyle='#0b1020'; x.fillText(String(Math.round(o.w.g)),cx,yv+0.5); } });
   x.textAlign='right'; x.fillStyle='#9aa7c7'; x.fillText(mob?t('rafales'):t('rafales km/h'),pl-4,yv); x.fillText(t('t° °C'),pl-4,yt); x.textAlign='center';
@@ -282,7 +283,7 @@ function renderWx(loading){
   if(!wxValid()){ el.innerHTML=ctl+`<div class="small">${loading?t('Chargement des prévisions…'):WXERR||t('Prévisions indisponibles (pas de connexion ?)')}</div>`; wxBind(); return; }
   const h=WXM[WXMOD].h, end=h[h.length-1][0]; let A=nightStartOf(Date.now()); const cards=[];
   const FILL=WXM[WXMOD].fill||0;
-  for(let n=0;n<8&&A+DAY/2<end;n++,A+=DAY){
+  for(let n=0;n<14&&A+DAY/2<end;n++,A+=DAY){   /* 14 nuits ; au-delà de 5 jours, la carte est marquée « tendance » */
     const ow=obsWin({tm:A+DAY/2}), d1=A+3600000, d2=A+DAY-3600000;
     let body;
     if(!ow) body=`<div class="small">${t('Jupiter non observable')}</div>`;
@@ -295,14 +296,15 @@ function renderWx(loading){
       const filled=FILL&&ow[0]>FILL; if(filled) body+=`<div class="small wxfill">${t('prévision ECMWF (au-delà de l’échéance du modèle régional)')}</div>`;
       if(cmp&&!(filled&&CE==='ecmwf')){ const s2=wxSummary(ow[0],ow[1],CE); body+=`<div class="small wxcmp">${wxName(CE)}</div>`+(wxValid(CE)?wxStrips(ow,CE,false):'')+
         `<div class="small">${s2?`☁ ${f0(s2.c)} % · ${t('jet {0} m/s',f0(s2.j))}`:t('pas de prévision à cette date')}</div>`+(s&&s2?`<div class="small">${wxAgree(s,s2)}</div>`:''); } }
-    cards.push(`<div class="wxcard${A===tonA()?' wxSel':''}" data-night="${A}" title="${t('Afficher cette nuit')}"><div class="wxh">${fDay(d1)} → ${fDay(d2)}</div>${body}</div>`); }
+    const far=n>=10?2:n>=5?1:0, farTxt=far?`<div class="small wxfar${far}">⚠ ${far===2?t('très incertain (> 10 jours)'):t('tendance (> 5 jours)')}</div>`:'';
+    cards.push(`<div class="wxcard${A===tonA()?' wxSel':''}${far?' far'+far:''}" data-night="${A}" title="${t('Afficher cette nuit')}"><div class="wxh">${fDay(d1)} → ${fDay(d2)}</div>${farTxt}${body}</div>`); }
   const age=Math.round((Date.now()-WXM[WXMOD].ft)/60000), p3=WXM[WXMOD].p300||(cmp&&WXM[CE]&&WXM[CE].p300);
   const aromeBE=inB(SITE.lat,SITE.lon,49.4,51.6,2.5,6.5), aromeFR=inB(SITE.lat,SITE.lon,41,55.5,-6,16);
   const links=`<div class="small wxlinks">🛰 <a href="https://zoom.earth/maps/satellite/#view=${SITE.lat.toFixed(2)},${SITE.lon.toFixed(2)},7z" target="_blank" rel="noopener">${t('Image satellite (Zoom Earth)')} ↗</a>`+
     (aromeFR?` · <a href="https://www.meteociel.fr/modeles/arome.php?mode=138${aromeBE?'&map=5':''}" target="_blank" rel="noopener">${t('Carte AROME des couches nuageuses (Meteociel)')} ↗</a>`:'')+
     ` · <a href="https://www.ventusky.com/?p=${SITE.lat.toFixed(2)};${SITE.lon.toFixed(2)};7&l=wind-200hpa" target="_blank" rel="noopener">${t('Vent à 12 000 m (Ventusky)')} ↗</a>`+
     ` · <a href="${inB(SITE.lat,SITE.lon,34,72,-25,45)?'https://www.skippysky.com.au/Europe/':inB(SITE.lat,SITE.lon,-45,-10,110,155)?'https://www.skippysky.com.au/Australia/':'https://www.skippysky.com.au/'}" target="_blank" rel="noopener" title="${t('Choisir « seeing » dans la rangée des cartes')}">${t('Seeing (SkippySky)')} ↗</a>`+`</div>`;
-  el.innerHTML=ctl+links+wxLegend()+`<div class="wxgrid">${cards.join('')}</div><div class="small" style="margin-top:6px">${t('Prévisions Open-Meteo pour {0}, mises à jour il y a {1} min.',SITE.name,age)} ${WXERR?'· '+WXERR:''} <a href="#" id="wxRef">↻ ${t('Actualiser')}</a> ·${p3?' '+t('Pour un modèle sans niveau 250 hPa, le vent à 300 hPa est utilisé.'):''} ${t('Au-delà de 5 à 7 jours, les prévisions de nuages ne sont qu’indicatives.')}</div>`;
+  el.innerHTML=ctl+links+wxLegend()+`<div class="wxgrid">${cards.join('')}</div><div class="small" style="margin-top:6px">${t('Prévisions Open-Meteo pour {0}, mises à jour il y a {1} min.',SITE.name,age)} ${WXERR?'· '+WXERR:''} <a href="#" id="wxRef">↻ ${t('Actualiser')}</a> ·${p3?' '+t('Pour un modèle sans niveau 250 hPa, le vent à 300 hPa est utilisé.'):''} ${t('Au-delà de 5 jours, la fiabilité baisse nettement ; au-delà de 10 jours, ce n’est plus qu’une tendance.')}</div>`;
   el.querySelectorAll('.wxcard').forEach(c=>{ c.onclick=()=>{ tonGo(+c.dataset.night); const tp=document.getElementById('tonPanel'); if(tp) tp.scrollIntoView({behavior:'smooth',block:'start'}); }; });
   document.getElementById('wxRef').onclick=ev=>{ ev.preventDefault(); wxLoad(true); };
   wxBind();
