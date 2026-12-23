@@ -111,7 +111,7 @@ const CONJ={jupiter:['2015-08-26','2016-09-26','2017-10-27','2018-11-26','2019-1
 function seasonOf(pl,ts){ const C=CONJ[pl].map(Date.parse); let i=0; while(i<C.length-2&&ts>=C[i+1]) i++;
   const y1=new Date(C[i]+30*DAY).getUTCFullYear(), y2=new Date(C[i+1]-30*DAY).getUTCFullYear(); return y1===y2?String(y1):y1+'-'+y2; }
 function pevTitle(){ try{ if(typeof MARS!=='undefined'&&MARS) return; const now=Date.now(); if(pevSeason(now)||now<D.meta.T0) return; const S=seasonOf('jupiter',now), h=document.querySelector('header h1');
-    if(h) h.textContent=t('Satellites galiléens, passages, ombres et Grande Tache Rouge — saison {0}',S); document.title='Planetary Events — Jupiter '+S; }catch(_){} }
+    if(h) h.textContent=t('Satellites galiléens, passages, ombres et Grande Tache Rouge — saison {0}',S); document.title='Planetary Events'; }catch(_){} }
 setTimeout(pevTitle,0);
 function pevSeason(ts){ return !!D.meta&&ts>=D.meta.T0&&ts<=D.meta.T0+D.meta.NDAYS*DAY; }
 /* nuit ramenée dans la fenêtre ; bornes du calendrier, flèches et message */
