@@ -107,7 +107,7 @@ function jnEvDraw(ts){ const cv=document.getElementById('jnEv'), rows=JN.rows, m
     let tb=fTUp(s1); if(q.k==='JE'){ const oc=jeOccOf(q); if(q.tR==null) tb=t('derrière Jupiter')+(oc.em?' · '+t('émersion {0}',fTUp(oc.em)):''); else if(q.tD==null&&oc.im) tb+=' · '+t('immersion {0}',fTUp(oc.im)); }
     x.textAlign='left'; if(x2+6+x.measureText(tb).width<w-4) x.fillText(tb,x2+5,y+4); });
   const xn=X(ts); x.strokeStyle='#ffd27a'; x.lineWidth=2; x.beginPath(); x.moveTo(xn,3); x.lineTo(xn,h-22); x.stroke(); x.lineWidth=1; }
-function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts), st=jnStatus(ts), dp=dispAt(aa.alt);
+function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts), dp=dispAt(aa.alt);
   const nx=f=>{ const q=jnEVs(JN.A).filter(e=>e.k==='GTR'&&(f?e.f===f:!e.f)&&e.tm>=ts).sort((p,q)=>p.tm-q.tm)[0]; return q?fTime(q.tm):'—'; }, nxu=f=>{ const q=jnEVs(JN.A).filter(e=>e.k==='GTR'&&(f?e.f===f:!e.f)&&e.tm>=ts).sort((p,q)=>p.tm-q.tm)[0]; return q?fUT0(q.tm):'—'; };
   const ba=jnEVs(JN.A).some(e=>e.k==='GTR'&&e.f==='BA');
   const card=(b,s)=>`<div><b>${b}</b><span>${s}</span></div>`;
@@ -117,9 +117,7 @@ function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts)
     card(`${nf(196.94/d,1)}″ · ${nf(d,3)} ${t('ua')}`,t('diamètre équatorial · distance à la Terre')),
     card(`${nf(P,1)}°`,t('angle du pôle nord (orientation du globe dans le ciel)')),
     card(dp===null?'—':`${nf(dp,1)}″`,t('dispersion atmosphérique')+(dp===null?'':' · '+dispShort(dp))),
-    card(`${t('GTR')} ${nx(null)}`+(ba?` · ${t('BA')} ${nx('BA')}`:''),t('prochain passage au méridien central')+(TMODE==='ut'?'':` (${nxu(null)}`+(ba?` · ${nxu('BA')}`:'')+` ${UTL})`)+` · ${t('GTR')} ${nf(lonOut(grsL(ts),ts),0)}°`+(ba?` · ${t('BA')} ${nf(lonOut(spotLon('BA',ts),ts),0)}°`:'')+` (${SYSN()})`),
-    card(st.fr.length?st.fr.join(', '):'—',t('devant le disque')+(st.sh.length?' · '+st.sh.join(', '):'')),
-    card(st.hid.length?st.hid.map(s=>s.split(' (')[0]).join(', '):'—',st.hid.length?st.hid.map(s=>'('+s.split(' (')[1]).join(' · ').replace(/[()]/g,''):t('aucun satellite caché ou éclipsé'))
+    card(`${t('GTR')} ${nx(null)}`+(ba?` · ${t('BA')} ${nx('BA')}`:''),t('prochain passage au méridien central')+(TMODE==='ut'?'':` (${nxu(null)}`+(ba?` · ${nxu('BA')}`:'')+` ${UTL})`)+` · ${t('GTR')} ${nf(lonOut(grsL(ts),ts),0)}°`+(ba?` · ${t('BA')} ${nf(lonOut(spotLon('BA',ts),ts),0)}°`:'')+` (${SYSN()})`)
   ].join(''); }
 // smartphone : globe, configuration, événements et hauteur l'un sous l'autre (un seul écran), cases d'information ensuite
 function jnLayout(mob){ const P=document.getElementById('jnPanel'), kv=document.getElementById('jnKv'), R=document.getElementById('jnRight'), lg=document.getElementById('jnLeg');
@@ -134,7 +132,7 @@ function pevFit(P,H0,redraw,evId){ if(FITQ[P]) return; FITQ[P]=1; requestAnimati
 window.addEventListener('resize',()=>{ FITH.jn=FITH.mn=null; });
 function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.contains('mobile')); jnHead(); const ts=jnTs(), mob=document.body.classList.contains('mobile'), cv=document.getElementById('jnCv');
   { const L=document.getElementById('jnTime'); if(!L.dataset.edit) L.textContent=`${fDate(ts)} ${fTUp(ts,!JN.play&&!(JN.rt&&JN.rt.on))}`+(JN.rt?JN.rt.badge(ts):''); if(JN.rt) pevTimeFit(L,JN.rt.samples(ts)); }
-  let H, av=0, cfH=170, alH; if(mob){ const sh=document.querySelector('#jnPanel .jnslider').offsetHeight; av=Math.max(420,innerHeight-sh-12);
+  let H, av=0, cfH=246, alH;   /* ordinateur : la configuration reprend la place des deux cases retirées (devant le disque, caché/éclipsé) : le globe garde sa taille */ if(mob){ const sh=document.querySelector('#jnPanel .jnslider').offsetHeight; av=Math.max(420,innerHeight-sh-12);
     cfH=Math.max(80,Math.round(av*0.12)); alH=Math.max(110,Math.round(av*0.17)); const evH=28+4*20, heads=3*17+6; /* place fixe pour 4 lignes d’événements : le globe garde la même taille d’une nuit à l’autre (au-delà, la page s’allonge) */
     H=Math.round(Math.max(200,Math.min(cv.clientWidth||340,av-evH-cfH-alH-heads))); } // le globe prend la place restante (au moins 200 px)
   else { const top=cv.getBoundingClientRect().top-document.getElementById('jnPanel').getBoundingClientRect().top, av=innerHeight-top-14; /* position dans le cadre, pas dans la page : la taille ne dépend plus de la hauteur de l’encart Conditions */ const H0=Math.round(Math.min(Math.min(520,cv.clientWidth||480)*0.92,Math.max(380,av))); H=Math.min(H0,FITH.jn??H0); pevFit('jn',H0,jnDraw,'jnEv'); }

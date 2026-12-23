@@ -6697,14 +6697,14 @@ zh: IMCCE PHEMU 2026-2027观测活动：<a href="https://www.imcce.fr/recherche/
 pt: Campanha de observação PHEMU 2026-2027 do IMCCE: <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — campanha PHEMU</a> (envio de observações: phemu.imcce@obspm.fr).
 
 @ h:foot
-en: Made by <b>Xavier Meex</b>, with the help of Claude (Anthropic) · version of 21 December 2026<br>\n  Data: IMCCE / Paris Observatory (MULTI-SAT, ephemerides of the phenomena of the Galilean satellites) · BAA / JUPOS (Great Red Spot) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · E5 theory (Lieske) and methods of J. Meeus · surface maps: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
-nl: Gemaakt door <b>Xavier Meex</b>, met de hulp van Claude (Anthropic) · versie van 21 december 2026<br>\n  Gegevens: IMCCE / Observatoire de Paris (MULTI-SAT, efemeriden van de verschijnselen van de Galileïsche manen) · BAA / JUPOS (Grote Rode Vlek) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · theorie E5 (Lieske) en methoden van J. Meeus · oppervlaktekaarten: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
-de: Erstellt von <b>Xavier Meex</b>, mit Hilfe von Claude (Anthropic) · Version vom 21. Dezember 2026<br>\n  Daten: IMCCE / Observatoire de Paris (MULTI-SAT, Ephemeriden der Erscheinungen der Galileischen Monde) · BAA / JUPOS (Großer Roter Fleck) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · Theorie E5 (Lieske) und Methoden von J. Meeus · Oberflächenkarten: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
-ja: 制作：<b>Xavier Meex</b>（Claude〔Anthropic〕の協力による）· 2026年12月21日版<br>\n  データ：IMCCE／パリ天文台（MULTI-SAT、ガリレオ衛星の現象暦）· BAA／JUPOS（大赤斑）· JPL DE421 · GeoNames · OpenStreetMap（Nominatim）· E5理論（Lieske）とJ. Meeusの方法 · 表面マップ：ハッブルOPAL（NASA/ESA/STScI, A. Simon, M. H. Wong、木星）· Celestia（A. Anpilogov〔CC BY 3.0〕、ItzImcool〔CC BY 4.0〕、J. van Vliet〔CC BY-SA〕、FarGetaNik〔CC BY-NC-SA〕）
-es: Realización: <b>Xavier Meex</b>, con la ayuda de Claude (Anthropic) · versión del 21 de diciembre de 2026<br>\n  Datos: IMCCE / Observatorio de París (MULTI-SAT, efemérides de los fenómenos de los satélites galileanos) · BAA / JUPOS (Gran Mancha Roja) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoría E5 (Lieske) y métodos de J. Meeus · mapas de superficie: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Júpiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
-it: Realizzazione: <b>Xavier Meex</b>, con l’aiuto di Claude (Anthropic) · versione del 21 dicembre 2026<br>\n  Dati: IMCCE / Osservatorio di Parigi (MULTI-SAT, effemeridi dei fenomeni dei satelliti galileiani) · BAA / JUPOS (Grande Macchia Rossa) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoria E5 (Lieske) e metodi di J. Meeus · mappe di superficie: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Giove) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
-zh: 制作：<b>Xavier Meex</b>，由Claude（Anthropic）协助 · 2026年12月21日版<br>\n  数据：IMCCE / 巴黎天文台（MULTI-SAT、伽利略卫星天象历表）· BAA / JUPOS（大红斑）· JPL DE421 · GeoNames · OpenStreetMap（Nominatim）· E5理论（Lieske）与J. Meeus的方法 · 表面贴图：哈勃OPAL（NASA/ESA/STScI, A. Simon, M. H. Wong；木星）· Celestia（A. Anpilogov，CC BY 3.0；ItzImcool，CC BY 4.0；J. van Vliet，CC BY-SA；FarGetaNik，CC BY-NC-SA）
-pt: Realização: <b>Xavier Meex</b>, com a ajuda do Claude (Anthropic) · versão de 21 de dezembro de 2026<br>\n  Dados: IMCCE / Observatório de Paris (MULTI-SAT, efemérides dos fenômenos dos satélites galileanos) · BAA / JUPOS (Grande Mancha Vermelha) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoria E5 (Lieske) e métodos de J. Meeus · mapas de superfície: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Júpiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
+en: Made by <b>Xavier Meex</b>, with the help of Claude (Anthropic) · version of 23 December 2026<br>\n  Data: IMCCE / Paris Observatory (MULTI-SAT, ephemerides of the phenomena of the Galilean satellites) · BAA / JUPOS (Great Red Spot) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · E5 theory (Lieske) and methods of J. Meeus · surface maps: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
+nl: Gemaakt door <b>Xavier Meex</b>, met de hulp van Claude (Anthropic) · versie van 23 december 2026<br>\n  Gegevens: IMCCE / Observatoire de Paris (MULTI-SAT, efemeriden van de verschijnselen van de Galileïsche manen) · BAA / JUPOS (Grote Rode Vlek) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · theorie E5 (Lieske) en methoden van J. Meeus · oppervlaktekaarten: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
+de: Erstellt von <b>Xavier Meex</b>, mit Hilfe von Claude (Anthropic) · Version vom 23. Dezember 2026<br>\n  Daten: IMCCE / Observatoire de Paris (MULTI-SAT, Ephemeriden der Erscheinungen der Galileischen Monde) · BAA / JUPOS (Großer Roter Fleck) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · Theorie E5 (Lieske) und Methoden von J. Meeus · Oberflächenkarten: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
+ja: 制作：<b>Xavier Meex</b>（Claude〔Anthropic〕の協力による）· 2026年12月23日版<br>\n  データ：IMCCE／パリ天文台（MULTI-SAT、ガリレオ衛星の現象暦）· BAA／JUPOS（大赤斑）· JPL DE421 · GeoNames · OpenStreetMap（Nominatim）· E5理論（Lieske）とJ. Meeusの方法 · 表面マップ：ハッブルOPAL（NASA/ESA/STScI, A. Simon, M. H. Wong、木星）· Celestia（A. Anpilogov〔CC BY 3.0〕、ItzImcool〔CC BY 4.0〕、J. van Vliet〔CC BY-SA〕、FarGetaNik〔CC BY-NC-SA〕）
+es: Realización: <b>Xavier Meex</b>, con la ayuda de Claude (Anthropic) · versión del 23 de diciembre de 2026<br>\n  Datos: IMCCE / Observatorio de París (MULTI-SAT, efemérides de los fenómenos de los satélites galileanos) · BAA / JUPOS (Gran Mancha Roja) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoría E5 (Lieske) y métodos de J. Meeus · mapas de superficie: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Júpiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
+it: Realizzazione: <b>Xavier Meex</b>, con l’aiuto di Claude (Anthropic) · versione del 23 dicembre 2026<br>\n  Dati: IMCCE / Osservatorio di Parigi (MULTI-SAT, effemeridi dei fenomeni dei satelliti galileiani) · BAA / JUPOS (Grande Macchia Rossa) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoria E5 (Lieske) e metodi di J. Meeus · mappe di superficie: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Giove) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
+zh: 制作：<b>Xavier Meex</b>，由Claude（Anthropic）协助 · 2026年12月23日版<br>\n  数据：IMCCE / 巴黎天文台（MULTI-SAT、伽利略卫星天象历表）· BAA / JUPOS（大红斑）· JPL DE421 · GeoNames · OpenStreetMap（Nominatim）· E5理论（Lieske）与J. Meeus的方法 · 表面贴图：哈勃OPAL（NASA/ESA/STScI, A. Simon, M. H. Wong；木星）· Celestia（A. Anpilogov，CC BY 3.0；ItzImcool，CC BY 4.0；J. van Vliet，CC BY-SA；FarGetaNik，CC BY-NC-SA）
+pt: Realização: <b>Xavier Meex</b>, com a ajuda do Claude (Anthropic) · versão de 23 de dezembro de 2026<br>\n  Dados: IMCCE / Observatório de Paris (MULTI-SAT, efemérides dos fenômenos dos satélites galileanos) · BAA / JUPOS (Grande Mancha Vermelha) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoria E5 (Lieske) e métodos de J. Meeus · mapas de superfície: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Júpiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
 
 @ h:m30
 en: <b>Satellite positions in the animations</b>: the times of transits, eclipses and mutual events come from the IMCCE ephemerides. Between these times, the page places the satellites with a simplified theory (Meeus, ch. 44) corrected by the full E5 theory (Lieske), tabulated every 3 hours over the season: it accounts for the inclination of the orbits, which shifts the satellites by up to 0.13 Jovian radius to the north or south. Around each transit, the position is also aligned with the IMCCE ingress and egress times, so that the satellite enters and leaves the disc without a jump. The remaining difference from the IMCCE is about one minute.
@@ -7695,6 +7695,146 @@ es: viento estimado a la altura del telescopio (≈ 2 m): verde < 8 km/h y racha
 it: vento stimato all’altezza del telescopio (≈ 2 m): verde < 8 km/h e raffiche ≤ 15 km/h, rosso > 18 km/h o raffiche > 25 km/h
 zh: 望远镜高度（约 2 米）的估算风速：绿色 < 8 km/h 且阵风 ≤ 15 km/h，红色 > 18 km/h 或阵风 > 25 km/h
 pt: vento estimado à altura do telescópio (≈ 2 m): verde < 8 km/h e rajadas ≤ 15 km/h, vermelho > 18 km/h ou rajadas > 25 km/h
+
+@ buée possible
+en: dew possible
+nl: dauw mogelijk
+de: Taubeschlag möglich
+ja: 結露のおそれ
+es: posible rocío
+it: condensa possibile
+zh: 可能结露
+pt: orvalho possível
+
+@ t° {0}
+en: temp. {0}
+nl: temp. {0}
+de: Temp. {0}
+ja: 気温 {0}
+es: temp. {0}
+it: temp. {0}
+zh: 气温 {0}
+pt: temp. {0}
+
+@ nuages
+en: clouds
+nl: wolken
+de: Wolken
+ja: 雲
+es: nubes
+it: nuvole
+zh: 云
+pt: nuvens
+
+@ température et buée
+en: temperature and dew
+nl: temperatuur en dauw
+de: Temperatur und Taubeschlag
+ja: 気温と結露
+es: temperatura y rocío
+it: temperatura e condensa
+zh: 气温与结露
+pt: temperatura e orvalho
+
+@ vent
+en: wind
+nl: wind
+de: Wind
+ja: 風
+es: viento
+it: vento
+zh: 风
+pt: vento
+
+@ jet-stream
+en: jet stream
+nl: straalstroom
+de: Jetstream
+ja: ジェット気流
+es: corriente en chorro
+it: corrente a getto
+zh: 急流
+pt: corrente de jato
+
+@ t° °C
+en: temp. °C
+nl: temp. °C
+de: Temp. °C
+ja: 気温 °C
+es: temp. °C
+it: temp. °C
+zh: 气温 °C
+pt: temp. °C
+
+@ plus clair = plus couvert
+en: lighter = cloudier
+nl: lichter = bewolkter
+de: heller = bewölkter
+ja: 明るいほど曇り
+es: más claro = más nuboso
+it: più chiaro = più nuvoloso
+zh: 越亮云越多
+pt: mais claro = mais nublado
+
+@ buée
+en: dew
+nl: dauw
+de: Taubeschlag
+ja: 結露
+es: rocío
+it: condensa
+zh: 结露
+pt: orvalho
+
+@ t° − point de rosée < 3 °C · < 2 °C
+en: temp. − dew point < 3 °C · < 2 °C
+nl: temp. − dauwpunt < 3 °C · < 2 °C
+de: Temp. − Taupunkt < 3 °C · < 2 °C
+ja: 気温 − 露点 < 3 °C · < 2 °C
+es: temp. − punto de rocío < 3 °C · < 2 °C
+it: temp. − punto di rugiada < 3 °C · < 2 °C
+zh: 气温 − 露点 < 3 °C · < 2 °C
+pt: temp. − ponto de orvalho < 3 °C · < 2 °C
+
+@ vent au télescope
+en: wind at the telescope
+nl: wind bij de telescoop
+de: Wind am Teleskop
+ja: 望遠鏡の位置の風
+es: viento en el telescopio
+it: vento al telescopio
+zh: 望远镜处的风
+pt: vento no telescópio
+
+@ < 8 km/h · > 18 km/h ou rafales > 25 km/h
+en: < 8 km/h · > 18 km/h or gusts > 25 km/h
+nl: < 8 km/u · > 18 km/u of windstoten > 25 km/u
+de: < 8 km/h · > 18 km/h oder Böen > 25 km/h
+ja: < 8 km/h · > 18 km/h または突風 > 25 km/h
+es: < 8 km/h · > 18 km/h o rachas > 25 km/h
+it: < 8 km/h · > 18 km/h o raffiche > 25 km/h
+zh: < 8 km/h · > 18 km/h 或阵风 > 25 km/h
+pt: < 8 km/h · > 18 km/h ou rajadas > 25 km/h
+
+@ < 20 m/s · > 35 m/s
+en: < 20 m/s · > 35 m/s
+nl: < 20 m/s · > 35 m/s
+de: < 20 m/s · > 35 m/s
+ja: < 20 m/s · > 35 m/s
+es: < 20 m/s · > 35 m/s
+it: < 20 m/s · > 35 m/s
+zh: < 20 m/s · > 35 m/s
+pt: < 20 m/s · > 35 m/s
+
+@ t° : jaune si l’écart au point de rosée est < 3 °C, rouge < 2 °C (risque de buée)
+en: temp.: yellow if within 3 °C of the dew point, red within 2 °C (dew risk)
+nl: temp.: geel als het verschil met het dauwpunt < 3 °C is, rood < 2 °C (kans op dauw)
+de: Temp.: gelb, wenn der Abstand zum Taupunkt < 3 °C ist, rot < 2 °C (Gefahr von Taubeschlag)
+ja: 気温：露点との差が3 °C未満で黄、2 °C未満で赤（結露のおそれ）
+es: temp.: amarillo si la diferencia con el punto de rocío es < 3 °C, rojo < 2 °C (riesgo de rocío)
+it: temp.: giallo se lo scarto dal punto di rugiada è < 3 °C, rosso < 2 °C (rischio di condensa)
+zh: 气温：与露点之差 < 3 °C 为黄色，< 2 °C 为红色（结露风险）
+pt: temp.: amarelo se a diferença para o ponto de orvalho for < 3 °C, vermelho < 2 °C (risco de orvalho)
 
 [mars]
 
@@ -9379,15 +9519,15 @@ ja:       <span><i style="background:#060a18"></i>夜（太陽 &lt; −12°）</
 zh:       <span><i style="background:#060a18"></i>夜间（太阳 &lt; −12°）</span><span><i style="background:#22305a"></i>晨昏</span><span><i style="background:#4a5a86"></i>白天</span>\n      <span><i style="background:#c99a2e;opacity:.75"></i>火星高度超过 <span class="jminTxt">10</span>°</span>\n      <span><i style="background:#62c48e;width:3px;height:12px"></i> 地貌在受照圆面上可见，竖线 = 过中央经线</span>\n      <span><i style="background:#ff7ad9;width:4px;height:12px"></i> 极光区朝向地球</span><span><i style="background:#9b6dff;width:4px;height:12px"></i> 极光区在夜侧可见（辛梅利亚与塞壬台地的磁化地壳）</span>\n      <span><i style="background:#ffd27a;width:10px;height:3px"></i> 关键日期（冲日、逆行、Ls…）</span>\n      <span>绿线 = 现在 · 点击某一夜可播放动画</span>
 
 @ foot_m
-fr: Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 21 décembre 2026<br>\n  Données : JPL DE421 et JPL Horizons (éphémérides de Mars) · UAI 2015 (orientation de Mars) · NASA / Mars Global Surveyor MAG/ER (champ magnétique crustal, Connerney et al., 2005) · COMEA (bulletin d’alerte, canal ntfy) · IASB (forum de la campagne) · API ProAm Gemini / Observatoire de Paris (conseils d’observation) · BAA, section Mars (météo martienne) · Open-Meteo (météo) · GeoNames · OpenStreetMap (Nominatim) · méthodes de J. Meeus · carte de surface de Mars : Celestia (FarGetaNik, CC BY-NC-SA)
-en: Made by <b>Xavier Meex</b>, with help from Claude (Anthropic) · version of 21 December 2026<br>\n  Data: JPL DE421 and JPL Horizons (Mars ephemerides) · IAU 2015 (orientation of Mars) · NASA / Mars Global Surveyor MAG/ER (crustal magnetic field, Connerney et al., 2005) · COMEA (alert bulletin, ntfy channel) · BIRA-IASB (campaign forum) · API ProAm Gemini / Paris Observatory (observing advice) · BAA Mars Section (Martian weather) · Open-Meteo (weather) · GeoNames · OpenStreetMap (Nominatim) · methods of J. Meeus · Mars surface map: Celestia (FarGetaNik, CC BY-NC-SA)
-nl: Gemaakt door <b>Xavier Meex</b>, met hulp van Claude (Anthropic) · versie van 21 december 2026<br>\n  Gegevens: JPL DE421 en JPL Horizons (efemeriden van Mars) · IAU 2015 (oriëntatie van Mars) · NASA / Mars Global Surveyor MAG/ER (magnetisch veld van de korst, Connerney e.a., 2005) · COMEA (waarschuwingsbulletin, ntfy-kanaal) · BIRA (forum van de campagne) · API ProAm Gemini / Observatoire de Paris (waarnemingstips) · BAA, Mars-sectie (Marsweer) · Open-Meteo (weer) · GeoNames · OpenStreetMap (Nominatim) · methoden van J. Meeus · oppervlaktekaart van Mars: Celestia (FarGetaNik, CC BY-NC-SA)
-de: Erstellt von <b>Xavier Meex</b>, mit Hilfe von Claude (Anthropic) · Version vom 21. Dezember 2026<br>\n  Daten: JPL DE421 und JPL Horizons (Marsephemeriden) · IAU 2015 (Orientierung des Mars) · NASA / Mars Global Surveyor MAG/ER (Krustenmagnetfeld, Connerney et al., 2005) · COMEA (Warnbulletin, ntfy-Kanal) · BIRA-IASB (Forum der Kampagne) · API ProAm Gemini / Observatoire de Paris (Beobachtungstipps) · BAA, Mars-Sektion (Marswetter) · Open-Meteo (Wetter) · GeoNames · OpenStreetMap (Nominatim) · Methoden von J. Meeus · Oberflächenkarte des Mars: Celestia (FarGetaNik, CC BY-NC-SA)
-es: Realización: <b>Xavier Meex</b>, con la ayuda de Claude (Anthropic) · versión del 21 de diciembre de 2026<br>\n  Datos: JPL DE421 y JPL Horizons (efemérides de Marte) · UAI 2015 (orientación de Marte) · NASA / Mars Global Surveyor MAG/ER (campo magnético de la corteza, Connerney et al., 2005) · COMEA (boletín de alerta, canal ntfy) · BIRA-IASB (foro de la campaña) · API ProAm Gemini / Observatorio de París (consejos de observación) · BAA, sección Marte (meteorología marciana) · Open-Meteo (meteorología) · GeoNames · OpenStreetMap (Nominatim) · métodos de J. Meeus · mapa de superficie de Marte: Celestia (FarGetaNik, CC BY-NC-SA)
-it: Realizzazione: <b>Xavier Meex</b>, con l’aiuto di Claude (Anthropic) · versione del 21 dicembre 2026<br>\n  Dati: JPL DE421 e JPL Horizons (effemeridi di Marte) · IAU 2015 (orientamento di Marte) · NASA / Mars Global Surveyor MAG/ER (campo magnetico crostale, Connerney et al., 2005) · COMEA (bollettino di allerta, canale ntfy) · BIRA-IASB (forum della campagna) · API ProAm Gemini / Osservatorio di Parigi (consigli di osservazione) · BAA, sezione Marte (meteo marziano) · Open-Meteo (meteo) · GeoNames · OpenStreetMap (Nominatim) · metodi di J. Meeus · mappa di superficie di Marte: Celestia (FarGetaNik, CC BY-NC-SA)
-pt: Realização: <b>Xavier Meex</b>, com a ajuda de Claude (Anthropic) · versão de 21 de dezembro de 2026<br>\n  Dados: JPL DE421 e JPL Horizons (efemérides de Marte) · UAI 2015 (orientação de Marte) · NASA / Mars Global Surveyor MAG/ER (campo magnético crustal, Connerney et al., 2005) · COMEA (boletim de alerta, canal ntfy) · BIRA-IASB (fórum da campanha) · API ProAm Gemini / Observatório de Paris (dicas de observação) · BAA, seção Marte (meteorologia marciana) · Open-Meteo (meteorologia) · GeoNames · OpenStreetMap (Nominatim) · métodos de J. Meeus · mapa de superfície de Marte: Celestia (FarGetaNik, CC BY-NC-SA)
-ja: 制作：<b>Xavier Meex</b>, Claude（Anthropic）の協力 · 2026年12月21日版<br>\n  データ：JPL DE421 と JPL Horizons（火星の暦） · IAU 2015（火星の自転軸の向き） · NASA / マーズ・グローバル・サーベイヤー MAG/ER（地殻磁場、Connerney ほか 2005） · COMEA（警報、ntfy チャンネル） · BIRA-IASB（キャンペーンのフォーラム） · API ProAm Gemini / パリ天文台（観測アドバイス） · BAA 火星部会（火星の天気） · Open-Meteo（天気） · GeoNames · OpenStreetMap（Nominatim） · J. Meeus の計算法 · 火星の表面地図：Celestia（FarGetaNik〔CC BY-NC-SA〕）
-zh: 制作：<b>Xavier Meex</b>, 在 Claude（Anthropic）协助下完成 · 2026年12月21日版<br>\n  数据：JPL DE421 与 JPL Horizons（火星历表） · IAU 2015（火星自转轴取向） · NASA / 火星全球勘测者号 MAG/ER（地壳磁场，Connerney 等，2005） · COMEA（预警公告，ntfy 频道） · BIRA-IASB（观测活动论坛） · API ProAm Gemini / 巴黎天文台（观测建议） · BAA 火星组（火星天气） · Open-Meteo（天气） · GeoNames · OpenStreetMap（Nominatim） · J. Meeus 的方法 · 火星表面地图：Celestia（FarGetaNik，CC BY-NC-SA）
+fr: Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 23 décembre 2026<br>\n  Données : JPL DE421 et JPL Horizons (éphémérides de Mars) · UAI 2015 (orientation de Mars) · NASA / Mars Global Surveyor MAG/ER (champ magnétique crustal, Connerney et al., 2005) · COMEA (bulletin d’alerte, canal ntfy) · IASB (forum de la campagne) · API ProAm Gemini / Observatoire de Paris (conseils d’observation) · BAA, section Mars (météo martienne) · Open-Meteo (météo) · GeoNames · OpenStreetMap (Nominatim) · méthodes de J. Meeus · carte de surface de Mars : Celestia (FarGetaNik, CC BY-NC-SA)
+en: Made by <b>Xavier Meex</b>, with help from Claude (Anthropic) · version of 23 December 2026<br>\n  Data: JPL DE421 and JPL Horizons (Mars ephemerides) · IAU 2015 (orientation of Mars) · NASA / Mars Global Surveyor MAG/ER (crustal magnetic field, Connerney et al., 2005) · COMEA (alert bulletin, ntfy channel) · BIRA-IASB (campaign forum) · API ProAm Gemini / Paris Observatory (observing advice) · BAA Mars Section (Martian weather) · Open-Meteo (weather) · GeoNames · OpenStreetMap (Nominatim) · methods of J. Meeus · Mars surface map: Celestia (FarGetaNik, CC BY-NC-SA)
+nl: Gemaakt door <b>Xavier Meex</b>, met hulp van Claude (Anthropic) · versie van 23 december 2026<br>\n  Gegevens: JPL DE421 en JPL Horizons (efemeriden van Mars) · IAU 2015 (oriëntatie van Mars) · NASA / Mars Global Surveyor MAG/ER (magnetisch veld van de korst, Connerney e.a., 2005) · COMEA (waarschuwingsbulletin, ntfy-kanaal) · BIRA (forum van de campagne) · API ProAm Gemini / Observatoire de Paris (waarnemingstips) · BAA, Mars-sectie (Marsweer) · Open-Meteo (weer) · GeoNames · OpenStreetMap (Nominatim) · methoden van J. Meeus · oppervlaktekaart van Mars: Celestia (FarGetaNik, CC BY-NC-SA)
+de: Erstellt von <b>Xavier Meex</b>, mit Hilfe von Claude (Anthropic) · Version vom 23. Dezember 2026<br>\n  Daten: JPL DE421 und JPL Horizons (Marsephemeriden) · IAU 2015 (Orientierung des Mars) · NASA / Mars Global Surveyor MAG/ER (Krustenmagnetfeld, Connerney et al., 2005) · COMEA (Warnbulletin, ntfy-Kanal) · BIRA-IASB (Forum der Kampagne) · API ProAm Gemini / Observatoire de Paris (Beobachtungstipps) · BAA, Mars-Sektion (Marswetter) · Open-Meteo (Wetter) · GeoNames · OpenStreetMap (Nominatim) · Methoden von J. Meeus · Oberflächenkarte des Mars: Celestia (FarGetaNik, CC BY-NC-SA)
+es: Realización: <b>Xavier Meex</b>, con la ayuda de Claude (Anthropic) · versión del 23 de diciembre de 2026<br>\n  Datos: JPL DE421 y JPL Horizons (efemérides de Marte) · UAI 2015 (orientación de Marte) · NASA / Mars Global Surveyor MAG/ER (campo magnético de la corteza, Connerney et al., 2005) · COMEA (boletín de alerta, canal ntfy) · BIRA-IASB (foro de la campaña) · API ProAm Gemini / Observatorio de París (consejos de observación) · BAA, sección Marte (meteorología marciana) · Open-Meteo (meteorología) · GeoNames · OpenStreetMap (Nominatim) · métodos de J. Meeus · mapa de superficie de Marte: Celestia (FarGetaNik, CC BY-NC-SA)
+it: Realizzazione: <b>Xavier Meex</b>, con l’aiuto di Claude (Anthropic) · versione del 23 dicembre 2026<br>\n  Dati: JPL DE421 e JPL Horizons (effemeridi di Marte) · IAU 2015 (orientamento di Marte) · NASA / Mars Global Surveyor MAG/ER (campo magnetico crostale, Connerney et al., 2005) · COMEA (bollettino di allerta, canale ntfy) · BIRA-IASB (forum della campagna) · API ProAm Gemini / Osservatorio di Parigi (consigli di osservazione) · BAA, sezione Marte (meteo marziano) · Open-Meteo (meteo) · GeoNames · OpenStreetMap (Nominatim) · metodi di J. Meeus · mappa di superficie di Marte: Celestia (FarGetaNik, CC BY-NC-SA)
+pt: Realização: <b>Xavier Meex</b>, com a ajuda de Claude (Anthropic) · versão de 23 de dezembro de 2026<br>\n  Dados: JPL DE421 e JPL Horizons (efemérides de Marte) · UAI 2015 (orientação de Marte) · NASA / Mars Global Surveyor MAG/ER (campo magnético crustal, Connerney et al., 2005) · COMEA (boletim de alerta, canal ntfy) · BIRA-IASB (fórum da campanha) · API ProAm Gemini / Observatório de Paris (dicas de observação) · BAA, seção Marte (meteorologia marciana) · Open-Meteo (meteorologia) · GeoNames · OpenStreetMap (Nominatim) · métodos de J. Meeus · mapa de superfície de Marte: Celestia (FarGetaNik, CC BY-NC-SA)
+ja: 制作：<b>Xavier Meex</b>, Claude（Anthropic）の協力 · 2026年12月23日版<br>\n  データ：JPL DE421 と JPL Horizons（火星の暦） · IAU 2015（火星の自転軸の向き） · NASA / マーズ・グローバル・サーベイヤー MAG/ER（地殻磁場、Connerney ほか 2005） · COMEA（警報、ntfy チャンネル） · BIRA-IASB（キャンペーンのフォーラム） · API ProAm Gemini / パリ天文台（観測アドバイス） · BAA 火星部会（火星の天気） · Open-Meteo（天気） · GeoNames · OpenStreetMap（Nominatim） · J. Meeus の計算法 · 火星の表面地図：Celestia（FarGetaNik〔CC BY-NC-SA〕）
+zh: 制作：<b>Xavier Meex</b>, 在 Claude（Anthropic）协助下完成 · 2026年12月23日版<br>\n  数据：JPL DE421 与 JPL Horizons（火星历表） · IAU 2015（火星自转轴取向） · NASA / 火星全球勘测者号 MAG/ER（地壳磁场，Connerney 等，2005） · COMEA（预警公告，ntfy 频道） · BIRA-IASB（观测活动论坛） · API ProAm Gemini / 巴黎天文台（观测建议） · BAA 火星组（火星天气） · Open-Meteo（天气） · GeoNames · OpenStreetMap（Nominatim） · J. Meeus 的方法 · 火星表面地图：Celestia（FarGetaNik，CC BY-NC-SA）
 
 @ normal (370–450 km/s)
 en: =
