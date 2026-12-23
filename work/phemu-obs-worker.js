@@ -158,6 +158,8 @@ export default {
       const st = b.me ? [] : [up('D' + d)];
       if (b.m && !b.me) st.push(up('M' + d.slice(0, 7)));
       if (b.a && !b.me) st.push(up('ALL'));
+      // comptage interne par adresse (ancienne / nouvelle), lisible seulement dans la base D1, jamais renvoyé par l'API : 'HO' + date = xaviermeex.github.io, 'HN' + date = planetary-events.github.io
+      { const o = req.headers.get('Origin') || ''; if (!b.me && o) st.push(up((o.includes('xaviermeex.github.io') ? 'HO' : o.includes('planetary-events.github.io') ? 'HN' : 'HX') + d)); }
       // date de dernière visite du lieu de la carte (lieu arrondi à 0,1°, déjà enregistré ; aucun comptage par lieu)
       const lat = Number(b.lat), lon = Number(b.lon);
       if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
