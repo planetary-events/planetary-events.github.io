@@ -365,3 +365,6 @@ document.getElementById('icsAllBtn').onclick=()=>{ const L=shown.filter(e=>e.t2>
   const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PHEMU 2026-2027//FR','X-WR-CALNAME:'+t('Jupiter 2026-2027 — {0}',SITE.name),...L.map(icsEvent),'END:VCALENDAR'].join('\r\n');
   dlBlob(s,planetSlug()+'_2026-2027_'+siteSlug()+'.ics','text/calendar'); };
 
+
+/* cadre « Météo et seeing des prochaines nuits » : replié par défaut, l'état ouvert / fermé est retenu par navigateur */
+try{ const d=document.getElementById('wxDet'); if(d){ if(localStorage.getItem('phemuWxDet')==='1') d.open=true; d.addEventListener('toggle',()=>{ try{ localStorage.setItem('phemuWxDet',d.open?'1':'0'); }catch(_){} }); } }catch(_){}
