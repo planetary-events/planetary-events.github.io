@@ -1141,7 +1141,7 @@ const CONJ={jupiter:['2015-08-26','2016-09-26','2017-10-27','2018-11-26','2019-1
 function seasonOf(pl,ts){ const C=CONJ[pl].map(Date.parse); let i=0; while(i<C.length-2&&ts>=C[i+1]) i++;
   const y1=new Date(C[i]+30*DAY).getUTCFullYear(), y2=new Date(C[i+1]-30*DAY).getUTCFullYear(); return y1===y2?String(y1):y1+'-'+y2; }
 function pevTitle(){ try{ if(typeof MARS!=='undefined'&&MARS) return; const now=Date.now(); if(pevSeason(now)||now<D.meta.T0) return; const S=seasonOf('jupiter',now), h=document.querySelector('header h1');
-    if(h) h.textContent=t('Satellites galiléens, passages, ombres et Grande Tache Rouge — saison {0}',S); document.title='Planetary Events — Jupiter '+S; }catch(_){} }
+    if(h) h.textContent=t('Satellites galiléens, passages, ombres et Grande Tache Rouge — saison {0}',S); document.title='Planetary Events'; }catch(_){} }
 setTimeout(pevTitle,0);
 function pevSeason(ts){ return !!D.meta&&ts>=D.meta.T0&&ts<=D.meta.T0+D.meta.NDAYS*DAY; }
 /* nuit ramenée dans la fenêtre ; bornes du calendrier, flèches et message */
@@ -3997,7 +3997,7 @@ function applySite(redraw){ try{ tzTitles(); }catch(_){}
   document.getElementById('optTwil').textContent=t('Visibles de nuit ou au crépuscule nautique (Soleil < −6°, Jupiter > {0}°)',JMIN);
   document.getElementById('optUp').textContent=t('Jupiter levé (> {0}°), même au crépuscule',JMIN);
   document.getElementById('jmin').value=String(JMIN); document.getElementById('tmode').value=TMODE; document.getElementById('sunmax').value=String(SUNMAX);
-  document.title=(MARS?M_('Mars 2026-2027 — phase, face nocturne et campagne aurores'):jupTitle())+' — '+SITE.name; { const h=document.querySelector('header h1'); if(h) h.textContent=MARS?M_('Mars 2026-2027 — phase, face nocturne, méridien central et campagne aurores et nuages'):jupTitle(); } document.documentElement.classList.add('hdrOk');
+  document.title='Planetary Events';   /* nom repris par les raccourcis et les onglets (le titre de la planète et le lieu restent dans la page) */ { const h=document.querySelector('header h1'); if(h) h.textContent=MARS?M_('Mars 2026-2027 — phase, face nocturne, méridien central et campagne aurores et nuages'):jupTitle(); } document.documentElement.classList.add('hdrOk');
   try{ if(MARS) document.getElementById('metaDesc').setAttribute('content',M_('Mars 2026-2027 : phase et face nocturne, méridien central, zone à aurores, saison martienne, météo dans la direction de Mars et bulletin d’alerte de la campagne d’observation des aurores et nuages martiens.')); else document.getElementById('metaDesc').setAttribute('content',t('Phénomènes mutuels des satellites de Jupiter 2026-2027 (occultations et éclipses entre Io, Europe, Ganymède et Callisto), transits, ombres, Grande Tache Rouge et Ovale BA, avec animations, météo et seeing pour votre site. Gratuit, en 9 langues.')); }catch(_){}
   recomputeVis(); renderCards(); geom=null; shown=computeShown(); renderTable(); drawChart();
   try{ wxLoad(false); }catch(_){}
