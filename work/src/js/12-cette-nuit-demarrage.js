@@ -123,12 +123,12 @@ function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts)
     card(`${t('GTR')} ${nx(null)}`+(ba?` · ${t('BA')} ${nx('BA')}`:''),t('prochain passage au méridien central')+(TMODE==='ut'?'':` (${nxu(null)}`+(ba?` · ${nxu('BA')}`:'')+` ${UTL})`)+` · ${t('GTR')} ${nf(lonOut(grsL(ts),ts),0)}°`+(ba?` · ${t('BA')} ${nf(lonOut(spotLon('BA',ts),ts),0)}°`:'')+` (${SYSN()})`)
   ].join(''); }
 // smartphone : globe, configuration, événements et hauteur l'un sous l'autre (un seul écran), cases d'information ensuite
-/* ordinateur : la hauteur de Jupiter et les conditions sont à droite du globe (visibles pendant l’animation sans faire défiler), la configuration générale, basse, en dessous, puis les événements ;
+/* ordinateur : la hauteur de Jupiter et les conditions sont à droite du globe (visibles pendant l’animation sans faire défiler), puis les événements de la nuit, et la configuration générale, basse, en dessous ;
    smartphone : ordre d’origine (globe, configuration, événements, hauteur, valeurs, légende) */
 function jnLayout(mob){ const P=document.getElementById('jnPanel'), kv=document.getElementById('jnKv'), R=document.getElementById('jnRight'), lg=document.getElementById('jnLeg'), $=id=>document.getElementById(id);
   const aT=$('jnAltT'), aC=$('jnAlt'), cT=$('jnCfgT'), cC=$('jnCfg'), eT=$('jnEvT'), ev=$('jnEv'), G=P.querySelector('.jngrid');
   if(mob&&kv.parentNode===R){ R.appendChild(cT); R.appendChild(cC); P.appendChild(aT); P.appendChild(aC); P.appendChild(kv); P.appendChild(lg); }
-  else if(!mob&&kv.parentNode!==R){ R.insertBefore(kv,R.firstChild); R.appendChild(aT); R.appendChild(aC); G.after(cT); cT.after(cC); cC.after(eT); eT.after(ev); ev.after(lg); } }
+  else if(!mob&&kv.parentNode!==R){ R.insertBefore(kv,R.firstChild); R.appendChild(aT); R.appendChild(aC); G.after(eT); eT.after(ev); ev.after(lg); lg.after(cT); cT.after(cC); } }
 /* vue ordinateur : le cadre « … cette nuit » tient dans la fenêtre en réduisant le globe (min. 330 px) ; pour Jupiter, la liste des événements compte toujours pour 4 lignes */
 const FITH={jn:null,mn:null}; let FITQ={};
 function pevFit(P,H0,redraw,evId){ if(FITQ[P]) return; FITQ[P]=1; requestAnimationFrame(()=>{ FITQ[P]=0; if(document.body.classList.contains('mobile')) return;
