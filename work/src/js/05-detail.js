@@ -186,7 +186,7 @@ function drawAlt(e,ts,cvId,win,HH){
   x.strokeStyle='#fff'; x.beginPath(); x.moveTo(cx,hasWx?0:pt); x.lineTo(cx,h-pb); x.stroke();
   x.fillStyle=v.j<0?'#ff6b6b':v.j<JMIN?'#f2c94c':'#4fd18b'; x.beginPath(); x.arc(cx,cy,5,0,7); x.fill(); x.strokeStyle='#03050c'; x.stroke();
   const dsp=dispAt(v.j), ww=wxAt(ts);
-  const p1=t('Jupiter {0}° · Soleil {1}°',nf(v.j,1),nf(v.s,0)), p2=(dsp!==null?t('dispersion {0}″',nf(dsp,1)):'')+(ww&&ww.c!=null?(dsp!==null?' · ':'')+`☁ ${Math.round(ww.c)} %`:'')+(ww&&rainV(ww)!=null?' · '+t('pluie {0}',rainTxt(ww)):'')+(ww&&ww.hu!=null?' · '+t('humidité {0}',humTxt(ww.hu)):'')+(ww&&ww.te!=null?' · '+t('t° {0}',tempTxt(ww)):'')+(ww&&ww.g!=null?' · '+t('rafales {0} km/h',f0(ww.g)):'');
+  const p1=t('Jupiter {0}° · Soleil {1}°',nf(v.j,1),nf(v.s,0)), p2=(dsp!==null?t('dispersion {0}″',nf(dsp,1)):'')+(ww&&ww.c!=null?(dsp!==null?' · ':'')+`☁ ${Math.round(ww.c)} %`:'')+(ww&&rainV(ww)!=null?' · '+t('pluie {0}',rainTxt(ww)):'')+(ww&&ww.hu!=null?' · '+t('humidité {0}',humTxt(ww.hu)):'')+(ww&&ww.te!=null?' · '+t('t° {0}',tempTxt(ww)):'')+(fogLev(ww)>0?' · 🌫 '+fogTxt(ww):'')+(ww&&ww.g!=null?' · '+t('rafales {0} km/h',f0(ww.g)):'');
   x.font=(MHc?'bold 11px':'bold 12px')+' system-ui';
   const one=p1+(p2?' · '+p2:''), lines=x.measureText(one).width<=w-pl-pr-20?[one]:(p2?[p1,p2]:[p1]);
   const tw=Math.max(...lines.map(s=>x.measureText(s).width)), lh=MHc?12:14; let lx=cx+9; if(lx+tw>w-pr) lx=cx-9-tw; lx=Math.max(2,Math.min(lx,w-pr-tw));

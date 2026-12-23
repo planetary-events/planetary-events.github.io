@@ -33,6 +33,12 @@ EXO={'Bruxelles':('Brussels','BE'),'Anvers':('Antwerp','BE'),'Gand':('Gent','BE'
 'Mexico':('Mexico City','MX'),'Le Cap':('Cape Town','ZA'),'Varsovie':('Warsaw','PL'),'Belgrade':('Belgrade','RS'),'Budapest':('Budapest','HU'),
 'Stockholm':('Stockholm','SE'),'Oslo':('Oslo','NO'),'Helsinki':('Helsinki','FI'),'Dublin':('Dublin','IE'),'Tunis':('Tunis','TN'),'Rabat':('Rabat','MA'),
 'Dakar':('Dakar','SN'),'Kinshasa':('Kinshasa','CD'),'Tokyo':('Tokyo','JP'),'Jérusalem':('Jerusalem','IL'),'Istanbul':('Istanbul','TR'),'Sydney':('Sydney','AU')}
+# lieux d'observation ajoutés à la main (nom, lat, lon, pays, fuseau)
+EXTRA=[['Observatoire de La Fosse (Manhay)',50.276,5.636,'BE','Europe/Brussels']]
+for n,la,lo,cc,tz in EXTRA:
+    if tz not in tzs: tzs.append(tz)
+    rows.append([n,la,lo,cc,tzs.index(tz)])
+EXO['La Fosse (observatoire)']=('Observatoire de La Fosse (Manhay)','BE')
 idx={}
 for i,r in enumerate(rows): idx.setdefault((r[0],r[3]),i)
 alias=[]

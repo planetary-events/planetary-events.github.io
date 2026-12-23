@@ -72,7 +72,8 @@ jn=set(re.findall(r'id="jn(\w+)"',h)); mn=set(re.findall(r'id="mn(\w+)"',h))
 for c in COMMON:
   if c not in jn: bad.append(f'parité : jn{c} absent (Jupiter)')
   if c not in mn: bad.append(f'parité : mn{c} absent (Mars)')
-new_j=sorted(jn-mn-{'Cfg','Ev','Kv','Leg','Right'}); new_m=sorted(mn-jn-{'Alert','Info','Mag','Ph','PhB','Tl'})
+# AltT/CfgT/EvT : titres déplacés par la disposition propre à Jupiter (hauteur à droite du globe, 23/12/2026)
+new_j=sorted(jn-mn-{'Cfg','Ev','Kv','Leg','Right','AltT','CfgT','EvT'}); new_m=sorted(mn-jn-{'Alert','Info','Mag','Ph','PhB','Tl'})
 if new_j or new_m: bad.append(f'parité : nouvelle commande d’un seul côté — Jupiter {new_j} / Mars {new_m} (à reporter, ou à déclarer propre à une planète)')
 # fonctions partagées appelées des deux côtés
 for fn in ['pevNight({P:\'jn\',pl:\'jupiter\'','pevNight({P:\'mn\',pl:\'mars\'','watchCv(']:   # lecteur commun des deux planètes

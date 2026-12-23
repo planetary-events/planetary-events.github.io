@@ -72,7 +72,10 @@ function jnGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x
   x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(JN.ori==='sky'?t('N ↑   E ←'):t('N ↑   O →'),w-10,16); cmTag(x,w,h,ts); }
 function jnCfg(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCfg'), {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   // vue d'ensemble toujours avec l'équateur de Jupiter à l'horizontale (plus compacte et plus lisible)
-  const S=sceneLow(ts), maxX=Math.max(...S.map(o=>Math.abs(o.x)))+1.5, R=Math.min((w/2-12)/maxX,h/2/2.4), cx=w/2, cy=h/2;
+  // échelle automatique : le satellite le plus éloigné tient en largeur ; en hauteur, on garde juste la place des étiquettes (≈ 16 px) au-delà
+  // du disque ou du satellite le plus haut / le plus bas : Jupiter est ainsi aussi grand que possible dans la bande basse (74 px)
+  const S=sceneLow(ts), maxX=Math.max(...S.map(o=>Math.abs(o.x)))+1.5, maxY=Math.max(1,...S.map(o=>Math.abs(o.y)+0.25)),
+    R=Math.min((w/2-12)/maxX,(h/2-16)/maxY,h/2/1.25), cx=w/2, cy=h/2;
   jupiter(x,cx,cy,R); drawGRS(x,cx,cy,R,ts);
   S.forEach(o=>{ if(o.sh){ x.fillStyle='#000'; x.beginPath(); x.arc(cx+o.sh[0]*R,cy-o.sh[1]*R,Math.max(1.5,R*0.05),0,7); x.fill(); } });
   const LB=[];
@@ -120,8 +123,12 @@ function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts)
     card(`${t('GTR')} ${nx(null)}`+(ba?` · ${t('BA')} ${nx('BA')}`:''),t('prochain passage au méridien central')+(TMODE==='ut'?'':` (${nxu(null)}`+(ba?` · ${nxu('BA')}`:'')+` ${UTL})`)+` · ${t('GTR')} ${nf(lonOut(grsL(ts),ts),0)}°`+(ba?` · ${t('BA')} ${nf(lonOut(spotLon('BA',ts),ts),0)}°`:'')+` (${SYSN()})`)
   ].join(''); }
 // smartphone : globe, configuration, événements et hauteur l'un sous l'autre (un seul écran), cases d'information ensuite
-function jnLayout(mob){ const P=document.getElementById('jnPanel'), kv=document.getElementById('jnKv'), R=document.getElementById('jnRight'), lg=document.getElementById('jnLeg');
-  if(mob&&kv.parentNode===R){ P.appendChild(kv); P.appendChild(lg); } else if(!mob&&kv.parentNode!==R){ R.insertBefore(kv,R.firstChild); P.insertBefore(lg,document.getElementById('jnEv').nextSibling); } }
+/* ordinateur : la hauteur de Jupiter et les conditions sont à droite du globe (visibles pendant l’animation sans faire défiler), la configuration générale, basse, en dessous, puis les événements ;
+   smartphone : ordre d’origine (globe, configuration, événements, hauteur, valeurs, légende) */
+function jnLayout(mob){ const P=document.getElementById('jnPanel'), kv=document.getElementById('jnKv'), R=document.getElementById('jnRight'), lg=document.getElementById('jnLeg'), $=id=>document.getElementById(id);
+  const aT=$('jnAltT'), aC=$('jnAlt'), cT=$('jnCfgT'), cC=$('jnCfg'), eT=$('jnEvT'), ev=$('jnEv'), G=P.querySelector('.jngrid');
+  if(mob&&kv.parentNode===R){ R.appendChild(cT); R.appendChild(cC); P.appendChild(aT); P.appendChild(aC); P.appendChild(kv); P.appendChild(lg); }
+  else if(!mob&&kv.parentNode!==R){ R.insertBefore(kv,R.firstChild); R.appendChild(aT); R.appendChild(aC); G.after(cT); cT.after(cC); cC.after(eT); eT.after(ev); ev.after(lg); } }
 /* vue ordinateur : le cadre « … cette nuit » tient dans la fenêtre en réduisant le globe (min. 330 px) ; pour Jupiter, la liste des événements compte toujours pour 4 lignes */
 const FITH={jn:null,mn:null}; let FITQ={};
 function pevFit(P,H0,redraw,evId){ if(FITQ[P]) return; FITQ[P]=1; requestAnimationFrame(()=>{ FITQ[P]=0; if(document.body.classList.contains('mobile')) return;
@@ -132,12 +139,12 @@ function pevFit(P,H0,redraw,evId){ if(FITQ[P]) return; FITQ[P]=1; requestAnimati
 window.addEventListener('resize',()=>{ FITH.jn=FITH.mn=null; });
 function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.contains('mobile')); jnHead(); const ts=jnTs(), mob=document.body.classList.contains('mobile'), cv=document.getElementById('jnCv');
   { const L=document.getElementById('jnTime'); if(!L.dataset.edit) L.textContent=`${fDate(ts)} ${fTUp(ts,!JN.play&&!(JN.rt&&JN.rt.on))}`+(JN.rt?JN.rt.badge(ts):''); if(JN.rt) pevTimeFit(L,JN.rt.samples(ts)); }
-  let H, av=0, cfH=246, alH;   /* ordinateur : la configuration reprend la place des deux cases retirées (devant le disque, caché/éclipsé) : le globe garde sa taille */ if(mob){ const sh=document.querySelector('#jnPanel .jnslider').offsetHeight; av=Math.max(420,innerHeight-sh-12);
+  let H, av=0, cfH=74, alH;   /* ordinateur : configuration basse sous le globe */ if(mob){ const sh=document.querySelector('#jnPanel .jnslider').offsetHeight; av=Math.max(420,innerHeight-sh-12);
     cfH=Math.max(80,Math.round(av*0.12)); alH=Math.max(110,Math.round(av*0.17)); const evH=28+4*20, heads=3*17+6; /* place fixe pour 4 lignes d’événements : le globe garde la même taille d’une nuit à l’autre (au-delà, la page s’allonge) */
     H=Math.round(Math.max(200,Math.min(cv.clientWidth||340,av-evH-cfH-alH-heads))); } // le globe prend la place restante (au moins 200 px)
   else { const top=cv.getBoundingClientRect().top-document.getElementById('jnPanel').getBoundingClientRect().top, av=innerHeight-top-14; /* position dans le cadre, pas dans la page : la taille ne dépend plus de la hauteur de l’encart Conditions */ const H0=Math.round(Math.min(Math.min(520,cv.clientWidth||480)*0.92,Math.max(380,av))); H=Math.min(H0,FITH.jn??H0); pevFit('jn',H0,jnDraw,'jnEv'); }
   pevBand(document.getElementById('jnSl'),JN.w); pevRgBtn('jnRg',JN.range); jnGlobe(ts,H); jnKv(ts); jnCfg(ts,cfH); jnEvDraw(ts);
-  try{ drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'jnAlt',jnSpan(),mob?alH:undefined); }catch(_){} // hauteur de Jupiter, nuages et jet-stream sur la nuit
+  try{ drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'jnAlt',jnSpan(),mob?alH:Math.max(190,H-document.getElementById('jnKv').offsetHeight-38)); }catch(_){} // hauteur de Jupiter, nuages et jet-stream sur la nuit
  }
 function jnHead(){ if(JN.A==null) return;
   { const o=document.getElementById('jnOut'), m=JN.A+DAY/2, out=!pevSeason(m); o.style.display=out?'':'none';

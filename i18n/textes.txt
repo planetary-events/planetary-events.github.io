@@ -7916,6 +7916,106 @@ it: temp. °C / condensa: numero = temperatura; giallo se lo scarto dal punto di
 zh: 气温 °C／结露：数字＝气温；与露点之差 < 3 °C 为黄色，< 2 °C 为红色
 pt: temp. °C / orvalho: número = temperatura; amarelo se a diferença para o ponto de orvalho for < 3 °C, vermelho < 2 °C
 
+@ brouillard probable (visibilité ≈ {0} m)
+en: fog likely (visibility ≈ {0} m)
+nl: mist waarschijnlijk (zicht ≈ {0} m)
+de: Nebel wahrscheinlich (Sicht ≈ {0} m)
+ja: 霧の可能性大（視程 約{0} m）
+es: niebla probable (visibilidad ≈ {0} m)
+it: nebbia probabile (visibilità ≈ {0} m)
+zh: 可能有雾（能见度约 {0} 米）
+pt: nevoeiro provável (visibilidade ≈ {0} m)
+
+@ brouillard possible (visibilité ≈ {0} km)
+en: fog possible (visibility ≈ {0} km)
+nl: mist mogelijk (zicht ≈ {0} km)
+de: Nebel möglich (Sicht ≈ {0} km)
+ja: 霧のおそれ（視程 約{0} km）
+es: posible niebla (visibilidad ≈ {0} km)
+it: nebbia possibile (visibilità ≈ {0} km)
+zh: 或有雾（能见度约 {0} 公里）
+pt: nevoeiro possível (visibilidade ≈ {0} km)
+
+@ conditions favorables au brouillard
+en: conditions favourable to fog
+nl: omstandigheden gunstig voor mist
+de: nebelbegünstigende Bedingungen
+ja: 霧が発生しやすい条件
+es: condiciones favorables a la niebla
+it: condizioni favorevoli alla nebbia
+zh: 有利于起雾的条件
+pt: condições favoráveis ao nevoeiro
+
+@ brouillard probable
+en: fog likely
+nl: mist waarschijnlijk
+de: Nebel wahrscheinlich
+ja: 霧の可能性大
+es: niebla probable
+it: nebbia probabile
+zh: 可能有雾
+pt: nevoeiro provável
+
+@ brouillard possible
+en: fog possible
+nl: mist mogelijk
+de: Nebel möglich
+ja: 霧のおそれ
+es: posible niebla
+it: nebbia possibile
+zh: 或有雾
+pt: nevoeiro possível
+
+@ pas de brouillard prévu
+en: no fog forecast
+nl: geen mist verwacht
+de: kein Nebel vorhergesagt
+ja: 霧の予報なし
+es: sin niebla prevista
+it: nessuna nebbia prevista
+zh: 无雾预报
+pt: sem nevoeiro previsto
+
+@ brouillard (essai)
+en: fog (trial)
+nl: mist (test)
+de: Nebel (Test)
+ja: 霧（試行）
+es: niebla (prueba)
+it: nebbia (prova)
+zh: 雾（试用）
+pt: nevoeiro (teste)
+
+@ brouillard
+en: fog
+nl: mist
+de: Nebel
+ja: 霧
+es: niebla
+it: nebbia
+zh: 雾
+pt: nevoeiro
+
+@ indice · < 1,5 km · < 500 m
+en: index · < 1.5 km · < 500 m
+nl: index · < 1,5 km · < 500 m
+de: Index · < 1,5 km · < 500 m
+ja: 指数 · < 1.5 km · < 500 m
+es: índice · < 1,5 km · < 500 m
+it: indice · < 1,5 km · < 500 m
+zh: 指数 · < 1.5 km · < 500 m
+pt: índice · < 1,5 km · < 500 m
+
+@ brouillard (essai) : blanc = visibilité < 500 m, gris = < 1,5 km (ICON-D2, ≈ 2 jours), gris foncé = conditions favorables (indice, au-delà) ; brouillard bas : souvent ciel clair au-dessus et bon seeing, mais gare à la buée
+en: fog (trial): white = visibility < 500 m, grey = < 1.5 km (ICON-D2, ≈ 2 days), dark grey = favourable conditions (index, beyond); low fog: often clear sky above and good seeing, but beware of dew
+nl: mist (test): wit = zicht < 500 m, grijs = < 1,5 km (ICON-D2, ≈ 2 dagen), donkergrijs = gunstige omstandigheden (index, daarna); lage mist: vaak heldere hemel erboven en goede seeing, maar let op dauw
+de: Nebel (Test): weiß = Sicht < 500 m, grau = < 1,5 km (ICON-D2, ≈ 2 Tage), dunkelgrau = begünstigende Bedingungen (Index, danach); Bodennebel: oft klarer Himmel darüber und gutes Seeing, aber Vorsicht vor Taubeschlag
+ja: 霧（試行）：白＝視程500 m未満、灰＝1.5 km未満（ICON-D2、約2日）、濃い灰＝発生しやすい条件（指数、それ以降）。低い霧の上は晴れてシーイングが良いことが多いが、結露に注意
+es: niebla (prueba): blanco = visibilidad < 500 m, gris = < 1,5 km (ICON-D2, ≈ 2 días), gris oscuro = condiciones favorables (índice, más allá); niebla baja: a menudo cielo despejado encima y buen seeing, pero cuidado con el rocío
+it: nebbia (prova): bianco = visibilità < 500 m, grigio = < 1,5 km (ICON-D2, ≈ 2 giorni), grigio scuro = condizioni favorevoli (indice, oltre); nebbia bassa: spesso cielo sereno sopra e buon seeing, ma attenzione alla condensa
+zh: 雾（试用）：白色＝能见度 < 500 米，灰色＝< 1.5 公里（ICON-D2，约 2 天），深灰＝有利条件（指数，之后）；低雾：上方常为晴空且视宁度好，但要当心结露
+pt: nevoeiro (teste): branco = visibilidade < 500 m, cinza = < 1,5 km (ICON-D2, ≈ 2 dias), cinza-escuro = condições favoráveis (índice, depois); nevoeiro baixo: muitas vezes céu limpo acima e bom seeing, mas cuidado com o orvalho
+
 [mars]
 
 @ Cibles

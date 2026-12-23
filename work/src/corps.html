@@ -59,12 +59,11 @@
     <div class="small" id="jnOut" style="display:none;color:var(--warn,#f2c94c);margin:-4px 0 6px"></div>
     <div class="jnslider"><span class="dnav"><button class="btn" id="jnPrev" title="Nuit précédente">‹</button><input type="date" id="jnDate"><button class="btn" id="jnNext" title="Nuit suivante">›</button></span><button class="btn" id="jnPlay" title="Lecture">▶</button><button class="btn" id="jnStop" title="Arrêter et revenir au début">■</button><select class="btn pevSpd" id="jnSpd"><option value="0.5">×½</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option><option value="real">Vitesse réelle</option></select><button class="btn liveBtn" id="jnLive" title="Aller à maintenant et suivre l’horloge">●<span class="lnkTxt"> <span>Maintenant</span></span></button><button class="btn rgBtn" id="jnRg">24 h</button><button class="btn lnkBtn" id="jnLink" title="Copier un lien vers cette nuit et cette heure">🔗<span class="lnkTxt"> <span>Lien</span></span></button><input type="range" id="jnSl" min="0" max="1000" step="any" value="0"><span class="small" id="jnTime"></span></div>
     <div class="jngrid"><div class="jnglobe"><canvas id="jnCv"></canvas></div>
-      <div id="jnRight"><div class="jnkv" id="jnKv"></div><div class="jnvt">Configuration générale</div><canvas id="jnCfg"></canvas></div></div>
-    <div class="jnvt" data-tzt>Événements de la nuit <span class="jnsub">— tous les phénomènes, même non cochés dans les filtres · cliquez sur une ligne pour ouvrir l’animation détaillée</span></div>
+      <div id="jnRight"><div class="jnkv" id="jnKv"></div><div class="jnvt" id="jnAltT" data-tzt>Hauteur de Jupiter au-dessus de l’horizon, conditions d’observation</div><canvas id="jnAlt"></canvas></div></div>
+    <div class="jnvt" id="jnCfgT">Configuration générale</div><canvas id="jnCfg"></canvas>
+    <div class="jnvt" id="jnEvT" data-tzt>Événements de la nuit <span class="jnsub">— tous les phénomènes, même non cochés dans les filtres · cliquez sur une ligne pour ouvrir l’animation détaillée</span></div>
     <canvas id="jnEv"></canvas>
     <div class="small jnleg" id="jnLeg">barre = durée du phénomène · trait épais = passage au méridien central (GTR, ovale BA) · fond plus clair = Jupiter observable · trait jaune = heure affichée sur le globe</div>
-    <div class="jnvt" data-tzt>Hauteur de Jupiter au-dessus de l’horizon, conditions d’observation</div>
-    <canvas id="jnAlt"></canvas>
   </div>
 
   <div class="panel" id="spotPanel">
