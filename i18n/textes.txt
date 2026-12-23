@@ -7876,6 +7876,46 @@ it: Oltre 5 giorni l’affidabilità cala nettamente; oltre 10 giorni è solo un
 zh: 5天以后可靠性明显下降；10天以后仅为趋势。
 pt: Além de 5 dias, a confiabilidade cai bastante; além de 10 dias, é apenas uma tendência.
 
+@ t° / buée
+en: temp. / dew
+nl: temp. / dauw
+de: Temp. / Tau
+ja: 気温／結露
+es: temp. / rocío
+it: temp. / condensa
+zh: 气温／结露
+pt: temp. / orvalho
+
+@ t° °C / buée
+en: temp. °C / dew
+nl: temp. °C / dauw
+de: Temp. °C / Tau
+ja: 気温 °C／結露
+es: temp. °C / rocío
+it: temp. °C / condensa
+zh: 气温 °C／结露
+pt: temp. °C / orvalho
+
+@ température / risque de buée
+en: temperature / dew risk
+nl: temperatuur / kans op dauw
+de: Temperatur / Taugefahr
+ja: 気温／結露のおそれ
+es: temperatura / riesgo de rocío
+it: temperatura / rischio di condensa
+zh: 气温／结露风险
+pt: temperatura / risco de orvalho
+
+@ t° °C / buée : chiffre = température ; jaune si l’écart au point de rosée est < 3 °C, rouge < 2 °C
+en: temp. °C / dew: number = temperature; yellow if within 3 °C of the dew point, red within 2 °C
+nl: temp. °C / dauw: getal = temperatuur; geel als het verschil met het dauwpunt < 3 °C is, rood < 2 °C
+de: Temp. °C / Tau: Zahl = Temperatur; gelb, wenn der Abstand zum Taupunkt < 3 °C ist, rot < 2 °C
+ja: 気温 °C／結露：数値＝気温、露点との差が3 °C未満で黄、2 °C未満で赤
+es: temp. °C / rocío: cifra = temperatura; amarillo si la diferencia con el punto de rocío es < 3 °C, rojo < 2 °C
+it: temp. °C / condensa: numero = temperatura; giallo se lo scarto dal punto di rugiada è < 3 °C, rosso < 2 °C
+zh: 气温 °C／结露：数字＝气温；与露点之差 < 3 °C 为黄色，< 2 °C 为红色
+pt: temp. °C / orvalho: número = temperatura; amarelo se a diferença para o ponto de orvalho for < 3 °C, vermelho < 2 °C
+
 [mars]
 
 @ Cibles

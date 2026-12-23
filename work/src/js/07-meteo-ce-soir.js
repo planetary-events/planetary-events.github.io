@@ -133,7 +133,7 @@ function wxLegend(){ const sw=c=>`<i style="background:${c}"></i>`;
     `☁ ${t('nuages')} ${sw('rgba(215,222,236,.15)')}→${sw('rgba(215,222,236,.93)')} <span class="dim">${t('plus clair = plus couvert')}</span>`,
     `☂ ${t('pluie')} ${sw('#000')}${sw('rgb(40,110,255)')}${sw('#fff')} <span class="dim">0 → 100 %</span>`,
     `💧 ${t('humidité')} ${sw('#2f7d78')}${sw('#f2c94c')}${sw('#ff6b6b')} <span class="dim">≥ 85 % · ≥ 95 %</span>`,
-    `🌡 ${t('buée')} ${sw('#33507a')}${sw('#f2c94c')}${sw('#ff6b6b')} <span class="dim">${t('t° − point de rosée < 3 °C · < 2 °C')}</span>`,
+    `🌡 ${t('t° / buée')} ${sw('#33507a')}${sw('#f2c94c')}${sw('#ff6b6b')} <span class="dim">${t('t° − point de rosée < 3 °C · < 2 °C')}</span>`,
     `🌬 ${t('vent au télescope')} ${sw('#4fd18b')}${sw('#f2c94c')}${sw('#ff6b6b')} <span class="dim">${t('< 8 km/h · > 18 km/h ou rafales > 25 km/h')}</span>`,
     `⤳ ${t('jet-stream')} ${sw('#4fd18b')}${sw('#f2c94c')}${sw('#ff6b6b')} <span class="dim">${t('< 20 m/s · > 35 m/s')}</span>`].map(x=>`<span class="nowrap">${x}</span>`).join(' · ')+`</div>`; }
 function wxStrips(ow,m,jet){ let a='',b='',c='',d='',e='',g=''; const hrs=Math.max(1,Math.round((ow[1]-ow[0])/3600000));
@@ -144,7 +144,7 @@ function wxStrips(ow,m,jet){ let a='',b='',c='',d='',e='',g=''; const hrs=Math.m
       g+=`<i style="background:${tempCol(w)}" title="${fTime(ts)} ${t('t° {0}',tempTxt(w))}"></i>`;
       e+=`<i style="background:${windCol(w)}" title="${fTime(ts)} ${t('vent {0}',windTxt(w))}"></i>`; } }
   const row=(ic,tl,cl,x)=>`<div class="wxrow" title="${tl}"><span>${ic}</span><div class="wxstrip${cl}">${x}</div></div>`;
-  return row('☁',t('nuages'),'',a)+(jet?row('☂',t('pluie'),' jet',c)+row('💧',t('humidité'),' jet',d)+row('🌡',t('température et buée'),' jet',g)+row('🌬',t('vent'),' jet',e)+row('⤳',t('jet-stream'),' jet',b):''); }
+  return row('☁',t('nuages'),'',a)+(jet?row('☂',t('pluie'),' jet',c)+row('💧',t('humidité'),' jet',d)+row('🌡',t('température / risque de buée'),' jet',g)+row('🌬',t('vent'),' jet',e)+row('⤳',t('jet-stream'),' jet',b):''); }
 
 /* ---------- encart « Ce soir » : météo heure par heure de la nuit, événements, animation ---------- */
 /* nuit choisie dans « … cette nuit » (par planète) : l’encart Conditions la suit */
@@ -244,10 +244,10 @@ function drawTonCv(cv,cols,ow,dirOK){
     if(o.w&&o.w.te!=null&&!(k%js)){ x.fillStyle=dewLev(o.w)>0?'#0b1020':'#e8f4f2'; x.fillText(dg(o.w.te),cx,yt+0.5); }
     x.fillStyle=windCol(o.w); x.fillRect(X0,yv-jetH/2+1,cw-1,jetH-2);
     if(o.w&&o.w.g!=null&&!(k%js)){ x.fillStyle='#0b1020'; x.fillText(String(Math.round(o.w.g)),cx,yv+0.5); } });
-  x.textAlign='right'; x.fillStyle='#9aa7c7'; x.fillText(mob?t('rafales'):t('rafales km/h'),pl-4,yv); x.fillText(t('t° °C'),pl-4,yt); x.textAlign='center';
+  x.textAlign='right'; x.fillStyle='#9aa7c7'; x.fillText(mob?t('rafales'):t('rafales km/h'),pl-4,yv); x.fillText(mob?t('t° / buée'):t('t° °C / buée'),pl-4,yt); x.textAlign='center';
   // fenêtre d'observation de Jupiter soulignée (les teintes restent les mêmes sur toute la nuit)
   if(ow){ const t0=cols[0].q, X=q=>pl+(q-t0)/3600000*cw; x.fillStyle='#ffd27a'; x.fillRect(Math.max(pl,X(ow[0])),top-2,Math.max(2,Math.min(w,X(ow[1]))-Math.max(pl,X(ow[0]))),1.5); }
-  const tip=document.getElementById('tonTip'), def=(dirOK?t('☁ nuages dans la direction de Jupiter'):t('☁ nuages à la verticale du site'))+(mob?'':' · '+t('couverture : hauts > 6 km, moyens 2–6 km, bas < 2 km ; jet-stream < 20 m/s favorable, > 35 m/s défavorable')+' · '+t('humidité : jaune ≥ 85 %, rouge ≥ 95 %')+' · '+t('t° : jaune si l’écart au point de rosée est < 3 °C, rouge < 2 °C (risque de buée)')+' · '+t('vent estimé à hauteur du télescope (≈ 2 m) : vert < 8 km/h et rafales ≤ 15 km/h, rouge > 18 km/h ou rafales > 25 km/h')+' · '+wxName(WXMOD));
+  const tip=document.getElementById('tonTip'), def=(dirOK?t('☁ nuages dans la direction de Jupiter'):t('☁ nuages à la verticale du site'))+(mob?'':' · '+t('couverture : hauts > 6 km, moyens 2–6 km, bas < 2 km ; jet-stream < 20 m/s favorable, > 35 m/s défavorable')+' · '+t('humidité : jaune ≥ 85 %, rouge ≥ 95 %')+' · '+t('t° °C / buée : chiffre = température ; jaune si l’écart au point de rosée est < 3 °C, rouge < 2 °C')+' · '+t('vent estimé à hauteur du télescope (≈ 2 m) : vert < 8 km/h et rafales ≤ 15 km/h, rouge > 18 km/h ou rafales > 25 km/h')+' · '+wxName(WXMOD));
   tip.innerHTML=def;
   const pick=ev=>{ const r=cv.getBoundingClientRect(), k=Math.floor((ev.clientX-r.left-pl)/cw); return k>=0&&k<n?cols[k]:null; };
   cv.onpointermove=ev=>{ const o=pick(ev); tip.innerHTML=o?tonTipTxt(o,dirOK):def; };
