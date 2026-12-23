@@ -13,4 +13,5 @@ js/09-lecteur.js
 js/10-rendu-globes.js
 js/11-site-observateurs.js
 js/12-cette-nuit-demarrage.js
+js/13-vues.js
 fin.html

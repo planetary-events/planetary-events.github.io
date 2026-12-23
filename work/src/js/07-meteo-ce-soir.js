@@ -315,7 +315,11 @@ function renderWx(loading){
       if(cmp&&!(filled&&CE==='ecmwf')){ const s2=wxSummary(ow[0],ow[1],CE); body+=`<div class="small wxcmp">${wxName(CE)}</div>`+(wxValid(CE)?wxStrips(ow,CE,false):'')+
         `<div class="small">${s2?`☁ ${f0(s2.c)} % · ${t('jet {0} m/s',f0(s2.j))}`:t('pas de prévision à cette date')}</div>`+(s&&s2?`<div class="small">${wxAgree(s,s2)}</div>`:''); } }
     const far=n>=10?2:n>=5?1:0, farTxt=far?`<div class="small wxfar${far}">⚠ ${far===2?t('très incertain (> 10 jours)'):t('tendance (> 5 jours)')}</div>`:'';
-    cards.push(`<div class="wxcard${A===tonA()?' wxSel':''}${far?' far'+far:''}" data-night="${A}" title="${t('Afficher cette nuit')}"><div class="wxh">${fDay(d1)} → ${fDay(d2)}</div>${farTxt}${body}</div>`); }
+    /* calendrier unique : phénomènes de la nuit (Jupiter) pendant la fenêtre d'observation, sous la météo */
+    let evTxt=''; try{ if(!(typeof MARS!=='undefined'&&MARS)&&typeof jnEVs==='function'){ const ow2=obsWin({tm:A+DAY/2}), tk=q=>q.k==='GTR'?q.tm:q.t1;
+      const L=ow2?jnEVs(A).filter(q=>q.k!=='NIGHT'&&tk(q)>=ow2[0]&&tk(q)<=ow2[1]).sort((p,q)=>tk(p)-tk(q)):[];
+      evTxt=`<div class="small wxev">🔭 `+(L.length?`<b>${t('{0} phénomène(s) observable(s)',L.length)}</b>`+L.slice(0,3).map(q=>`<br>${fTime(tk(q))} ${jnEvName(q)}`).join('')+(L.length>3?'<br>…':''):`<span class="dim">${t('aucun phénomène observable')}</span>`)+`</div>`; } }catch(_){}
+    cards.push(`<div class="wxcard${A===tonA()?' wxSel':''}${far?' far'+far:''}" data-night="${A}" title="${t('Afficher cette nuit')}"><div class="wxh">${fDay(d1)} → ${fDay(d2)}</div>${farTxt}${body}${evTxt}</div>`); }
   const age=Math.round((Date.now()-WXM[WXMOD].ft)/60000), p3=WXM[WXMOD].p300||(cmp&&WXM[CE]&&WXM[CE].p300);
   const aromeBE=inB(SITE.lat,SITE.lon,49.4,51.6,2.5,6.5), aromeFR=inB(SITE.lat,SITE.lon,41,55.5,-6,16);
   const links=`<div class="small wxlinks">🛰 <a href="https://zoom.earth/maps/satellite/#view=${SITE.lat.toFixed(2)},${SITE.lon.toFixed(2)},7z" target="_blank" rel="noopener">${t('Image satellite (Zoom Earth)')} ↗</a>`+

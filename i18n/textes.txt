@@ -8016,6 +8016,56 @@ it: nebbia (prova): bianco = visibilità < 500 m, grigio = < 1,5 km (ICON-D2, �
 zh: 雾（试用）：白色＝能见度 < 500 米，灰色＝< 1.5 公里（ICON-D2，约 2 天），深灰＝有利条件（指数，之后）；低雾：上方常为晴空且视宁度好，但要当心结露
 pt: nevoeiro (teste): branco = visibilidade < 500 m, cinza = < 1,5 km (ICON-D2, ≈ 2 dias), cinza-escuro = condições favoráveis (índice, depois); nevoeiro baixo: muitas vezes céu limpo acima e bom seeing, mas cuidado com o orvalho
 
+@ Prochaines nuits
+en: Next nights
+nl: Komende nachten
+de: Nächste Nächte
+ja: 今後の夜
+es: Próximas noches
+it: Prossime notti
+zh: 接下来几晚
+pt: Próximas noites
+
+@ Réglages & méthodes
+en: Settings & methods
+nl: Instellingen & methoden
+de: Einstellungen & Methoden
+ja: 設定と方法
+es: Ajustes y métodos
+it: Impostazioni e metodi
+zh: 设置与方法
+pt: Configurações e métodos
+
+@ Changer de lieu
+en: Change location
+nl: Locatie wijzigen
+de: Ort ändern
+ja: 場所を変更
+es: Cambiar de lugar
+it: Cambia luogo
+zh: 更改地点
+pt: Mudar de local
+
+@ {0} phénomène(s) observable(s)
+en: {0} observable event(s)
+nl: {0} waarneembare verschijnsel(en)
+de: {0} beobachtbare(s) Ereignis(se)
+ja: 観測可能な現象 {0} 件
+es: {0} fenómeno(s) observable(s)
+it: {0} fenomeno/i osservabile/i
+zh: {0} 个可观测天象
+pt: {0} fenômeno(s) observável(is)
+
+@ aucun phénomène observable
+en: no observable event
+nl: geen waarneembaar verschijnsel
+de: kein beobachtbares Ereignis
+ja: 観測可能な現象なし
+es: ningún fenómeno observable
+it: nessun fenomeno osservabile
+zh: 无可观测天象
+pt: nenhum fenômeno observável
+
 [mars]
 
 @ Cibles
