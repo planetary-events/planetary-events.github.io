@@ -2,13 +2,25 @@
 /* ===== maquette : quatre vues (Ce soir, Prochaines nuits, Phénomènes, Réglages & méthodes) avec barre de navigation ===== */
 (()=>{ const W=document.querySelector('.wrap'); if(!W) return; const $=id=>document.getElementById(id);
   const flt=$('fltPanel'), cal=flt&&flt.nextElementSibling, list=cal&&cal.nextElementSibling, meth=W.querySelector('.panel.methods');
+  const spot=$('spotPanel'); if(flt&&spot) flt.after(spot);   // réglages des taches (GTR, BA, objet) avec les phénomènes, juste sous les filtres
   const V={ soir:[$('newAddr'),$('tonPanel'),$('jnPanel'),$('mnPanel'),$('campPanel')], nuits:[$('wxPanel')],
-    phen:[flt,cal,list,$('cards')], regl:[$('sitePanel'),$('spotPanel'),meth] };
+    phen:[flt,spot,cal,list,$('cards')], regl:[$('sitePanel'),meth] };
   const H={soir:'ce-soir',nuits:'prochaines-nuits',phen:'phenomenes',regl:'reglages'};
-  const lab={soir:'🌙 '+t('Ce soir'),nuits:'📅 '+t('Prochaines nuits'),phen:'🔭 '+t('Phénomènes'),regl:'⚙ '+t('Réglages & méthodes')};
+  const lab={soir:'🌙 '+t('Ce soir'),nuits:`🌤 <span class="lf">${t('Prévisions météo')}</span><span class="ls">${t('Prévisions')}</span>`,phen:'🔭 '+t('Phénomènes'),regl:`⚙ <span class="lf">${t('Réglages & méthodes')}</span><span class="ls">${t('Réglages')}</span>`};
+  const tip={nuits:t('météo et seeing des 14 prochaines nuits')};
+  /* barre permanente : planète à gauche, vues au centre, vision nocturne / langue / lieu à droite (sur smartphone, les vues passent en bas) */
   const nav=document.createElement('nav'); nav.id='pevNav';
-  nav.innerHTML=Object.keys(V).map(k=>`<button data-v="${k}">${lab[k]}</button>`).join('')+`<button id="pevSite" data-v="regl" title="${t('Changer de lieu')}"></button>`;
+  nav.innerHTML=`<span class="pvL"></span><span class="pvV">`+Object.keys(V).map(k=>`<button data-v="${k}"${tip[k]?` title="${tip[k]}"`:''}>${lab[k]}</button>`).join('')+`</span><span class="pvR"><button id="pevSite" data-v="regl" title="${t('Changer de lieu')}"></button></span>`;
   W.parentNode.insertBefore(nav,W);
+  /* les barres collantes (date et curseur de « … cette nuit », en-têtes de la liste) se placent sous la barre de navigation */
+  const navH=()=>{ try{ document.documentElement.style.setProperty('--navH',nav.getBoundingClientRect().height+'px'); }catch(_){} };
+  addEventListener('resize',navH); try{ new ResizeObserver(navH).observe(nav); }catch(_){} setTimeout(navH,0);
+  { const L=nav.querySelector('.pvL'), Rr=nav.querySelector('.pvR'), ps=document.querySelector('.pswitch');
+    if(ps) L.appendChild(ps); ['instBtn','langSel','nightBtn'].forEach(id=>{ const e=$(id); if(e) Rr.insertBefore(e,$('pevSite')); });
+    // exports de la liste filtrée : dans l'en-tête de la liste des événements
+    const h2=list&&list.querySelector('h2'); if(h2){ const ex=document.createElement('div'); ex.className='pevExp'; ['csvBtn','icsAllBtn'].forEach(id=>{ const e=$(id); if(e) ex.appendChild(e); }); h2.after(ex); }
+    // mise en page smartphone / ordinateur : dans les réglages
+    const mb=$('mobileBtn'), sp=$('sitePanel'); if(mb&&sp){ const d=document.createElement('div'); d.className='small pevDisp'; d.innerHTML=`<b>${t('Mise en page')}</b> `; d.appendChild(mb); sp.appendChild(d); } }
   let cur=null;
   const site=()=>{ try{ $('pevSite').textContent='📍 '+SITE.name; }catch(_){} };
   function show(k,noHash){ if(!V[k]) k='soir'; cur=k;

@@ -8066,6 +8066,46 @@ it: nessun fenomeno osservabile
 zh: 无可观测天象
 pt: nenhum fenômeno observável
 
+@ Prévisions météo
+en: Weather forecast
+nl: Weersverwachting
+de: Wettervorhersage
+ja: 天気予報
+es: Previsión meteorológica
+it: Previsioni meteo
+zh: 天气预报
+pt: Previsão do tempo
+
+@ Prévisions
+en: Forecast
+nl: Verwachting
+de: Vorhersage
+ja: 予報
+es: Previsión
+it: Previsioni
+zh: 预报
+pt: Previsão
+
+@ météo et seeing des 14 prochaines nuits
+en: weather and seeing for the next 14 nights
+nl: weer en seeing voor de komende 14 nachten
+de: Wetter und Seeing der nächsten 14 Nächte
+ja: 今後14夜の天気とシーイング
+es: tiempo y seeing de las próximas 14 noches
+it: meteo e seeing delle prossime 14 notti
+zh: 未来14晚的天气与视宁度
+pt: tempo e seeing das próximas 14 noites
+
+@ Mise en page
+en: Layout
+nl: Opmaak
+de: Layout
+ja: レイアウト
+es: Diseño
+it: Impaginazione
+zh: 页面布局
+pt: Layout
+
 [mars]
 
 @ Cibles
