@@ -8106,6 +8106,66 @@ it: Impaginazione
 zh: 页面布局
 pt: Layout
 
+@ {0} visites sur la période
+en: {0} visits in the period
+nl: {0} bezoeken in de periode
+de: {0} Besuche im Zeitraum
+ja: 期間中の訪問 {0} 回
+es: {0} visitas en el periodo
+it: {0} visite nel periodo
+zh: 期间内访问 {0} 次
+pt: {0} visitas no período
+
+@ Lieux d’où la page a été consultée pendant la période
+en: Places the page was viewed from during the period
+nl: Plaatsen van waaruit de pagina in de periode werd bekeken
+de: Orte, von denen aus die Seite im Zeitraum aufgerufen wurde
+ja: 期間中にページが閲覧された場所
+es: Lugares desde los que se consultó la página durante el periodo
+it: Luoghi da cui la pagina è stata consultata nel periodo
+zh: 期间内浏览本页的地点
+pt: Locais de onde a página foi consultada no período
+
+@ avant le 24/12/2026, seule la dernière visite de chaque lieu est connue
+en: before 24/12/2026, only the last visit of each place is known
+nl: vóór 24/12/2026 is alleen het laatste bezoek van elke plaats bekend
+de: vor dem 24.12.2026 ist nur der letzte Besuch jedes Ortes bekannt
+ja: 2026年12月24日以前は各地点の最終訪問日のみ判明
+es: antes del 24/12/2026, solo se conoce la última visita de cada lugar
+it: prima del 24/12/2026 è nota solo l’ultima visita di ogni luogo
+zh: 2026年12月24日之前，仅知每个地点的最后访问
+pt: antes de 24/12/2026, só se conhece a última visita de cada local
+
+@ {0} ouvertures de la page
+en: {0} page openings
+nl: {0} keer geopend
+de: {0} Seitenaufrufe
+ja: ページを開いた回数 {0}
+es: {0} aperturas de la página
+it: {0} aperture della pagina
+zh: 打开页面 {0} 次
+pt: {0} aberturas da página
+
+@ Ouvertures
+en: Openings
+nl: Geopend
+de: Aufrufe
+ja: 開いた回数
+es: Aperturas
+it: Aperture
+zh: 打开次数
+pt: Aberturas
+
+@ cliquez à nouveau pour revenir à la période
+en: click again to return to the period
+nl: klik nogmaals om terug te gaan naar de periode
+de: erneut klicken, um zum Zeitraum zurückzukehren
+ja: もう一度クリックすると期間表示に戻ります
+es: haga clic de nuevo para volver al periodo
+it: clicca di nuovo per tornare al periodo
+zh: 再次点击返回整个期间
+pt: clique novamente para voltar ao período
+
 [mars]
 
 @ Cibles

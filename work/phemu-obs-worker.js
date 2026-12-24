@@ -47,6 +47,8 @@ async function ready(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS sites (k TEXT PRIMARY KEY, lat REAL, lon REAL, name TEXT, cc TEXT, n INTEGER, first TEXT, last TEXT)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS visits (p TEXT, cc TEXT, n INTEGER, PRIMARY KEY (p, cc))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)'),
+    // jours de visite par lieu (lieu arrondi à 0,1°, nombre d'appareils du jour) — depuis le 24/12/2026
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS site_days (k TEXT, d TEXT, n INTEGER, PRIMARY KEY (k, d))'),
   ]);
   // colonne « dernière visite » des lieux (ajoutée une fois ; ignorée si elle existe déjà)
   try { await env.DB.prepare('ALTER TABLE sites ADD COLUMN lv TEXT').run(); } catch (_) {}
@@ -120,12 +122,18 @@ export default {
       if (!re.test(f) || !re.test(t) || f > t || (Date.parse(t) - Date.parse(f)) / 864e5 > 800) return json(req, { ok: false, error: 'dates' }, 400);
       const r = await env.DB.prepare('SELECT p, cc, n FROM visits WHERE p >= ? AND p <= ? ORDER BY p').bind('D' + f, 'D' + t).all();
       const since = ((await env.DB.prepare("SELECT v FROM meta WHERE k = 'since'").first()) || {}).v || today();
-      return json(req, { days: r.results.map(x => [x.p.slice(1), x.cc, x.n]), since }, 200, { 'Cache-Control': 'public, max-age=300' });
+      const o = await env.DB.prepare('SELECT p, cc, n FROM visits WHERE p >= ? AND p <= ? ORDER BY p').bind('S' + f, 'S' + t).all();
+      return json(req, { days: r.results.map(x => [x.p.slice(1), x.cc, x.n]), opens: o.results.map(x => [x.p.slice(1), x.cc, x.n]), since }, 200, { 'Cache-Control': 'public, max-age=300' });
     }
 
     if (req.method === 'GET' && url.pathname === '/sites') {
-      const r = await env.DB.prepare('SELECT lat, lon, name, cc, n, lv FROM sites').all();
-      const sites = r.results.map(s => [s.lat, s.lon, s.name, s.cc, s.n, s.lv || '']);
+      // ?from=AAAA-MM-JJ&to=AAAA-MM-JJ : seulement les lieux vus pendant la période (jours de visite ; avant le 24/12/2026, date de dernière visite) + nombre de visites du lieu sur la période
+      const re = /^\d{4}-\d{2}-\d{2}$/, f = url.searchParams.get('from') || '', t = url.searchParams.get('to') || '', per = re.test(f) && re.test(t) && f <= t;
+      const r = per
+        ? await env.DB.prepare(`SELECT s.lat, s.lon, s.name, s.cc, s.n, s.lv, COALESCE(SUM(sd.n), 0) AS pn FROM sites s LEFT JOIN site_days sd ON sd.k = s.k AND sd.d >= ? AND sd.d <= ?
+            GROUP BY s.k HAVING pn > 0 OR (s.lv >= ? AND s.lv <= ? AND s.lv <= '2026-12-24')`).bind(f, t, f, t).all()
+        : await env.DB.prepare('SELECT lat, lon, name, cc, n, lv FROM sites').all();
+      const sites = r.results.map(s => per ? [s.lat, s.lon, s.name, s.cc, s.n, s.lv || '', s.pn] : [s.lat, s.lon, s.name, s.cc, s.n, s.lv || '']);
       const d = today(), m = d.slice(0, 7);
       const sum = async p => ((await env.DB.prepare('SELECT COALESCE(SUM(n), 0) AS n FROM visits WHERE p = ?').bind(p).first()) || {}).n || 0;
       const nc = ((await env.DB.prepare("SELECT COUNT(*) AS n FROM visits WHERE p = 'ALL' AND cc <> 'XX'").first()) || {}).n || 0;
@@ -147,6 +155,16 @@ export default {
       await env.DB.prepare(`INSERT INTO sites (k, lat, lon, name, cc, n, first, last, lv) VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?)
         ON CONFLICT (k) DO UPDATE SET n = n + 1, last = excluded.last, lv = excluded.lv`)
         .bind(k, la, lo, clean(b.name, 60), clean(b.cc, 2).toUpperCase(), today(), today(), today()).run();
+      await env.DB.prepare('INSERT INTO site_days (k, d, n) VALUES (?, ?, 1) ON CONFLICT (k, d) DO NOTHING').bind(k, today()).run();
+      return json(req, { ok: true });
+    }
+
+    // ouvertures de la page (nouvel onglet ou réouverture de l'application, pas un rechargement) : 'S' + date, par pays ; appareils « non comptés » de l'auteur exclus
+    if (post && url.pathname === '/open') {
+      let b = {}; try { b = await req.json(); } catch (_) {}
+      if (b.me) return json(req, { ok: true });
+      const cc = clean((req.cf && req.cf.country) || 'XX', 2).toUpperCase() || 'XX';
+      await env.DB.prepare('INSERT INTO visits (p, cc, n) VALUES (?, ?, 1) ON CONFLICT (p, cc) DO UPDATE SET n = n + 1').bind('S' + today(), cc).run();
       return json(req, { ok: true });
     }
 
@@ -160,11 +178,12 @@ export default {
       if (b.a && !b.me) st.push(up('ALL'));
       // comptage interne par adresse (ancienne / nouvelle), lisible seulement dans la base D1, jamais renvoyé par l'API : 'HO' + date = xaviermeex.github.io, 'HN' + date = planetary-events.github.io
       { const o = req.headers.get('Origin') || ''; if (!b.me && o) st.push(up((o.includes('xaviermeex.github.io') ? 'HO' : o.includes('planetary-events.github.io') ? 'HN' : 'HX') + d)); }
-      // date de dernière visite du lieu de la carte (lieu arrondi à 0,1°, déjà enregistré ; aucun comptage par lieu)
+      // date de dernière visite et jour de visite du lieu de la carte (lieu arrondi à 0,1°, déjà enregistré) ; les appareils de l'auteur comptent aussi ici
       const lat = Number(b.lat), lon = Number(b.lon);
       if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
         const k = (Math.round(lat * 10) / 10).toFixed(1) + ',' + (Math.round(lon * 10) / 10).toFixed(1);
         st.push(env.DB.prepare('UPDATE sites SET lv = ? WHERE k = ?').bind(d, k));
+        st.push(env.DB.prepare('INSERT INTO site_days (k, d, n) SELECT ?, ?, 1 WHERE EXISTS (SELECT 1 FROM sites WHERE k = ?) ON CONFLICT (k, d) DO UPDATE SET n = n + 1').bind(k, d, k));
       }
       if (!st.length) return json(req, { ok: true });
       await env.DB.batch(st);
