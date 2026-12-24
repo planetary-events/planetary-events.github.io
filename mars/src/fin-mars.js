@@ -6,7 +6,7 @@
   if(!MARS) return;
   document.getElementById('campPanel').style.display='';
   { const wx=document.getElementById('wxPanel'), cp=document.getElementById('campPanel'); if(wx&&cp) cp.after(wx); }   // météo des prochaines nuits sous le bulletin de la campagne, avant la sélection
-  try{ document.getElementById('metaDesc').setAttribute('content',M_('Mars 2026-2027 : phase et face nocturne, méridien central, zone à aurores, saison martienne, météo dans la direction de Mars et bulletin d’alerte de la campagne d’observation des aurores et nuages martiens.')); const cl=document.querySelector('link[rel=canonical]'); if(cl) cl.href='https://planetary-events.github.io/?planet=mars'; }catch(_){}
+  try{ document.getElementById('metaDesc').setAttribute('content',M_('Mars 2026-2027 : phase et face nocturne, méridien central, zone à aurores, saison martienne, météo dans la direction de Mars et bulletin d’alerte de la campagne d’observation des aurores et nuages martiens.')); const cl=document.querySelector('link[rel=canonical]'); if(cl){ const lp=new URLSearchParams(location.search).get('lang'); cl.href='https://planetary-events.github.io/?planet=mars'+(lp&&LANGS[lp]?'&lang='+lp:''); } }catch(_){}
   // « Mars cette nuit » : globe animé de la nuit choisie
   const mn={A:null,w:null,play:null,range:pevRgGet('mars')}, mnCv=document.getElementById('mnCv'), mnSl=document.getElementById('mnSl');
   const mnIso=A=>{ const d=new Date(A+3600000+tzOff(A+3600000)*3600000); return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); };

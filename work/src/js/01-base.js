@@ -15,6 +15,12 @@ const I18N=JSON.parse(document.getElementById('i18n').textContent), TT=I18N[LANG
 function t(s,...a){ let r=s; if(LANG!=='fr'){ if(TT[s]!==undefined) r=TT[s]; else MISSING.add(s); } if(MARS){ const p=PW[LANG]||PW.fr; r=r.replace(p[0],p[1]); } return a.length? r.replace(/\{(\d)\}/g,(m,i)=>a[+i]) : r; }
 const LOCALE={fr:'fr-BE',en:'en-GB',nl:'nl-BE',de:'de-DE',es:'es-ES',it:'it-IT',pt:'pt-BR',ja:'ja-JP',zh:'zh-CN'}[LANG];
 document.documentElement.lang=LANG;
+/* adresse de référence (canonique) propre à chaque langue : ?lang=xx se déclare elle-même, la racine sans paramètre reste la page par défaut (x-default) ;
+   même chose pour l'adresse de partage. Une seule balise fixe pour toutes les langues faisait exclure ?lang=fr de l'index Google (21/12/2026). */
+try{ const q=new URLSearchParams(location.search), lp=q.get('lang'), pm=q.get('planet')==='mars', B='https://planetary-events.github.io/';
+  const ps=[]; if(pm) ps.push('planet=mars'); if(lp&&LANGS[lp]) ps.push('lang='+lp); const cu=B+(ps.length?'?'+ps.join('&'):'');
+  let c=document.querySelector('link[rel=canonical]'); if(!c){ c=document.createElement('link'); c.rel='canonical'; document.head.appendChild(c); } c.href=cu;
+  const o=document.querySelector('meta[property="og:url"]'); if(o) o.content=cu; }catch(_){}
 function i18nStatic(){
   if(LANG==='fr') return;
   document.querySelectorAll('[data-h]').forEach(el=>{ const k='h:'+el.dataset.h; if(TT[k]!==undefined) el.innerHTML=TT[k]; else MISSING.add(k); });
