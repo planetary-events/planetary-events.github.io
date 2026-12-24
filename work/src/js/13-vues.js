@@ -24,8 +24,10 @@
   let cur=null;
   const site=()=>{ try{ $('pevSite').textContent='📍 '+SITE.name; }catch(_){} };
   /* bouton de la nuit : « Cette nuit » pour la nuit en cours, sinon la nuit choisie (« Nuit du 1er janv. », « 1/1 » sur smartphone) */
-  const nightLab=()=>{ try{ const A=tonA(), cur=A===tonightStart(), d=new Date(A+DAY/2), el=nav.querySelector('.pvN'); if(!el) return;
-    const tx=cur?'🌙 '+t('Cette nuit'):`🌙 <span class="lf">${t('Nuit du {0}',fDay(A+DAY/2))}</span><span class="ls">${d.getDate()}/${d.getMonth()+1}</span>`;
+  const nightLab=()=>{ try{ const A=tonA(), nw=Date.now(), cur=nw>=A&&nw<A+DAY,   /* la nuit (de midi à midi) qui contient l'instant présent */ d1=new Date(A+3600000), d2=new Date(A+DAY-3600000), el=nav.querySelector('.pvN'); if(!el) return;
+    // même convention que les titres « nuit du 23 au 24 déc. » : le soir, puis le matin
+    const fm=new Intl.DateTimeFormat(LOCALE,{day:'numeric',month:'short'}), dn=new Intl.DateTimeFormat(LOCALE,{day:'numeric'});
+    const tx=cur?'🌙 '+t('Cette nuit'):`🌙 <span class="lf">${t('Nuit du {0} au {1}',d1.getMonth()===d2.getMonth()?dn.format(d1):fm.format(d1),fm.format(d2))}</span><span class="ls">${d1.getDate()}–${d2.getDate()}/${d2.getMonth()+1}</span>`;
     if(el.dataset.tx!==tx){ el.dataset.tx=tx; el.innerHTML=tx; } }catch(_){} };
   function show(k,noHash){ if(!V[k]) k='soir'; cur=k;
     for(const [v,els] of Object.entries(V)) els.forEach(e=>{ if(e) e.classList.toggle('pevHid',v!==k); });

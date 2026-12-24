@@ -143,9 +143,11 @@ async function obsOpenMap(ev){
     setTimeout(()=>obsLMap.invalidateSize(),60);
   }catch(_){ if(!obsLMap){ box.textContent=t('Carte indisponible (pas de connexion ?)'); } }
 }
+let OBS_LAST=null;
 /* sites de la carte ; per = [début, fin] : seulement les lieux vus pendant la période, avec leur nombre de visites */
 function obsDrawSites(data,per){ if(!obsLMap) return; const cnt=document.getElementById('obsCount');
   obsLMap.eachLayer(l=>{ if(l instanceof L.CircleMarker) obsLMap.removeLayer(l); });
+  OBS_LAST={sites:data.sites||[],per};
     /* sites : les lieux à moins de 10 km sont regroupés autour du premier lieu enregistré (pas de nombre d’observateurs : on ne sait pas compter des personnes) */
     const mine=obsKey(), [mla,mlo]=mine.split(',').map(Number), km=(a,b,c,d)=>{ const r=Math.PI/180, x=(d-b)*r*Math.cos((a+c)/2*r), y=(c-a)*r; return 6371*Math.hypot(x,y); };
     const S=[]; for(const [la,lo,nm,cc,,lv,pn] of (data.sites||[])){ const nn=x=>norm(String(x||'').split(',')[0]), g=S.find(q=>km(q.la,q.lo,la,lo)<12&&(!nm||!q.nms.length||q.nms.some(n=>nn(n)===nn(nm))));   /* même localité (ou lieu sans nom) : deux localités choisies différentes restent deux sites */   /* 10 km + marge d’arrondi : deux cases voisines de 0,1° (11 km nord-sud) fusionnent */ const key=la.toFixed(1)+','+lo.toFixed(1); if(g){ if(nm&&!g.nms.includes(nm)) g.nms.push(nm); if(!g.cc&&cc) g.cc=cc; g.keys.push(key); if(lv&&lv>(g.lv||'')) g.lv=lv; g.pn+=pn||0; continue; } S.push({la,lo,nms:nm?[nm]:[],cc,keys:[key],lv:lv||'',pn:pn||0}); }
@@ -154,9 +156,19 @@ function obsDrawSites(data,per){ if(!obsLMap) return; const cnt=document.getElem
     for(const q of S){ const me=q.keys.includes(mine);
       L.circleMarker([q.la,q.lo],{radius:6,color:me?'#1f9d55':'#b5651d',weight:1.5,fillColor:me?'#45d483':'#f5a142',fillOpacity:.75})
         .bindTooltip(`<b>${esc(q.nm||fmtCoord(q.la,q.lo))}</b>${q.cc?' ('+esc(ccName(q.cc))+')':''}${per&&q.pn?'<br>'+t('{0} visites sur la période',q.pn):''}${q.lv?'<br>'+t('dernière visite le {0}',fDate(Date.parse(q.lv+'T12:00:00Z'))):''}${me?'<br><i>'+t('Votre site')+'</i>':''}`,{direction:'top',offset:[0,-4],opacity:0.95}).addTo(obsLMap); }
+    obsCountryMarks(S,per);
     const ncc=new Set(S.map(q=>q.cc).filter(Boolean)).size;
     cnt.textContent=(per?t('Lieux d’où la page a été consultée pendant la période')+' · ':'')+(S.length>1?t('{0} sites d’observation dans {1} pays',S.length,ncc):t('{0} site d’observation dans {1} pays',S.length,ncc))+(OBS_MOI==='1'?' · '+t('cet appareil n’est pas compté'):OBS_MOI==='compte'?' · '+t('cet appareil compte au plus une visite par jour'):'')+(per&&per[0]<='2026-12-24'?' · '+t('avant le 24/12/2026, seule la dernière visite de chaque lieu est connue'):'');
 }
+/* visiteurs sans lieu enregistré : un repère discret par pays (sur la plus grande ville connue du pays), avec le nombre de visites non rattachées à un point
+   (période : visites du pays moins visites des lieux de ce pays ; « Tout » : pays sans aucun point). Rien de plus que le tableau par pays. */
+function obsCountryMarks(S,per){ try{ if(!obsLMap||!VIS.rows) return; const d=VIS.sel, inR=r=>d?r[0]===d:true, cc={};
+  for(const r of VIS.rows) if(inR(r)&&r[1]!=='XX') cc[r[1]]=(cc[r[1]]||0)+r[2];
+  const mapped={}, has=new Set(); for(const q of S){ if(!q.cc) continue; has.add(q.cc); mapped[q.cc]=(mapped[q.cc]||0)+(q.pn||0); }
+  for(const [c,n] of Object.entries(cc)){ const rest=per?n-(mapped[c]||0):(has.has(c)?0:n); if(rest<=0) continue;
+    const g=GZ.c.find(x=>x[3]===c); if(!g) continue;
+    L.circleMarker([g[1],g[2]],{radius:5,color:'#6f7fae',weight:1.2,dashArray:'2 2',fillColor:'#8fa0d0',fillOpacity:.35})
+      .bindTooltip(`<b>${ccName(c)}</b><br>${t('{0} visite(s), lieu non précisé',rest)}`,{direction:'top',offset:[0,-4],opacity:0.95}).addTo(obsLMap); } }catch(_){} }
 async function obsSitesFor(a,b){ try{ const d=await fetch(OBS_API.replace(/\/$/,'')+(a?`/sites?from=${a}&to=${b}`:'/sites'),{cache:'no-store'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }); obsDrawSites(d,a?[a,b]:null); }catch(_){} }
 /* visites par période : un appareil compte au plus une fois par jour ; données à partir de la mise en service du compteur */
 const VIS={a:null,b:null,days:null};

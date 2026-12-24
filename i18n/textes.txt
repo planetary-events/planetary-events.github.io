@@ -8176,6 +8176,16 @@ it: Notte del {0}
 zh: {0}之夜
 pt: Noite de {0}
 
+@ {0} visite(s), lieu non précisé
+en: {0} visit(s), location not given
+nl: {0} bezoek(en), plaats niet opgegeven
+de: {0} Besuch(e), Ort nicht angegeben
+ja: 訪問 {0} 回（場所未指定）
+es: {0} visita(s), lugar no indicado
+it: {0} visita/e, luogo non indicato
+zh: 访问 {0} 次，未指定地点
+pt: {0} visita(s), local não informado
+
 [mars]
 
 @ Cibles
