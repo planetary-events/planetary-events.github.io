@@ -4374,7 +4374,7 @@ requestAnimationFrame(()=>document.documentElement.classList.remove('pevBoot'));
   let cur=null;
   const site=()=>{ try{ $('pevSite').textContent='📍 '+SITE.name; }catch(_){} };
   /* bouton de la nuit : « Cette nuit » pour la nuit en cours, sinon la nuit choisie (« Nuit du 1er janv. », « 1/1 » sur smartphone) */
-  const nightLab=()=>{ try{ const A=tonA(), nw=Date.now(), cur=nw>=A&&nw<A+DAY,   /* la nuit (de midi à midi) qui contient l'instant présent */ d1=new Date(A+3600000), d2=new Date(A+DAY-3600000), el=nav.querySelector('.pvN'); if(!el) return;
+  const nightLab=()=>{ try{ const A=tonA(), cur=A===tonightStart(),   /* même règle que « Conditions cette nuit » et le bouton « Maintenant » : la nuit en cours tant que la fenêtre d'observation n'est pas finie, sinon la suivante */ d1=new Date(A+3600000), d2=new Date(A+DAY-3600000), el=nav.querySelector('.pvN'); if(!el) return;
     // même convention que les titres « nuit du 23 au 24 déc. » : le soir, puis le matin
     const fm=new Intl.DateTimeFormat(LOCALE,{day:'numeric',month:'short'}), dn=new Intl.DateTimeFormat(LOCALE,{day:'numeric'});
     const tx=cur?'🌙 '+t('Cette nuit'):`🌙 <span class="lf">${t('Nuit du {0} au {1}',d1.getMonth()===d2.getMonth()?dn.format(d1):fm.format(d1),fm.format(d2))}</span><span class="ls">${d1.getDate()}–${d2.getDate()}/${d2.getMonth()+1}</span>`;
