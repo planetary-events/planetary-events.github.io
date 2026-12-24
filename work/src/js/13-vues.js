@@ -6,7 +6,7 @@
   const V={ soir:[$('newAddr'),$('tonPanel'),$('jnPanel'),$('mnPanel'),$('campPanel')], nuits:[$('wxPanel')],
     phen:[flt,spot,cal,list,$('cards')], regl:[$('sitePanel'),meth] };
   const H={soir:'ce-soir',nuits:'prochaines-nuits',phen:'phenomenes',regl:'reglages'};
-  const lab={soir:'🌙 '+t('Ce soir'),nuits:`🌤 <span class="lf">${t('Prévisions météo')}</span><span class="ls">${t('Prévisions')}</span>`,phen:'🔭 '+t('Phénomènes'),regl:`⚙ <span class="lf">${t('Réglages & méthodes')}</span><span class="ls">${t('Réglages')}</span>`};
+  const lab={soir:'<span class="pvN">🌙 '+t('Cette nuit')+'</span>',nuits:`🌤 <span class="lf">${t('Prévisions météo')}</span><span class="ls">${t('Prévisions')}</span>`,phen:'🔭 '+t('Phénomènes'),regl:`⚙ <span class="lf">${t('Réglages & méthodes')}</span><span class="ls">${t('Réglages')}</span>`};
   const tip={nuits:t('météo et seeing des 14 prochaines nuits')};
   /* barre permanente : planète à gauche, vues au centre, vision nocturne / langue / lieu à droite (sur smartphone, les vues passent en bas) */
   const nav=document.createElement('nav'); nav.id='pevNav';
@@ -23,6 +23,10 @@
     const mb=$('mobileBtn'), sp=$('sitePanel'); if(mb&&sp){ const d=document.createElement('div'); d.className='small pevDisp'; d.innerHTML=`<b>${t('Mise en page')}</b> `; d.appendChild(mb); sp.appendChild(d); } }
   let cur=null;
   const site=()=>{ try{ $('pevSite').textContent='📍 '+SITE.name; }catch(_){} };
+  /* bouton de la nuit : « Cette nuit » pour la nuit en cours, sinon la nuit choisie (« Nuit du 1er janv. », « 1/1 » sur smartphone) */
+  const nightLab=()=>{ try{ const A=tonA(), cur=A===tonightStart(), d=new Date(A+DAY/2), el=nav.querySelector('.pvN'); if(!el) return;
+    const tx=cur?'🌙 '+t('Cette nuit'):`🌙 <span class="lf">${t('Nuit du {0}',fDay(A+DAY/2))}</span><span class="ls">${d.getDate()}/${d.getMonth()+1}</span>`;
+    if(el.dataset.tx!==tx){ el.dataset.tx=tx; el.innerHTML=tx; } }catch(_){} };
   function show(k,noHash){ if(!V[k]) k='soir'; cur=k;
     for(const [v,els] of Object.entries(V)) els.forEach(e=>{ if(e) e.classList.toggle('pevHid',v!==k); });
     nav.querySelectorAll('button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k&&b.id!=='pevSite'));
@@ -36,5 +40,5 @@
   const sIV=Element.prototype.scrollIntoView; Element.prototype.scrollIntoView=function(...a){ const v=viewOf(this); if(v&&v!==cur) show(v); return sIV.apply(this,a); };
   const fromHash=()=>{ const h=location.hash.slice(1); return Object.keys(H).find(k=>H[k]===h); };
   addEventListener('hashchange',()=>{ const k=fromHash(); if(k&&k!==cur) show(k,true); });
-  show(fromHash()||'soir',true); setInterval(site,3000);
+  show(fromHash()||'soir',true); setInterval(site,3000); setInterval(nightLab,700); nightLab();
 })();

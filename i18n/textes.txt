@@ -8166,6 +8166,16 @@ it: clicca di nuovo per tornare al periodo
 zh: 再次点击返回整个期间
 pt: clique novamente para voltar ao período
 
+@ Nuit du {0}
+en: Night of {0}
+nl: Nacht van {0}
+de: Nacht vom {0}
+ja: {0}の夜
+es: Noche del {0}
+it: Notte del {0}
+zh: {0}之夜
+pt: Noite de {0}
+
 [mars]
 
 @ Cibles
