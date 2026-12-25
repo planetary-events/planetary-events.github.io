@@ -8186,6 +8186,16 @@ it: {0} visita/e, luogo non indicato
 zh: 访问 {0} 次，未指定地点
 pt: {0} visita(s), local não informado
 
+@ {0} à venir
+en: {0} upcoming
+nl: {0} komend
+de: {0} bevorstehend
+ja: 今後 {0} 件
+es: {0} próximos
+it: {0} in arrivo
+zh: 即将 {0} 个
+pt: {0} próximos
+
 [mars]
 
 @ Cibles

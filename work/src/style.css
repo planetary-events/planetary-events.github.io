@@ -361,10 +361,18 @@ body.mobile #bullDet[open] .bsChev{transform:rotate(180deg)}
 #pevNav .ls{display:none}
 .pevExp{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 10px}.pevDisp{margin-top:10px}
 .wxev{margin-top:6px;padding-top:5px;border-top:1px dashed #24325c;line-height:1.45}.wxev .dim{opacity:.7}
-body.mobile #pevNav{flex-wrap:nowrap;gap:6px;padding:6px 8px}
+body.mobile #pevNav{flex-wrap:wrap;gap:5px;padding:5px 8px;transition:transform .2s}
+body.mobile #pevNav.hid{transform:translateY(-110%)}
 body.mobile #pevNav .pvR{gap:4px}body.mobile #pevNav select{max-width:92px;font-size:12px;padding:4px}body.mobile #pevNav .btn{font-size:12px;padding:5px 8px}body.mobile #pevNav .pswitch a{padding:5px 9px;font-size:13px}
-body.mobile #pevNav .pvV{position:fixed;left:0;right:0;bottom:0;z-index:41;justify-content:space-around;gap:2px;flex-wrap:nowrap;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:rgba(7,11,24,.97);border-top:1px solid #1c2747}
-body.mobile #pevNav .pvV button{padding:6px 6px;font-size:12px;border-radius:10px;white-space:nowrap;flex:1}
+body.mobile #pevNav .pvV{order:3;width:100%;justify-content:space-between;gap:3px;flex-wrap:nowrap}
+body.mobile #pevNav .pvV button{padding:6px 3px;font-size:11.5px;border-radius:10px;white-space:nowrap;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis}
 body.mobile #pevNav .lf{display:none} body.mobile #pevNav .ls{display:inline}
 body.mobile #pevNav #pevSite{display:none}
-body.mobile .wrap{padding-bottom:64px}
+
+/* sections repliables */
+.pevSec{margin:0 0 12px}
+.pevSecH{display:flex;align-items:baseline;gap:8px;cursor:pointer;padding:10px 14px;background:#0f1730;border:1px solid #22305a;border-radius:10px;font-size:16px;user-select:none}
+.pevSecH:hover{border-color:#3b5394}.pevSecH .ar{transition:transform .15s;color:#7f93c8}.pevSec.open>.pevSecH .ar{transform:rotate(90deg)}
+.pevSecH .pevSum{color:#8ea0c9;font-size:13px;font-weight:normal}
+.pevSec>.pevSecB{display:none;margin-top:10px}.pevSec.open>.pevSecB{display:block}
+.pevSec.open>.pevSecH{background:#132044}

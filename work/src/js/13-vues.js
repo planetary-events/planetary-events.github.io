@@ -1,5 +1,5 @@
 
-/* ===== maquette : quatre vues (Ce soir, Prochaines nuits, Phénomènes, Réglages & méthodes) avec barre de navigation ===== */
+/* ===== quatre sections (Ce soir, Prochaines nuits, Phénomènes, Réglages & méthodes) avec barre de navigation ===== */
 (()=>{ const W=document.querySelector('.wrap'); if(!W) return; const $=id=>document.getElementById(id);
   const flt=$('fltPanel'), cal=flt&&flt.nextElementSibling, list=cal&&cal.nextElementSibling, meth=W.querySelector('.panel.methods');
   const spot=$('spotPanel'); if(flt&&spot) flt.after(spot);   // réglages des taches (GTR, BA, objet) avec les phénomènes, juste sous les filtres
@@ -13,7 +13,7 @@
   nav.innerHTML=`<span class="pvL"></span><span class="pvV">`+Object.keys(V).map(k=>`<button data-v="${k}"${tip[k]?` title="${tip[k]}"`:''}>${lab[k]}</button>`).join('')+`</span><span class="pvR"><button id="pevSite" data-v="regl" title="${t('Changer de lieu')}"></button></span>`;
   W.parentNode.insertBefore(nav,W);
   /* les barres collantes (date et curseur de « … cette nuit », en-têtes de la liste) se placent sous la barre de navigation */
-  const navH=()=>{ try{ document.documentElement.style.setProperty('--navH',nav.getBoundingClientRect().height+'px'); }catch(_){} };
+  const navH=()=>{ try{ if(!nav.classList.contains('hid')) document.documentElement.style.setProperty('--navH',nav.getBoundingClientRect().height+'px'); }catch(_){} };
   addEventListener('resize',navH); try{ new ResizeObserver(navH).observe(nav); }catch(_){} setTimeout(navH,0);
   { const L=nav.querySelector('.pvL'), Rr=nav.querySelector('.pvR'), ps=document.querySelector('.pswitch');
     if(ps) L.appendChild(ps); ['instBtn','langSel','nightBtn'].forEach(id=>{ const e=$(id); if(e) Rr.insertBefore(e,$('pevSite')); });
@@ -21,26 +21,52 @@
     const h2=list&&list.querySelector('h2'); if(h2){ const ex=document.createElement('div'); ex.className='pevExp'; ['csvBtn','icsAllBtn'].forEach(id=>{ const e=$(id); if(e) ex.appendChild(e); }); h2.after(ex); }
     // mise en page smartphone / ordinateur : dans les réglages
     const mb=$('mobileBtn'), sp=$('sitePanel'); if(mb&&sp){ const d=document.createElement('div'); d.className='small pevDisp'; d.innerHTML=`<b>${t('Mise en page')}</b> `; d.appendChild(mb); sp.appendChild(d); } }
-  let cur=null;
-  const site=()=>{ try{ $('pevSite').textContent='📍 '+SITE.name; }catch(_){} };
-  /* bouton de la nuit : « Cette nuit » pour la nuit en cours, sinon la nuit choisie (« Nuit du 1er janv. », « 1/1 » sur smartphone) */
-  const nightLab=()=>{ try{ const A=tonA(), cur=A===tonightStart(),   /* même règle que « Conditions cette nuit » et le bouton « Maintenant » : la nuit en cours tant que la fenêtre d'observation n'est pas finie, sinon la suivante */ d1=new Date(A+3600000), d2=new Date(A+DAY-3600000), el=nav.querySelector('.pvN'); if(!el) return;
-    // même convention que les titres « nuit du 23 au 24 déc. » : le soir, puis le matin
-    const fm=new Intl.DateTimeFormat(LOCALE,{day:'numeric',month:'short'}), dn=new Intl.DateTimeFormat(LOCALE,{day:'numeric'});
-    const tx=cur?'🌙 '+t('Cette nuit'):`🌙 <span class="lf">${t('Nuit du {0} au {1}',d1.getMonth()===d2.getMonth()?dn.format(d1):fm.format(d1),fm.format(d2))}</span><span class="ls">${d1.getDate()}–${d2.getDate()}/${d2.getMonth()+1}</span>`;
-    if(el.dataset.tx!==tx){ el.dataset.tx=tx; el.innerHTML=tx; } }catch(_){} };
-  function show(k,noHash){ if(!V[k]) k='soir'; cur=k;
-    for(const [v,els] of Object.entries(V)) els.forEach(e=>{ if(e) e.classList.toggle('pevHid',v!==k); });
-    nav.querySelectorAll('button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k&&b.id!=='pevSite'));
-    if(k==='nuits'){ const d=$('wxDet'); if(d&&!d.open) d.open=true; }
-    if(!noHash) history.replaceState(null,'',location.pathname+location.search+'#'+H[k]);
-    site(); try{ window.dispatchEvent(new Event('resize')); }catch(_){} if(k==='phen') try{ drawChart(); }catch(_){} }
-  window.pevView=show;
-  nav.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(b){ show(b.dataset.v); scrollTo({top:0}); } });
-  /* un lien interne (ouvrir une nuit, un phénomène) qui vise un cadre d'une autre vue bascule d'abord sur cette vue */
-  const viewOf=el=>{ for(const [v,els] of Object.entries(V)) if(els.some(p=>p&&p.contains(el))) return v; return null; };
-  const sIV=Element.prototype.scrollIntoView; Element.prototype.scrollIntoView=function(...a){ const v=viewOf(this); if(v&&v!==cur) show(v); return sIV.apply(this,a); };
+  /* sections : une seule page continue ; « Cette nuit » ouverte, les autres repliées sur leur titre (état retenu par navigateur) ;
+     les boutons du menu ouvrent la section et la font défiler sous la barre */
+  const secLab={soir:'🌙 '+t('Cette nuit'),nuits:'🌤 '+t('Prévisions météo'),phen:'🔭 '+t('Phénomènes'),regl:'⚙ '+t('Réglages & méthodes')};
+  let OPEN={soir:1}; try{ const o=JSON.parse(localStorage.getItem('phemuSecs')||'null'); if(o&&typeof o==='object') OPEN=o; }catch(_){}
+  const SEC={}, first=W.firstChild;
+  for(const k of Object.keys(V)){ const sc=document.createElement('section'); sc.className='pevSec'; sc.id='sec-'+H[k];
+    sc.innerHTML=`<div class="pevSecH" role="button" tabindex="0" aria-expanded="false"><span class="ar">▸</span><b>${secLab[k]}</b><span class="pevSum"></span></div><div class="pevSecB"></div>`;
+    W.insertBefore(sc,first); const B=sc.querySelector('.pevSecB'); V[k].forEach(e=>{ if(e) B.appendChild(e); }); SEC[k]=sc;
+    sc.querySelector('.pevSecH').addEventListener('click',()=>setOpen(k,!sc.classList.contains('open')));
+    sc.querySelector('.pevSecH').addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setOpen(k,!sc.classList.contains('open')); } }); }
+  function setOpen(k,o,noSave){ const sc=SEC[k]; if(!sc) return; sc.classList.toggle('open',!!o); sc.querySelector('.pevSecH').setAttribute('aria-expanded',o?'true':'false');
+    if(o){ OPEN[k]=1; if(k==='nuits'){ const d=$('wxDet'); if(d&&!d.open) d.open=true; } setTimeout(()=>{ try{ dispatchEvent(new Event('resize')); }catch(_){} if(k==='phen') try{ drawChart(); }catch(_){} },30); }
+    else delete OPEN[k];
+    if(!noSave) try{ localStorage.setItem('phemuSecs',JSON.stringify(OPEN)); }catch(_){} }
+  for(const k of Object.keys(V)) setOpen(k,!!OPEN[k],true);
+  const goSec=(k,noHash)=>{ if(!SEC[k]) return; setOpen(k,true); const y=SEC[k].getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navH'))||0)-4;
+    scrollTo({top:Math.max(0,y),behavior:'smooth'}); if(!noHash) history.replaceState(null,'',location.pathname+location.search+'#'+H[k]); };
+  window.pevView=goSec;
+  nav.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(b) goSec(b.dataset.v); });
+  /* bouton actif : la section en cours de lecture */
+  const act=()=>{ const top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navH'))||0)+40; let k='soir';
+    for(const v of Object.keys(V)) if(SEC[v].getBoundingClientRect().top<=top) k=v;
+    nav.querySelectorAll('button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k&&b.id!=='pevSite')); };
+  addEventListener('scroll',act,{passive:true});
+  /* un lien interne (ouvrir une nuit, un phénomène) qui vise un cadre d'une section repliée l'ouvre d'abord */
+  const secOf=el=>{ for(const [v,sc] of Object.entries(SEC)) if(sc.contains(el)) return v; return null; };
+  const sIV=Element.prototype.scrollIntoView; Element.prototype.scrollIntoView=function(...a){ const v=secOf(this); if(v&&!SEC[v].classList.contains('open')) setOpen(v,true); return sIV.apply(this,a); };
   const fromHash=()=>{ const h=location.hash.slice(1); return Object.keys(H).find(k=>H[k]===h); };
-  addEventListener('hashchange',()=>{ const k=fromHash(); if(k&&k!==cur) show(k,true); });
-  show(fromHash()||'soir',true); setInterval(site,3000); setInterval(nightLab,700); nightLab();
+  addEventListener('hashchange',()=>{ const k=fromHash(); if(k) goSec(k,true); });
+  /* résumés des sections repliées */
+  const site=()=>{ try{ $('pevSite').textContent='📍 '+SITE.name; }catch(_){} };
+  const sums=()=>{ try{ const n=Date.now(), up=(typeof EV!=='undefined'?EV:[]).filter(e=>e.k!=='NIGHT'&&e.k!=='GTR'&&(e.t1||e.tm)>n).length;   // sans les passages des taches, très nombreux
+    const S={soir:'',nuits:t('14 nuits'),phen:up?t('{0} à venir',up):'',regl:'📍 '+SITE.name};
+    for(const k of Object.keys(S)){ const el=SEC[k].querySelector('.pevSum'); const tx=S[k]?'— '+S[k]:''; if(el.textContent!==tx) el.textContent=tx; } }catch(_){} };
+  /* bouton de la nuit : « Cette nuit » pour la nuit en cours, sinon la nuit choisie (même règle que « Cette nuit » du cadre) */
+  const nightLab=()=>{ try{ const A=tonA(), cur=A===tonightStart(), d1=new Date(A+3600000), d2=new Date(A+DAY-3600000), el=nav.querySelector('.pvN'); if(!el) return;
+    const fm=new Intl.DateTimeFormat(LOCALE,{day:'numeric',month:'short'}), dn=new Intl.DateTimeFormat(LOCALE,{day:'numeric'});
+    const lf=t('Nuit du {0} au {1}',d1.getMonth()===d2.getMonth()?dn.format(d1):fm.format(d1),fm.format(d2));
+    const tx=cur?'🌙 '+t('Cette nuit'):`🌙 <span class="lf">${lf}</span><span class="ls">${d1.getDate()}–${d2.getDate()}/${d2.getMonth()+1}</span>`;
+    if(el.dataset.tx!==tx){ el.dataset.tx=tx; el.innerHTML=tx; const h=SEC.soir.querySelector('.pevSecH b'); if(h) h.textContent='🌙 '+(cur?t('Cette nuit'):lf); } }catch(_){} };
+  /* smartphone : la barre se replie quand on descend, réapparaît dès qu'on remonte */
+  let lastY=scrollY;
+  addEventListener('scroll',()=>{ if(!document.body.classList.contains('mobile')){ nav.classList.remove('hid'); return; } const y=scrollY;
+    if(y>lastY+8&&y>160){ if(!nav.classList.contains('hid')){ nav.classList.add('hid'); document.documentElement.style.setProperty('--navH','0px'); } }
+    else if(y<lastY-8){ if(nav.classList.contains('hid')){ nav.classList.remove('hid'); navH(); } }
+    lastY=y; },{passive:true});
+  { const k=fromHash(); if(k&&k!=='soir') setTimeout(()=>goSec(k,true),300); }
+  site(); sums(); act(); setInterval(()=>{ site(); sums(); },3000); setInterval(nightLab,700); nightLab();
 })();
