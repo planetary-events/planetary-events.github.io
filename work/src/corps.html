@@ -7,7 +7,7 @@
     <h1>Phénomènes mutuels des satellites galiléens et événements du système jovien — saison 2026-2027</h1>
     <div class="sub" data-h="hsub">Occultations et éclipses entre Io, Europe, Ganymède et Callisto, doubles transits sur le globe de Jupiter · visibilité calculée pour <b class="siteName">Liège</b> (<span id="siteCoord"></span>) · heures en <b id="tzName"></b></div>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+  <div id="hdrBtns" style="display:none;gap:8px;flex-wrap:wrap;align-items:center">   <!-- boutons répartis au chargement dans la barre de navigation, les exports et les réglages : jamais affichés ici -->
     <span class="pswitch"><a href="?planet=jupiter" id="pJ">Jupiter</a><a href="?planet=mars" id="pM">Mars</a></span>
     <select id="langSel" title="Langue / Language" aria-label="Langue / Language"></select>
     <button class="btn" id="nightBtn" title="Vision nocturne : toute la page en rouge sombre pour préserver l’adaptation à l’obscurité">🔴 Vision nocturne</button>
@@ -274,7 +274,7 @@
   </div>
 </div>
 <footer class="foot">
-  <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 24 décembre 2026<br>
+  <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 25 décembre 2026<br>
   Données : IMCCE / Observatoire de Paris (MULTI-SAT, éphémérides des phénomènes des satellites galiléens) · BAA / JUPOS (Grande Tache Rouge) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · théorie E5 (Lieske) et méthodes de J. Meeus · cartes de surface : Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong ; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0 ; ItzImcool, CC BY 4.0 ; J. van Vliet, CC BY-SA ; FarGetaNik, CC BY-NC-SA)</span><br>
   <a href="#" id="obsOpen2" style="display:none;margin-right:14px">🌍 Carte des sites d’observation</a><span style="display:none;margin-right:14px">Cet appareil : <select id="obsMoi" style="font-size:12px"><option value="v">visiteur</option><option value="compte">auteur, compté 1×/jour</option><option value="1">auteur, non compté</option></select></span><a href="#" id="resetAll">Réinitialiser tous les réglages mémorisés</a>
 </footer>
