@@ -88,6 +88,7 @@ tr.past{opacity:.5}
 .s1{color:var(--io)}.s2{color:var(--eu)}.s3{color:var(--ga)}.s4{color:var(--ca)}
 #count{color:var(--mut);font-size:14px;margin-left:8px}
 .tablewrap{max-height:70vh;overflow:auto}
+.tablewrap th,#obsMap th,#detail th{top:0}   /* tableaux dans un cadre qui défile lui-même : en-tête collé en haut du cadre, pas sous la barre de navigation */
 /* détail */
 #obsMap{position:fixed;inset:0;background:#050814cc;display:none;z-index:45;overflow:auto;padding:24px}
 #obsMap .box{background:var(--panel);border:1px solid #33457a;border-radius:14px;max-width:1100px;margin:0 auto;padding:14px 18px}

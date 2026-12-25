@@ -8196,6 +8196,16 @@ it: {0} in arrivo
 zh: 即将 {0} 个
 pt: {0} próximos
 
+@ Calendrier
+en: Calendar
+nl: Kalender
+de: Kalender
+ja: カレンダー
+es: Calendario
+it: Calendario
+zh: 日历
+pt: Calendário
+
 [mars]
 
 @ Cibles
