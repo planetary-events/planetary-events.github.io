@@ -6,7 +6,7 @@
   const V={ soir:[$('newAddr'),$('tonPanel'),$('jnPanel'),$('mnPanel'),$('campPanel')], nuits:[$('wxPanel')],
     phen:[flt,spot,cal,list,$('cards')], regl:[$('sitePanel'),meth] };
   const H={soir:'ce-soir',nuits:'prochaines-nuits',phen:'phenomenes',regl:'reglages'};
-  const lab={soir:'<span class="pvN">🌙 '+t('Cette nuit')+'</span>',nuits:`🌤 <span class="lf">${t('Prévisions météo')}</span><span class="ls">${t('Prévisions')}</span>`,phen:(typeof MARS!=='undefined'&&MARS?'📅 '+t('Calendrier'):'🔭 '+t('Phénomènes')),regl:`⚙ <span class="lf">${t('Réglages & méthodes')}</span><span class="ls">${t('Réglages')}</span>`};
+  const lab={soir:'<span class="pvN">🌙 '+t('Cette nuit')+'</span>',nuits:`🌤 <span class="lf">${t('Prévisions météo')}</span><span class="ls">${t('Prévisions')}</span>`,phen:(typeof MARS!=='undefined'&&MARS?'📅 '+t('Calendrier'):'📅 '+t('Phénomènes')),regl:`⚙ <span class="lf">${t('Réglages & méthodes')}</span><span class="ls">${t('Réglages')}</span>`};
   const tip={nuits:t('météo et seeing des 14 prochaines nuits')};
   /* barre permanente : planète à gauche, vues au centre, vision nocturne / langue / lieu à droite (sur smartphone, les vues passent en bas) */
   const nav=document.createElement('nav'); nav.id='pevNav';
@@ -23,7 +23,7 @@
     const mb=$('mobileBtn'), sp=$('sitePanel'); if(mb&&sp){ const d=document.createElement('div'); d.className='small pevDisp'; d.innerHTML=`<b>${t('Mise en page')}</b> `; d.appendChild(mb); sp.appendChild(d); } }
   /* sections : une seule page continue ; « Cette nuit » ouverte, les autres repliées sur leur titre (état retenu par navigateur) ;
      les boutons du menu ouvrent la section et la font défiler sous la barre */
-  const secLab={soir:'🌙 '+t('Cette nuit'),nuits:'🌤 '+t('Prévisions météo'),phen:(typeof MARS!=='undefined'&&MARS?'📅 '+t('Calendrier des événements'):'🔭 '+t('Phénomènes')),regl:'⚙ '+t('Réglages & méthodes')};   // Mars : passages au méridien, pas de « phénomènes »
+  const secLab={soir:'🌙 '+t('Cette nuit'),nuits:'🌤 '+t('Prévisions météo'),phen:(typeof MARS!=='undefined'&&MARS?'📅 '+t('Calendrier des événements'):'📅 '+t('Phénomènes')),regl:'⚙ '+t('Réglages & méthodes')};   // Mars : passages au méridien, pas de « phénomènes »
   let OPEN={soir:1}; try{ const o=JSON.parse(localStorage.getItem('phemuSecs')||'null'); if(o&&typeof o==='object') OPEN=o; }catch(_){}
   const SEC={}, first=W.firstChild;
   for(const k of Object.keys(V)){ const sc=document.createElement('section'); sc.className='pevSec'; sc.id='sec-'+H[k];

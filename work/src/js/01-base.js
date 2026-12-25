@@ -233,7 +233,7 @@ function buildGTR(){ EV.length=NBASE+NTR; const end=T0+NDAYS*DAY; let t=T0;
   while(t<end){ let dl=((grsL(t)-cmII(t))%360+360)%360; let tr=t+dl/870.27*DAY; tr+=wrap180(grsL(tr)-cmII(tr))/870.27*DAY; tr+=wrap180(grsL(tr)-cmII(tr))/870.27*DAY;
     const hw=90/870.27*DAY; // demi-rotation : du bord est au méridien
     if(tr>=T0&&tr<end) EV.push({id:EV.length,k:'GTR',t1:tr-hw,t2:tr+hw,tm:tr,dur:2*hw/60000,src:'calc'}); t=tr+0.2*DAY; }
-  for(const f of ['BA','OBJ']){ if(!SPOTS[f]) continue; t=T0;
+  for(const f of SPOTK){ if(!SPOTS[f]) continue; t=T0;
     while(t<end){ const L=ts=>spotLon(f,ts); let dl=((L(t)-cmII(t))%360+360)%360; let tr=t+dl/870.27*DAY; tr+=wrap180(L(tr)-cmII(tr))/870.27*DAY; tr+=wrap180(L(tr)-cmII(tr))/870.27*DAY;
       const hw=90/870.27*DAY; if(tr>=T0&&tr<end) EV.push({id:EV.length,k:'GTR',f,t1:tr-hw,t2:tr+hw,tm:tr,dur:2*hw/60000,src:'calc'}); t=tr+0.2*DAY; } } }
 function computeMutIn(){ const MU=EV.filter(m=>m.k==='OC'||m.k==='EC');

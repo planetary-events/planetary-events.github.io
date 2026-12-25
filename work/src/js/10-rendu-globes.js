@@ -225,7 +225,7 @@ function drawTimelineW(e,ts){
   x.fillStyle='rgba(197,140,255,.10)'; x.fillRect(X(Math.max(a,e.t1)),2,Math.max(2,X(Math.min(b,e.t2))-X(Math.max(a,e.t1))),h-24);
   const marks=[]; const addTr=(trf,col,lab)=>{ for(let q=a-0.5*DAY;q<=b+0.5*DAY;q+=0.4*DAY){ const tr=trf(q); if(tr>=a&&tr<=b&&!marks.some(m=>m.lab===lab&&Math.abs(m.tr-tr)<3600000)) marks.push({tr,col,lab}); } };
   if(GRS.show) addTr(grsTransit,'#e07a5f',t('GTR'));
-  for(const f of ['BA','OBJ']){ const S=SPOTS[f]; if(S&&S.show) addTr(q=>spotTransit(f,q),f==='BA'?'#e8c39e':'#5ad1ff',f==='BA'?'BA':(S.name||t('Objet'))); }
+  for(const f of SPOTK){ const S=SPOTS[f]; if(S&&S.show) addTr(q=>spotTransit(f,q),f==='BA'?'#e8c39e':objCol(f),f==='BA'?'BA':(S.name||t('Objet'))); }
   for(const m of marks){ x.strokeStyle=m.col; x.setLineDash([4,3]); x.beginPath(); x.moveTo(X(m.tr),2); x.lineTo(X(m.tr),h-22); x.stroke(); x.setLineDash([]);
     x.fillStyle=m.col; x.font='bold 10.5px system-ui'; x.textAlign='center'; x.fillText(m.lab,X(m.tr),h-24); }
   for(const r of WJE){ for(const [tt,sym] of [[r[1],'▼'],[r[2],'▲']]){ if(!tt||tt<a||tt>b) continue; x.strokeStyle='#cfd8e3'; x.setLineDash([2,3]); x.beginPath(); x.moveTo(X(tt),2); x.lineTo(X(tt),h-22); x.stroke(); x.setLineDash([]);

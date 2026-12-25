@@ -46,8 +46,8 @@ const MF={SYR:{n:'Syrtis Major',lon:290,lat:8,c:'#62c48e',l:'#a8e8c4'},OLY:{n:'O
   ELY:{n:'Elysium',lon:213,lat:25,c:'#5ad1ff',l:'#9fe6ff'},ACI:{n:'Mare Acidalium',lon:30,lat:45,c:'#9aa7c7',l:'#d0d8ee'},CRU:{n:M_('Zone à aurores face à la Terre'),lon:180,lat:-50,c:'#ff7ad9',l:'#ffc2ee'},
   CRN:{n:M_('Zone à aurores visible côté nuit'),c:'#9b6dff',l:'#d1bcff'},KEY:{n:M_('Dates clés'),c:'#ffd27a',l:'#ffe6a8'},ALR:{n:M_('Alertes aurores (COMEA)'),c:'linear-gradient(90deg,#d3e8d3,#eef2b8,#fbd08a,#ee8f83)',l:'#fbd08a'}};
 const MFEAT=[['Syrtis Major',8,290],['Hellas',-42,290],['Olympus Mons',18,134],['Tharsis',0,112],['Valles Marineris',-12,60],['Solis Lacus',-26,85],['Mare Acidalium',45,30],['Sinus Meridiani',-3,0],['Elysium',25,213],['Utopia',47,248],['Mare Sirenum',-30,155],['Mare Cimmerium',-20,215],['Argyre',-50,43]];
-function fcol(f,light){ if(MARS&&MF[f]) return light?MF[f].l:MF[f].c; return f==='BA'?(light?'#f5dcc0':'#e8c39e'):f==='OBJ'?(light?'#9fe6ff':'#5ad1ff'):(light?'#ffb39c':'#e07a5f'); }
-function ftag(f){ if(MARS&&MF[f]) return f==='KEY'?'Mars':(f==='CRN'||f==='CRU')?M_('Aurores'):M_('Méridien central'); return f==='BA'?t('Ovale BA'):t('Objet'); }
+function fcol(f,light){ if(MARS&&MF[f]) return light?MF[f].l:MF[f].c; return f==='BA'?(light?'#f5dcc0':'#e8c39e'):isObj(f)?objCol(f,light):(light?'#ffb39c':'#e07a5f'); }
+function ftag(f){ if(MARS&&MF[f]) return f==='KEY'?'Mars':(f==='CRN'||f==='CRU')?M_('Aurores'):M_('Méridien central'); return f==='BA'?t('Ovale BA'):spotName(f); }
 /* Fenêtre de visibilité d’une formation : son centre est à moins de 70° du centre du disque (un peu après le bord)
    et le Soleil y est à au moins 10° au-dessus de l’horizon martien (un peu avant le terminateur). Le bord ou le terminateur
    limite le début ou la fin selon la phase (avant ou après l’opposition). */

@@ -12,7 +12,7 @@ document.getElementById('csvBtn').onclick=()=>{
 function planetSlug(){ return (typeof MARS!=='undefined'&&MARS)?'mars':'jupiter'; }
 function siteSlug(){ return norm(SITE.name).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'site'; }
 function fileBase(e,t0){ const J={OC:'occultation',EC:'eclipse',DT:'double-transit',TR:'transit',JE:'eclipse-par-jupiter',NIGHT:'nuit'}, M={SYR:'syrtis-major',OLY:'olympus-mons',VAL:'valles-marineris',ELY:'elysium',ACI:'mare-acidalium',CRU:'aurores-face-terre',CRN:'aurores-cote-nuit',KEY:'date-cle'};
-  let ty=e.k==='NIGHT'?'nuit':(planetSlug()==='mars'?(M[e.f]||'mars'):(e.k==='GTR'?(e.f==='BA'?'ovale-ba':e.f==='OBJ'?'objet':'gtr'):(J[e.k]||String(e.k).toLowerCase())));
+  let ty=e.k==='NIGHT'?'nuit':(planetSlug()==='mars'?(M[e.f]||'mars'):(e.k==='GTR'?(e.f==='BA'?'ovale-ba':isObj(e.f)?'objet':'gtr'):(J[e.k]||String(e.k).toLowerCase())));
   const d=new Date(t0+tzOff(t0)*3600000).toISOString().slice(0,16).replace(/[-:]/g,'').replace('T','_');
   return planetSlug()+'_'+ty+'_'+(e.k==='NIGHT'?d.slice(0,8):d)+'_'+siteSlug(); }
 function dlBlob(txt,name,type){ const b=new Blob([txt],{type}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }

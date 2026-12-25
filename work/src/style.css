@@ -117,7 +117,8 @@ body.mobile #obsLeaflet{height:calc(100vh - 170px)}
 .foot{max-width:1500px;margin:0 auto;padding:6px 24px 30px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.6}
 .foot b{color:var(--txt)}
 body.mobile .foot{padding:6px 12px 24px}
-.spotgrid{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;margin-top:10px}
+.spotgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px;margin-top:10px;align-items:start}
+.spotgrid>.spotbox:nth-child(3){grid-column:2;grid-row:1 / span 2}
 .spotbox{background:var(--panel2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;font-size:14px}
 .spotbox h4{margin:0;font-size:14px}
 .spotbox>.btn{align-self:flex-start}
@@ -147,8 +148,8 @@ body.mobile .wxctl label{width:100%}body.mobile .wxctl select{flex:1;width:0}.wx
 #wxDet[open] summary::before,#spotDet[open] summary::before{transform:rotate(90deg)}
 #wxDet summary .sbtn,#spotDet summary .sbtn{margin-left:auto;font-size:12.5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
 #wxDet[open] summary .sbtn,#spotDet[open] summary .sbtn{display:none}
-@media (max-width:900px){ .spotgrid{grid-template-columns:1fr} }
-body.mobile .spotgrid{grid-template-columns:1fr} body.mobile .spotbox label.nowrap{white-space:normal}
+@media (max-width:900px){ .spotgrid{grid-template-columns:1fr} .spotgrid>.spotbox:nth-child(3){grid-column:auto;grid-row:auto} }
+body.mobile .spotgrid{grid-template-columns:1fr} body.mobile .spotgrid>.spotbox:nth-child(3){grid-column:auto;grid-row:auto} body.mobile .spotbox label.nowrap{white-space:normal}
 .grsrow{display:none;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px;padding:10px 12px;background:var(--panel2);border-radius:10px;font-size:14px}
 .grsrow input[type=number]{background:#0e1530;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font:inherit}
 .grsrow input[type=checkbox]{accent-color:#c46040;width:16px;height:16px;vertical-align:-3px}
@@ -377,3 +378,8 @@ body.mobile #pevNav #pevSite{display:none}
 .pevSecH .pevSum{color:#8ea0c9;font-size:13px;font-weight:normal}
 .pevSec>.pevSecB{display:none;margin-top:10px}.pevSec.open>.pevSecB{display:block}
 .pevSec.open>.pevSecH{background:#132044}
+
+/* onglets des objets personnalisés */
+.obTabs{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px}
+.obTab{background:#111a33;color:#cfd8ee;border:1px solid #24325c;border-radius:14px;padding:4px 10px;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.obTab i{width:9px;height:9px;border-radius:50%;display:inline-block}.obTab.on{background:#23386b;border-color:#4d74c4;color:#fff}.obTab.add{border-style:dashed;color:#9fb3e0}

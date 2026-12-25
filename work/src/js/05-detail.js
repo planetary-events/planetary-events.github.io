@@ -309,9 +309,11 @@ function drawDetail(){
 sl.addEventListener('input',drawDetail);
 function syncGRSInputs(){ document.getElementById('grsShow').checked=GRS.show; document.getElementById('grsL').value=lonOut(grsL(NOW),NOW).toFixed(1); document.getElementById('grsD').value=+drOut(GRS.drift).toFixed(2); }
 document.getElementById('grsShow').onchange=ev=>{ GRS.show=ev.target.checked; saveGRS(); drawDetail(); };
-document.getElementById('grsL').onchange=ev=>{ const v=parseFloat(ev.target.value); if(isFinite(v)){ GRS.L0=lonIn(v,NOW); GRS.t0=NOW; saveGRS(); regenGTR(); drawDetail(); } };
-document.getElementById('grsD').onchange=ev=>{ const v=parseFloat(ev.target.value); if(isFinite(v)){ const Lnow=grsL(NOW); GRS.drift=drIn(v); GRS.L0=Lnow; GRS.t0=NOW; saveGRS(); regenGTR(); drawDetail(); } };
-document.getElementById('grsReset').onclick=()=>{ GRS=Object.assign({},GRS_DEF); saveGRS(); syncGRSInputs(); regenGTR(); drawDetail(); };
+/* réglages des taches : réunis dans « Taches et objets sur Jupiter » ; depuis l'animation, ce bouton y mène directement */
+document.getElementById('grsGo').onclick=()=>{ closeDetail(); try{ pevView('phen'); }catch(_){} const d=document.getElementById('spotDet'); if(d){ d.open=true; setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),350); } };
+document.getElementById('grsL').onchange=ev=>{ const v=parseFloat(ev.target.value); if(isFinite(v)){ GRS.L0=lonIn(v,NOW); GRS.t0=NOW; saveGRS(); regenGTR(); drawDetail(); syncSpotUI(); } };
+document.getElementById('grsD').onchange=ev=>{ const v=parseFloat(ev.target.value); if(isFinite(v)){ const Lnow=grsL(NOW); GRS.drift=drIn(v); GRS.L0=Lnow; GRS.t0=NOW; saveGRS(); regenGTR(); drawDetail(); syncSpotUI(); } };
+document.getElementById('grsReset').onclick=()=>{ GRS=Object.assign({},GRS_DEF); saveGRS(); syncGRSInputs(); regenGTR(); drawDetail(); syncSpotUI(); };
 /* ---------- panneau « Taches et objets » ---------- */
 const $=id=>document.getElementById(id);
 const dtVal=ts=>new Date(ts).toISOString().slice(0,16), dtVal2=ts=>new Date(ts).toISOString().slice(0,19);
@@ -322,15 +324,21 @@ function syncSpotUI(){
   const B=SPOTS.BA; $('baShow').checked=!!B.show; $('baL').value=lonOut(spotLon('BA',NOW),NOW).toFixed(1); $('baD').value=drOut(B.drift).toFixed(2);
   $('baInfo').textContent=t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(spotLon('BA',NOW),NOW),0))+' · '+t('Latitude {0}° · {1}',nf(B.lat,1),nextTransitTxt('BA'));
   { const now=Date.now(); let tr=grsTransit(now); if(tr<now-60000) tr=grsTransit(now+0.6*DAY);
-    $('grsSpotInfo').innerHTML=`<b>${t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(grsL(NOW),NOW),0))}</b> · ${t('Latitude {0}° · {1}',nf(-22,0),t('prochain passage au méridien central : {0} ({1})',fDate(tr)+' '+fTUp(tr),TMODE==='ut'?UTL:'').replace(/ \(\)$/,''))}<br><span style="color:var(--mut)">${t('Longitude et dérive réglables dans la fenêtre de détail d’un passage de la GTR.')}</span>`; }
-  const O=SPOTS.OBJ; $('chipOBJtxt').textContent=O?t('Passages de {0}',O.name||t('l’objet')):t('Passages de l’objet');
-  $('chipOBJ').title=O?'':t('Aucun objet défini : cliquez pour ouvrir le panneau « Taches et objets sur Jupiter ».');
+    $('grsSpotInfo').innerHTML=`<b>${t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(grsL(NOW),NOW),0))}</b> · ${t('Latitude {0}° · {1}',nf(-22,0),t('prochain passage au méridien central : {0} ({1})',fDate(tr)+' '+fTUp(tr),TMODE==='ut'?UTL:'').replace(/ \(\)$/,''))}<span style="display:none">${t('Longitude et dérive réglables dans la fenêtre de détail d’un passage de la GTR.')}</span>`; }
+  const OK=OBJK.filter(k=>SPOTS[k]), O=SPOTS[OBJSEL];
+  $('chipOBJtxt').textContent=OK.length===1?t('Passages de {0}',SPOTS[OK[0]].name||t('l’objet')):OK.length>1?t('Passages des objets ({0})',OK.length):t('Passages de l’objet');
+  $('chipOBJ').title=OK.length?'':t('Aucun objet défini : cliquez pour ouvrir le panneau « Taches et objets sur Jupiter ».');
+  /* onglets des objets : un par objet défini, plus « + Ajouter » tant qu'il reste une place (5 au plus) */
+  const free=OBJK.find(k=>!SPOTS[k]);
+  $('obTabs').innerHTML=OK.map(k=>`<button class="obTab${k===OBJSEL?' on':''}" data-k="${k}"><i style="background:${objCol(k)}"></i>${escH(spotName(k))}</button>`).join('')
+    +(free?`<button class="obTab add${!SPOTS[OBJSEL]?' on':''}" data-k="${free}">+ ${t('Ajouter un objet')}</button>`:'');
   if(O){ $('obName').value=O.name||''; $('obLat').value=O.lat; $('obD').value=drOut(+O.drift).toFixed(2);
     document.querySelector(`input[name=obMode][value=${O.mode||'lon'}]`).checked=true; obModeUI();
     if(O.mode==='disk'){ $('obT2').value=dtVal2(O.tin); $('obX').value=O.x; } else { $('obLon').value=O.Lin; $('obSys').value=String(O.sys); $('obT').value=dtVal(O.tin); }
-    $('obInfo').innerHTML=t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(spotLon('OBJ',NOW),NOW),0))+' · '+nextTransitTxt('OBJ'); }
-  else { if(!$('obT').value) $('obT').value=dtVal(Date.now()); if(!$('obT2').value) $('obT2').value=dtVal2(Date.now()); $('obInfo').textContent=''; }
+    $('obInfo').innerHTML=t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(spotLon(OBJSEL,NOW),NOW),0))+' · '+nextTransitTxt(OBJSEL); }
+  else { $('obName').value=''; $('obLat').value=''; $('obLon').value=''; $('obD').value='0'; if(!$('obT').value) $('obT').value=dtVal(Date.now()); if(!$('obT2').value) $('obT2').value=dtVal2(Date.now()); $('obInfo').textContent=''; }
 }
+$('obTabs').onclick=e=>{ const b=e.target.closest('.obTab'); if(!b) return; OBJSEL=b.dataset.k; syncSpotUI(); };
 function obModeUI(){ const m=document.querySelector('input[name=obMode]:checked').value; $('obLonRow').style.display=m==='lon'?'':'none'; $('obDiskRow').style.display=m==='disk'?'':'none'; }
 document.querySelectorAll('input[name=obMode]').forEach(r=>r.onchange=obModeUI);
 $('baShow').onchange=()=>{ SPOTS.BA.show=$('baShow').checked; saveSpots(); drawDetail(); };
@@ -351,15 +359,15 @@ $('obApply').onclick=()=>{
     const b=Math.atan(Math.tan(la*Math.PI/180)/FLAT), s=xx/Math.cos(b);
     if(Math.abs(s)>1){ $('obInfo').textContent=t('Position impossible : à cette latitude, l’objet ne peut pas être aussi loin du méridien central.'); return; }
     O.x=xx; O.tin=tin; O.t0=tin; O.L0=((cmII(tin)-Math.asin(s)*180/Math.PI)%360+360)%360; }
-  SPOTS.OBJ=O; saveSpots(); F.types.add('OBJ'); syncChips('fType',F.types,x=>x); regenGTR(); syncSpotUI(); saveF(); };
-$('obClear').onclick=()=>{ SPOTS.OBJ=null; saveSpots(); F.types.delete('OBJ'); syncChips('fType',F.types,x=>x); regenGTR(); syncSpotUI(); saveF(); };
+  SPOTS[OBJSEL]=O; saveSpots(); F.types.add('OBJ'); syncChips('fType',F.types,x=>x); regenGTR(); syncSpotUI(); saveF(); };
+$('obClear').onclick=()=>{ SPOTS[OBJSEL]=null; OBJSEL=OBJK.find(k=>SPOTS[k])||'OBJ'; saveSpots(); if(!OBJK.some(k=>SPOTS[k])) F.types.delete('OBJ'); syncChips('fType',F.types,x=>x); regenGTR(); syncSpotUI(); saveF(); };
 function syncLsys(){ document.querySelectorAll('.lsysSel').forEach(s=>s.value=String(LSYS));
   document.querySelectorAll('.lsysLab').forEach(s=>s.textContent=t('Longitude ({0}) aujourd’hui :',SYSN()));
   document.querySelectorAll('.lsysD').forEach(s=>s.textContent='('+SYSN()+')');
-  if(!SPOTS.OBJ) $('obSys').value=String(LSYS); }
+  if(!SPOTS[OBJSEL]) $('obSys').value=String(LSYS); }
 document.querySelectorAll('.lsysSel').forEach(s=>s.onchange=()=>{ LSYS=+s.value; try{ localStorage.setItem('phemuLsys',String(LSYS)); }catch(_){}
   syncLsys(); syncSpotUI(); syncGRSInputs(); renderTable(); if(cur&&dl.style.display==='block'){ if(cur.k==='NIGHT') drawDetail(); else openDetail(cur,RANGE); } });
-syncLsys(); syncSpotUI();
+syncLsys(); syncSpotUI(); try{ syncGRSInputs(); }catch(_){}
 const realBtn=document.getElementById('realBtn');
 function tglHTML(on,off){ return '◐ <span class="tgl"><span>'+escH(on)+'</span><span class="h" aria-hidden="true">'+escH(off)+'</span></span>'; }
 function jupTitle(){ const N={es:'Júpiter',it:'Giove',pt:'Júpiter',ja:'木星',zh:'木星'}[LANG]||'Jupiter'; return N+' 2026-2027 — '+t('Phénomènes mutuels des satellites galiléens et événements du système jovien — saison 2026-2027').replace(/\s*—[^—]*$/,''); }

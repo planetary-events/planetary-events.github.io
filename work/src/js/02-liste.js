@@ -7,7 +7,7 @@ const FKEY=MARS?'pevMarsFilters':'phemuFilters';
 function chipGroup(id,set,conv){
   document.querySelectorAll('#'+id+' .chip').forEach(ch=>ch.addEventListener('click',()=>{
     const v=conv(ch.dataset.v);
-    if(v==='OBJ'&&!SPOTS.OBJ){ const d=document.getElementById('spotDet'); d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>document.getElementById('obName').focus({preventScroll:true}),400); return; } if(set.has(v)){set.delete(v);ch.classList.remove('on');}else{set.add(v);ch.classList.add('on');} refresh();
+    if(v==='OBJ'&&!OBJK.some(k=>SPOTS[k])){ const d=document.getElementById('spotDet'); d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>document.getElementById('obName').focus({preventScroll:true}),400); return; } if(set.has(v)){set.delete(v);ch.classList.remove('on');}else{set.add(v);ch.classList.add('on');} refresh();
   }));
 }
 let PF=null; try{ PF=JSON.parse(sessionStorage.getItem(FKEY)||'null'); if(!PF){ const o=JSON.parse(localStorage.getItem(FKEY)||'null'); if(o) PF={zoom:o.zoom,focus:o.focus}; } }catch(_){}
@@ -52,7 +52,7 @@ function computeShown(){
   return S;
 }
 function pass(e,noVis){
-  if(!F.types.has(e.k==='GTR'?(e.f||'GTR'):e.k)) return false;
+  if(!F.types.has(e.k==='GTR'?(isObj(e.f)?'OBJ':(e.f||'GTR')):e.k)) return false;   // un seul filtre pour tous les objets personnalisés
   if(e.k==='DT' && !e.cats.some(c=>F.dt.has(c))) return false;
   for(const s of sats(e)) if(!F.sats.has(s)) return false;
   if(!noVis&&!(MARS&&e.f==='KEY')){

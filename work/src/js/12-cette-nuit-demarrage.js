@@ -85,10 +85,10 @@ function jnCfg(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCfg'), {x,
     if(R<30&&Math.hypot(o.x,o.y)<1.8) return; const tx=NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''); x.font='11.5px system-ui'; const tw=x.measureText(tx).width;
     const up=LB.some(q=>!q.up&&Math.abs(q.X-X)<(q.w+tw)/2+6); LB.push({X,w:tw,up}); label(x,tx,X,Y+(up?-r-6:r+14),ecl?'#8f9bb8':SCOL[s],'11.5px system-ui'); });
   x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-8,14); }
-function jnEvName(q){ if(q.k==='GTR') return q.f==='BA'?t('Passage de l’ovale BA'):q.f==='OBJ'?title(q):t('Passage de la GTR'); if(q.k==='JE') return t('Éclipse {0} par Jupiter',NAMES_DE[q.s]); return title(q); }
+function jnEvName(q){ if(q.k==='GTR') return q.f==='BA'?t('Passage de l’ovale BA'):isObj(q.f)?title(q):t('Passage de la GTR'); if(q.k==='JE') return t('Éclipse {0} par Jupiter',NAMES_DE[q.s]); return title(q); }
 // éclipse par Jupiter : durée réelle dans l'ombre (de la disparition jusqu'à la réapparition, ou jusqu'au passage derrière le globe)
 function jnJEInt(q){ const r=D.je.find(r=>r[0]===q.s&&(r[1]??null)===(q.tD??null)&&(r[2]??null)===(q.tR??null)); return r?jeInt(r):[q.t1,q.t2]; }
-function jnEvCol(q){ return q.k==='OC'?'#5aa9ff':q.k==='EC'?'#ffa24a':q.k==='DT'?'#c58cff':q.k==='JE'?'#cfd8e3':q.k==='TR'?(q.sh?'#2a9d92':'#4fd1c5'):q.f==='BA'?'#e8c39e':q.f==='OBJ'?'#5ad1ff':'#e07a5f'; }
+function jnEvCol(q){ return q.k==='OC'?'#5aa9ff':q.k==='EC'?'#ffa24a':q.k==='DT'?'#c58cff':q.k==='JE'?'#cfd8e3':q.k==='TR'?(q.sh?'#2a9d92':'#4fd1c5'):q.f==='BA'?'#e8c39e':isObj(q.f)?objCol(q.f):'#e07a5f'; }
 function jnEvDraw(ts){ const cv=document.getElementById('jnEv'), rows=JN.rows, mob=document.body.classList.contains('mobile'), rh=mob?20:22;
   const {x,w,h}=fitCanvas(cv,Math.max(mob?56:70,(mob?28:34)+rows.length*rh)); x.fillStyle='#03050c'; x.fillRect(0,0,w,h); x.font='12.5px system-ui';
   const [a,b]=JN.ev, pl=Math.min(mob?w*0.42:w*0.3,Math.max(90,...rows.map(q=>x.measureText(jnEvName(q)).width))+16), pr=12, X=q=>pl+(Math.max(a,Math.min(b,q))-a)/(b-a)*(w-pl-pr);

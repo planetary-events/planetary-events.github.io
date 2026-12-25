@@ -63,8 +63,8 @@
   { const f=document.querySelector('[data-h=foot]'); if(f&&MI[LANG]&&MI[LANG].foot_m) f.innerHTML=MI[LANG].foot_m; }
   document.querySelectorAll('[data-mt]').forEach(el=>{ const k=el.dataset.mt, v=MI[LANG]&&MI[LANG][k]; if(v) el.innerHTML=v; }); tzTitles();
   // textes fixes de la page : Jupiter → Mars
-  { const p=PW[LANG]||PW.fr, tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||n.parentNode.closest('.pswitch'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}); const L=[]; while(tw.nextNode()) L.push(tw.currentNode); for(const n of L){ if(p[0].test(n.nodeValue)){ p[0].lastIndex=0; n.nodeValue=n.nodeValue.replace(p[0],p[1]); } p[0].lastIndex=0; } }
-  const ul=document.querySelector('.methods ul'); if(ul){ /* paragraphes communs à Jupiter et Mars (commandes, barre de temps, écran allumé), repris de la liste de Jupiter */ const sh=['mc1','mc2','m15','m32'].map(k=>ul.querySelector(`li[data-h="${k}"]`)).filter(Boolean).map(li=>li.cloneNode(true));
+  { const p=PW[LANG]||PW.fr, tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||n.parentNode.closest('.pswitch,[data-h=mc3]'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}); const L=[]; while(tw.nextNode()) L.push(tw.currentNode); for(const n of L){ if(p[0].test(n.nodeValue)){ p[0].lastIndex=0; n.nodeValue=n.nodeValue.replace(p[0],p[1]); } p[0].lastIndex=0; } }
+  const ul=document.querySelector('.methods ul'); if(ul){ /* paragraphes communs à Jupiter et Mars (commandes, barre de temps, écran allumé), repris de la liste de Jupiter */ const sh=['mc3','mc1','mc2','m15','m25','m32'].map(k=>ul.querySelector(`li[data-h="${k}"]`)).filter(Boolean).map(li=>li.cloneNode(true));
     ul.innerHTML=(MI[LANG]&&MI[LANG].mmeth)||__MMETH__; let ref=ul.children[13]; for(const li of sh){ if(ref){ ref.after(li); ref=li; } else ul.appendChild(li); } }
   comeaLoad(); { const bd=document.getElementById('bullDet'); bd.addEventListener('toggle',()=>{ if(bd.open) bullRender(); }); }
   (async()=>{ const box=document.getElementById('ntfyBox');

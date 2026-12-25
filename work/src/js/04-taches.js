@@ -65,11 +65,16 @@ function grsTransit(ts){ // passage au méridien central le plus proche
 // Ovale BA : dérive −0,135°/jour en L3 (25 mesures, 2 sept. – 5 déc. 2026, cartes ALPO-Japan / WinJUPOS) ; position recalée à L3 = 136,4° le 15 déc. 2026
 // (4 images au filtre méthane du 3 au 15 déc., planches ALPO-Japan), latitude 33,5° S (BAA)
 const BA_DEF=fromL3(136.4,-0.135*30.4375,Date.UTC(2026,11,15),{lat:-33.5,show:true});
-let SPOTS={BA:Object.assign({},BA_DEF),OBJ:null};
-try{ const s=JSON.parse(localStorage.getItem('phemuSpots')||'null'); if(s){ if(s.BA&&s.BA.v===DEFV) SPOTS.BA=Object.assign(SPOTS.BA,s.BA); else if(s.BA&&typeof s.BA.show==='boolean') SPOTS.BA.show=s.BA.show; if(s.OBJ) SPOTS.OBJ=s.OBJ; } }catch(_){}
+/* objets personnalisés : jusqu'à 5 (OBJ = le premier, clé historique), chacun avec sa couleur */
+const OBJK=['OBJ','OBJ2','OBJ3','OBJ4','OBJ5'], SPOTK=['BA',...OBJK], isObj=f=>/^OBJ/.test(f||'');
+const OBJC={OBJ:['#5ad1ff','#9fe6ff'],OBJ2:['#7ee081','#b8f0b9'],OBJ3:['#ff8fd8','#ffc4ec'],OBJ4:['#ffd166','#ffe6a8'],OBJ5:['#b39dff','#d8ccff']};
+const objCol=(f,light)=>(OBJC[f]||OBJC.OBJ)[light?1:0];
+let SPOTS={BA:Object.assign({},BA_DEF),OBJ:null,OBJ2:null,OBJ3:null,OBJ4:null,OBJ5:null};
+try{ const s=JSON.parse(localStorage.getItem('phemuSpots')||'null'); if(s){ if(s.BA&&s.BA.v===DEFV) SPOTS.BA=Object.assign(SPOTS.BA,s.BA); else if(s.BA&&typeof s.BA.show==='boolean') SPOTS.BA.show=s.BA.show; OBJK.forEach(k=>{ if(s[k]) SPOTS[k]=s[k]; }); } }catch(_){}
+let OBJSEL=OBJK.find(k=>SPOTS[k])||'OBJ';   // objet affiché dans le formulaire
 function saveSpots(){ try{ localStorage.setItem('phemuSpots',JSON.stringify(SPOTS)); }catch(_){} }
 const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-function spotName(f){ return f==='BA'?t('Ovale BA'):(SPOTS.OBJ&&SPOTS.OBJ.name)||t('Objet'); }
+function spotName(f){ return f==='BA'?t('Ovale BA'):(SPOTS[f]&&SPOTS[f].name)||(f==='OBJ'?t('Objet'):t('Objet {0}',OBJK.indexOf(f)+1)); }
 function spotLon(f,ts){ const S=SPOTS[f]; return ((S.L0+S.drift*(ts-S.t0)/(30.4375*DAY))%360+360)%360; }
 function spotTransit(f,ts){ const dl=wrap180(spotLon(f,ts)-cmII(ts)); return ts+dl/870.27*DAY; }
 // Système de longitudes affiché/saisi (calculs internes en Système II) : III par défaut
@@ -93,9 +98,9 @@ function windToDrift(u,lat){ const re=71492e3, rp=66854e3, tg=Math.tan(lat*Math.
 function drawGRS(x,cx,cy,R,ts){
   drawGRS0(x,cx,cy,R,ts);
   const force=cur&&cur.f;
-  for(const f of ['BA','OBJ']){ const S=SPOTS[f]; if(!S||!(S.show||force===f)) continue; if(f==='BA'&&ts<BA_FROM) continue; /* pas de mesures de BA avant sept. 2026 dans la page */
+  for(const f of SPOTK){ const S=SPOTS[f]; if(!S||!(S.show||force===f)) continue; if(f==='BA'&&ts<BA_FROM) continue; /* pas de mesures de BA avant sept. 2026 dans la page */
     const st=f==='BA'?{a:3.6,b:2.6,fill:'rgba(236,196,170,.9)',str:'rgba(150,80,60,.85)',lab:'BA',col:'#f5dcc0',dash:'rgba(255,225,200,.95)'}
-                      :{a:2.2,b:2.0,fill:'rgba(15,15,20,.92)',str:'rgba(90,209,255,.95)',lab:S.name||t('Objet'),col:'#9fe6ff',dash:'rgba(90,209,255,.95)'};
+                      :{a:2.2,b:2.0,fill:'rgba(15,15,20,.92)',str:objCol(f),lab:spotName(f),col:objCol(f,1),dash:objCol(f)};
     drawSpotShape(x,cx,cy,R,ts,spotLon(f,ts),S.lat,st); }
 }
 function drawSpotShape(x,cx,cy,R,ts,L,lat,st){
