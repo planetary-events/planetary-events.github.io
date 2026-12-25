@@ -14,4 +14,4 @@ Pour retrouver l'état d'un jour : sur GitHub, branche `sources`, « Commits »,
 | 2026-12-21 | 652b9b9 | pev-v20261221a | étiquettes GTR / BA à côté de leur ovale |
 | 2026-12-23 | cd0fc3e | pev-v20261223o | météo : légende, t° / rosée / buée, 14 nuits ; cases redondantes retirées ; titre « Planetary Events » ; libellé t° / buée ; disposition « Jupiter cette nuit », brouillard (essai, auteur), La Fosse ; événements avant la configuration, météo repliée ; cadre météo remonté ; quatre vues avec navigation, phénomènes dans les cartes météo |
 | 2026-12-24 | 915daad | pev-v20261224h | canonique et og:url par langue (indexation de ?lang=fr) ; barre permanente, exports dans la liste, taches dans Phénomènes, barres collantes ; carte des sites et compteur selon la période, ouvertures ; bouton de la nuit dynamique ; « Nuit du 23 au 24 », repères par pays ; bouton de la nuit aligné |
-| 2026-12-25 | 9bf310b | pev-v20261225a | en-tête : ancien menu masqué dès le chargement |
+| 2026-12-25 | d421a37 | pev-v20261225b | en-tête : ancien menu masqué dès le chargement ; sections repliables, menu en haut sur smartphone |
