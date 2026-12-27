@@ -1,6 +1,6 @@
 /* ---------- rendu réaliste : cartes de surface de Stellarium projetées sur les globes ---------- */
 const TEX_SRC=JSON.parse(document.getElementById('tex').textContent), TEX={};
-const TEX_GRS_U=177.25; // colonne (sur 512) du centre de la Grande Tache Rouge sur la carte de Jupiter (Hubble OPAL, fin 2025)
+const TEX_GRS_U=177.77; // colonne (sur 512) du centre de la Grande Tache Rouge sur la carte de Jupiter (Hubble OPAL, fin 2025)
 for(const k of Object.keys(TEX_SRC)){ const im=new Image(); im.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const g=c.getContext('2d'); g.drawImage(im,0,0);
   TEX[k]={w:im.width,h:im.height,d:g.getImageData(0,0,im.width,im.height).data}; { const d=TEX[k].d; let r=0,gg=0,b=0,n=0; for(let i=0;i<d.length;i+=16){ r+=d[i]; gg+=d[i+1]; b+=d[i+2]; n++; } TEX[k].mc=`rgb(${r/n|0},${gg/n|0},${b/n|0})`; } if(cur&&dl.style.display==='block') drawDetail(); try{ if(window.jnRefresh) window.jnRefresh(); if(window.mnRedraw) window.mnRedraw(); }catch(_){} }catch(_){} }; im.src=TEX_SRC[k]; }
 const geoCache=new Map(), offCache=new Map();

@@ -6,7 +6,8 @@ Teste la page construite (mars/pubsite) dans un vrai navigateur :
   2. calculs : événements de plusieurs nuits, positions des satellites, géométrie de Mars, hauteurs — comparés à une référence enregistrée ;
   3. images : globes de Jupiter et de Mars à des instants fixés (rendu CPU) — comparés à des images de référence ;
   4. scénarios : temps réel, saisie de l'heure à la seconde, plage 24 h et passage de midi, plein écran, zoom et déplacement,
-     clic lecture/pause, mémoire de date par planète, saisie de date au clavier, orientation du téléphone.
+     clic lecture/pause, mémoire de date par planète, saisie de date au clavier, orientation du téléphone ;
+  5. calage : contour de la GTR aux dimensions ALPO et image Hubble calée sur ce contour (le contour fait foi).
 
 Usage :
   python3 tests/run_tests.py                  lance tout ; code de sortie 1 en cas d'échec
@@ -14,6 +15,9 @@ Usage :
   python3 tests/run_tests.py --nouvelle-ref   réenregistre les références de calcul et d'images (après un changement voulu)
 """
 import asyncio, json, os, sys, threading, functools, http.server, socketserver, io, re
+import numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
 from playwright.async_api import async_playwright
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -283,12 +287,41 @@ async def t_scenarios(b, U):
     ok('plein écran téléphone : barre sans débordement', await pg.evaluate("(()=>{const b=document.getElementById('fsBar');return b.scrollWidth<=b.clientWidth})()"))
     await ctx.close()
 
+# ---------- 5. calage de l'image de la GTR sur son contour ----------
+# Décidé le 27/12/2026 avec Xavier : contour = dimensions ALPO-Japan (11,7° × 8,5°) à la latitude GRS_LAT ;
+# l'image Hubble est calée sur ce contour (bords visibles centrés, vérifié à −45°, au MC et à +45°).
+# Le contour fait foi : en longitude, l'image suit d'elle-même le contour (carte placée sur grsL, modèle et réglages perso compris) ;
+# si GRS_LAT, la carte ou TEX_GRS_U changent, ce test échoue et indique de combien décaler la carte (c'est la projection qui s'adapte).
+CALAGE = {'du': 0.333, 'dlat': 0.201, 'tol': 0.04}   # centre de la tache sur la carte − (TEX_GRS_U, GRS_LAT), en degrés
+def bord_gtr(fichier, u_approx, lat_approx):
+    """Centre du bord de l'ovale de la GTR sur la carte (colonne sur 512, latitude) : centre du masque rouge à mi-hauteur, trous bouchés."""
+    J=np.asarray(Image.open(fichier).convert('RGB')).astype(float); H,W,_=J.shape; r=int(70*W/2048)
+    u0=int(u_approx/512*W); v0=int((90-lat_approx)/180*H); win=J[v0-r:v0+r,u0-2*r:u0+2*r]
+    red=ndi.gaussian_filter(win[...,0]-win[...,2],2*W/2048); m=red>0.5*(np.median(red)+np.percentile(red,99.5))
+    lab,_=ndi.label(m); m=ndi.binary_fill_holes(lab==lab[r,2*r]); ys,xs=np.nonzero(m)
+    u=(xs.mean()+0.5+u0-2*r)*512/W; lat=90-(ys.mean()+0.5+v0-r)*180/H
+    return u, lat, (xs.max()-xs.min()+1)*360/W, (ys.max()-ys.min()+1)*180/H
+
+async def t_calage(b, U):
+    print('5. Calage de l\'image de la GTR sur son contour')
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr')
+    c = await pg.evaluate("""()=>({u:TEX_GRS_U, lat:GRS_LAT, g:drawGRS0.toString(), j:jupiter.toString()})""")
+    await ctx.close()
+    ok('contour GTR : 11,7° × 8,5° (ALPO-Japan)', '5.85*Math.cos' in c['g'] and '4.25*Math.sin' in c['g'] and 'GRS_LAT' in c['g'])
+    ok('image GTR placée sur la longitude du contour (grsL)', 'TEX_GRS_U*T.w/512-(cmII(DRAW_TS)-grsL(DRAW_TS))' in c['j'])
+    u, lat, _, _ = bord_gtr(os.path.join(SITE, 'tex', 'jupiter-2k.jpg'), c['u'], c['lat'])
+    du = (u - c['u']) * 360 / 512; dl = lat - c['lat']
+    ok(f"image GTR calée en longitude ({du:+.3f}° pour {CALAGE['du']:+.3f}°)", abs(du - CALAGE['du']) <= CALAGE['tol'],
+       f"mettre TEX_GRS_U à {u - CALAGE['du'] * 512 / 360:.2f}")
+    ok(f"image GTR calée en latitude ({dl:+.3f}° pour {CALAGE['dlat']:+.3f}°)", abs(dl - CALAGE['dlat']) <= CALAGE['tol'],
+       f"décaler la carte de Jupiter de {abs(dl - CALAGE['dlat']):.2f}° vers le {'sud' if dl > CALAGE['dlat'] else 'nord'}")
+
 async def main():
     os.makedirs(REF, exist_ok=True)
     srv, U = serveur()
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=GL)
-        for t in (t_pages, t_calculs, t_images, t_scenarios):
+        for t in (t_pages, t_calculs, t_images, t_scenarios, t_calage):
             try: await t(b, U)
             except Exception as e: ok(f'{t.__name__} : exécution', False, repr(e)[:300])
         await b.close()
