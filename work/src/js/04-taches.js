@@ -76,15 +76,16 @@ function grsTransit(ts){ // passage au méridien central le plus proche
 // Ovale BA : dérive −0,135°/jour en L3 (25 mesures, 2 sept. – 5 déc. 2026, cartes ALPO-Japan / WinJUPOS ; confirmée par 37 cartes ALPO-Japan de S. Mizumoto,
 // sept. – déc. 2026 : −0,141 ± 0,007°/j) ; position recalée le 27 déc. 2026 à L3 = 136,2° le 26 déc. (ajustement de ces cartes depuis le 15 oct. : 136,2° ± 0,6°),
 // soit +1,3° sur le réglage du 20 déc. ; latitude 33,5° S (BAA)
-const BAV='20261227', BA_OLD=fromL3(136.4,-0.135*30.4375,Date.UTC(2026,11,15),{lat:-33.5});
-const BA_DEF=fromL3(136.2,-0.135*30.4375,Date.UTC(2026,11,26),{lat:-33.5,show:true,v:BAV});
+const BAV='20261227b', BA_OLDS=[fromL3(136.4,-0.135*30.4375,Date.UTC(2026,11,15),{lat:-33.5}),fromL3(136.2,-0.135*30.4375,Date.UTC(2026,11,26),{lat:-33.5})];
+/* 27/12/2026 : ajustement sur 35 cartes ALPO-Japan (sept.–déc., carte du 25/12 comprise) : 135,8° le 26/12, −0,143°/j */
+const BA_DEF=fromL3(135.8,-0.143*30.4375,Date.UTC(2026,11,26),{lat:-33.5,show:true,v:BAV});
 /* objets personnalisés : jusqu'à 5 (OBJ = le premier, clé historique), chacun avec sa couleur */
 const OBJK=['OBJ','OBJ2','OBJ3','OBJ4','OBJ5'], SPOTK=['BA',...OBJK], isObj=f=>/^OBJ/.test(f||'');
 const OBJC={OBJ:['#5ad1ff','#9fe6ff'],OBJ2:['#7ee081','#b8f0b9'],OBJ3:['#ff8fd8','#ffc4ec'],OBJ4:['#ffd166','#ffe6a8'],OBJ5:['#b39dff','#d8ccff']};
 const objCol=(f,light)=>(OBJC[f]||OBJC.OBJ)[light?1:0];
 let SPOTS={BA:Object.assign({},BA_DEF),OBJ:null,OBJ2:null,OBJ3:null,OBJ4:null,OBJ5:null};
 try{ const s=JSON.parse(localStorage.getItem('phemuSpots')||'null'); if(s){ if(s.BA&&s.BA.v===BAV) SPOTS.BA=Object.assign(SPOTS.BA,s.BA);
-  else if(s.BA&&typeof s.BA.L0==='number'&&(Math.abs(wrapD(s.BA.L0+s.BA.drift*(Date.UTC(2026,11,26)-s.BA.t0)/(30.4375*DAY)-(BA_OLD.L0+BA_OLD.drift*(Date.UTC(2026,11,26)-BA_OLD.t0)/(30.4375*DAY))))>0.05||Math.abs(s.BA.drift-BA_OLD.drift)>1e-6||Math.abs((+s.BA.lat)-BA_OLD.lat)>1e-6)) SPOTS.BA=Object.assign(SPOTS.BA,s.BA,{v:BAV});
+  else if(s.BA&&typeof s.BA.L0==='number'&&BA_OLDS.every(O=>Math.abs(wrapD(s.BA.L0+s.BA.drift*(Date.UTC(2026,11,26)-s.BA.t0)/(30.4375*DAY)-(O.L0+O.drift*(Date.UTC(2026,11,26)-O.t0)/(30.4375*DAY))))>0.05||Math.abs(s.BA.drift-O.drift)>1e-6||Math.abs((+s.BA.lat)-O.lat)>1e-6)) SPOTS.BA=Object.assign(SPOTS.BA,s.BA,{v:BAV});
   else if(s.BA&&typeof s.BA.show==='boolean') SPOTS.BA.show=s.BA.show; OBJK.forEach(k=>{ if(s[k]) SPOTS[k]=s[k]; }); } }catch(_){}
 let OBJSEL=OBJK.find(k=>SPOTS[k])||'OBJ';   // objet affiché dans le formulaire
 function saveSpots(){ try{ localStorage.setItem('phemuSpots',JSON.stringify(SPOTS)); }catch(_){} }
