@@ -307,24 +307,31 @@ function drawDetail(){
   zbarUpd();
 }
 sl.addEventListener('input',drawDetail);
-function syncGRSInputs(){ document.getElementById('grsShow').checked=GRS.show; document.getElementById('grsL').value=lonOut(grsL(NOW),NOW).toFixed(1); document.getElementById('grsD').value=+drOut(GRS.drift).toFixed(2); }
+/* réglage GTR / BA : une longitude mesurée à une date (TU) et une dérive ; la page part de cette mesure et applique la dérive, avant comme après */
+function syncGRSInputs(){ document.getElementById('grsShow').checked=GRS.show; document.getElementById('grsL').value=lonOut(grsModel(GRS.t0),GRS.t0).toFixed(1); document.getElementById('grsT').value=new Date(GRS.t0).toISOString().slice(0,16); document.getElementById('grsD').value=+drOut(GRS.drift).toFixed(2); }
+function grsApply(){ const L=parseFloat($('grsL').value), T=parseUT($('grsT').value), D=parseFloat($('grsD').value); if(!isFinite(L)||!isFinite(T)||!isFinite(D)) return;
+  GRS.drift=drIn(D); GRS.t0=T; GRS.L0=lonIn(L,T); GRS.custom=true; saveGRS(); regenGTR(); drawDetail(); syncSpotUI(); }
 document.getElementById('grsShow').onchange=ev=>{ GRS.show=ev.target.checked; saveGRS(); drawDetail(); };
 /* réglages des taches : réunis dans « Taches et objets sur Jupiter » ; depuis l'animation, ce bouton y mène directement */
 document.getElementById('grsGo').onclick=()=>{ closeDetail(); try{ pevView('phen'); }catch(_){} const d=document.getElementById('spotDet'); if(d){ d.open=true; setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),350); } };
-document.getElementById('grsL').onchange=ev=>{ const v=parseFloat(ev.target.value); if(isFinite(v)){ GRS.L0=lonIn(v,NOW); GRS.t0=NOW; saveGRS(); regenGTR(); drawDetail(); syncSpotUI(); } };
-document.getElementById('grsD').onchange=ev=>{ const v=parseFloat(ev.target.value); if(isFinite(v)){ const Lnow=grsL(NOW); GRS.drift=drIn(v); GRS.L0=Lnow; GRS.t0=NOW; saveGRS(); regenGTR(); drawDetail(); syncSpotUI(); } };
+['grsL','grsT','grsD'].forEach(id=>document.getElementById(id).onchange=()=>grsApply());
 document.getElementById('grsReset').onclick=()=>{ GRS=Object.assign({},GRS_DEF); saveGRS(); syncGRSInputs(); regenGTR(); drawDetail(); syncSpotUI(); };
 /* ---------- panneau « Taches et objets » ---------- */
 const $=id=>document.getElementById(id);
 const dtVal=ts=>new Date(ts).toISOString().slice(0,16), dtVal2=ts=>new Date(ts).toISOString().slice(0,19);
 const parseUT=v=>{ if(!v) return NaN; return Date.parse(v.length===16?v+':00Z':v+'Z'); };
+/* longitude calculée maintenant et au milieu de la nuit choisie, avec leur date (une décimale, même format pour la GTR, BA et les objets) */
+function lonNowNightTxt(fn){ const now=Date.now(); let A=null; try{ A=tonA(); }catch(_){}
+  const s=t('Longitude ({0}) maintenant : {1}° ({2})',SYSN(),nf(lonOut(fn(now),now),1),fDate(now)+' '+fTUp(now));
+  if(A==null) return s; const m=A+DAY/2; return s+' · '+t('au milieu de la nuit choisie ({0}) : {1}°',fDate(m)+' '+fTUp(m),nf(lonOut(fn(m),m),1)); }
 function nextTransitTxt(f){ const now=Date.now(); let tr=spotTransit(f,now); if(tr<now-60000) tr=spotTransit(f,now+0.6*DAY);
   return t('prochain passage au méridien central : {0} ({1})',fDate(tr)+' '+fTUp(tr),TMODE==='ut'?UTL:'').replace(/ \(\)$/,''); }
 function syncSpotUI(){
   const B=SPOTS.BA; $('baShow').checked=!!B.show; $('baL').value=lonOut(spotLon('BA',NOW),NOW).toFixed(1); $('baD').value=drOut(B.drift).toFixed(2);
-  $('baInfo').textContent=t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(spotLon('BA',NOW),NOW),0))+' · '+t('Latitude {0}° · {1}',nf(B.lat,1),nextTransitTxt('BA'));
+  $('baT').value=new Date(B.t0).toISOString().slice(0,16); $('baL').value=lonOut(spotLon('BA',B.t0),B.t0).toFixed(1);
+  $('baInfo').textContent=lonNowNightTxt(ts=>spotLon('BA',ts))+' · '+t('Latitude {0}° · {1}',nf(B.lat,1),nextTransitTxt('BA'));
   { const now=Date.now(); let tr=grsTransit(now); if(tr<now-60000) tr=grsTransit(now+0.6*DAY);
-    $('grsSpotInfo').innerHTML=`<b>${t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(grsL(NOW),NOW),0))}</b> · ${t('Latitude {0}° · {1}',nf(GRS_LAT,1),t('prochain passage au méridien central : {0} ({1})',fDate(tr)+' '+fTUp(tr),TMODE==='ut'?UTL:'').replace(/ \(\)$/,''))}<span style="display:none">${t('Longitude et dérive réglables dans la fenêtre de détail d’un passage de la GTR.')}</span>`; }
+    $('grsSpotInfo').innerHTML=`${escH(lonNowNightTxt(grsL))} · ${t('Latitude {0}° · {1}',nf(GRS_LAT,1),t('prochain passage au méridien central : {0} ({1})',fDate(tr)+' '+fTUp(tr),TMODE==='ut'?UTL:'').replace(/ \(\)$/,''))}<span style="display:none">${t('Longitude et dérive réglables dans la fenêtre de détail d’un passage de la GTR.')}</span>`; }
   const OK=OBJK.filter(k=>SPOTS[k]), O=SPOTS[OBJSEL];
   $('chipOBJtxt').textContent=OK.length===1?t('Passages de {0}',SPOTS[OK[0]].name||t('l’objet')):OK.length>1?t('Passages des objets ({0})',OK.length):t('Passages de l’objet');
   $('chipOBJ').title=OK.length?'':t('Aucun objet défini : cliquez pour ouvrir le panneau « Taches et objets sur Jupiter ».');
@@ -335,15 +342,16 @@ function syncSpotUI(){
   if(O){ $('obName').value=O.name||''; $('obLat').value=O.lat; $('obD').value=drOut(+O.drift).toFixed(2);
     document.querySelector(`input[name=obMode][value=${O.mode||'lon'}]`).checked=true; obModeUI();
     if(O.mode==='disk'){ $('obT2').value=dtVal2(O.tin); $('obX').value=O.x; } else { $('obLon').value=O.Lin; $('obSys').value=String(O.sys); $('obT').value=dtVal(O.tin); }
-    $('obInfo').innerHTML=t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(spotLon(OBJSEL,NOW),NOW),0))+' · '+nextTransitTxt(OBJSEL); }
+    $('obInfo').textContent=lonNowNightTxt(ts=>spotLon(OBJSEL,ts))+' · '+nextTransitTxt(OBJSEL); }
   else { $('obName').value=''; $('obLat').value=''; $('obLon').value=''; $('obD').value='0'; if(!$('obT').value) $('obT').value=dtVal(Date.now()); if(!$('obT2').value) $('obT2').value=dtVal2(Date.now()); $('obInfo').textContent=''; }
 }
 $('obTabs').onclick=e=>{ const b=e.target.closest('.obTab'); if(!b) return; OBJSEL=b.dataset.k; syncSpotUI(); };
 function obModeUI(){ const m=document.querySelector('input[name=obMode]:checked').value; $('obLonRow').style.display=m==='lon'?'':'none'; $('obDiskRow').style.display=m==='disk'?'':'none'; }
 document.querySelectorAll('input[name=obMode]').forEach(r=>r.onchange=obModeUI);
 $('baShow').onchange=()=>{ SPOTS.BA.show=$('baShow').checked; saveSpots(); drawDetail(); };
-$('baL').onchange=()=>{ const v=parseFloat($('baL').value); if(isFinite(v)){ SPOTS.BA.L0=lonIn(v,NOW); SPOTS.BA.t0=NOW; saveSpots(); regenGTR(); syncSpotUI(); drawDetail(); } };
-$('baD').onchange=()=>{ const v=parseFloat($('baD').value); if(isFinite(v)){ const Ln=spotLon('BA',NOW); SPOTS.BA.drift=drIn(v); SPOTS.BA.L0=Ln; SPOTS.BA.t0=NOW; saveSpots(); regenGTR(); syncSpotUI(); drawDetail(); } };
+function baApply(){ const L=parseFloat($('baL').value), T=parseUT($('baT').value), D=parseFloat($('baD').value); if(!isFinite(L)||!isFinite(T)||!isFinite(D)) return;
+  const B=SPOTS.BA; B.drift=drIn(D); B.t0=T; B.L0=lonIn(L,T); saveSpots(); regenGTR(); syncSpotUI(); drawDetail(); }
+['baL','baT','baD'].forEach(id=>$(id).onchange=baApply);
 $('baReset').onclick=()=>{ SPOTS.BA=Object.assign({},BA_DEF); saveSpots(); regenGTR(); syncSpotUI(); drawDetail(); };
 $('obUconv').onclick=()=>{ const u=parseFloat($('obU').value), la=parseFloat($('obLat').value); if(!isFinite(u)||!isFinite(la)){ $('obInfo').textContent=t('Indiquez la latitude et la vitesse du vent.'); return; }
   $('obD').value=drOut(windToDrift(u,la)).toFixed(2); };
@@ -362,7 +370,7 @@ $('obApply').onclick=()=>{
   SPOTS[OBJSEL]=O; saveSpots(); F.types.add('OBJ'); syncChips('fType',F.types,x=>x); regenGTR(); syncSpotUI(); saveF(); };
 $('obClear').onclick=()=>{ SPOTS[OBJSEL]=null; OBJSEL=OBJK.find(k=>SPOTS[k])||'OBJ'; saveSpots(); if(!OBJK.some(k=>SPOTS[k])) F.types.delete('OBJ'); syncChips('fType',F.types,x=>x); regenGTR(); syncSpotUI(); saveF(); };
 function syncLsys(){ document.querySelectorAll('.lsysSel').forEach(s=>s.value=String(LSYS));
-  document.querySelectorAll('.lsysLab').forEach(s=>s.textContent=t('Longitude ({0}) aujourd’hui :',SYSN()));
+  document.querySelectorAll('.lsysLab').forEach(s=>s.textContent=t('Longitude ({0}) :',SYSN()));
   document.querySelectorAll('.lsysD').forEach(s=>s.textContent='('+SYSN()+')');
   if(!SPOTS[OBJSEL]) $('obSys').value=String(LSYS); }
 document.querySelectorAll('.lsysSel').forEach(s=>s.onchange=()=>{ LSYS=+s.value; try{ localStorage.setItem('phemuLsys',String(LSYS)); }catch(_){}

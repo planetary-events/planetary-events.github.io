@@ -54,7 +54,7 @@ let GRS=Object.assign({},GRS_DEF);
 /* un réglage enregistré est gardé s'il est de la version actuelle, ou s'il avait été modifié par la personne (différent des anciens réglages par défaut) */
 try{ const s=JSON.parse(localStorage.getItem('phemuGRS2')||'null');
   if(s&&s.v===GRSV) GRS=Object.assign(GRS,s);
-  else if(s&&typeof s.L0==='number'&&!GRS_OLDS.some(O=>Math.abs(wrapD(s.L0+s.drift*(Date.UTC(2026,11,26)-s.t0)/(30.4375*DAY)-(O.L0+O.drift*(Date.UTC(2026,11,26)-O.t0)/(30.4375*DAY))))<=0.05&&Math.abs(s.drift-O.drift)<=1e-6)) GRS=Object.assign(GRS,s,{v:GRSV});
+  else if(s&&typeof s.L0==='number'&&!GRS_OLDS.some(O=>Math.abs(wrapD(s.L0+s.drift*(Date.UTC(2026,11,26)-s.t0)/(30.4375*DAY)-(O.L0+O.drift*(Date.UTC(2026,11,26)-O.t0)/(30.4375*DAY))))<=0.05&&Math.abs(s.drift-O.drift)<=1e-6)) GRS=Object.assign(GRS,s,{v:GRSV,custom:true});
   else if(s&&typeof s.show==='boolean') GRS.show=s.show; }catch(_){}
 function saveGRS(){ try{localStorage.setItem('phemuGRS2',JSON.stringify(GRS));}catch(_){} }
 /* Passé : longitudes mesurées (JUPOS, via le fichier grs_lon.txt de Guide / Project Pluto ; Système II, non ramenées à 0–360°), interpolées ;
@@ -65,7 +65,7 @@ const GRS_TAB=[[2015,1,1,226],[2015,5,1,227],[2015,12,1,236],[2016,4,1,244],[201
 const GRS_FIT0=Date.UTC(2026,11,9), BA_FROM=Date.UTC(2026,8,1);
 function grsModel(ts){ return GRS.L0+GRS.drift*(ts-GRS.t0)/(30.4375*DAY); }
 function grsL(ts){ let v;
-  if(ts>=GRS_FIT0) v=grsModel(ts);
+  if(ts>=GRS_FIT0||GRS.custom) v=grsModel(ts);   /* réglage personnel : son modèle linéaire partout, sans la table */
   else { const T=GRS_TAB, n=T.length; let pts=T.concat([[GRS_FIT0,null]]); const mF=grsModel(GRS_FIT0), last=T[n-1][1], kF=last+((((mF-last)%360)+540)%360-180);
     pts[n]=[GRS_FIT0,kF]; if(ts<=pts[0][0]) v=pts[0][1]; else { let i=0; while(i<pts.length-2&&ts>pts[i+1][0]) i++; const [a,va]=pts[i],[b,vb]=pts[i+1]; v=va+(vb-va)*(ts-a)/(b-a); } }
   return ((v%360)+360)%360; }
