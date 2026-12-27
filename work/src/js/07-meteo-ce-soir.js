@@ -224,7 +224,7 @@ function renderTonight(loading){
       { const r=rhHTML(wxRH(cols.filter(o=>o.obs&&o.w).map(o=>o.w))); if(r) syn+=' · '+r; }
       if(jm!=null) syn+=` · <span style="color:${jetCol(jm)}">${t('jet-stream {0} m/s',f0(jm))}</span>`; }
     h=h.replace('%%SYN%%',syn?` <span class="tonSyn">· ${syn}</span>`:''); // synthèse sur la ligne du titre (gain d’une ligne)
-    if(cols.some(o=>o.c!=null||o.j!=null)) h+=`<canvas id="tonCv" class="tonCv"></canvas><div class="small tonTip" id="tonTip"></div>`;
+    if(cols.some(o=>o.c!=null||o.j!=null)) h+=`<div class="tonCvW"><canvas id="tonCv" class="tonCv"></canvas><div class="tonCur" id="tonCur"></div></div><div class="small tonTip" id="tonTip"></div>`;
     else { cols=[]; h+=`<div class="small tonNoWx">☁ ${t('Pas de prévision météo pour cette date')}</div>`; }
   }
   /* les événements de la nuit ne sont plus listés ici : ils sont dans « … cette nuit » */
@@ -236,9 +236,9 @@ function tonTipTxt(o,dirOK){ if(!o) return '';
   return `<b>${fTU(o.q)}</b> · ☁ ${t('hauts')} ${f0(o.ch)} % · ${t('moyens')} ${f0(o.cm)} % · ${t('bas')} ${f0(o.cl)} % · ${t('pluie {0}',rainTxt(o.w))} · ${t('humidité {0}',humTxt(o.hu))} · ${t('t° {0}',tempTxt(o.w))} · ${fogLev(o.w)>0?'🌫 '+fogTxt(o.w)+' · ':''}${t('vent {0}',windTxt(o.w))} · ${t('jet {0} m/s',f0(o.j))} · `+
     (o.up?`${t('Jupiter à {0}',nf(o.alt,0)+'°')} ${t('azimut {0}°',nf(o.az,0))}${o.dir?'':' ('+t('à la verticale')+')'}`:t('Jupiter couché')); }
 function drawTonCv(cv,cols,ow,dirOK){
-  const mob=document.body.classList.contains('mobile'), rh=mob?6:7, gap=2, top=12, jetH=13, pl=mob?44:66;
+  const mob=document.body.classList.contains('mobile'), big=!mob&&tonPl()!=='mars' /* Jupiter sur ordinateur : lignes 50 % plus hautes */, rh=mob?6:big?10.5:7, gap=big?3:2, top=big?16:12, jetH=big?19.5:13, pl=mob?44:big?84:66;
   const AU=pevAuthor(), NR=AU?6:5; const H=top+3*(rh+gap)+NR*(jetH+gap)+2; const {x,w}=fitCanvas(cv,H); const n=cols.length, cw=(w-pl)/n;
-  x.clearRect(0,0,w,H); x.font=(mob?'8.5':'9.5')+'px system-ui'; x.textBaseline='middle';
+  x.clearRect(0,0,w,H); x.font=(mob?'8.5':big?'11.5':'9.5')+'px system-ui'; x.textBaseline='middle';
   // heures
   const stp=cw<22?(cw<12?3:2):1; x.textAlign='center'; x.fillStyle='#9aa7c7';
   cols.forEach((o,k)=>{ if(k%stp) return; x.fillText(fTime(o.q).replace(/[:h]00$/,'h').replace(/^0(\d)/,'$1'),pl+(k+0.5)*cw,top/2); });
@@ -270,8 +270,15 @@ function drawTonCv(cv,cols,ow,dirOK){
   const pick=ev=>{ const r=cv.getBoundingClientRect(), k=Math.floor((ev.clientX-r.left-pl)/cw); return k>=0&&k<n?cols[k]:null; };
   cv.onpointermove=ev=>{ const o=pick(ev); tip.innerHTML=o?tonTipTxt(o,dirOK):def; };
   cv.onpointerleave=()=>{ tip.innerHTML=def; };
-  cv.onclick=ev=>{ const o=pick(ev); tip.innerHTML=o?tonTipTxt(o,dirOK):def; };
+  cv.onclick=null;
+  cv._geo={ta:cols[0].q,tb:cols[0].q+n*3600000,pl,pr:0,w,H};   /* abscisse : une colonne par heure */
+  pevTScrub(cv,{pl:()=>tonPl()});
+  try{ const c=PEV_SCR[tonPl()]; if(c){ const st=c.st(), sl=document.getElementById(c.P+'Sl'); if(st&&st.w&&sl) tonCurUpd(tonPl(),st.w[0]+(st.w[1]-st.w[0])*(+sl.value)/1000); } }catch(_){}
 }
+/* barre de l’heure de l’animation (« … cette nuit ») dans « Conditions cette nuit » : couche posée sur le graphique, sans le redessiner */
+function tonCurUpd(pl,ts){ if(pl!==tonPl()) return; const cv=document.getElementById('tonCv'), b=document.getElementById('tonCur'); if(!cv||!b||!cv._geo) return; const g=cv._geo;
+  if(!(ts>=g.ta&&ts<=g.tb)){ b.style.display='none'; return; } const X=g.pl+(ts-g.ta)/(g.tb-g.ta)*(g.w-g.pl);
+  b.style.display='block'; b.style.left=(cv.offsetLeft+X-1)+'px'; b.style.top=cv.offsetTop+'px'; b.style.height=cv.offsetHeight+'px'; }
 window.addEventListener('resize',()=>{ clearTimeout(window._tonR); window._tonR=setTimeout(()=>renderTonight(),200); });
 // lignes compactes du site et des filtres (vue smartphone)
 const CHEV='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>';

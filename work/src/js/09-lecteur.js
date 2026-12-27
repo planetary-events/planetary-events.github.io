@@ -271,6 +271,34 @@ function jupSunVec(ts){ try{ const rd=RD, a=ephI(EPH.jra,ts,1)*rd, d=ephI(EPH.jd
 let MNK=0.9, MNG=1.06; /* assombrissement centre-bord de Jupiter (Minnaert, k = 0,9 : calé sur une image C11 du 3 nov. 2024) et gain */
 /* ---------- lecteur commun de « … cette nuit » (Jupiter et Mars) : barre de temps, lecture, nuits, date, plage, heure exacte, temps réel ----------
    c = { P:'jn'|'mn', pl:'jupiter'|'mars', st:état (A, w, range, play, rt), set(A,garderHeure) : calcule la nuit (sans dessiner), draw(), sim : ms simulées par ms à ×1, below : « … sous l’horizon », first() : première nuit affichée } */
+/* ---------- réglage de l’heure en cliquant ou en glissant sur un graphique de la nuit (hauteur, conditions, événements) ----------
+   o = {pl:'jupiter'|'mars'|()=>planète, xts:ev=>heure|null, hit:ev=>(fonction d’ouverture)|null}
+   souris : clic hors événement = heure ; glisser = défilement ; clic sans bouger sur un événement = son animation.
+   tactile : glisser horizontal = défilement, glisser vertical = défilement de la page, toucher = heure ou événement. */
+const PEV_SCR={};
+function pevScrubSet(pl,q){ const c=PEV_SCR[pl]; if(!c||q==null) return; const st=c.st(); if(!st||!st.w) return; const sl=document.getElementById(c.P+'Sl'); if(!sl) return;
+  c.ctl().stop(); sl.value=Math.max(0,Math.min(1000,(q-st.w[0])/(st.w[1]-st.w[0])*1000)); c.draw(); }
+function pevScrubX(cv,ev){ const g=cv._geo; if(!g) return null; const r=cv.getBoundingClientRect(), X=ev.clientX-r.left; if(X<g.pl-2||X>g.w-g.pr+2) return null;
+  return g.ta+Math.max(0,Math.min(1,(X-g.pl)/(g.w-g.pl-g.pr)))*(g.tb-g.ta); }
+function pevTScrub(cv,o){ if(!cv||cv._tscrub) return; cv._tscrub=1; cv.style.touchAction='pan-y';
+  const PL=()=>typeof o.pl==='function'?o.pl():o.pl, XT=ev=>o.xts?o.xts(ev):pevScrubX(cv,ev);
+  let d=null;
+  const fs=()=>window.FS&&FS.cv===cv;   /* plein écran : le graphique garde son propre comportement (clic = lecture/pause) */
+  cv.addEventListener('pointerdown',ev=>{ if(ev.button>0||fs()) return; const h=o.hit?o.hit(ev):null, touch=ev.pointerType!=='mouse';
+    d={x:ev.clientX,y:ev.clientY,h,touch,sc:false,mv:false};
+    if(!h&&!touch){ const q=XT(ev); if(q!=null){ d.sc=true; pevScrubSet(PL(),q); try{ cv.setPointerCapture(ev.pointerId); }catch(_){} } } });
+  cv.addEventListener('pointermove',ev=>{
+    if(!d){ if(ev.pointerType==='mouse') cv.style.cursor=fs()?'':o.hit&&o.hit(ev)?'pointer':XT(ev)!=null?'col-resize':''; return; }
+    const dx=ev.clientX-d.x, dy=ev.clientY-d.y;
+    if(!d.sc&&Math.abs(dx)>(d.touch?8:4)&&Math.abs(dx)>Math.abs(dy)){ d.sc=true; d.mv=true; try{ cv.setPointerCapture(ev.pointerId); }catch(_){} }
+    if(Math.hypot(dx,dy)>4) d.mv=true;
+    if(d.sc){ ev.preventDefault(); const q=XT(ev); if(q!=null) pevScrubSet(PL(),q); } });
+  const end=ev=>{ if(!d) return; const D=d; d=null;
+    if(ev.type==='pointercancel'){ return; }
+    if(!D.mv){ if(D.h){ D.h(); return; } if(D.touch){ const q=XT(ev); if(q!=null) pevScrubSet(PL(),q); } }
+    const c=PEV_SCR[PL()]; if(c&&(D.sc||!D.mv)) try{ c.ctl().url(); }catch(_){} };
+  cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
+  cv.addEventListener('pointerleave',()=>{ if(!d) cv.style.cursor=''; }); }
 function pevNight(c){ const st=c.st, $=id=>document.getElementById(c.P+id), sl=$('Sl');
   const ts=()=>st.w[0]+(st.w[1]-st.w[0])*(+sl.value)/1000, url=()=>{ try{ pevSetUrl(c.pl,ts()); }catch(_){} }, toTs=q=>{ sl.value=Math.max(0,Math.min(1000,(q-st.w[0])/(st.w[1]-st.w[0])*1000)); };
   const stop=keepRt=>{ const wasRt=!keepRt&&st.rt&&st.rt.on; if(!keepRt&&st.rt){ st.rt.stop(); st.rt.touched=true; } if(st.play){ cancelAnimationFrame(st.play); st.play=null; url(); } else if(wasRt) url(); const b=$('Play'); b.textContent='▶'; b.title=t('Lecture'); wlSet(c.P,false); };

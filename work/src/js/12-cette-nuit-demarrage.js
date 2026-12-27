@@ -143,7 +143,7 @@ function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.conta
     cfH=Math.max(80,Math.round(av*0.12)); alH=Math.max(110,Math.round(av*0.17)); const evH=28+4*20, heads=3*17+6; /* place fixe pour 4 lignes d’événements : le globe garde la même taille d’une nuit à l’autre (au-delà, la page s’allonge) */
     H=Math.round(Math.max(200,Math.min(cv.clientWidth||340,av-evH-cfH-alH-heads))); } // le globe prend la place restante (au moins 200 px)
   else { const top=cv.getBoundingClientRect().top-document.getElementById('jnPanel').getBoundingClientRect().top, av=innerHeight-top-14; /* position dans le cadre, pas dans la page : la taille ne dépend plus de la hauteur de l’encart Conditions */ const H0=Math.round(Math.min(Math.min(520,cv.clientWidth||480)*0.92,Math.max(380,av))); H=Math.min(H0,FITH.jn??H0); pevFit('jn',H0,jnDraw,'jnEv'); }
-  pevBand(document.getElementById('jnSl'),JN.w); pevRgBtn('jnRg',JN.range); jnGlobe(ts,H); jnKv(ts); jnCfg(ts,cfH); jnEvDraw(ts);
+  pevBand(document.getElementById('jnSl'),JN.w); pevRgBtn('jnRg',JN.range); jnGlobe(ts,H); jnKv(ts); jnCfg(ts,cfH); jnEvDraw(ts); try{ tonCurUpd('jupiter',ts); }catch(_){}
   try{ drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'jnAlt',jnSpan(),mob?alH:Math.max(190,H-document.getElementById('jnKv').offsetHeight-38)); }catch(_){} // hauteur de Jupiter, nuages et jet-stream sur la nuit
  }
 function jnHead(){ if(JN.A==null) return;
@@ -154,8 +154,15 @@ function jnStopPlay(keepRt){ if(JN.ctl) JN.ctl.stop(keepRt); }
 function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.getElementById('jnPanel'); if(!P) return; P.style.display='';
   JN.ctl=pevNight({P:'jn',pl:'jupiter',st:JN,set:(A,k)=>jnSet(A,k),draw:jnDraw,sim:0.05/1000*12*3600000 /* 36 min par seconde à ×1 */,below:t('Jupiter sous l’horizon'),first:tonightStart}); JN.ctl.init();
   const jnUrl=JN.ctl.url;
-  document.getElementById('jnEv').onclick=ev=>{ if(FS.cv===ev.currentTarget) return; const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), y=ev.clientY-r.top, i=Math.floor((y-g.y0)/g.rh); const q=JN.rows[i]; if(q&&i>=0) openDetail(q); };
-  document.getElementById('jnEv').onmousemove=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)){ ev.currentTarget.title=''; return; } const [p1,p2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2]; ev.currentTarget.title=(q.k==='GTR'?jnEvName(q)+' · '+fRgp(q.t1,q.t2)+' · '+t('méridien central')+' '+fTUp(q.tm):title(q)+' · '+(p2>p1?fRgp(p1,p2):fTUp(p1))); };
+  PEV_SCR.jupiter={st:()=>JN,ctl:()=>JN.ctl,P:'jn',draw:jnDraw};
+  /* événements de la nuit : clic sur un événement (barre, repère ou nom, avec une marge) = son animation ; ailleurs = heure de la nuit */
+  const jnEvHit=ev=>{ const cv=ev.currentTarget, g=JN.geo; if(!g||FS.cv===cv) return null; const r=cv.getBoundingClientRect(), X0=ev.clientX-r.left, i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)) return null;
+    if(X0<g.pl) return ()=>openDetail(q);
+    const X=t=>g.pl+(Math.max(g.a,Math.min(g.b,t))-g.a)/(g.b-g.a)*(g.w-g.pl-12), [q1,q2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2], x1=X(q1), x2=Math.max(X(q2),x1+4), m=ev.pointerType==='mouse'?6:12;
+    return (X0>=x1-m&&X0<=x2+m)||(q.k==='GTR'&&Math.abs(X0-X(q.tm))<=m)?()=>openDetail(q):null; };
+  pevTScrub(document.getElementById('jnEv'),{pl:'jupiter',hit:jnEvHit,xts:ev=>{ const g=JN.geo; if(!g) return null; const r=ev.currentTarget.getBoundingClientRect(), X0=ev.clientX-r.left; if(X0<g.pl) return null; return g.a+Math.max(0,Math.min(1,(X0-g.pl)/(g.w-g.pl-12)))*(g.b-g.a); }});
+  pevTScrub(document.getElementById('jnAlt'),{pl:'jupiter'});
+  document.getElementById('jnEv').onmousemove=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)||!jnEvHit(ev)){ ev.currentTarget.title=''; return; } const [p1,p2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2]; ev.currentTarget.title=(q.k==='GTR'?jnEvName(q)+' · '+fRgp(q.t1,q.t2)+' · '+t('méridien central')+' '+fTUp(q.tm):title(q)+' · '+(p2>p1?fRgp(p1,p2):fTUp(p1))); };
   let rz=null; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(jnDraw,150); });
   window.jnGo=A=>JN.ctl.go(A);
   window.jnRefresh=()=>{ if(JN.A==null) return; const k=jnTs(); jnSet(JN.A,true); jnDraw(); };

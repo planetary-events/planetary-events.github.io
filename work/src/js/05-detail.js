@@ -160,7 +160,7 @@ function drawAlt(e,ts,cvId,win,HH){
   const c=document.getElementById(cvId||'cv4'); const {x,w,h}=fitCanvas(c,HH||((MHc&&!cvId)?MHc.c4:(hasWx?177:115))); const pl=MHc?40:50,pr=12,pt=hasWx?(MHc?45:69):10,pb=22;
   const n=60, smp=[]; for(let k=0;k<=n;k++){ const t=ta+(tb-ta)*k/n; smp.push([t,altAt(e,t)]); }
   const js=smp.map(p=>p[1].j); let lo=Math.min(-10,Math.floor((Math.min(...js)-4)/10)*10), hi=Math.max(20,Math.ceil((Math.max(...js)+4)/10)*10);
-  const X=t=>pl+(t-ta)/(tb-ta)*(w-pl-pr), Y=a=>pt+(hi-a)/(hi-lo)*(h-pt-pb);
+  const X=t=>pl+(t-ta)/(tb-ta)*(w-pl-pr), Y=a=>pt+(hi-a)/(hi-lo)*(h-pt-pb); c._geo={ta,tb,pl,pr,w};
   x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   for(let k=0;k<n;k++){ x.fillStyle=skyCol(smp[k][1].s); x.fillRect(X(smp[k][0]),pt,X(smp[k+1][0])-X(smp[k][0])+0.8,h-pt-pb); }
   // sol sous l'horizon

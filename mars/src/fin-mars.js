@@ -47,6 +47,7 @@
     else { // ordinateur : le globe ne dépasse pas la hauteur de l’écran sous son bord supérieur (page en haut), minimum 380 px
       const top=mnCv.getBoundingClientRect().top-document.getElementById('mnPanel').getBoundingClientRect().top, av=innerHeight-top-14; { const H0=Math.round(Math.min(Math.min(520,mnCv.clientWidth||480)*0.92,Math.max(380,av))); mGlobe(mnCv,ts,Math.min(H0,FITH.mn??H0)); pevFit('mn',H0,mnDraw); }
     mTimeline(document.getElementById('mnTl'),ts,mnSpan()); mPhase(document.getElementById('mnPh'),ts,140); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',mnSpan()); }
+    try{ tonCurUpd('mars',ts); }catch(_){}
     pevBand(mnSl,mn.w); pevRgBtn('mnRg',mn.range); { const L=document.getElementById('mnTime'); if(!L.dataset.edit) L.textContent=`${fDate(ts)} ${fTUp(ts,!mn.play&&!(mn.rt&&mn.rt.on))}`+(mn.rt?mn.rt.badge(ts):''); if(mn.rt) pevTimeFit(L,mn.rt.samples(ts)); }
     document.getElementById('mnTitle').textContent='— '+M_('nuit du {0} · de {1} (Mars à {2}°) à {3} ({4})',fDate(mn.A+3600000),fTime((mn.w0||mn.w)[0]),JMIN,fTime((mn.w0||mn.w)[1])+uRp((mn.w0||mn.w)[0],(mn.w0||mn.w)[1]),mn.why||M_('lever du jour'));
     const it=(b,l)=>`<div><b>${b}</b><span>${l}</span></div>`;
@@ -56,6 +57,7 @@
   mn.ctl=pevNight({P:'mn',pl:'mars',st:mn,set:(A,k)=>mnSet(A,k),draw:mnDraw,sim:(4/60)/1000*12*3600000 /* 48 min par seconde à ×1 */,below:t('Mars sous l’horizon'),
     first:()=>{ const n=Date.now(); let A=nightStartOf(n); const w=obsWin({tm:A+DAY/2}); if(!w||n>w[1]) A+=DAY; return A; }});   /* Mars : la nuit à venir si la fenêtre de ce soir est passée */
   const mnStopPlay=k=>mn.ctl.stop(k);
+  PEV_SCR.mars={st:()=>mn,ctl:()=>mn.ctl,P:'mn',draw:mnDraw}; pevTScrub(document.getElementById('mnAlt'),{pl:'mars'}); pevTScrub(document.getElementById('mnTl'),{pl:'mars'});
   window.addEventListener('resize',()=>{ clearTimeout(mn.r); mn.r=setTimeout(mnDraw,200); });
   setTimeout(()=>{ mn.ctl.init(); mnDraw(); mn.rt.auto(); },0);   /* après l’application du site d’observation */
 

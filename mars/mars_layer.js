@@ -217,7 +217,7 @@ function mGlobe(cv,ts,H){
 function mTimeline(cv,ts,win,HH){
   const mh=win?(HH?{c2:HH}:null):MHc, [a,b]=win||winOf(cur); let rows=['SYR','OLY','VAL','ELY','ACI','CRU','CRN']; if(mh){ const u=rows.filter(f=>EV.some(e=>e.f===f&&e.t2>=a&&e.t1<=b)); if(u.length) rows=u; } const {x,w,h}=fitCanvas(cv,mh?mh.c2:Math.max(120,40+rows.length*20));
   x.fillStyle='#03050c'; x.fillRect(0,0,w,h); x.font='11px system-ui'; const nar=w<560, lab=f=>nar&&f==='CRU'?M_('Aurores, côté Terre'):nar&&f==='CRN'?M_('Aurores, côté nuit'):MF[f].n;
-  const pl=Math.min(nar?w*0.42:220,Math.max(...rows.map(f=>x.measureText(lab(f)).width))+14), pr=12, rh=(h-30)/rows.length, X=q=>pl+(q-a)/(b-a)*(w-pl-pr); if(!win) TLG={a,b,pl,pr,w};
+  const pl=Math.min(nar?w*0.42:220,Math.max(...rows.map(f=>x.measureText(lab(f)).width))+14), pr=12, rh=(h-30)/rows.length, X=q=>pl+(q-a)/(b-a)*(w-pl-pr); if(!win) TLG={a,b,pl,pr,w}; cv._geo={ta:a,tb:b,pl,pr,w};
   x.font='11px system-ui';
   rows.forEach((f,i)=>{ const y=6+i*rh; x.fillStyle='#dfe6f7'; x.textAlign='left'; x.fillText(lab(f),6,y+rh*0.65);
     for(const e of EV){ if(e.f!==f||e.t2<a||e.t1>b) continue; x.fillStyle=MF[f].c; const full=f==='CRN'||f==='CRU'; x.globalAlpha=full?0.8:0.35; const xa=X(Math.max(a,e.t1)), xb=X(Math.min(b,e.t2)); /* formations : fenêtre de visibilité réelle (mFormWin) */ x.fillRect(xa,y+2,Math.max(2,xb-xa),rh-6); x.globalAlpha=1;
