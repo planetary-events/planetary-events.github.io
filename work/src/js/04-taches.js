@@ -41,12 +41,19 @@ function cmII(ts){ return cm2(ts/86400000+2440587.5+69.184/86400)[1]; }
 // Valeurs par défaut saisies en Système III (mesures sur cartes ALPO-Japan / WinJUPOS, 2 sept. – 5 déc. 2026), converties en Système II
 // avec la même relation que cmSys() : L3 − L2 = −118° le 10 déc. 2025, +0,26667°/jour ; DL2 = DL3 − 8,0°/30 j
 const DEFV=20261220;
+const wrapD=a=>((a%360)+540)%360-180;
 function fromL3(L3,DL3,t0,extra){ const d=-118+0.26667*((t0-Date.UTC(2025,11,10,12))/86400000);
   return Object.assign({L0:((L3-d)%360+360)%360,t0:t0,drift:DL3-8.0*30.4375/30,v:DEFV},extra); }
-// GTR : L3 = 75,0° le 1er déc. 2026 (0 h TU), +0,310°/jour en L3 (35 mesures)
-const GRS_DEF=fromL3(75.0,0.310*30.4375,Date.UTC(2026,11,1),{show:true});
+// GTR : dérive +0,310°/jour en L3 (35 mesures, 2 sept. – 5 déc. 2026) ; position recalée le 27 déc. 2026 à L3 = 83,8° le 26 déc. (0 h TU),
+// soit +1,0° sur l'ajustement initial (75,0° le 1er déc.) : moyenne de 6 mesures du 20 au 26 déc. (cartes ALPO, GRS-ring, photo de P. Casquinha), toutes positives.
+const GRSV='20261227', GRS_OLD=fromL3(75.0,0.310*30.4375,Date.UTC(2026,11,1));
+const GRS_DEF=fromL3(83.8,0.310*30.4375,Date.UTC(2026,11,26),{show:true,v:GRSV});
 let GRS=Object.assign({},GRS_DEF);
-try{ const s=JSON.parse(localStorage.getItem('phemuGRS2')||'null'); if(s&&s.v===DEFV) GRS=Object.assign(GRS,s); else if(s&&typeof s.show==='boolean') GRS.show=s.show; }catch(_){}
+/* un réglage enregistré est gardé s'il est de la version actuelle, ou s'il avait été modifié par la personne (différent de l'ancien réglage par défaut) */
+try{ const s=JSON.parse(localStorage.getItem('phemuGRS2')||'null');
+  if(s&&s.v===GRSV) GRS=Object.assign(GRS,s);
+  else if(s&&typeof s.L0==='number'&&(Math.abs(wrapD(s.L0+s.drift*(Date.UTC(2026,11,26)-s.t0)/(30.4375*DAY)-(GRS_OLD.L0+GRS_OLD.drift*(Date.UTC(2026,11,26)-GRS_OLD.t0)/(30.4375*DAY))))>0.05||Math.abs(s.drift-GRS_OLD.drift)>1e-6)) GRS=Object.assign(GRS,s,{v:GRSV});
+  else if(s&&typeof s.show==='boolean') GRS.show=s.show; }catch(_){}
 function saveGRS(){ try{localStorage.setItem('phemuGRS2',JSON.stringify(GRS));}catch(_){} }
 /* Passé : longitudes mesurées (JUPOS, via le fichier grs_lon.txt de Guide / Project Pluto ; Système II, non ramenées à 0–360°), interpolées ;
    entre la dernière mesure de la table (1er déc. 2025) et le début de l’ajustement de la page (2 sept. 2026), raccord linéaire. */
