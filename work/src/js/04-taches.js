@@ -44,23 +44,25 @@ const DEFV=20261220;
 const wrapD=a=>((a%360)+540)%360-180;
 function fromL3(L3,DL3,t0,extra){ const d=-118+0.26667*((t0-Date.UTC(2025,11,10,12))/86400000);
   return Object.assign({L0:((L3-d)%360+360)%360,t0:t0,drift:DL3-8.0*30.4375/30,v:DEFV},extra); }
-// GTR : dérive +0,310°/jour en L3 (35 mesures, 2 sept. – 5 déc. 2026) ; position recalée le 27 déc. 2026 à L3 = 83,8° le 26 déc. (0 h TU),
-// soit +1,0° sur l'ajustement initial (75,0° le 1er déc.) : moyenne de 6 mesures du 20 au 26 déc. (cartes ALPO, GRS-ring, photo de P. Casquinha), toutes positives.
-// latitude planétographique du centre de la GTR : 22,2° S (centre de l’ovale sur 6 cartes ALPO distinctes du 10 au 23 déc. 2026, projection de Lambert : 22,2° ± 0,3° ; c’est aussi le centre de l’ovale de la carte Hubble du globe)
-const GRS_LAT=-22.2;
-const GRSV='20261227', GRS_OLD=fromL3(75.0,0.310*30.4375,Date.UTC(2026,11,1));
-const GRS_DEF=fromL3(83.8,0.310*30.4375,Date.UTC(2026,11,26),{show:true,v:GRSV});
+// GTR : passé = mesures (table GRS_TAB, dont 49 cartes ALPO-Japan de sept. à déc. 2026) ; à partir du 9 déc. 2026, modèle linéaire :
+// L3 = 83,8° le 26 déc. 2026 (0 h TU), dérive +0,35°/jour en L3 (ajustement des cartes ALPO depuis le 15 oct. : 0,348 ± 0,006°/j, 83,7° le 26/12 ;
+// photo de P. Casquinha du 26/12 : 83,3°). Latitude : 22,4° S (49 cartes ALPO, centre de l’ovale : 22,43° ± 0,06°).
+const GRS_LAT=-22.4;
+const GRSV='20261227b', GRS_OLDS=[fromL3(75.0,0.310*30.4375,Date.UTC(2026,11,1)),fromL3(83.8,0.310*30.4375,Date.UTC(2026,11,26))];
+const GRS_DEF=fromL3(83.8,0.350*30.4375,Date.UTC(2026,11,26),{show:true,v:GRSV});
 let GRS=Object.assign({},GRS_DEF);
-/* un réglage enregistré est gardé s'il est de la version actuelle, ou s'il avait été modifié par la personne (différent de l'ancien réglage par défaut) */
+/* un réglage enregistré est gardé s'il est de la version actuelle, ou s'il avait été modifié par la personne (différent des anciens réglages par défaut) */
 try{ const s=JSON.parse(localStorage.getItem('phemuGRS2')||'null');
   if(s&&s.v===GRSV) GRS=Object.assign(GRS,s);
-  else if(s&&typeof s.L0==='number'&&(Math.abs(wrapD(s.L0+s.drift*(Date.UTC(2026,11,26)-s.t0)/(30.4375*DAY)-(GRS_OLD.L0+GRS_OLD.drift*(Date.UTC(2026,11,26)-GRS_OLD.t0)/(30.4375*DAY))))>0.05||Math.abs(s.drift-GRS_OLD.drift)>1e-6)) GRS=Object.assign(GRS,s,{v:GRSV});
+  else if(s&&typeof s.L0==='number'&&!GRS_OLDS.some(O=>Math.abs(wrapD(s.L0+s.drift*(Date.UTC(2026,11,26)-s.t0)/(30.4375*DAY)-(O.L0+O.drift*(Date.UTC(2026,11,26)-O.t0)/(30.4375*DAY))))<=0.05&&Math.abs(s.drift-O.drift)<=1e-6)) GRS=Object.assign(GRS,s,{v:GRSV});
   else if(s&&typeof s.show==='boolean') GRS.show=s.show; }catch(_){}
 function saveGRS(){ try{localStorage.setItem('phemuGRS2',JSON.stringify(GRS));}catch(_){} }
 /* Passé : longitudes mesurées (JUPOS, via le fichier grs_lon.txt de Guide / Project Pluto ; Système II, non ramenées à 0–360°), interpolées ;
-   entre la dernière mesure de la table (1er déc. 2025) et le début de l’ajustement de la page (2 sept. 2026), raccord linéaire. */
-const GRS_TAB=[[2015,1,1,226],[2015,5,1,227],[2015,12,1,236],[2016,4,1,244],[2016,9,1,253],[2016,12,1,258],[2017,8,1,276],[2017,10,1,280],[2018,4,1,288],[2018,6,1,288],[2018,11,1,296],[2019,1,1,300],[2019,5,1,309],[2019,7,1,313],[2019,9,1,315],[2019,11,1,320],[2020,4,1,330],[2020,8,1,339],[2020,12,1,347],[2021,4,1,357],[2021,9,1,362],[2021,12,1,365],[2022,5,1,374],[2022,11,1,386],[2024,1,1,410],[2024,10,1,421],[2025,12,1,439]].map(r=>[Date.UTC(r[0],r[1]-1,r[2]),r[3]]);
-const GRS_FIT0=Date.UTC(2026,8,2), BA_FROM=Date.UTC(2026,8,1);
+   puis cartes ALPO-Japan de 2026-27 ; entre deux mesures, interpolation linéaire, et après la dernière (8 déc. 2026), raccord au modèle le 9 déc. */
+const GRS_TAB=[[2015,1,1,226],[2015,5,1,227],[2015,12,1,236],[2016,4,1,244],[2016,9,1,253],[2016,12,1,258],[2017,8,1,276],[2017,10,1,280],[2018,4,1,288],[2018,6,1,288],[2018,11,1,296],[2019,1,1,300],[2019,5,1,309],[2019,7,1,313],[2019,9,1,315],[2019,11,1,320],[2020,4,1,330],[2020,8,1,339],[2020,12,1,347],[2021,4,1,357],[2021,9,1,362],[2021,12,1,365],[2022,5,1,374],[2022,11,1,386],[2024,1,1,410],[2024,10,1,421],[2025,12,1,439],
+  /* 2026-27 : moyennes par quinzaine de 49 mesures sur les cartes cylindriques de S. Mizumoto (ALPO-Japan, System III ramené en System II), sept. – déc. 2026 */
+  [2026,9,8,453.7],[2026,9,22,454.4],[2026,10,8,454.7],[2026,10,24,455.3],[2026,11,8,456.0],[2026,11,22,457.6],[2026,12,8,458.8]].map(r=>[Date.UTC(r[0],r[1]-1,r[2]),r[3]]);
+const GRS_FIT0=Date.UTC(2026,11,9), BA_FROM=Date.UTC(2026,8,1);
 function grsModel(ts){ return GRS.L0+GRS.drift*(ts-GRS.t0)/(30.4375*DAY); }
 function grsL(ts){ let v;
   if(ts>=GRS_FIT0) v=grsModel(ts);
@@ -71,15 +73,19 @@ const wrap180=a=>((a+540)%360)-180;
 function grsTransit(ts){ // passage au méridien central le plus proche
   const dl=wrap180(grsL(ts)-cmII(ts)); return ts+dl/870.27*DAY; }
 /* ---------- ovale BA et objet personnalisé ---------- */
-// Ovale BA : dérive −0,135°/jour en L3 (25 mesures, 2 sept. – 5 déc. 2026, cartes ALPO-Japan / WinJUPOS) ; position recalée à L3 = 136,4° le 15 déc. 2026
-// (4 images au filtre méthane du 3 au 15 déc., planches ALPO-Japan), latitude 33,5° S (BAA)
-const BA_DEF=fromL3(136.4,-0.135*30.4375,Date.UTC(2026,11,15),{lat:-33.5,show:true});
+// Ovale BA : dérive −0,135°/jour en L3 (25 mesures, 2 sept. – 5 déc. 2026, cartes ALPO-Japan / WinJUPOS ; confirmée par 37 cartes ALPO-Japan de S. Mizumoto,
+// sept. – déc. 2026 : −0,141 ± 0,007°/j) ; position recalée le 27 déc. 2026 à L3 = 136,2° le 26 déc. (ajustement de ces cartes depuis le 15 oct. : 136,2° ± 0,6°),
+// soit +1,3° sur le réglage du 20 déc. ; latitude 33,5° S (BAA)
+const BAV='20261227', BA_OLD=fromL3(136.4,-0.135*30.4375,Date.UTC(2026,11,15),{lat:-33.5});
+const BA_DEF=fromL3(136.2,-0.135*30.4375,Date.UTC(2026,11,26),{lat:-33.5,show:true,v:BAV});
 /* objets personnalisés : jusqu'à 5 (OBJ = le premier, clé historique), chacun avec sa couleur */
 const OBJK=['OBJ','OBJ2','OBJ3','OBJ4','OBJ5'], SPOTK=['BA',...OBJK], isObj=f=>/^OBJ/.test(f||'');
 const OBJC={OBJ:['#5ad1ff','#9fe6ff'],OBJ2:['#7ee081','#b8f0b9'],OBJ3:['#ff8fd8','#ffc4ec'],OBJ4:['#ffd166','#ffe6a8'],OBJ5:['#b39dff','#d8ccff']};
 const objCol=(f,light)=>(OBJC[f]||OBJC.OBJ)[light?1:0];
 let SPOTS={BA:Object.assign({},BA_DEF),OBJ:null,OBJ2:null,OBJ3:null,OBJ4:null,OBJ5:null};
-try{ const s=JSON.parse(localStorage.getItem('phemuSpots')||'null'); if(s){ if(s.BA&&s.BA.v===DEFV) SPOTS.BA=Object.assign(SPOTS.BA,s.BA); else if(s.BA&&typeof s.BA.show==='boolean') SPOTS.BA.show=s.BA.show; OBJK.forEach(k=>{ if(s[k]) SPOTS[k]=s[k]; }); } }catch(_){}
+try{ const s=JSON.parse(localStorage.getItem('phemuSpots')||'null'); if(s){ if(s.BA&&s.BA.v===BAV) SPOTS.BA=Object.assign(SPOTS.BA,s.BA);
+  else if(s.BA&&typeof s.BA.L0==='number'&&(Math.abs(wrapD(s.BA.L0+s.BA.drift*(Date.UTC(2026,11,26)-s.BA.t0)/(30.4375*DAY)-(BA_OLD.L0+BA_OLD.drift*(Date.UTC(2026,11,26)-BA_OLD.t0)/(30.4375*DAY))))>0.05||Math.abs(s.BA.drift-BA_OLD.drift)>1e-6||Math.abs((+s.BA.lat)-BA_OLD.lat)>1e-6)) SPOTS.BA=Object.assign(SPOTS.BA,s.BA,{v:BAV});
+  else if(s.BA&&typeof s.BA.show==='boolean') SPOTS.BA.show=s.BA.show; OBJK.forEach(k=>{ if(s[k]) SPOTS[k]=s[k]; }); } }catch(_){}
 let OBJSEL=OBJK.find(k=>SPOTS[k])||'OBJ';   // objet affiché dans le formulaire
 function saveSpots(){ try{ localStorage.setItem('phemuSpots',JSON.stringify(SPOTS)); }catch(_){} }
 const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
