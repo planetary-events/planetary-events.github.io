@@ -137,10 +137,10 @@ function drawGRS0(x,cx,cy,R,ts){
     const b=Math.atan(Math.tan(lat*r)/FLAT); return [cx+Math.cos(b)*Math.sin(dl*r)*R, cy-Math.sin(b)/FLAT*R]; };
   x.save(); x.beginPath(); x.ellipse(cx,cy,R,R/FLAT,0,0,7); x.clip();
   x.beginPath();
-  for(let k=0;k<=56;k++){ const th=k/56*2*Math.PI; const [X,Y]=P(L+5.8*Math.cos(th),GRS_LAT+4.2*Math.sin(th)); k?x.lineTo(X,Y):x.moveTo(X,Y); }
+  for(let k=0;k<=56;k++){ const th=k/56*2*Math.PI; const [X,Y]=P(L+5.85*Math.cos(th),GRS_LAT+4.25*Math.sin(th)); k?x.lineTo(X,Y):x.moveTo(X,Y); }
   x.closePath(); if(REAL&&TEX.j){ x.setLineDash([3/ZS,2/ZS]); x.strokeStyle='rgba(255,170,140,.9)'; x.lineWidth=1.2/ZS; x.stroke(); x.setLineDash([]); x.lineWidth=1; }
   else { x.fillStyle='rgba(196,96,64,.82)'; x.fill(); x.strokeStyle='rgba(110,40,28,.75)'; x.lineWidth=1.2/ZS; x.stroke(); x.lineWidth=1; }
   x.restore();
-  if(Math.cos((w-L)*r)>0.05) sideLabel(x,P,cx,L,GRS_LAT,5.8,t('GTR'),'#ffb39c','bold 11.5px system-ui');
+  if(Math.cos((w-L)*r)>0.05) sideLabel(x,P,cx,L,GRS_LAT,5.85,t('GTR'),'#ffb39c','bold 11.5px system-ui');
 }
 
