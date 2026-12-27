@@ -46,6 +46,8 @@ function fromL3(L3,DL3,t0,extra){ const d=-118+0.26667*((t0-Date.UTC(2025,11,10,
   return Object.assign({L0:((L3-d)%360+360)%360,t0:t0,drift:DL3-8.0*30.4375/30,v:DEFV},extra); }
 // GTR : dérive +0,310°/jour en L3 (35 mesures, 2 sept. – 5 déc. 2026) ; position recalée le 27 déc. 2026 à L3 = 83,8° le 26 déc. (0 h TU),
 // soit +1,0° sur l'ajustement initial (75,0° le 1er déc.) : moyenne de 6 mesures du 20 au 26 déc. (cartes ALPO, GRS-ring, photo de P. Casquinha), toutes positives.
+// latitude planétographique du centre de la GTR : 22,2° S (centre de l’ovale sur 6 cartes ALPO distinctes du 10 au 23 déc. 2026, projection de Lambert : 22,2° ± 0,3° ; c’est aussi le centre de l’ovale de la carte Hubble du globe)
+const GRS_LAT=-22.2;
 const GRSV='20261227', GRS_OLD=fromL3(75.0,0.310*30.4375,Date.UTC(2026,11,1));
 const GRS_DEF=fromL3(83.8,0.310*30.4375,Date.UTC(2026,11,26),{show:true,v:GRSV});
 let GRS=Object.assign({},GRS_DEF);
@@ -129,10 +131,10 @@ function drawGRS0(x,cx,cy,R,ts){
     const b=Math.atan(Math.tan(lat*r)/FLAT); return [cx+Math.cos(b)*Math.sin(dl*r)*R, cy-Math.sin(b)/FLAT*R]; };
   x.save(); x.beginPath(); x.ellipse(cx,cy,R,R/FLAT,0,0,7); x.clip();
   x.beginPath();
-  for(let k=0;k<=56;k++){ const th=k/56*2*Math.PI; const [X,Y]=P(L+5.8*Math.cos(th),-22+4.2*Math.sin(th)); k?x.lineTo(X,Y):x.moveTo(X,Y); }
+  for(let k=0;k<=56;k++){ const th=k/56*2*Math.PI; const [X,Y]=P(L+5.8*Math.cos(th),GRS_LAT+4.2*Math.sin(th)); k?x.lineTo(X,Y):x.moveTo(X,Y); }
   x.closePath(); if(REAL&&TEX.j){ x.setLineDash([3/ZS,2/ZS]); x.strokeStyle='rgba(255,170,140,.9)'; x.lineWidth=1.2/ZS; x.stroke(); x.setLineDash([]); x.lineWidth=1; }
   else { x.fillStyle='rgba(196,96,64,.82)'; x.fill(); x.strokeStyle='rgba(110,40,28,.75)'; x.lineWidth=1.2/ZS; x.stroke(); x.lineWidth=1; }
   x.restore();
-  if(Math.cos((w-L)*r)>0.05) sideLabel(x,P,cx,L,-22,5.8,t('GTR'),'#ffb39c','bold 11.5px system-ui');
+  if(Math.cos((w-L)*r)>0.05) sideLabel(x,P,cx,L,GRS_LAT,5.8,t('GTR'),'#ffb39c','bold 11.5px system-ui');
 }
 

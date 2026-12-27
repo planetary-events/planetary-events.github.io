@@ -251,7 +251,7 @@ function jTarget(e,ts){ try{ const P=[], add=p=>{ if(p&&isFinite(p[0])&&isFinite
   else if(e.k==='TR'){ add(trPos(e,ts)); }
   else if(e.k==='JE'){ const o=moonsLow(ts)[e.s-1]; add([o.x,o.y]); }
   else if(e.k==='DT'){ const S=interpScene(e,ts); for(const s of sats(e)){ const o=S[s-1]; if(!o) continue; if(!o.h) add([o.x,o.y]); if(o.sh) add(o.sh); } }
-  else if(e.k==='GTR'){ const f=e.f, L=f?spotLon(f,ts):grsL(ts), la=f&&SPOTS[f]?+SPOTS[f].lat:-22, r=Math.PI/180, dl=wrap180(cmII(ts)-L); if(Math.abs(dl)<88){ const b=Math.atan(Math.tan(la*r)/FLAT); add([Math.cos(b)*Math.sin(dl*r),Math.sin(b)/FLAT]); } }
+  else if(e.k==='GTR'){ const f=e.f, L=f?spotLon(f,ts):grsL(ts), la=f&&SPOTS[f]?+SPOTS[f].lat:GRS_LAT, r=Math.PI/180, dl=wrap180(cmII(ts)-L); if(Math.abs(dl)<88){ const b=Math.atan(Math.tan(la*r)/FLAT); add([Math.cos(b)*Math.sin(dl*r),Math.sin(b)/FLAT]); } }
   if(!P.length) return null; const mx=P.reduce((a,p)=>a+p[0],0)/P.length, my=P.reduce((a,p)=>a+p[1],0)/P.length;
   return [mx,my,Math.max(0.12,...P.map(p=>Math.max(Math.abs(p[0]-mx),Math.abs(p[1]-my))))]; }catch(_){ return null; } }
 /* latitude des cartes : planétographique (convention des cartes de Jupiter) ; le globe dessiné est un ellipsoïde dont y = sin(latitude paramétrique β) : tan φg = fl · tan β */

@@ -324,7 +324,7 @@ function syncSpotUI(){
   const B=SPOTS.BA; $('baShow').checked=!!B.show; $('baL').value=lonOut(spotLon('BA',NOW),NOW).toFixed(1); $('baD').value=drOut(B.drift).toFixed(2);
   $('baInfo').textContent=t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(spotLon('BA',NOW),NOW),0))+' · '+t('Latitude {0}° · {1}',nf(B.lat,1),nextTransitTxt('BA'));
   { const now=Date.now(); let tr=grsTransit(now); if(tr<now-60000) tr=grsTransit(now+0.6*DAY);
-    $('grsSpotInfo').innerHTML=`<b>${t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(grsL(NOW),NOW),0))}</b> · ${t('Latitude {0}° · {1}',nf(-22,0),t('prochain passage au méridien central : {0} ({1})',fDate(tr)+' '+fTUp(tr),TMODE==='ut'?UTL:'').replace(/ \(\)$/,''))}<span style="display:none">${t('Longitude et dérive réglables dans la fenêtre de détail d’un passage de la GTR.')}</span>`; }
+    $('grsSpotInfo').innerHTML=`<b>${t('Longitude ({0}) aujourd’hui : {1}°',SYSN(),nf(lonOut(grsL(NOW),NOW),0))}</b> · ${t('Latitude {0}° · {1}',nf(GRS_LAT,1),t('prochain passage au méridien central : {0} ({1})',fDate(tr)+' '+fTUp(tr),TMODE==='ut'?UTL:'').replace(/ \(\)$/,''))}<span style="display:none">${t('Longitude et dérive réglables dans la fenêtre de détail d’un passage de la GTR.')}</span>`; }
   const OK=OBJK.filter(k=>SPOTS[k]), O=SPOTS[OBJSEL];
   $('chipOBJtxt').textContent=OK.length===1?t('Passages de {0}',SPOTS[OK[0]].name||t('l’objet')):OK.length>1?t('Passages des objets ({0})',OK.length):t('Passages de l’objet');
   $('chipOBJ').title=OK.length?'':t('Aucun objet défini : cliquez pour ouvrir le panneau « Taches et objets sur Jupiter ».');
