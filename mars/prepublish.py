@@ -47,6 +47,7 @@ def _inc(t):
   return _inc(t[:-1])+'a' if len(t)>1 else 'za'
 nxt='a' if cur.group(1)!=base else _inc(cur.group(2))
 s=s.replace(cur.group(0),f'pev-v{base}{nxt}'); open(sw,'w').write(s); print('sw →',f'pev-v{base}{nxt}')
+print(run('python3 sitemap_build.py',M).strip())   # plan du site daté du jour, toutes les adresses
 run('mkdir -p pubsite/tex && cp ../work/tex/*.jpg pubsite/tex/ && cp proto/index.html pubsite/index.html && cp proto/index.html planetary-events_proposition.html && rm -f Planetary-Events_site.zip && cd pubsite && zip -qr ../Planetary-Events_site.zip .',M)
 # fichier proposition autonome : cartes détaillées intégrées (le site publié les charge depuis tex/)
 import base64, json
