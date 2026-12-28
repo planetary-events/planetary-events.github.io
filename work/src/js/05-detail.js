@@ -211,7 +211,7 @@ function drawAlt(e,ts,cvId,win,HH){
   const dsp=dispAt(v.j), ww=wxAt(ts);
   const p1=t('Jupiter {0}° · Soleil {1}°',nf(v.j,1),nf(v.s,0)), p2=(dsp!==null?t('dispersion {0}″',nf(dsp,1)):'')+(ww&&ww.c!=null?(dsp!==null?' · ':'')+`☁ ${Math.round(ww.c)} %`:'')+(ww&&rainV(ww)!=null?' · '+t('pluie {0}',rainTxt(ww)):'')+(ww&&ww.hu!=null?' · '+t('humidité {0}',humTxt(ww.hu)):'')+(ww&&ww.te!=null?' · '+t('t° {0}',tempTxt(ww)):'')+(fogLev(ww)>0?' · 🌫 '+fogTxt(ww):'')+(ww&&ww.g!=null?' · '+t('rafales {0} km/h',f0(ww.g)):'');
   x.font=(MHc?'bold 11px':'bold 12px')+' system-ui';
-  const one=p1+(p2?' · '+p2:''); if(MINI){ c._info=one; return; } const lines=x.measureText(one).width<=w-pl-pr-20?[one]:(p2?[p1,p2]:[p1]);
+  const one=p1+(p2?' · '+p2:''); if(MINI){ const ds=dsp!==null?t('dispersion {0}″',nf(dsp,1)):''; let wx=p2; if(ds) wx=wx.slice(ds.length).replace(/^ · /,''); c._info=[p1+(ds?' · '+ds:''),wx]; return; } const lines=x.measureText(one).width<=w-pl-pr-20?[one]:(p2?[p1,p2]:[p1]);
   const tw=Math.max(...lines.map(s=>x.measureText(s).width)), lh=MHc?12:14; let lx=cx+9; if(lx+tw>w-pr) lx=cx-9-tw; lx=Math.max(2,Math.min(lx,w-pr-tw));
   let ly=Math.max(pt+12,Math.min(h-pb-6-(lines.length-1)*lh,cy-8));
   x.textAlign='left'; x.lineWidth=3.5; x.strokeStyle='rgba(3,5,12,.9)';
