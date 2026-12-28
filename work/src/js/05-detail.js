@@ -27,7 +27,7 @@ function watchCv(ids,fn){ if(!CV_RO) return; ids.forEach(id=>{ const c=document.
 /* animation d'une nuit entière, ouverte par un clic sur une colonne du graphique */
 function openNight(A){
   const e={id:-1,k:'NIGHT',t1:A,t2:A+DAY,tm:A+DAY/2,dur:1440};
-  if(FS.cv) fsClose(); cur=e; stopPlay(); zmReset(); dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
+  if(FS.cv) fsClose(); cur=e; stopPlay(); zmUse(cv1); zmReset(); { const S=ZMS.cv1; if(S){ S.lk=0; S.lkd=null; zmFbUpd(S); } } dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
   document.getElementById('rangeSel').style.display='none'; document.getElementById('icsBtn').style.display='none';
   pevRealLab(); document.getElementById('speedSel').value=String(SPEED);
   document.getElementById('zoomSel').style.display='';
@@ -49,7 +49,7 @@ function openNight(A){
   MOBFIX=0; requestAnimationFrame(fitMob);
 }
 function openDetail(e,rangeOverride){
-  if(FS.cv) fsClose(); cur=e; stopPlay(); zmReset(); dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
+  if(FS.cv) fsClose(); cur=e; stopPlay(); zmUse(cv1); zmReset(); { const S=ZMS.cv1; if(S){ S.lk=(e.k==='OC'||e.k==='EC')&&!MARS?e.b:0; S.lkd=null; if(S.lk) S.follow=false; zmFbUpd(S); } } dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
   document.getElementById('rangeSel').style.display=''; document.getElementById('icsBtn').style.display='';
   if(rangeOverride){ RANGE=rangeOverride; try{ localStorage.setItem('phemuRange',RANGE); }catch(_){} }
   if(MARS&&!/^(obs|night)$/.test(RANGE)) RANGE='obs';
@@ -159,9 +159,10 @@ function drawAlt(e,ts,cvId,win,HH){
   const [ta,tb]=win||winOf(e); const hasWx=!!(wxAt(ta)||wxAt(tb)||wxAt((ta+tb)/2));
   const c=document.getElementById(cvId||'cv4'); const {x,w,h}=fitCanvas(c,HH||((MHc&&!cvId)?MHc.c4:(hasWx?177:115)));
   /* Jupiter cette nuit, sur ordinateur (graphique à côté du globe) : les lignes météo prennent environ 40 % de la hauteur, valeurs inscrites */
-  const BIG=hasWx&&cvId==='jnAlt'&&!document.body.classList.contains('mobile')&&h>=240;
-  const BIGL=BIG?['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),t('pluie %'),t('pluie mm'),t('humidité %'),t('rafales km/h'),t('jet m/s')]:null;
-  const BIGF=BIG?Math.max(9,Math.min(12.5,(Math.round(h*0.40)-8)/7*0.82*0.72)):0; if(BIG) x.font=BIGF+'px system-ui';
+  const MINI=cvId==='fsAlt';   /* petit graphique du plein écran : lignes météo sans chiffres, ligne d’infos à part (au-dessus du graphique) */
+  const BIG=(hasWx&&cvId==='jnAlt'&&!document.body.classList.contains('mobile')&&h>=240)||(hasWx&&MINI);
+  const BIGL=BIG?(MINI?['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),t('pluie'),t('humidité'),t('rafales'),t('jet')]:['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),t('pluie %'),t('pluie mm'),t('humidité %'),t('rafales km/h'),t('jet m/s')]):null;
+  const BIGF=BIG?Math.max(MINI?9.5:9,Math.min(12.5,(Math.round(h*0.40)-8)/7*0.82*0.72)):0; if(BIG) x.font=BIGF+'px system-ui';
   const pl=BIG?Math.max(66,Math.ceil(Math.max(...BIGL.map(s=>x.measureText(s).width)))+10):MHc?40:50,pr=12,pt=hasWx?(BIG?Math.round(h*0.40):MHc?45:69):10,pb=22;
   const n=60, smp=[]; for(let k=0;k<=n;k++){ const t=ta+(tb-ta)*k/n; smp.push([t,altAt(e,t)]); }
   const js=smp.map(p=>p[1].j); let lo=Math.min(-10,Math.floor((Math.min(...js)-4)/10)*10), hi=Math.max(20,Math.ceil((Math.max(...js)+4)/10)*10);
@@ -188,9 +189,9 @@ function drawAlt(e,ts,cvId,win,HH){
           else if(k==='g'){ col=windCol(ww); if(ww.g!=null){ txt=String(Math.round(ww.g)); dark=true; } }
           else if(k==='j'){ col=jetCol(ww.j); if(ww.j!=null){ txt=String(Math.round(ww.j)); dark=true; } } }
         x.fillStyle=col; x.fillRect(x0+0.5,y,dx,rh);
-        if(txt!=null&&roomy){ x.textAlign='center'; x.fillStyle=dark?'#0b1020':'#e8f4f2'; x.fillText(txt,cx,y+rh/2+0.5); } }); });
+        if(txt!=null&&roomy&&!MINI){ x.textAlign='center'; x.fillStyle=dark?'#0b1020':'#e8f4f2'; x.fillText(txt,cx,y+rh/2+0.5); } }); });
     x.textAlign='right'; x.fillStyle='#9aa7c7';
-    const lab=['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),cols.some(o=>o[2]&&o[2].p!=null)?t('pluie %'):t('pluie mm'),t('humidité %'),t('rafales km/h'),t('jet m/s')];
+    const lab=MINI?BIGL.slice(0,7):['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),cols.some(o=>o[2]&&o[2].p!=null)?t('pluie %'):t('pluie mm'),t('humidité %'),t('rafales km/h'),t('jet m/s')];
     lab.forEach((s,i)=>x.fillText(s,pl-4,y0+i*step+rh/2)); x.textBaseline='alphabetic'; }
   else if(hasWx){ // trois couches nuageuses (hautes, moyennes, basses) + jet-stream, heure par heure
     const rh=MHc?5:8, gap=MHc?6:9, rows=[['ch',2],['cm',2+gap],['cl',2+2*gap]], jy=2+rows.length*gap+1;
@@ -210,7 +211,7 @@ function drawAlt(e,ts,cvId,win,HH){
   const dsp=dispAt(v.j), ww=wxAt(ts);
   const p1=t('Jupiter {0}° · Soleil {1}°',nf(v.j,1),nf(v.s,0)), p2=(dsp!==null?t('dispersion {0}″',nf(dsp,1)):'')+(ww&&ww.c!=null?(dsp!==null?' · ':'')+`☁ ${Math.round(ww.c)} %`:'')+(ww&&rainV(ww)!=null?' · '+t('pluie {0}',rainTxt(ww)):'')+(ww&&ww.hu!=null?' · '+t('humidité {0}',humTxt(ww.hu)):'')+(ww&&ww.te!=null?' · '+t('t° {0}',tempTxt(ww)):'')+(fogLev(ww)>0?' · 🌫 '+fogTxt(ww):'')+(ww&&ww.g!=null?' · '+t('rafales {0} km/h',f0(ww.g)):'');
   x.font=(MHc?'bold 11px':'bold 12px')+' system-ui';
-  const one=p1+(p2?' · '+p2:''), lines=x.measureText(one).width<=w-pl-pr-20?[one]:(p2?[p1,p2]:[p1]);
+  const one=p1+(p2?' · '+p2:''); if(MINI){ c._info=one; return; } const lines=x.measureText(one).width<=w-pl-pr-20?[one]:(p2?[p1,p2]:[p1]);
   const tw=Math.max(...lines.map(s=>x.measureText(s).width)), lh=MHc?12:14; let lx=cx+9; if(lx+tw>w-pr) lx=cx-9-tw; lx=Math.max(2,Math.min(lx,w-pr-tw));
   let ly=Math.max(pt+12,Math.min(h-pb-6-(lines.length-1)*lh,cy-8));
   x.textAlign='left'; x.lineWidth=3.5; x.strokeStyle='rgba(3,5,12,.9)';

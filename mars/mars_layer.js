@@ -198,7 +198,7 @@ function mGlobe(cv,ts,H){
     if(Z<0.95){ x.strokeStyle='rgba(154,167,199,.35)'; x.lineWidth=1/Z; for(const m of mo){ x.beginPath(); m.orb.forEach((o,j)=>{ const X=cx-o.e*sc, Y=cy-o.n*sc; j?x.lineTo(X,Y):x.moveTo(X,Y); }); x.closePath(); x.stroke(); } x.lineWidth=1; }
     for(const m of mo){ const X=cx-m.e*sc, Y=cy-m.n*sc; if(Z<1||(X>4&&X<w-4&&Y>4&&Y<h-30)){ dot(X,Y,m,2.4/Z); if(!(m.far&&Math.hypot(m.e,m.n)<rd)) label(x,M_(m.nm),X+5,Y-4,m.shadow?'#8d94ab':'#e8ecf7','10.5px system-ui'); } }
     if(ZMC){ zmEnd(x,w,h); zbarUpd(); } else ZS=1;
-    if(mo.length){ const S=Math.round(Math.max(66,Math.min(150,Math.min(w,h)*0.24+Math.max(0,(w-h)/2)*0.6))), ox=6, oy=6, c0=ox+S/2, c1=oy+S/2, aD=Math.max(...mo[1].orb.map(o=>Math.hypot(o.e,o.n))), k=(S/2-6)/aD;
+    if(mo.length){ const S=Math.round(Math.max(66,Math.min(150,Math.min(w,h)*0.24+Math.max(0,(w-h)/2)*0.6))), ox=w-S-6, oy=Math.max(26,h-S-50) /* en bas à droite, au-dessus de la légende (le haut à gauche reste aux graphiques du plein écran) */, c0=ox+S/2, c1=oy+S/2, aD=Math.max(...mo[1].orb.map(o=>Math.hypot(o.e,o.n))), k=(S/2-6)/aD;
       x.fillStyle='rgba(3,5,12,.82)'; x.fillRect(ox,oy,S,S); x.strokeStyle='rgba(154,167,199,.35)'; x.lineWidth=1; x.strokeRect(ox+.5,oy+.5,S-1,S-1);
       x.strokeStyle='rgba(154,167,199,.35)'; for(const m of mo){ x.beginPath(); m.orb.forEach((o,j)=>{ const X=c0-o.e*k, Y=c1-o.n*k; j?x.lineTo(X,Y):x.moveTo(X,Y); }); x.stroke(); }
       x.fillStyle='#d2793f'; x.beginPath(); x.arc(c0,c1,Math.max(2,rd*k),0,7); x.fill();

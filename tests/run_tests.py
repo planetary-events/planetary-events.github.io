@@ -159,8 +159,9 @@ async def t_scenarios(b, U):
         ok(f'{pl} plein écran : Échap dans le champ ne ferme pas le plein écran', await pg.evaluate("!!FS.cv"))
         z0 = await pg.evaluate(f"(()=>{{const S=ZMS['{P}Cv'];return [S.follow,S.f0]}})()"); ok(f'{pl} : pas de suivi automatique', z0 == [False, False], z0)
         bb = await (await pg.query_selector(f'#{P}Cv')).bounding_box(); cx, cy = bb['x'] + bb['width'] * 0.7, bb['y'] + bb['height'] * 0.4
+        u0 = await pg.evaluate(f"ZMS['{P}Cv'].u")   # Mars : vue décalée vers la droite à l’ouverture du plein écran (petits graphiques)
         await pg.mouse.move(cx, cy); await pg.mouse.wheel(0, -600); await pg.wait_for_timeout(500)
-        z = await pg.evaluate(f"(()=>{{const S=ZMS['{P}Cv'];return [S.z,S.u,S.v]}})()"); ok(f'{pl} : zoom vers le pointeur', z[0] > 2 and z[1] > 0.1, z)
+        z = await pg.evaluate(f"(()=>{{const S=ZMS['{P}Cv'];return [S.z,S.u,S.v]}})()"); ok(f'{pl} : zoom vers le pointeur', z[0] > 2 and z[1] > u0 + 0.1, [z, u0])
         await pg.mouse.wheel(0, 1500); await pg.wait_for_timeout(400); await pg.mouse.down(); await pg.mouse.move(cx - 60, cy + 30, steps=6); await pg.mouse.up(); await pg.wait_for_timeout(300)
         z = await pg.evaluate(f"(()=>{{const S=ZMS['{P}Cv'];return [S.z,S.u,S.v]}})()"); ok(f'{pl} : déplacement en vue entière', z[0] <= 1 and z[1] != 0, z)
         await pg.evaluate("fsClose()"); await pg.wait_for_timeout(300)
