@@ -317,12 +317,25 @@ async def t_calage(b, U):
     ok(f"image GTR calée en latitude ({dl:+.3f}° pour {CALAGE['dlat']:+.3f}°)", abs(dl - CALAGE['dlat']) <= CALAGE['tol'],
        f"décaler la carte de Jupiter de {abs(dl - CALAGE['dlat']):.2f}° vers le {'sud' if dl > CALAGE['dlat'] else 'nord'}")
 
+async def t_eclipses(b, U):
+    print('6. Éclipses par Jupiter calées sur l\'IMCCE (premier contact et fin, à 1 s près)')
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr')
+    r = await pg.evaluate("""()=>{ const out={n:0,bad:[],maxd:0,nod:0,tot:0};
+      const uw=(s,t)=>{ const g=satOcc(s,t), P=g.C, J=g.JD, PJ=[P[0]+J[0],P[1]+J[1],P[2]+J[2]], dJ=Math.hypot(...PJ), SM=g.SM, toJ=PJ.map(v=>-v/dJ), d=SM[0]*toJ[0]+SM[1]*toJ[1]+SM[2]*toJ[2], cr=Math.hypot(SM[1]*toJ[2]-SM[2]*toJ[1],SM[2]*toJ[0]-SM[0]*toJ[2],SM[0]*toJ[1]-SM[1]*toJ[0]); return [Math.atan2(cr,d)-Math.asin(1/dJ), P[3]/dJ]; };
+      D.je.forEach((r,i)=>{ for(const k of [0,1]){ const c=r[1+k], du=((D.jed||[])[i]||[])[k]; if(c==null||!(du>0)) continue; out.tot++; const h=du*30000;
+        if(!jeWarpOf(i,k)){ out.nod++; continue; } out.n++;
+        for(const tc of [c-h,c+h]){ const [u,aT]=uw(r[0],tc), [u2]=uw(r[0],tc+1000), sec=Math.min(Math.abs(u-aT),Math.abs(u+aT))/Math.abs(u2-u); out.maxd=Math.max(out.maxd,sec); if(sec>1) out.bad.push([r[0],new Date(tc).toISOString(),+sec.toFixed(2)]); } } });
+      return out; }""")
+    await ctx.close()
+    ok(f"éclipses : {r['n']} entrées/sorties de l'IMCCE calées (sur {r['tot']})", r['tot'] > 0 and r['nod'] == 0, f"{r['nod']} sans calage")
+    ok(f"éclipses : contacts dessinés aux instants de l'IMCCE (écart max {r['maxd']:.2f} s)", not r['bad'], r['bad'][:4])
+
 async def main():
     os.makedirs(REF, exist_ok=True)
     srv, U = serveur()
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=GL)
-        for t in (t_pages, t_calculs, t_images, t_scenarios, t_calage):
+        for t in (t_pages, t_calculs, t_images, t_scenarios, t_calage, t_eclipses):
             try: await t(b, U)
             except Exception as e: ok(f'{t.__name__} : exécution', False, repr(e)[:300])
         await b.close()

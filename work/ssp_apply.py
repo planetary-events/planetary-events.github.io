@@ -1,6 +1,8 @@
 # Heures du SSP de l'IMCCE (premier contact, UTC, à la milliseconde) pour la saison 2026-2027.
 # Dans data2.json on garde les instants au CENTRE du satellite (début + durée/2) : la géométrie des animations
 # (bords du disque, bord de l'ombre) en dépend ; l'affichage reprend le premier contact = centre − durée/2.
+# Après intégration : la page cale automatiquement le dessin des éclipses par Jupiter sur ces instants (jeWarp, 08-application.js) ;
+# le test « 6. Éclipses » de tests/run_tests.py vérifie que chaque premier contact et chaque fin tombent à 1 s près.
 import json, csv, datetime as dt, statistics as st
 EP=dt.datetime(1970,1,1)
 def ms(s): return int((dt.datetime.fromisoformat(s)-EP).total_seconds()*1000)

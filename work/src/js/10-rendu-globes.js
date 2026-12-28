@@ -6,12 +6,12 @@ function glInit(){ if(GL.ok!==null) return GL.ok; GL.ok=false;
     const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
     const fs=`precision highp float;
 uniform sampler2D T; uniform vec2 O; uniform float HB; uniform vec3 MA; uniform vec3 MB; uniform vec4 G; uniform float UC; uniform vec4 L; uniform vec3 S; uniform float ED;
-uniform vec4 SC; uniform vec4 Q0; uniform vec4 Q1; uniform vec4 Q2; uniform vec3 SM; uniform vec2 SA; uniform vec4 MU0; uniform vec3 MU1;
+uniform vec3 JD; uniform vec4 SC; uniform vec4 Q0; uniform vec4 Q1; uniform vec4 Q2; uniform vec3 SM; uniform vec2 SA; uniform vec4 MU0; uniform vec3 MU1;
 float ov(float r1,float r2,float d){ if(d>=r1+r2) return 0.; if(d<=abs(r1-r2)) return 3.14159265*min(r1,r2)*min(r1,r2);
   float a=r1*r1*acos(clamp((d*d+r1*r1-r2*r2)/(2.*d*r1),-1.,1.)), b=r2*r2*acos(clamp((d*d+r2*r2-r1*r1)/(2.*d*r2),-1.,1.)), c=0.5*sqrt(max(0.,(-d+r1+r2)*(d+r1-r2)*(d-r1+r2)*(d+r1+r2))); return a+b-c; }
 float occS(vec3 P,vec4 Q){ if(Q.w<=0.) return 1.; vec3 D=Q.xyz-P; float al=dot(D,SM); if(al<=0.) return 1.; float sep=length(D-al*SM)/al, aT=Q.w/length(D); return 1.-ov(SA.x,aT,sep)/(3.14159265*SA.x*SA.x); }
 /* part du disque solaire visible depuis le point P (rayons de Jupiter) : Jupiter (bord droit : le Soleil est minuscule devant lui) puis les autres satellites */
-float sunVis(vec3 P){ float dJ=length(P); vec3 toJ=-P/dJ; float aJ=asin(min(1.,1./dJ)), sep=atan(length(cross(SM,toJ)),dot(SM,toJ)), c=clamp((sep-aJ)/SA.x,-1.,1.);
+float sunVis(vec3 P){ vec3 PJ=P+JD; float dJ=length(PJ); vec3 toJ=-PJ/dJ; float aJ=asin(min(1.,1./dJ)), sep=atan(length(cross(SM,toJ)),dot(SM,toJ)), c=clamp((sep-aJ)/SA.x,-1.,1.);
   float v=1.-(acos(c)-c*sqrt(1.-c*c))/3.14159265; return v*occS(P,Q0)*occS(P,Q1)*occS(P,Q2); }
 void main(){ float X=O.x+gl_FragCoord.x, Y=O.y+(HB-gl_FragCoord.y);
   float lx=MA.x*X+MA.y*Y+MA.z, ly=MB.x*X+MB.y*Y+MB.z;
@@ -30,7 +30,7 @@ void main(){ float X=O.x+gl_FragCoord.x, Y=O.y+(HB-gl_FragCoord.y);
     const pr=g.createProgram(); g.attachShader(pr,sh(g.VERTEX_SHADER,vs)); g.attachShader(pr,sh(g.FRAGMENT_SHADER,fs)); g.linkProgram(pr); if(!g.getProgramParameter(pr,g.LINK_STATUS)) throw new Error('link');
     g.useProgram(pr); const b=g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER,b); g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
     const loc=g.getAttribLocation(pr,'p'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc,2,g.FLOAT,false,0,0);
-    for(const k of ['T','O','HB','MA','MB','G','UC','L','S','ED','SC','Q0','Q1','Q2','SM','SA','MU0','MU1']) GL.u[k]=g.getUniformLocation(pr,k);
+    for(const k of ['T','O','HB','MA','MB','G','UC','L','S','ED','SC','Q0','Q1','Q2','SM','SA','MU0','MU1','JD']) GL.u[k]=g.getUniformLocation(pr,k);
     GL.pa=loc;
     /* ombres des satellites : pénombre = fraction du disque solaire masquée (petits angles calculés sans arccos, précis en simple précision) */
     const fs2=`precision highp float;
@@ -108,7 +108,7 @@ function glSphere(x,T,cx,cy,R,flat,uc,lit,sun,sat,occ){ if(!(GL.ok===true||glIni
     g.uniform1i(U.T,0); g.uniform2f(U.O,X0,Y0); g.uniform1f(U.HB,Hb); g.uniform3f(U.MA,Mi.a,Mi.c,Mi.e); g.uniform3f(U.MB,Mi.b,Mi.d,Mi.f);
     g.uniform4f(U.G,cx,cy,R,R/flat); g.uniform1f(U.UC,uc/T.w+(TT===T?0:(TT.du||0))/512); g.uniform4f(U.L,sun?1:0,sat?1:0,MNK,MNG);
     g.uniform3f(U.S,sun?sun[0]:0,sun?sun[1]:0,sun?sun[2]:1); g.uniform1f(U.ED,R*sc);
-    if(occ){ g.uniform4f(U.SC,...occ.C); g.uniform4f(U.Q0,...occ.Q[0]); g.uniform4f(U.Q1,...occ.Q[1]); g.uniform4f(U.Q2,...occ.Q[2]); g.uniform3f(U.SM,...occ.SM); g.uniform2f(U.SA,occ.aS,1); if(occ.M){ g.uniform4f(U.MU0,occ.M[0],occ.M[1],occ.M[2],occ.M[3]); g.uniform3f(U.MU1,occ.M[4],occ.M[5],1); } else g.uniform3f(U.MU1,0,0,0); } else { g.uniform2f(U.SA,0,0); g.uniform3f(U.MU1,0,0,0); }
+    if(occ){ g.uniform4f(U.SC,...occ.C); g.uniform4f(U.Q0,...occ.Q[0]); g.uniform4f(U.Q1,...occ.Q[1]); g.uniform4f(U.Q2,...occ.Q[2]); g.uniform3f(U.SM,...occ.SM); g.uniform3f(U.JD,...(occ.JD||[0,0,0])); g.uniform2f(U.SA,occ.aS,1); if(occ.M){ g.uniform4f(U.MU0,occ.M[0],occ.M[1],occ.M[2],occ.M[3]); g.uniform3f(U.MU1,occ.M[4],occ.M[5],1); } else g.uniform3f(U.MU1,0,0,0); } else { g.uniform2f(U.SA,0,0); g.uniform3f(U.MU1,0,0,0); }
     g.drawArrays(g.TRIANGLE_STRIP,0,4);
     x.save(); x.setTransform(1,0,0,1,0,0); x.globalAlpha=lit===undefined?1:lit; x.imageSmoothingEnabled=false; x.drawImage(GL.c,0,GL.H-Hb,Wb,Hb,X0,Y0,Wb,Hb); x.restore(); return true; }
   catch(e){ GL.ok=false; return false; } }

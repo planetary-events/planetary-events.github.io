@@ -13,16 +13,32 @@ renderWx(); wxLoad(false);
 addEventListener('resize',()=>{ if(cur&&dl.style.display==='block'){ if(EXPORTING) return; MOBFIX=0; MHc=mobH(); fitMob(); } });
 
 /* éclairage des satellites : positions (rayons de Jupiter, x vers l'ouest, y vers le nord de Jupiter, z vers l'arrière) et direction du Soleil */
+/* Éclipses par Jupiter calées sur l’IMCCE : pour chaque entrée ou sortie de l’ombre dont on a l’instant du premier contact et la durée (SSP de l’IMCCE),
+   le calcul de l’ombre de Jupiter est fait à un instant légèrement décalé (correspondance linéaire) pour que le bord du satellite touche le cône d’ombre
+   exactement au premier contact et y soit entièrement entré à la fin donnés par l’IMCCE ; la pénombre reste calculée autour. Positions des satellites inchangées.
+   Automatique pour toute saison dont les données de l’IMCCE sont intégrées (D.je / D.jed) ; test permanent dans tests/run_tests.py. */
+function jeU(s,t){ const o=moonsLow(t)[s-1], js=jupSunVec(t); if(!js) return null; const n=Math.hypot(js[0],js[1],js[2]), SM=[js[0]/n,js[1]/n,-js[2]/n], dJ=Math.hypot(o.x,o.y,o.z);
+  const toJ=[-o.x/dJ,-o.y/dJ,-o.z/dJ], d=SM[0]*toJ[0]+SM[1]*toJ[1]+SM[2]*toJ[2], cr=Math.hypot(SM[1]*toJ[2]-SM[2]*toJ[1],SM[2]*toJ[0]-SM[0]*toJ[2],SM[0]*toJ[1]-SM[1]*toJ[0]);
+  return {u:Math.atan2(cr,d)-Math.asin(Math.min(1,1/dJ)), aT:RKM[s]/RJ/dJ}; }
+const JEW=new Map();
+function jeWarpOf(i,k){ const key=i*2+k; if(JEW.has(key)) return JEW.get(key); let W=null;
+  try{ const r=D.je[i], s=r[0], c=r[1+k], du=((D.jed||[])[i]||[])[k]; if(c!=null&&du>0){ const h=du*30000, A=c-h-12*60000, B=c+h+12*60000, f=t=>{ const g=jeU(s,t); return g?[g.u-g.aT,g.u+g.aT]:[NaN,NaN]; };
+      const root=(j,a,b)=>{ let fa=f(a)[j]; for(let n=0;n<50&&b-a>1;n++){ const m=(a+b)/2, fm=f(m)[j]; if(fa*fm<=0) b=m; else { a=m; fa=fm; } } return (a+b)/2; };
+      const X=[[],[]]; let t0=A, v0=f(A); for(let t=A+20000;t<=B;t+=20000){ const v=f(t); for(const j of [0,1]) if(v0[j]*v[j]<=0&&isFinite(v0[j]*v[j])) X[j].push(root(j,t0,t)); t0=t; v0=v; }
+      if(X[0].length===1&&X[1].length===1){ const o1=Math.min(X[0][0],X[1][0]), o2=Math.max(X[0][0],X[1][0]), a=c-h, kk=(o2-o1)/(2*h); if(Math.abs(o1-a)<10*60000&&kk>0.5&&kk<2) W={a,b:c+h,o1,kk,m:h*Math.max(1,1/kk)+10*60000,c}; } } }catch(_){ W=null; }
+  JEW.set(key,W); return W; }
+function jeWarp(s,ts){ const R=D&&D.je; if(!R) return ts; for(let i=0;i<R.length;i++){ const r=R[i]; if(r[0]!==s) continue; for(const k of [0,1]){ const c=r[1+k]; if(c==null||Math.abs(ts-c)>45*60000) continue; const W=jeWarpOf(i,k); if(W&&Math.abs(ts-W.c)<=W.m) return W.o1+(ts-W.a)*W.kk; } } return ts; }
 function satOcc(s,ts){ try{ const ML=moonsLow(ts), o=ML[s-1], js=jupSunVec(ts); if(!js) return null; const n=Math.hypot(js[0],js[1],js[2]), SM=[js[0]/n,js[1]/n,-js[2]/n];
   const rAU=(typeof LTAB!=='undefined'&&LTAB)?ltI('jr',ts):5.2, aS=696000/(rAU*1.496e8), Q=[];
   const ins=pevSeason(ts); for(let k=1;k<=4;k++) if(k!==s){ const q=ML[k-1]; Q.push([q.x,q.y,q.z,ins?0:RKM[k]/RJ]); }
   let M=null, ec=null; if(ins){ ec=EV.find(e=>e.k==='EC'&&e.b===s&&e.fr&&e.t1-120000<=ts&&ts<=e.t2+120000); if(ec){ const m=Math.max(-ec.half,Math.min(ec.half,(ts-ec.tm)/60000)), f=frameAt(ec,m); M=[f[0],f[1],RKM[s],ec.dz,RKM[ec.a]/ec.dz,ec.th]; } }
-  return {C:[o.x,o.y,o.z,RKM[s]/RJ],Q,SM,aS,M,ec}; }catch(_){ return null; } }
-function satLight(s,ts){ const g=satOcc(s,ts); if(!g) return 1; const P=g.C, SM=g.SM, aS=g.aS, dJ=Math.hypot(P[0],P[1],P[2]);
-  const toJ=[-P[0]/dJ,-P[1]/dJ,-P[2]/dJ], d=SM[0]*toJ[0]+SM[1]*toJ[1]+SM[2]*toJ[2], cr=Math.hypot(SM[1]*toJ[2]-SM[2]*toJ[1],SM[2]*toJ[0]-SM[0]*toJ[2],SM[0]*toJ[1]-SM[1]*toJ[0]);
+  let JD=[0,0,0], SMo=SM; { const tw=jeWarp(s,ts); if(tw!==ts){ const w=moonsLow(tw)[s-1], jw=jupSunVec(tw); JD=[w.x-o.x,w.y-o.y,w.z-o.z]; if(jw){ const nw=Math.hypot(jw[0],jw[1],jw[2]); SMo=[jw[0]/nw,jw[1]/nw,-jw[2]/nw]; } } }   /* ombre de Jupiter : position et direction du Soleil à l’instant calé */
+  return {C:[o.x,o.y,o.z,RKM[s]/RJ],Q,SM:SMo,aS,M,ec,JD}; }catch(_){ return null; } }
+function satLight(s,ts){ const g=satOcc(s,ts); if(!g) return 1; const P=g.C, SM=g.SM, aS=g.aS, J=g.JD||[0,0,0], PJ=[P[0]+J[0],P[1]+J[1],P[2]+J[2]], dJ=Math.hypot(PJ[0],PJ[1],PJ[2]);
+  const toJ=[-PJ[0]/dJ,-PJ[1]/dJ,-PJ[2]/dJ], d=SM[0]*toJ[0]+SM[1]*toJ[1]+SM[2]*toJ[2], cr=Math.hypot(SM[1]*toJ[2]-SM[2]*toJ[1],SM[2]*toJ[0]-SM[0]*toJ[2],SM[0]*toJ[1]-SM[1]*toJ[0]);
   const aJ=Math.asin(Math.min(1,1/dJ)), u0=Math.atan2(cr,d)-aJ;
   /* ombre de Jupiter avec pénombre (Soleil étendu) et disque du satellite étendu : lumière moyennée sur tout le disque du satellite.
-     Le satellite s’éteint donc graduellement (≈ 5 min pour Europe) ; l’instant IMCCE (premier contact avec le cône d’ombre) tombe dans cette baisse. */
+     Le satellite s’éteint donc graduellement (≈ 5 min pour Europe) ; les contacts du bord du satellite avec le cône d’ombre tombent aux instants de l’IMCCE (jeWarp). */
   const aSun=aS, aT=P[3]/dJ, seg=c=>c>=1?1:c<=-1?0:1-(Math.acos(c)-c*Math.sqrt(1-c*c))/Math.PI; let v;   /* aT : rayon du satellite vu de Jupiter */
   if(u0>aT+aSun) v=1; else if(u0<-aT-aSun) v=0; else { let sw=0, sl_=0; const N=24; for(let i=0;i<N;i++){ const y=-aT+(i+0.5)*2*aT/N, wgt=Math.sqrt(Math.max(0,aT*aT-y*y)); sw+=wgt; sl_+=wgt*seg((u0+y)/aSun); } v=sw?sl_/sw:1; }
   if(g.ec) v*=1-lossAt(g.ec,Math.max(-g.ec.half,Math.min(g.ec.half,(ts-g.ec.tm)/60000)));
