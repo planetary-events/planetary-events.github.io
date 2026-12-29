@@ -8437,25 +8437,25 @@ it: Altezza min.
 zh: 最低高度
 pt: Altura mín.
 
-@ Heures (locale / TU)
+@ Heures (locales / TU)
 en: Times (local / UT)
 nl: Tijden (lokaal / UT)
 de: Zeiten (lokal / UT)
 ja: 時刻（現地 / UT）
-es: Horas (local / TU)
-it: Orari (locale / TU)
+es: Horas (locales / TU)
+it: Orari (locali / TU)
 zh: 时间（当地 / UT）
-pt: Horas (local / TU)
+pt: Horas (locais / TU)
 
-@ Locale
+@ Locales
 en: Local
 nl: Lokaal
 de: Lokal
 ja: 現地
-es: Local
-it: Locale
+es: Locales
+it: Locali
 zh: 当地
-pt: Local
+pt: Locais
 
 @ lieu · Jupiter observable · heures
 en: location · Jupiter observable · times
