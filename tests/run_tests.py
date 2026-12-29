@@ -362,12 +362,22 @@ async def t_saisons(b, U):
     await ctx.close()
     ok(f"saisons : nuit de l'opposition de chaque saison aux heures de l'IMCCE ({n} transits/ombres, {nj} contacts d'éclipse calés)", n > 0 and not bad, bad[:5])
 
+async def t_calsaisons(b, U):
+    print('8. Calendrier : navigation entre les saisons 2016-2035')
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr')
+    r = await pg.evaluate("""async ()=>{ const out={bad:[],n:0}, je0=D.je.length, tr0=TRL.length;
+      for(const lab of SEAS_LABS){ if(lab===EMB_LAB) continue; await seasLoad(lab); calSeason(lab); const nTR=EV.filter(e=>e.k==='TR').length, nJE=EV.filter(e=>e.k==='JE').length, nG=EV.filter(e=>e.k==='GTR').length;
+        if(CS.lab!==lab||nTR<500||nJE<200||nG<500||!shown.length||!CS.marks.length) out.bad.push([lab,CS.lab,nTR,nJE,nG,shown.length]); out.n++; }
+      calSeason(null); if(EV!==EV0||D.je.length!==je0||TRL.length!==tr0) out.bad.push(['retour',D.je.length,je0,TRL.length,tr0]); return out; }""")
+    await ctx.close()
+    ok(f"calendrier : {r['n']} autres saisons affichées (transits, éclipses, GTR, opposition), retour à la saison intégrée sans reste", r['n'] >= 18 and not r['bad'], r['bad'][:4])
+
 async def main():
     os.makedirs(REF, exist_ok=True)
     srv, U = serveur()
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=GL)
-        for t in (t_pages, t_calculs, t_images, t_scenarios, t_calage, t_eclipses, t_saisons):
+        for t in (t_pages, t_calculs, t_images, t_scenarios, t_calage, t_eclipses, t_saisons, t_calsaisons):
             try: await t(b, U)
             except Exception as e: ok(f'{t.__name__} : exécution', False, repr(e)[:300])
         await b.close()

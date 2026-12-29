@@ -8497,6 +8497,26 @@ it: Stagione {0}: orari di transiti, ombre ed eclissi da parte di Giove dell’I
 zh: {0} 季：卫星凌星、影子和木星食的时间来自 IMCCE；大红斑由本页计算；未列出互掩互食和多重凌星。
 pt: Temporada {0}: horas de trânsitos, sombras e eclipses por Júpiter do IMCCE; Grande Mancha Vermelha calculada pela página; fenómenos mútuos e trânsitos múltiplos não listados.
 
+@ Saison précédente
+en: Previous season
+nl: Vorig seizoen
+de: Vorherige Saison
+ja: 前のシーズン
+es: Temporada anterior
+it: Stagione precedente
+zh: 上一季
+pt: Temporada anterior
+
+@ Saison suivante
+en: Next season
+nl: Volgend seizoen
+de: Nächste Saison
+ja: 次のシーズン
+es: Temporada siguiente
+it: Stagione successiva
+zh: 下一季
+pt: Temporada seguinte
+
 [mars]
 
 @ Cibles

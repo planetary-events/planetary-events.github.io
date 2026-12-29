@@ -187,24 +187,26 @@
         <button class="btn" id="weekBtn" title="Cette nuit et les six suivantes">7 nuits</button></div>
     </div>
     <div class="rangebar">
+      <span class="seasNav jOnly"><button class="btn" id="seasPrev" title="Saison précédente">◀</button> <b id="seasLab">Saison 2026-2027</b> <button class="btn" id="seasNext" title="Saison suivante">▶</button></span>
       <span class="small">Nuits du</span> <input type="date" id="dFrom"> <span class="small">au</span> <input type="date" id="dTo">
       <button class="btn" id="rangeBtn">Afficher ces nuits</button>
       <button class="btn on" id="seasonBtn" style="display:none">↩ Toute la saison</button>
       <span class="small" id="rangeInfo"></span>
     </div>
+    <div class="small jOnly" id="seasNote" style="display:none;color:#ffd27a;margin:2px 0 6px"></div>
     <div style="position:relative"><div id="chartWrap"><canvas id="chart"></canvas></div><canvas id="yax" style="position:absolute;left:1px;top:1px;pointer-events:none"></canvas><button class="btn chartNav" id="cPrev" title="Période précédente">◀</button><button class="btn chartNav" id="cNext" title="Période suivante">▶</button></div>
     <div class="legend">
       <span><i style="background:#060a18"></i>Nuit (Soleil &lt; −12°)</span>
       <span><i style="background:#22305a"></i>Crépuscule</span>
       <span><i style="background:#4a5a86"></i>Jour</span>
       <span><i style="background:#c99a2e;opacity:.75"></i>Jupiter à plus de <span class="jminTxt">10</span>° de hauteur</span>
-      <span><span class="dot" style="background:var(--occ)"></span> occultation</span>
-      <span><span class="dot" style="background:var(--ecl);border-radius:2px;transform:rotate(45deg)"></span> éclipse</span>
-      <span><i style="background:var(--dt);width:4px;height:12px"></i> double transit</span>
+      <span class="legMu"><span class="dot" style="background:var(--occ)"></span> occultation</span>
+      <span class="legMu"><span class="dot" style="background:var(--ecl);border-radius:2px;transform:rotate(45deg)"></span> éclipse</span>
+      <span class="legMu"><i style="background:var(--dt);width:4px;height:12px"></i> double transit</span>
       <span><i style="background:#4fd1c5;width:3px;height:12px"></i> transit simple (si coché)</span>
       <span>▼▲ éclipse par Jupiter : disparition / réapparition (si coché)</span>
       <span><i style="background:#e07a5f;opacity:.6;width:3px;height:12px"></i><i style="background:#ff9d80;width:10px;height:3px;margin-left:-9px"></i> GTR visible, trait = méridien central (si coché)</span>
-      <span>Symbole creux : occultation ou éclipse au crépuscule nautique (hors filtre « de nuit ») ou pendant un transit affiché</span>
+      <span class="legMu">Symbole creux : occultation ou éclipse au crépuscule nautique (hors filtre « de nuit ») ou pendant un transit affiché</span>
       <span>Taille du symbole ∝ chute d'éclat · ligne verte = maintenant</span>
     </div>
   </div>

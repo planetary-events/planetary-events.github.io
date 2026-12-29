@@ -35,7 +35,7 @@ function openNight(A){
   const ow=obsWin(e), d1=A+3600000, d2=A+DAY-3600000;
   document.getElementById('dTitle').innerHTML=t('Nuit du {0} au {1}',fDate(d1),fDate(d2));
   document.getElementById('dSub').innerHTML=(ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1]))+uR(ow[0],ow[1]):t('Jupiter n’est pas observable cette nuit-là depuis ce site.'))+`${tzU()} · ${t('site : {0}',SITE.name)}`;
-  const list=EV.filter(q=>(MARS?q.f!=='KEY':q.k!=='GTR')&&q.t2>A&&q.t1<A+DAY).sort((p,q)=>p.t1-q.t1);
+  const list=evPool(A+DAY/2).filter(q=>(MARS?q.f!=='KEY':q.k!=='GTR')&&q.t2>A&&q.t1<A+DAY).sort((p,q)=>p.t1-q.t1);
   const facts=[fact(t('Phénomènes de la nuit'),list.length?list.map(q=>`<a href="#" data-open="${q.id}">${title(q)}</a> <span class="small">${q.t1===q.t2?fTU(dT1(q)):fRg(dT1(q),dT2(q),'–')} · <span class="tag ${q.v.c}">${q.v.t}</span></span>`).join('<br>'):t('aucun'))];
   if(ow) facts.unshift(fact(t('Jupiter observable'),`${fRg(ow[0],ow[1],' → ')}`));
   if(ow){ let bt=ow[0],ba=-99; for(let q=ow[0];q<=ow[1];q+=600000){ const v=altOf(q).j; if(v>ba){ba=v;bt=q;} } facts.splice(1,0,dispFact(A,A+DAY)); facts.push(wxFact(ow[0],ow[1])); }
@@ -78,7 +78,7 @@ function openDetail(e,rangeOverride){
     fact(t('Hauteur du Soleil (début / milieu / fin)'),e.sun.map(a=>nf(a,0)+'°').join(' / ')),
     fact(t('Durée'),fDur(e.dur)));
   if(WIDE&&RANGE==='seq'){ const s=seqOf(e); facts.push(fact(t('Séquence de la nuit ({0} → {1})',fTU(s.a),fTU(s.b)),s.list.map(q=>`<a href="#" data-open="${q.id}">${title(q)}</a> <span class="small">${q.t1===q.t2?fTU(dT1(q)):fRg(dT1(q),dT2(q),'–')}</span>`).join('<br>'))); }
-  if(isGlobe(e)){ const [a,b]=winOf(e); e.mut=EV.filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b);
+  if(isGlobe(e)){ const [a,b]=winOf(e); e.mut=EV0.filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b);
     if(e.mut.length) facts.push(fact(t('Phénomène mutuel pendant cette période'),e.mut.map(m=>`<a href="#" data-open="${m.id}">${title(m)}</a> <span class="small">${fRg(dT1(m),dT2(m),'–')} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span></span>`).join('<br>'))); }
   if(MARS){} else if(isPlain(e)&&e.k!=='JE'){ const [a,b]=winOf(e); e.objs=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2,self:o===e}));
     if(e.k==='TR'){ if(e.nightwin) facts.push(fact(t('Observable de nuit depuis {0}',SITE.name),`${fRg(e.nightwin[0],e.nightwin[1],' → ')}`)); facts.push(fact(t('Diamètre apparent de Jupiter'),nf(2*e.rj,1)+'″')); facts.push(fact(t('Source des heures'),t(e.srcd))); const f5=e5Fact(e); if(f5) facts.push(f5); }
@@ -253,7 +253,7 @@ function jeOccOf(e){ const r=D.je.find(r=>r[0]===e.s&&(r[1]??null)===(e.tD??null
   return {im:o.im!=null?o.im-d:null, em:o.em!=null?o.em-d:null}; }
 function prepWide(e){
   const [a,b]=WIDE; WOBJS=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2}));
-  WMUT=EV.filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b); WJE=D.je.filter(r=>{ const [p,q]=jeInt(r); return q>a&&p<b; });
+  WMUT=EV0.filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b); WJE=D.je.filter(r=>{ const [p,q]=jeInt(r); return q>a&&p<b; });
   WSATS=new Set(); for(const q of (e.k==='NIGHT'?[]:RANGE==='seq'?seqOf(e).list:[e])) if(q.k!=='GTR') for(const s of sats(q)) if(s) WSATS.add(s);
   WOBJS.forEach(o=>WSATS.add(o.s)); WMUT.forEach(m=>{WSATS.add(m.a);WSATS.add(m.b);}); WJE.forEach(r=>WSATS.add(r[0]));
   let mx=1.6; for(let k=0;k<=24;k++){ const ML=moonsLow(a+(b-a)*k/24); for(const s of WSATS) mx=Math.max(mx,Math.abs(ML[s-1].x)); } WEXT=Math.min(28,Math.max(2.6,mx+0.8));

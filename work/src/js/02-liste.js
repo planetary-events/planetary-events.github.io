@@ -22,7 +22,8 @@ document.getElementById('fVis').onchange=e=>{F.vis=e.target.value;refresh();};
 const fut=document.getElementById('fFuture'); fut.onclick=()=>{F.future=!F.future;fut.classList.toggle('on',F.future);refresh();};
 const fFrom=document.getElementById('fFrom'), fTo=document.getElementById('fTo');
 /* période : dates à encoder (format du navigateur), bornées à la saison */
-const SEAS=MARS?['2026-10-01','2027-06-30']:['2026-05-01','2027-08-31'];
+let SEAS=MARS?['2026-10-01','2027-06-30']:['2026-05-01','2027-08-31']; const SEAS0=SEAS.slice();
+function listSeason(a,b){ SEAS=[a,b]; [fFrom,fTo].forEach(x=>{ x.min=a; x.max=b; }); fFrom.value=a; fTo.value=b; readNum(); }   /* période de la liste bornée à la saison affichée */
 [fFrom,fTo].forEach(x=>{ x.min=SEAS[0]; x.max=SEAS[1]; });
 fFrom.value=(PF&&/^\d{4}-\d\d-\d\d$/.test(PF.from||''))?PF.from:SEAS[0]; fTo.value=(PF&&/^\d{4}-\d\d-\d\d$/.test(PF.to||''))?PF.to:SEAS[1];
 /* filtres numériques : champ vide = pas de limite ; virgule ou point acceptés */
@@ -61,7 +62,7 @@ function pass(e,noVis){
   if(F.vis==='twil' && !e.v.twil) return false; }
   if(FOCUS){ if(e.t2<FOCUS.a||e.t1>FOCUS.b) return false; }
   else {
-    if(F.future && e.t2<NOW) return false;
+    if(F.future && e.t2<NOW && !(typeof CS!=='undefined'&&CS.lab&&CS.B<NOW)) return false;   /* « à venir » sans objet pour une saison passée */
     const dk=dayKey(e.t1); if(!(fFrom.value&&fTo.value&&fFrom.value>fTo.value)){ if(fFrom.value&&dk<fFrom.value) return false; if(fTo.value&&dk>fTo.value) return false; } }
   if(!inR(e.dur,NUM.dur)||!inR(e.df,NUM.df)||!inR(e.imp,NUM.imp)||!inR(dlOf(e),NUM.dl)) return false;
   if(F.front&&!(dlOf(e)!=null&&e.dl<0)) return false;

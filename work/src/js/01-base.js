@@ -37,7 +37,7 @@ let WZ=null, ZMODE='auto'; try{ const z=localStorage.getItem('phemuZoomA'); if(z
 try{ const r=localStorage.getItem('phemuRange'); if(r&&/^(evt|h1|h2|seq|obs|night)$/.test(r)) RANGE=r; const s=localStorage.getItem('phemuSpeed'); if(s==='real') SPEED='real'; else if(parseFloat(s)>0) SPEED=parseFloat(s); }catch(_){}
 const D = JSON.parse(document.getElementById('data').textContent);
 /*@MARS_LAYER@*/
-const EV = D.events; splitDT(EV); const NBASE=EV.length; let NTR=0; const TRL=[];
+let EV = D.events; const EV0 = EV; splitDT(EV);   /* EV : phénomènes de la saison affichée dans le calendrier et la liste ; EV0 : saison intégrée */ const NBASE=EV.length; let NTR=0; const TRL=[];
 const NAMES = ({fr:{1:'Io',2:'Europe',3:'Ganymède',4:'Callisto'},en:{1:'Io',2:'Europa',3:'Ganymede',4:'Callisto'},nl:{1:'Io',2:'Europa',3:'Ganymedes',4:'Callisto'},de:{1:'Io',2:'Europa',3:'Ganymed',4:'Kallisto'},ja:{1:'イオ',2:'エウロパ',3:'ガニメデ',4:'カリスト'},es:{1:'Ío',2:'Europa',3:'Ganímedes',4:'Calisto'},it:{1:'Io',2:'Europa',3:'Ganimede',4:'Callisto'},pt:{1:'Io',2:'Europa',3:'Ganimedes',4:'Calisto'},zh:{1:'木卫一',2:'木卫二',3:'木卫三',4:'木卫四'}})[LANG];
 const NAMES_DE = LANG==='fr'? {1:"d'Io",2:"d'Europe",3:'de Ganymède',4:'de Callisto'} : NAMES;
 const RKM = {1:1821.6,2:1560.8,3:2631.2,4:2410.3};
