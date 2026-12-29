@@ -18,6 +18,8 @@ function seasEV(lab,F){ if(CS.cache[lab]) return CS.cache[lab]; const [A,B]=seas
   const hw=90/870.27*DAY, spots=[[null,grsL]].concat(SPOTS.BA?[['BA',ts=>spotLon('BA',ts)]]:[]);
   for(const [f,Lf] of spots){ let ts=Math.max(A,f==='BA'?BA_FROM:A); while(ts<B){ let tr=ts+(((Lf(ts)-cmII(ts))%360+360)%360)/870.27*DAY; tr+=wrap180(Lf(tr)-cmII(tr))/870.27*DAY; tr+=wrap180(Lf(tr)-cmII(tr))/870.27*DAY;
       if(tr>=A&&tr<B) L.push(Object.assign({id:L.length,k:'GTR',t1:tr-hw,t2:tr+hw,tm:tr,dur:2*hw/60000,src:'calc',cs:lab},f?{f}:{})); ts=tr+0.2*DAY; } }
+  /* phénomènes mutuels déjà intégrés (campagne IMCCE de la saison intégrée) qui tombent dans cette saison : ils y apparaissent aussi */
+  for(const e of EV0) if((e.k==='OC'||e.k==='EC')&&e.tm>=A&&e.tm<B) L.push(Object.assign({},e,{id:L.length,cs:lab}));
   for(const e of L){ e.mutIn=[]; visEv(e); }
   return CS.cache[lab]={L,JR,A,B,marks:seasMarks(A,B)}; }
 let CS_ON=null;   /* transits et éclipses de la saison affichée, ajoutés aux tables communes (dessin des détails) */
@@ -26,7 +28,7 @@ function calSeason(lab,then){ if(MARS) return; if(lab===EMB_LAB) lab=null;
   if(CS_ON){ CS_ON.L.forEach(e=>{ if(e.k==='TR') trlDel(e); }); CS_ON.rows.forEach(jeDel); CS_ON=null; }
   if(lab&&!CS.lab){ CS.ty0=new Set(F.types); if(!['TR','JE','GTR','DT'].some(k=>F.types.has(k))){ ['DT','JE','GTR'].forEach(k=>F.types.add(k)); syncChips('fType',F.types,x=>x); } }
   if(!lab&&CS.lab&&CS.ty0){ F.types.clear(); CS.ty0.forEach(v=>F.types.add(v)); syncChips('fType',F.types,x=>x); CS.ty0=null; }
-  if(lab){ const S=seasEV(lab,SEASF[lab]); CS.lab=lab; CS.A=S.A; CS.B=S.B; CS.marks=S.marks; EV=S.L; T0=S.A; NDAYS=Math.round((S.B-S.A)/DAY);
+  if(lab){ const S=seasEV(lab,SEASF[lab]); CS.lab=lab; CS.A=S.A; CS.B=S.B; CS.marks=S.marks; CS.mu=S.L.some(e=>e.k==='OC'||e.k==='EC'); EV=S.L; T0=S.A; NDAYS=Math.round((S.B-S.A)/DAY);
     CS_ON={L:S.L,rows:S.JR.map(r=>jeAdd(r[0],r[1],r[2],[r[3],r[4]]))}; S.L.forEach(e=>{ if(e.k==='TR') trlAdd(e); });
     const iso=ts=>isoLocal(ts+3600000); dFrom.min=dTo.min=iso(S.A); dFrom.max=dTo.max=iso(S.B-DAY); dFrom.value=iso(S.A); dTo.value=iso(S.A+6*DAY); listSeason(iso(S.A),iso(S.B-DAY)); }
   else { CS.lab=null; EV=EV0; T0=D.meta.T0; NDAYS=D.meta.NDAYS; dFrom.min=dTo.min=DRANGE0[0]; dFrom.max=dTo.max=DRANGE0[1]; { const a=nightStartOf(NOW); dFrom.value=isoLocal(a+3600000); dTo.value=isoLocal(a+6*DAY+3600000); } listSeason(SEAS0[0],SEAS0[1]); }
@@ -34,8 +36,8 @@ function calSeason(lab,then){ if(MARS) return; if(lab===EMB_LAB) lab=null;
 const H1_0=(document.querySelector('header h1')||{}).textContent;
 function seasUI(){ if(MARS) return; const lab=CS.lab||EMB_LAB, i=SEAS_LABS.indexOf(lab), b=document.getElementById('seasLab');
   if(b) b.textContent=t('Saison {0}',lab); const p=document.getElementById('seasPrev'), n=document.getElementById('seasNext'); if(p) p.disabled=i<=0; if(n) n.disabled=i<0||i>=SEAS_LABS.length-1;
-  document.querySelectorAll('#fType .chip').forEach(ch=>{ ch.style.display=CS.lab&&['OC','EC'].includes(ch.dataset.v)?'none':''; });   /* pas de phénomènes mutuels listés hors de la saison intégrée */  document.querySelectorAll('.legMu').forEach(x=>x.style.display=CS.lab?'none':'');
-  const o=document.getElementById('seasNote'); if(o){ o.style.display=CS.lab?'':'none'; o.textContent=CS.lab?t('Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE (transits multiples déduits de ces heures) ; Grande Tache Rouge calculée par la page ; phénomènes mutuels non listés.',CS.lab)+(SEASF[CS.lab]&&SEASF[CS.lab].date?' '+t('Données de l’IMCCE du {0}.',fDate(Date.parse(SEASF[CS.lab].date+'T12:00:00Z'))):''):''; }
+  document.querySelectorAll('#fType .chip').forEach(ch=>{ ch.style.display=CS.lab&&!CS.mu&&['OC','EC'].includes(ch.dataset.v)?'none':''; });   /* pas de phénomènes mutuels listés hors de la saison intégrée */  document.querySelectorAll('.legMu').forEach(x=>x.style.display=CS.lab&&!CS.mu?'none':'');
+  const o=document.getElementById('seasNote'); if(o){ o.style.display=CS.lab?'':'none'; o.textContent=CS.lab?(CS.mu?t('Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE (transits multiples déduits de ces heures) ; Grande Tache Rouge calculée par la page ; phénomènes mutuels : ceux de la campagne {1} de l’IMCCE qui tombent dans cette saison.',CS.lab,EMB_LAB):t('Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE (transits multiples déduits de ces heures) ; Grande Tache Rouge calculée par la page ; phénomènes mutuels non listés.',CS.lab))+(SEASF[CS.lab]&&SEASF[CS.lab].date?' '+t('Données de l’IMCCE du {0}.',fDate(Date.parse(SEASF[CS.lab].date+'T12:00:00Z'))):''):''; }
   const h=document.querySelector('header h1'); if(h&&CS.lab) h.textContent=t('Satellites galiléens, transits, ombres et Grande Tache Rouge — saison {0}',CS.lab); else if(h&&H1_0&&!CS.lab){ h.textContent=H1_0; try{ pevTitle(); }catch(_){} } }
 function seasStep(d){ const i=SEAS_LABS.indexOf(CS.lab||EMB_LAB); const j=i+d; if(j<0||j>=SEAS_LABS.length) return; calSeason(SEAS_LABS[j]); }
 let day0Local = 0;

@@ -102,7 +102,7 @@ function renderTable(){ try{ updMini(); }catch(_){}
     const dist = e.dc===undefined?'—':`${t('{0} du centre',nf(e.dc,0)+'″')}<br><span class="small">${e.hidp?t('partiellement masqué par Jupiter'):e.dl<0?nf(e.dl,0)+'″ · '+t('devant le disque'):t('à {0} du bord',nf(e.dl,0)+'″')}</span>`;
     return `<tr data-id="${e.id}" class="${e.t2<NOW?'past':''}${e.tw?' tw':''}">
       <td class="c-main nowrap"><b>${fDate(dT1(e))}</b><br>${e.t1===e.t2?t('à {0}',fTime(dT1(e)))+uT(dT1(e)):fRg(dT1(e),dT2(e))}</td>
-      <td>${tag} ${titleHTML(e)}${(e.mutIn&&e.mutIn.length)?`<div class="mutin">${e.mutIn.map(m=>`+ <span class="tag t-${m.k}">${m.k==='OC'?t('Occultation'):t('Éclipse')}</span> <a href="#" data-open="${m.id}">${title(m)}</a> ${fTime(dT1(m))}–${fTime(dT2(m))} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span>`).join('<br>')}</div>`:''}${e.hidp?`<div class="mutin twnote">⚠ ${hidTxt(e)}</div>`:''}${e.tw?`<div class="mutin twnote">${t('au crépuscule nautique : hors du filtre « de nuit », affiché à titre indicatif')}</div>`:''}${e.inDT?`<div class="mutin">${t('pendant un {0}',`<a href="#" data-open="${e.inDT.id}">${t('double transit')}</a>`)}</div>`:''}${e.k!=='GTR'&&seqWorth(e)?`<div class="mutin"><a href="#" data-seq="${e.id}">▶ ${t('séquence de la nuit')}</a></div>`:''}</td>
+      <td>${tag} ${titleHTML(e)}${(e.mutIn&&e.mutIn.length)?`<div class="mutin">${e.mutIn.map(m=>`+ <span class="tag t-${m.k}">${m.k==='OC'?t('Occultation'):t('Éclipse')}</span> <a href="#" data-open="${lk(m)}">${title(m)}</a> ${fTime(dT1(m))}–${fTime(dT2(m))} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span>`).join('<br>')}</div>`:''}${e.hidp?`<div class="mutin twnote">⚠ ${hidTxt(e)}</div>`:''}${e.tw?`<div class="mutin twnote">${t('au crépuscule nautique : hors du filtre « de nuit », affiché à titre indicatif')}</div>`:''}${e.inDT?`<div class="mutin">${t('pendant un {0}',`<a href="#" data-open="${e.inDT.id}">${t('double transit')}</a>`)}</div>`:''}${e.k!=='GTR'&&seqWorth(e)?`<div class="mutin"><a href="#" data-seq="${e.id}">▶ ${t('séquence de la nuit')}</a></div>`:''}</td>
       <td data-l="${t('Durée')}" class="nowrap">${e.dur?fDur(e.dur):'—'}</td>
       <td data-l="${t('Chute d’éclat')}">${e.df===undefined?'—':nf(e.df,0)+' %'+(e.dm!==undefined?`<div class="small">Δm ${nf(e.dm,2)}</div>`:'')}</td>
       <td data-l="${t('Impact')}">${e.imp===undefined?'—':nf(e.imp,2)}</td>
@@ -113,7 +113,7 @@ function renderTable(){ try{ updMini(); }catch(_){}
   const tb=document.querySelector('#tbl tbody');
   tb.innerHTML=rows.join('')||`<tr><td colspan="8" class="small">${t('Aucun événement ne correspond aux filtres.')}</td></tr>`;
   tb.querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>openDetail(EV[+tr.dataset.id]));
-  tb.querySelectorAll('a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); openDetail(EV[+a.dataset.open]); });
+  tb.querySelectorAll('a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); openDetail(LK[+a.dataset.open]); });
   tb.querySelectorAll('a[data-seq]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); openDetail(EV[+a.dataset.seq],'seq'); });
   const ntw=shown.filter(e=>e.tw).length, nn=shown.length-ntw;
   document.getElementById('count').textContent=' — '+(nn>1?t('{0} événements',nn):t('{0} événement',nn))+(ntw?' '+t('(+ {0} au crépuscule nautique, en retrait)',ntw):'');

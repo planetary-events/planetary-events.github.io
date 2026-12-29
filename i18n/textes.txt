@@ -8517,6 +8517,16 @@ it: Stagione successiva
 zh: 下一季
 pt: Temporada seguinte
 
+@ Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE (transits multiples déduits de ces heures) ; Grande Tache Rouge calculée par la page ; phénomènes mutuels : ceux de la campagne {1} de l’IMCCE qui tombent dans cette saison.
+en: Season {0}: times of transits, shadows and eclipses by Jupiter from the IMCCE (multiple transits derived from these times); Great Red Spot computed by the page; mutual events: those of the IMCCE {1} campaign that fall within this season.
+nl: Seizoen {0}: tijden van transits, schaduwen en verduisteringen door Jupiter van het IMCCE (meervoudige transits afgeleid uit deze tijden); Grote Rode Vlek berekend door de pagina; onderlinge verschijnselen: die van de IMCCE-campagne {1} die in dit seizoen vallen.
+de: Saison {0}: Zeiten der Transits, Schatten und Verfinsterungen durch Jupiter vom IMCCE (Mehrfachtransits aus diesen Zeiten abgeleitet); Großer Roter Fleck von der Seite berechnet; gegenseitige Ereignisse: jene der IMCCE-Kampagne {1}, die in diese Saison fallen.
+ja: シーズン {0}：トランジット、影、木星による食の時刻は IMCCE による（多重トランジットはこれらの時刻から導出）；大赤斑はページで計算；相互現象：IMCCE の {1} キャンペーンのうち、このシーズンに入るもの。
+es: Temporada {0}: horas de los tránsitos, sombras y eclipses por Júpiter del IMCCE (tránsitos múltiples deducidos de estas horas); Gran Mancha Roja calculada por la página; fenómenos mutuos: los de la campaña {1} del IMCCE que caen en esta temporada.
+it: Stagione {0}: orari di transiti, ombre ed eclissi da parte di Giove dell’IMCCE (transiti multipli dedotti da questi orari); Grande Macchia Rossa calcolata dalla pagina; fenomeni mutui: quelli della campagna {1} dell’IMCCE che cadono in questa stagione.
+zh: {0} 季：凌日、影凌与木星食的时刻来自 IMCCE（多重凌日由这些时刻推得）；大红斑由本页计算；互掩互食：IMCCE {1} 观测季中落在本季的事件。
+pt: Temporada {0}: horários dos trânsitos, sombras e eclipses por Júpiter do IMCCE (trânsitos múltiplos deduzidos destes horários); Grande Mancha Vermelha calculada pela página; fenómenos mútuos: os da campanha {1} do IMCCE que caem nesta temporada.
+
 @ Données de l’IMCCE du {0}.
 en: IMCCE data of {0}.
 nl: IMCCE-gegevens van {0}.

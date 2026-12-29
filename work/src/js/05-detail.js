@@ -36,11 +36,11 @@ function openNight(A){
   document.getElementById('dTitle').innerHTML=t('Nuit du {0} au {1}',fDate(d1),fDate(d2));
   document.getElementById('dSub').innerHTML=(ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1]))+uR(ow[0],ow[1]):t('Jupiter n’est pas observable cette nuit-là depuis ce site.'))+`${tzU()} · ${t('site : {0}',SITE.name)}`;
   const list=evPool(A+DAY/2).filter(q=>(MARS?q.f!=='KEY':q.k!=='GTR')&&q.t2>A&&q.t1<A+DAY).sort((p,q)=>p.t1-q.t1);
-  const facts=[fact(t('Phénomènes de la nuit'),list.length?list.map(q=>`<a href="#" data-open="${q.id}">${title(q)}</a> <span class="small">${q.t1===q.t2?fTU(dT1(q)):fRg(dT1(q),dT2(q),'–')} · <span class="tag ${q.v.c}">${q.v.t}</span></span>`).join('<br>'):t('aucun'))];
+  const facts=[fact(t('Phénomènes de la nuit'),list.length?list.map(q=>`<a href="#" data-open="${lk(q)}">${title(q)}</a> <span class="small">${q.t1===q.t2?fTU(dT1(q)):fRg(dT1(q),dT2(q),'–')} · <span class="tag ${q.v.c}">${q.v.t}</span></span>`).join('<br>'):t('aucun'))];
   if(ow) facts.unshift(fact(t('Jupiter observable'),`${fRg(ow[0],ow[1],' → ')}`));
   if(ow){ let bt=ow[0],ba=-99; for(let q=ow[0];q<=ow[1];q+=600000){ const v=altOf(q).j; if(v>ba){ba=v;bt=q;} } facts.splice(1,0,dispFact(A,A+DAY)); facts.push(wxFact(ow[0],ow[1])); }
   document.getElementById('dFacts').innerHTML=facts.join(''); factFill();
-  document.querySelectorAll('#dFacts a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(EV[+a.dataset.open]); });
+  document.querySelectorAll('#dFacts a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(LK[+a.dataset.open]); });
   document.getElementById('grsRow').style.display='flex'; syncGRSInputs();
   sl.min=0; sl.max=Math.round(DAY/60000); sl.step='any'; sl.value=ow?Math.round((ow[0]-A)/60000):0;
   document.getElementById('v1t').textContent=t('Système de Jupiter (satellites, ombres, taches)');
@@ -48,6 +48,8 @@ function openNight(A){
   document.getElementById('dNote').innerHTML=t('Plage élargie : le globe montre tous les satellites, leurs ombres et les taches affichées ; le gros plan bascule sur le phénomène mutuel en cours dès que le curseur y entre. Satellites hors du disque placés par la méthode simplifiée (≈ 0,1 rayon de Jupiter) ; heures des transits de l’IMCCE.');
   MOBFIX=0; requestAnimationFrame(fitMob);
 }
+/* liens vers d'autres phénomènes : on garde l'objet lui-même (il peut venir de la saison intégrée ou d'une autre saison) */
+let LK=[]; function lk(q){ LK.push(q); return LK.length-1; }
 function openDetail(e,rangeOverride){
   if(FS.cv) fsClose(); cur=e; stopPlay(); zmUse(cv1); zmReset(); { const S=ZMS.cv1; if(S){ S.lk=(e.k==='OC'||e.k==='EC')&&!MARS?e.b:0; S.lkd=null; if(S.lk) S.follow=false; zmFbUpd(S); } } dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
   document.getElementById('rangeSel').style.display=''; document.getElementById('icsBtn').style.display='';
@@ -77,9 +79,9 @@ function openDetail(e,rangeOverride){
   else facts.push(fact(t('Hauteur de Jupiter (début / milieu / fin)'),e.jup.map(a=>nf(a,0)+'°').join(' / ')),
     fact(t('Hauteur du Soleil (début / milieu / fin)'),e.sun.map(a=>nf(a,0)+'°').join(' / ')),
     fact(t('Durée'),fDur(e.dur)));
-  if(WIDE&&RANGE==='seq'){ const s=seqOf(e); facts.push(fact(t('Séquence de la nuit ({0} → {1})',fTU(s.a),fTU(s.b)),s.list.map(q=>`<a href="#" data-open="${q.id}">${title(q)}</a> <span class="small">${q.t1===q.t2?fTU(dT1(q)):fRg(dT1(q),dT2(q),'–')}</span>`).join('<br>'))); }
+  if(WIDE&&RANGE==='seq'){ const s=seqOf(e); facts.push(fact(t('Séquence de la nuit ({0} → {1})',fTU(s.a),fTU(s.b)),s.list.map(q=>`<a href="#" data-open="${lk(q)}">${title(q)}</a> <span class="small">${q.t1===q.t2?fTU(dT1(q)):fRg(dT1(q),dT2(q),'–')}</span>`).join('<br>'))); }
   if(isGlobe(e)){ const [a,b]=winOf(e); e.mut=EV0.filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b);
-    if(e.mut.length) facts.push(fact(t('Phénomène mutuel pendant cette période'),e.mut.map(m=>`<a href="#" data-open="${m.id}">${title(m)}</a> <span class="small">${fRg(dT1(m),dT2(m),'–')} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span></span>`).join('<br>'))); }
+    if(e.mut.length) facts.push(fact(t('Phénomène mutuel pendant cette période'),e.mut.map(m=>`<a href="#" data-open="${lk(m)}">${title(m)}</a> <span class="small">${fRg(dT1(m),dT2(m),'–')} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span></span>`).join('<br>'))); }
   if(MARS){} else if(isPlain(e)&&e.k!=='JE'){ const [a,b]=winOf(e); e.objs=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2,self:o===e}));
     if(e.k==='TR'){ if(e.nightwin) facts.push(fact(t('Observable de nuit depuis {0}',SITE.name),`${fRg(e.nightwin[0],e.nightwin[1],' → ')}`)); facts.push(fact(t('Diamètre apparent de Jupiter'),nf(2*e.rj,1)+'″')); facts.push(fact(t('Source des heures'),t(e.srcd))); const f5=e5Fact(e); if(f5) facts.push(f5); }
     const oth=e.objs.filter(o=>!o.self); facts.push(fact(e.k==='TR'?t('Autres objets sur le disque'):t('Satellites / ombres sur le disque'),oth.length?oth.map(o=>`${dtObjTxt(o)} <span class="small">${fRg(dT1(o),dT2(o),'–')}</span>`).join('<br>'):t('aucun')));
@@ -100,7 +102,7 @@ function openDetail(e,rangeOverride){
   }
   facts.splice(Math.min(1,facts.length),0,dispFact(...winOf(e))); facts.push(phemuFact(e),wxFact(e.t1-1800000,e.t2+1800000));
   document.getElementById('dFacts').innerHTML=facts.join(''); factFill();
-  document.querySelectorAll('#dFacts a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(EV[+a.dataset.open]); });
+  document.querySelectorAll('#dFacts a[data-open]').forEach(a=>a.onclick=ev=>{ ev.preventDefault(); openDetail(LK[+a.dataset.open]); });
   document.getElementById('grsRow').style.display = (!MARS&&(isGlobe(e)||WIDE))?'flex':'none';
   if(isGlobe(e)||WIDE) syncGRSInputs();
   if(WIDE){
