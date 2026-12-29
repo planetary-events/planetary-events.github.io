@@ -151,7 +151,7 @@ function mobH(){
   return {c1:Math.round(c1),c2:Math.round(c2),c3:Math.round(c3),c4:Math.round(c4)};
 }
 function altAt(e,ts){ return altOf(ts); }
-function winOf(e){ if(WIDE&&e===cur) return WIDE; if(e.k==='DT') return [e.fs, e.fs+(e.frames.length-1)*e.fstep];
+function winOf(e){ if(WIDE&&e===cur) return WIDE; if(e.k==='DT') return e.frames?[e.fs, e.fs+(e.frames.length-1)*e.fstep]:[e.t1-20*60000,e.t2+20*60000];
   if(e.k==='TR') return [e.t1-15*60000, e.t2+15*60000]; if(e.k==='GTR'||e.k==='JE') return [e.t1-15*60000, e.t2+15*60000];
   return [e.tm-e.half*60000, e.tm+e.half*60000]; }
 function skyCol(s){ return s>-0.8?'#4a5a86': s>-6?'#30406c': s>-12?'#22305a':'#0a1024'; }

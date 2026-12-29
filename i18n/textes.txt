@@ -8487,15 +8487,15 @@ it: Fenomeni reciproci dei satelliti di Giove, transiti, ombre e Grande Macchia 
 zh: 木星卫星互掩互食、凌星、影子与大红斑：按你的地点给出动画、天气和时间。免费，9 种语言。
 pt: Fenómenos mútuos dos satélites de Júpiter, trânsitos, sombras e Grande Mancha Vermelha: animações, meteorologia e horas para o seu local. Grátis, 9 línguas.
 
-@ Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE ; Grande Tache Rouge calculée par la page ; phénomènes mutuels et transits multiples non listés.
-en: {0} season: transit, shadow and eclipse-by-Jupiter times from the IMCCE; Great Red Spot computed by the page; mutual events and multiple transits not listed.
-nl: Seizoen {0}: tijden van overgangen, schaduwen en verduisteringen door Jupiter van het IMCCE; Grote Rode Vlek berekend door de pagina; onderlinge verschijnselen en meervoudige overgangen niet vermeld.
-de: Saison {0}: Zeiten der Durchgänge, Schatten und Verfinsterungen durch Jupiter vom IMCCE; Großer Roter Fleck von der Seite berechnet; gegenseitige Ereignisse und Mehrfachdurchgänge nicht aufgeführt.
-ja: {0}シーズン：衛星の通過・影・木星による食の時刻はIMCCEによる。大赤斑はページで計算。相互現象と複数通過は掲載していません。
-es: Temporada {0}: horas de tránsitos, sombras y eclipses por Júpiter del IMCCE; Gran Mancha Roja calculada por la página; fenómenos mutuos y tránsitos múltiples no incluidos.
-it: Stagione {0}: orari di transiti, ombre ed eclissi da parte di Giove dell’IMCCE; Grande Macchia Rossa calcolata dalla pagina; fenomeni reciproci e transiti multipli non elencati.
-zh: {0} 季：卫星凌星、影子和木星食的时间来自 IMCCE；大红斑由本页计算；未列出互掩互食和多重凌星。
-pt: Temporada {0}: horas de trânsitos, sombras e eclipses por Júpiter do IMCCE; Grande Mancha Vermelha calculada pela página; fenómenos mútuos e trânsitos múltiplos não listados.
+@ Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE (transits multiples déduits de ces heures) ; Grande Tache Rouge calculée par la page ; phénomènes mutuels non listés.
+en: {0} season: transit, shadow and eclipse-by-Jupiter times from the IMCCE (multiple transits derived from these times); Great Red Spot computed by the page; mutual events not listed.
+nl: Seizoen {0}: tijden van overgangen, schaduwen en verduisteringen door Jupiter van het IMCCE (meervoudige overgangen afgeleid uit deze tijden); Grote Rode Vlek berekend door de pagina; onderlinge verschijnselen niet vermeld.
+de: Saison {0}: Zeiten der Durchgänge, Schatten und Verfinsterungen durch Jupiter vom IMCCE (Mehrfachdurchgänge daraus abgeleitet); Großer Roter Fleck von der Seite berechnet; gegenseitige Ereignisse nicht aufgeführt.
+ja: {0}シーズン：衛星の通過・影・木星による食の時刻はIMCCEによる（複数通過はこの時刻から算出）。大赤斑はページで計算。相互現象は掲載していません。
+es: Temporada {0}: horas de tránsitos, sombras y eclipses por Júpiter del IMCCE (tránsitos múltiples deducidos de estas horas); Gran Mancha Roja calculada por la página; fenómenos mutuos no incluidos.
+it: Stagione {0}: orari di transiti, ombre ed eclissi da parte di Giove dell’IMCCE (transiti multipli dedotti da questi orari); Grande Macchia Rossa calcolata dalla pagina; fenomeni reciproci non elencati.
+zh: {0} 季：卫星凌星、影子和木星食的时间来自 IMCCE（多重凌星由这些时间推得）；大红斑由本页计算；未列出互掩互食。
+pt: Temporada {0}: horas de trânsitos, sombras e eclipses por Júpiter do IMCCE (trânsitos múltiplos deduzidos destas horas); Grande Mancha Vermelha calculada pela página; fenómenos mútuos não listados.
 
 @ Saison précédente
 en: Previous season

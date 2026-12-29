@@ -12,6 +12,7 @@ function seasMarks(A,B){ const out=[]; let best=null; for(let ts=A;ts<B;ts+=DAY)
 function seasEV(lab,F){ if(CS.cache[lab]) return CS.cache[lab]; const [A,B]=seasBounds(lab), q=x=>x==null?null:F.T0+x*100, L=[], sd=t('IMCCE (phénomènes des satellites)');
   for(const r of F.tr){ const sh=r[0], s=r[1], t1=q(r[2]), t2=q(r[3]); if(t2<A||t1>=B) continue; const tm=(t1+t2)/2, P=sh?e5Sat(tm+SHDT(tm),1)[s-1]:e5Sat(tm)[s-1];
     L.push(setFC({id:L.length,k:'TR',sh,s,t1,t2,tm,y:P[1],rj:98.47/jDistAU(tm),dur:(t2-t1)/60000,src:'IMCCE',srcd:sd,cs:lab},r[4],r[5])); }
+  for(const e of dtFromTR(L,o=>Object.assign(o,{cs:lab}))){ e.id=L.length; L.push(e); }
   const JR=[]; for(const r of F.je){ const s=r[0], tD=q(r[1]), tR=q(r[2]), t1=tD??tR, t2=tR??tD; if(t2<A||t1>=B) continue; JR.push([s,tD,tR,r[3],r[4]]);
     L.push(setFC({id:L.length,k:'JE',s,tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'IMCCE',srcd:sd,cs:lab},r[3],r[4])); }
   const hw=90/870.27*DAY, spots=[[null,grsL]].concat(SPOTS.BA?[['BA',ts=>spotLon('BA',ts)]]:[]);
@@ -23,7 +24,7 @@ let CS_ON=null;   /* transits et éclipses de la saison affichée, ajoutés aux 
 function calSeason(lab,then){ if(MARS) return; if(lab===EMB_LAB) lab=null;
   if(lab){ const F=SEASF[lab]; if(!F){ const b=document.getElementById('seasLab'); if(b) b.textContent=t('Chargement…'); seasLoad(lab).then(o=>{ if(o) calSeason(lab,then); else seasUI(); }); return; } }
   if(CS_ON){ CS_ON.L.forEach(e=>{ if(e.k==='TR') trlDel(e); }); CS_ON.rows.forEach(jeDel); CS_ON=null; }
-  if(lab&&!CS.lab){ CS.ty0=new Set(F.types); if(!['TR','JE','GTR'].some(k=>F.types.has(k))){ ['TR','JE','GTR'].forEach(k=>F.types.add(k)); syncChips('fType',F.types,x=>x); } }
+  if(lab&&!CS.lab){ CS.ty0=new Set(F.types); if(!['TR','JE','GTR','DT'].some(k=>F.types.has(k))){ ['DT','JE','GTR'].forEach(k=>F.types.add(k)); syncChips('fType',F.types,x=>x); } }
   if(!lab&&CS.lab&&CS.ty0){ F.types.clear(); CS.ty0.forEach(v=>F.types.add(v)); syncChips('fType',F.types,x=>x); CS.ty0=null; }
   if(lab){ const S=seasEV(lab,SEASF[lab]); CS.lab=lab; CS.A=S.A; CS.B=S.B; CS.marks=S.marks; EV=S.L; T0=S.A; NDAYS=Math.round((S.B-S.A)/DAY);
     CS_ON={L:S.L,rows:S.JR.map(r=>jeAdd(r[0],r[1],r[2],[r[3],r[4]]))}; S.L.forEach(e=>{ if(e.k==='TR') trlAdd(e); });
@@ -33,8 +34,8 @@ function calSeason(lab,then){ if(MARS) return; if(lab===EMB_LAB) lab=null;
 const H1_0=(document.querySelector('header h1')||{}).textContent;
 function seasUI(){ if(MARS) return; const lab=CS.lab||EMB_LAB, i=SEAS_LABS.indexOf(lab), b=document.getElementById('seasLab');
   if(b) b.textContent=t('Saison {0}',lab); const p=document.getElementById('seasPrev'), n=document.getElementById('seasNext'); if(p) p.disabled=i<=0; if(n) n.disabled=i<0||i>=SEAS_LABS.length-1;
-  document.querySelectorAll('#fType .chip').forEach(ch=>{ ch.style.display=CS.lab&&['OC','EC','DT'].includes(ch.dataset.v)?'none':''; });   /* pas de phénomènes mutuels ni de transits multiples listés hors de la saison intégrée */ const fd=document.getElementById('fDT'); if(fd) fd.style.display=CS.lab?'none':''; document.querySelectorAll('.legMu').forEach(x=>x.style.display=CS.lab?'none':'');
-  const o=document.getElementById('seasNote'); if(o){ o.style.display=CS.lab?'':'none'; o.textContent=CS.lab?t('Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE ; Grande Tache Rouge calculée par la page ; phénomènes mutuels et transits multiples non listés.',CS.lab):''; }
+  document.querySelectorAll('#fType .chip').forEach(ch=>{ ch.style.display=CS.lab&&['OC','EC'].includes(ch.dataset.v)?'none':''; });   /* pas de phénomènes mutuels listés hors de la saison intégrée */  document.querySelectorAll('.legMu').forEach(x=>x.style.display=CS.lab?'none':'');
+  const o=document.getElementById('seasNote'); if(o){ o.style.display=CS.lab?'':'none'; o.textContent=CS.lab?t('Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE (transits multiples déduits de ces heures) ; Grande Tache Rouge calculée par la page ; phénomènes mutuels non listés.',CS.lab):''; }
   const h=document.querySelector('header h1'); if(h&&CS.lab) h.textContent=t('Satellites galiléens, transits, ombres et Grande Tache Rouge — saison {0}',CS.lab); else if(h&&H1_0&&!CS.lab){ h.textContent=H1_0; try{ pevTitle(); }catch(_){} } }
 function seasStep(d){ const i=SEAS_LABS.indexOf(CS.lab||EMB_LAB); const j=i+d; if(j<0||j>=SEAS_LABS.length) return; calSeason(SEAS_LABS[j]); }
 let day0Local = 0;

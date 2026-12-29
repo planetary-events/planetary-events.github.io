@@ -118,8 +118,8 @@ function drawCurve(e,m){
 }
 
 function dec(a){ return {x:a[0],y:a[1],z:a[2],e:a[3]&1,h:(a[3]>>1)&1,sh:a.length>4?[a[4],a[5]]:null}; }
-function frameScene(e,ts){ const k=(ts-e.fs)/e.fstep; const i=Math.max(0,Math.min(e.frames.length-1,Math.round(k))); return e.frames[i].map(dec); }
-function interpScene(e,ts){
+function frameScene(e,ts){ if(!e.frames) return sceneLow(ts); const k=(ts-e.fs)/e.fstep; const i=Math.max(0,Math.min(e.frames.length-1,Math.round(k))); return e.frames[i].map(dec); }
+function interpScene(e,ts){ if(!e.frames) return sceneLow(ts);
   const k=(ts-e.fs)/e.fstep, i=Math.max(0,Math.min(e.frames.length-2,Math.floor(k))), u=Math.max(0,Math.min(1,k-i));
   const A=e.frames[i].map(dec), B=e.frames[i+1].map(dec);
   return A.map((a,j)=>{ const b=B[j]; const o={x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,z:a.z,e:u<.5?a.e:b.e,h:u<.5?a.h:b.h,sh:null};

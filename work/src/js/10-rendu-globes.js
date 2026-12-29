@@ -552,6 +552,17 @@ const JEX=new Map(), TRX=new Map();
 function jeAdd(s,tD,tR,dd){ const k=s+'|'+tD+'|'+tR; let o=JEX.get(k); if(o){ o.n++; return o.row; } const row=[s,tD,tR]; D.je.push(row); (D.jed=D.jed||[])[D.je.length-1]=dd; JEX.set(k,{row,n:1}); try{ JEW.clear(); }catch(_){} return row; }
 function jeDel(row){ const k=row[0]+'|'+row[1]+'|'+row[2], o=JEX.get(k); if(!o||--o.n>0) return; JEX.delete(k); const i=D.je.indexOf(row); if(i>=0){ D.je.splice(i,1); if(D.jed) D.jed.splice(i,1); } try{ JEW.clear(); }catch(_){} }
 function trlAdd(e){ const k=e.sh+'|'+e.s+'|'+Math.round(e.t1/1000); let o=TRX.get(k); if(o){ o.n++; return o.e; } TRL.push(e); TRX.set(k,{e,n:1}); return e; }
+/* Transits multiples des autres saisons, déduits des transits de l’IMCCE : épisode où au moins deux objets (satellites ou ombres) d’au moins
+   deux satellites différents sont devant le disque en même temps (même règle que la saison intégrée) ; un épisode = tous les objets qui s’y chevauchent. */
+function dtFromTR(TR,mk){ const iv=TR.filter(e=>e.k==='TR'), ev=[]; iv.forEach((e,i)=>{ ev.push([e.t1,1,i],[e.t2,-1,i]); }); ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const act=new Set(), out=[]; let cur=null;
+  for(const [ts,d,i] of ev){ if(d>0) act.add(i); else act.delete(i); const sats=new Set([...act].map(j=>iv[j].s)), ok=act.size>=2&&sats.size>=2;
+    if(ok&&!cur) cur={t1:ts,set:new Set(act)}; else if(ok) act.forEach(j=>cur.set.add(j)); else if(!ok&&cur){ cur.t2=ts; if(cur.t2-cur.t1>=120000) out.push(cur); cur=null; } }
+  const L=[]; for(const c of out){ const O=[...c.set].map(j=>iv[j]).sort((a,b)=>a.t1-b.t1), objs=O.map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2,f1:o.f1,f2:o.f2}));
+    const e=mk({k:'DT',t1:c.t1,t2:c.t2,tm:(c.t1+c.t2)/2,dur:(c.t2-c.t1)/60000,rj:O[0].rj,objs,src:'IMCCE',srcd:O[0].srcd});
+    const near=(k,t)=>objs.filter(o=>o[k]!=null).sort((p,q)=>Math.abs(p[k]-t)-Math.abs(q[k]-t))[0], A=near('t1',e.t1), B=near('t2',e.t2);
+    if(A&&A.f1!=null) e.f1=e.t1-(A.t1-A.f1); if(B&&B.f2!=null) e.f2=e.t2-(B.t2-B.f2); L.push(e); }
+  buildCats(L); L.forEach(e=>{ e.cat=(e.cats&&e.cats[0])||'satellites'; }); splitDT(L); return L; }
 function trlDel(e){ const k=e.sh+'|'+e.s+'|'+Math.round(e.t1/1000), o=TRX.get(k); if(!o||--o.n>0) return; TRX.delete(k); const i=TRL.indexOf(o.e); if(i>=0) TRL.splice(i,1); }
 /* ombres et éclipses vues de la Terre : position du satellite au moment où la lumière part de Jupiter (temps de lumière Jupiter–Terre au lieu de Jupiter–Soleil) */
 const SHDT=q=>0.0057755183*(ltI('jr',q)-jDistAU(q))*DAY;
@@ -573,6 +584,7 @@ function jnGen(A){ if(GEN.A===A) return;
       for(const r of F.je){ const s=r[0], tD=q(r[1]), tR=q(r[2]), t1=tD??tR, t2=tR??tD; if(t2<A-6*3600000||t1>A+DAY) continue;
         GEN.je.push(jeAdd(s,tD,tR,[r[3],r[4]]));
         GEN.ev.push(setFC({id:'g'+GEN.ev.length,k:'JE',s,tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'IMCCE',srcd:sd,gen:1},r[3],r[4])); }
+      for(const e of dtFromTR(GEN.ev,o=>Object.assign(o,{id:'g'+GEN.ev.length,gen:1}))){ e.id='g'+GEN.ev.length; GEN.ev.push(e); }
       jnGenSpots(A); return; } }
   const a=A-12*3600000, b=A+DAY+12*3600000, st=120000, inD=(x,y)=>x*x+(y*FLAT)**2<1;
   const stOf=q=>{ const E=e5Sat(q), S=e5Sat(q+SHDT(q),1); return E.map((p,i)=>{ const z=S[i]; return [p[2]<0&&inD(p[0],p[1]), z[2]<0&&inD(z[0],z[1]), p[2]>0&&inD(p[0],p[1]), z[2]>0&&inD(z[0],z[1])]; }); };

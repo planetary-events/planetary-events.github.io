@@ -370,6 +370,10 @@ async def t_calsaisons(b, U):
         if(CS.lab!==lab||nTR<500||nJE<200||nG<500||!shown.length||!CS.marks.length) out.bad.push([lab,CS.lab,nTR,nJE,nG,shown.length]); out.n++; }
       calSeason(null); if(EV!==EV0||D.je.length!==je0||TRL.length!==tr0) out.bad.push(['retour',D.je.length,je0,TRL.length,tr0]); return out; }""")
     await ctx.close()
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr')
+    q = await pg.evaluate("""()=>{ const D0=EV0.filter(e=>e.k==='DT'), G=dtFromTR(EV0.filter(e=>e.k==='TR'),o=>o); const bad=D0.filter(e=>!G.some(g=>g.cat===e.cat&&Math.abs(g.t1-e.t1)<120000&&Math.abs(g.t2-e.t2)<120000)).map(e=>new Date(e.t1).toISOString().slice(0,16)+' '+e.cat); return {n:D0.length,g:G.length,bad}; }""")
+    await ctx.close()
+    ok(f"transits multiples des autres saisons : la règle redonne les {q['n']} de la saison intégrée à 2 min près", q['n'] == q['g'] and not q['bad'], q)
     ok(f"calendrier : {r['n']} autres saisons affichées (transits, éclipses, GTR, opposition), retour à la saison intégrée sans reste", r['n'] >= 18 and not r['bad'], r['bad'][:4])
 
 async def main():
