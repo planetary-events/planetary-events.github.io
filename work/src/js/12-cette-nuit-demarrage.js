@@ -163,7 +163,13 @@ function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.
     return (X0>=x1-m&&X0<=x2+m)||(q.k==='GTR'&&Math.abs(X0-X(q.tm))<=m)?()=>openDetail(q):null; };
   pevTScrub(document.getElementById('jnEv'),{pl:'jupiter',hit:jnEvHit,xts:ev=>{ const g=JN.geo; if(!g) return null; const r=ev.currentTarget.getBoundingClientRect(), X0=ev.clientX-r.left; if(X0<g.pl) return null; return g.a+Math.max(0,Math.min(1,(X0-g.pl)/(g.w-g.pl-12)))*(g.b-g.a); }});
   pevTScrub(document.getElementById('jnAlt'),{pl:'jupiter'});
-  document.getElementById('jnEv').onmousemove=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)||!jnEvHit(ev)){ ev.currentTarget.title=''; return; } const [p1,p2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2]; ev.currentTarget.title=(q.k==='GTR'?jnEvName(q)+' · '+fRgp(q.t1,q.t2)+' · '+t('méridien central')+' '+fTUp(q.tm):title(q)+' · '+(p2>p1?fRgp(p1,p2):fTUp(p1))); };
+  document.getElementById('jnEv').onmousemove=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)||!jnEvHit(ev)){ ev.currentTarget.title=''; return; } const [p1,p2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2];
+    /* mêmes heures que les étiquettes du graphique : premier contact (convention IMCCE) ; bout d’éclipse caché : passage derrière Jupiter et émersion */
+    let tt; if(q.k==='GTR') tt=jnEvName(q)+' · '+fRgp(q.t1,q.t2)+' · '+t('méridien central')+' '+fTUp(q.tm);
+    else { const s0=q.k==='JE'?(q.tD!=null?q.fD:p1):(q.f1??p1), s1=q.k==='JE'?(q.tR!=null?q.fR:p2):(q.f2??p2); let tb=s1>s0?fRgp(s0,s1):fTUp(s0);
+      if(q.k==='JE'){ const oc=jeOccOf(q); if(q.tR==null) tb=fTUp(s0)+' → '+t('derrière Jupiter')+(oc.em?' · '+t('émersion {0}',fTUp(oc.em)):''); else if(q.tD==null) tb=(oc.im?t('immersion {0}',fTUp(oc.im))+' · ':'')+t('derrière Jupiter')+' → '+fTUp(s1); }
+      tt=title(q)+' · '+tb; }
+    ev.currentTarget.title=tt; };
   let rz=null; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(jnDraw,150); });
   window.jnGo=A=>{ const S=ZMS.jnCv; if(S&&S.lk&&A!==JN.A){ S.lk=0; S.lkd=null; zmFbUpd(S); } JN.ctl.go(A); };   /* autre nuit choisie ailleurs dans la page : on revient à Jupiter */
   window.jnRefresh=()=>{ if(JN.A==null) return; const k=jnTs(); jnSet(JN.A,true); jnDraw(); };
