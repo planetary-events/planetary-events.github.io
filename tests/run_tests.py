@@ -329,6 +329,16 @@ async def t_eclipses(b, U):
     await ctx.close()
     ok(f"éclipses : {r['n']} entrées/sorties de l'IMCCE calées (sur {r['tot']})", r['tot'] > 0 and r['nod'] == 0, f"{r['nod']} sans calage")
     ok(f"éclipses : contacts dessinés aux instants de l'IMCCE (écart max {r['maxd']:.2f} s)", not r['bad'], r['bad'][:4])
+    q = await page_eval_jehid(b, U)
+    ok(f"éclipses à un bout caché : barre arrêtée au passage derrière Jupiter ({q['n']} cas)", q['n'] > 0 and not q['bad'], q['bad'][:4])
+
+async def page_eval_jehid(b, U):
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr')
+    q = await pg.evaluate("""()=>{ const out={n:0,bad:[]};
+      D.je.forEach(r=>{ if((r[1]!=null)===(r[2]!=null)) return; const s=r[0], hid=ts=>{ const o=moonsLow(ts)[s-1]; return o.z>0&&o.x*o.x+(o.y*FLAT)**2<1; };
+        const [p,q]=jeInt(r), e=r[1]!=null?q:p; out.n++; if(!hid(e)) out.bad.push([s,new Date(r[1]??r[2]).toISOString().slice(0,16)]); });
+      return out; }""")
+    await ctx.close(); return q
 
 async def main():
     os.makedirs(REF, exist_ok=True)
