@@ -548,9 +548,26 @@ let Z_4 = R_4 * Math.sin(B_4_rad);
 var GEN={A:null,tr:[],je:[],ev:[]};
 /* ombres et éclipses vues de la Terre : position du satellite au moment où la lumière part de Jupiter (temps de lumière Jupiter–Terre au lieu de Jupiter–Soleil) */
 const SHDT=q=>0.0057755183*(ltI('jr',q)-jDistAU(q))*DAY;
+/* Autres saisons (2016-2035) : un fichier par saison, saisons/jupiter-AAAA-AAAA.json, avec les heures de l’IMCCE (premier contact et durée
+   des transits, ombres et éclipses par Jupiter ; instants stockés au centre du satellite, comme dans les données de la saison intégrée).
+   Chargé à la demande quand on va sur cette saison ; en attendant (ou hors ligne), calcul de la page (théorie E5). */
+const SEASF={}, SEASQ={};
+function seasLoad(lab){ if(SEASF[lab]) return Promise.resolve(SEASF[lab]); if(SEASQ[lab]) return SEASQ[lab];
+  return SEASQ[lab]=fetch('saisons/jupiter-'+lab+'.json').then(r=>r.ok?r.json():null).then(o=>{ if(!o) return; SEASF[lab]=o; GEN.A=null;
+    try{ if(typeof JN!=='undefined'&&JN.A!=null) jnSet(JN.A,true); }catch(e){ console.error(e); }
+    try{ if(typeof calSeasLoaded==='function') calSeasLoaded(lab); }catch(e){ console.error(e); } return o; }).catch(()=>{ delete SEASQ[lab]; return null; }); }
+function seasOfNight(A){ const lab=seasonOf('jupiter',A+DAY/2); return {lab,F:SEASF[lab]||null}; }
 function jnGen(A){ if(GEN.A===A) return;
   for(const o of GEN.tr){ const i=TRL.indexOf(o); if(i>=0) TRL.splice(i,1); } for(const r of GEN.je){ const i=D.je.indexOf(r); if(i>=0) D.je.splice(i,1); }
-  GEN.A=A; GEN.tr=[]; GEN.je=[]; GEN.ev=[]; if(A==null||pevSeason(A+DAY/2)||!LTAB) return;
+  if(D.jed&&D.jed.length>D.je.length) D.jed.length=D.je.length; try{ JEW.clear(); }catch(_){}
+  GEN.A=A; GEN.tr=[]; GEN.je=[]; GEN.ev=[]; GEN.src=null; if(A==null||pevSeason(A+DAY/2)||!LTAB) return;
+  { const {lab,F}=seasOfNight(A); if(!F) seasLoad(lab); else { GEN.src='imcce'; const q=x=>x==null?null:F.T0+x*100, rj=98.47/jDistAU(A+DAY/2), sd=t('IMCCE (phénomènes des satellites)');
+      for(const r of F.tr){ const sh=r[0], s=r[1], t1=q(r[2]), t2=q(r[3]); if(t2<A||t1>A+DAY) continue; const tm=(t1+t2)/2, P=sh?e5Sat(tm+SHDT(tm),1)[s-1]:e5Sat(tm)[s-1];
+        const e=setFC({id:'g'+GEN.ev.length,k:'TR',sh,s,t1,t2,tm,y:P[1],rj,dur:(t2-t1)/60000,src:'IMCCE',srcd:sd,e5:null,gen:1},r[4],r[5]); GEN.tr.push(e); GEN.ev.push(e); TRL.push(e); }
+      for(const r of F.je){ const s=r[0], tD=q(r[1]), tR=q(r[2]), t1=tD??tR, t2=tR??tD; if(t2<A-6*3600000||t1>A+DAY) continue;
+        const row=[s,tD,tR]; GEN.je.push(row); D.je.push(row); (D.jed=D.jed||[])[D.je.length-1]=[r[3],r[4]];
+        GEN.ev.push(setFC({id:'g'+GEN.ev.length,k:'JE',s,tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'IMCCE',srcd:sd,gen:1},r[3],r[4])); }
+      jnGenSpots(A); return; } }
   const a=A-12*3600000, b=A+DAY+12*3600000, st=120000, inD=(x,y)=>x*x+(y*FLAT)**2<1;
   const stOf=q=>{ const E=e5Sat(q), S=e5Sat(q+SHDT(q),1); return E.map((p,i)=>{ const z=S[i]; return [p[2]<0&&inD(p[0],p[1]), z[2]<0&&inD(z[0],z[1]), p[2]>0&&inD(p[0],p[1]), z[2]>0&&inD(z[0],z[1])]; }); };
   const edge=(q0,q1,i,k)=>{ const v0=stOf(q0)[i][k]; for(let n=0;n<7;n++){ const m=(q0+q1)/2; if(stOf(m)[i][k]===v0) q0=m; else q1=m; } return Math.round((q0+q1)/2/1000)*1000; };
@@ -564,6 +581,8 @@ function jnGen(A){ if(GEN.A===A) return;
     for(const [e1,e2] of IV[i][3]){ if(e2<A||e1>A+DAY) continue; const tD=hidAt(i,e1-60000)?null:e1, tR=hidAt(i,e2+60000)?null:e2; if(tD==null&&tR==null) continue;
       const r=[s,tD,tR]; GEN.je.push(r); D.je.push(r); const t1=tD??tR, t2=tR??tD;
       GEN.ev.push(setFC({id:'g'+GEN.ev.length,k:'JE',s,tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'calc',srcd:t('calcul de la page (théorie E5)'),gen:1})); } }
+  jnGenSpots(A); }
+function jnGenSpots(A){
   const hw=90/870.27*DAY, spots=[[null,grsL]].concat(SPOTS.BA&&A>=BA_FROM?[['BA',ts=>spotLon('BA',ts)]]:[]);
   for(const [f,L] of spots){ let q=A; while(q<A+DAY){ let tr=q+(((L(q)-cmII(q))%360+360)%360)/870.27*DAY; tr+=wrap180(L(tr)-cmII(tr))/870.27*DAY; tr+=wrap180(L(tr)-cmII(tr))/870.27*DAY;
       if(tr>=A&&tr<A+DAY) GEN.ev.push(Object.assign({id:'g'+GEN.ev.length,k:'GTR',t1:tr-hw,t2:tr+hw,tm:tr,dur:2*hw/60000,src:'calc',gen:1},f?{f}:{})); q=tr+0.2*DAY; } }

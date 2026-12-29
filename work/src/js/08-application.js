@@ -22,12 +22,12 @@ function jeU(s,t){ const o=moonsLow(t)[s-1], js=jupSunVec(t); if(!js) return nul
   return {u:Math.atan2(cr,d)-Math.asin(Math.min(1,1/dJ)), aT:RKM[s]/RJ/dJ}; }
 const JEW=new Map();
 function jeWarpOf(i,k){ const key=i*2+k; if(JEW.has(key)) return JEW.get(key); let W=null;
-  try{ const r=D.je[i], s=r[0], c=r[1+k], du=((D.jed||[])[i]||[])[k]; if(c!=null&&du>0){ const h=du*30000, A=c-h-12*60000, B=c+h+12*60000, f=t=>{ const g=jeU(s,t); return g?[g.u-g.aT,g.u+g.aT]:[NaN,NaN]; };
+  try{ const r=D.je[i], s=r[0], c=r[1+k], du=((D.jed||[])[i]||[])[k]; if(c!=null&&du>0){ const h=du*30000, A=c-h-40*60000, B=c+h+40*60000, f=t=>{ const g=jeU(s,t); return g?[g.u-g.aT,g.u+g.aT]:[NaN,NaN]; };
       const root=(j,a,b)=>{ let fa=f(a)[j]; for(let n=0;n<50&&b-a>1;n++){ const m=(a+b)/2, fm=f(m)[j]; if(fa*fm<=0) b=m; else { a=m; fa=fm; } } return (a+b)/2; };
       const X=[[],[]]; let t0=A, v0=f(A); for(let t=A+20000;t<=B;t+=20000){ const v=f(t); for(const j of [0,1]) if(v0[j]*v[j]<=0&&isFinite(v0[j]*v[j])) X[j].push(root(j,t0,t)); t0=t; v0=v; }
-      if(X[0].length===1&&X[1].length===1){ const o1=Math.min(X[0][0],X[1][0]), o2=Math.max(X[0][0],X[1][0]), a=c-h, kk=(o2-o1)/(2*h); if(Math.abs(o1-a)<10*60000&&kk>0.5&&kk<2) W={a,b:c+h,o1,kk,m:h*Math.max(1,1/kk)+10*60000,c}; } } }catch(_){ W=null; }
+      if(X[0].length===1&&X[1].length===1){ const o1=Math.min(X[0][0],X[1][0]), o2=Math.max(X[0][0],X[1][0]), a=c-h, kk=(o2-o1)/(2*h); if(Math.abs(o1-a)<35*60000&&kk>0.5&&kk<2) W={a,b:c+h,o1,kk,m:h*Math.max(1,1/kk)+Math.abs(o1-a)+10*60000,c}; } } }catch(_){ W=null; }
   JEW.set(key,W); return W; }
-function jeWarp(s,ts){ const R=D&&D.je; if(!R) return ts; for(let i=0;i<R.length;i++){ const r=R[i]; if(r[0]!==s) continue; for(const k of [0,1]){ const c=r[1+k]; if(c==null||Math.abs(ts-c)>45*60000) continue; const W=jeWarpOf(i,k); if(W&&Math.abs(ts-W.c)<=W.m) return W.o1+(ts-W.a)*W.kk; } } return ts; }
+function jeWarp(s,ts){ const R=D&&D.je; if(!R) return ts; for(let i=0;i<R.length;i++){ const r=R[i]; if(r[0]!==s) continue; for(const k of [0,1]){ const c=r[1+k]; if(c==null||Math.abs(ts-c)>80*60000) continue; const W=jeWarpOf(i,k); if(W&&Math.abs(ts-W.c)<=W.m) return W.o1+(ts-W.a)*W.kk; } } return ts; }
 function satOcc(s,ts){ try{ const ML=moonsLow(ts), o=ML[s-1], js=jupSunVec(ts); if(!js) return null; const n=Math.hypot(js[0],js[1],js[2]), SM=[js[0]/n,js[1]/n,-js[2]/n];
   const rAU=(typeof LTAB!=='undefined'&&LTAB)?ltI('jr',ts):5.2, aS=696000/(rAU*1.496e8), Q=[];
   const ins=pevSeason(ts); for(let k=1;k<=4;k++) if(k!==s){ const q=ML[k-1]; Q.push([q.x,q.y,q.z,ins?0:RKM[k]/RJ]); }

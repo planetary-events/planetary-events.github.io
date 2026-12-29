@@ -340,12 +340,34 @@ async def page_eval_jehid(b, U):
       return out; }""")
     await ctx.close(); return q
 
+async def t_saisons(b, U):
+    print('7. Autres saisons : fichiers de l\'IMCCE (transits, ombres, éclipses) et calage des éclipses à 1 s près')
+    import glob, os, json as _j
+    labs = sorted(os.path.basename(f)[8:-5] for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mars', 'pubsite', 'saisons', 'jupiter-*.json')))
+    ok(f"saisons : {len(labs)} fichiers", len(labs) >= 18, labs)
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr')
+    bad = []; n = 0; nj = 0
+    for lab in labs:
+        r = await pg.evaluate("""async lab=>{ const F=await seasLoad(lab); if(!F) return {err:'chargement'}; if(D.meta&&F.B>D.meta.T0&&F.A<D.meta.T0+D.meta.NDAYS*DAY) return {skip:1};
+          const opp=(F.A+F.B)/2, A=nightStartOf(opp); GEN.A=null; jnGen(A); const out={src:GEN.src,bad:[],nt:0,nj:0};
+          const q=x=>x==null?null:F.T0+x*100;
+          for(const e of GEN.ev){ if(e.k==='TR'){ out.nt++; const r=F.tr.find(r=>r[0]===e.sh&&r[1]===e.s&&Math.abs(q(r[2])-e.t1)<1000); if(!r||Math.abs((q(r[2])-r[4]*30000)-e.f1)>1000) out.bad.push(['TR',e.s,new Date(e.t1).toISOString()]); } }
+          const uw=(s,t)=>{ const g=satOcc(s,t), P=g.C, J=g.JD, PJ=[P[0]+J[0],P[1]+J[1],P[2]+J[2]], dJ=Math.hypot(...PJ), SM=g.SM, toJ=PJ.map(v=>-v/dJ), d=SM[0]*toJ[0]+SM[1]*toJ[1]+SM[2]*toJ[2], cr=Math.hypot(SM[1]*toJ[2]-SM[2]*toJ[1],SM[2]*toJ[0]-SM[0]*toJ[2],SM[0]*toJ[1]-SM[1]*toJ[0]); return [Math.atan2(cr,d)-Math.asin(1/dJ), P[3]/dJ]; };
+          GEN.je.forEach(row=>{ const i=D.je.indexOf(row); for(const k of [0,1]){ const c=row[1+k], du=(D.jed[i]||[])[k]; if(c==null||!(du>0)) continue; if(!jeWarpOf(i,k)) { out.bad.push(['JE sans calage',row[0],new Date(c).toISOString()]); continue; } out.nj++; const h=du*30000;
+            for(const tc of [c-h,c+h]){ const [u,aT]=uw(row[0],tc), [u2]=uw(row[0],tc+1000), sec=Math.min(Math.abs(u-aT),Math.abs(u+aT))/Math.abs(u2-u); if(sec>1) out.bad.push(['JE',row[0],new Date(tc).toISOString(),+sec.toFixed(2)]); } } });
+          return out; }""", lab)
+        if r.get('skip'): continue
+        if r.get('err') or r.get('src') != 'imcce': bad.append([lab, r]); continue
+        n += r['nt']; nj += r['nj']; bad += [[lab] + x for x in r['bad']]
+    await ctx.close()
+    ok(f"saisons : nuit de l'opposition de chaque saison aux heures de l'IMCCE ({n} transits/ombres, {nj} contacts d'éclipse calés)", n > 0 and not bad, bad[:5])
+
 async def main():
     os.makedirs(REF, exist_ok=True)
     srv, U = serveur()
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=GL)
-        for t in (t_pages, t_calculs, t_images, t_scenarios, t_calage, t_eclipses):
+        for t in (t_pages, t_calculs, t_images, t_scenarios, t_calage, t_eclipses, t_saisons):
             try: await t(b, U)
             except Exception as e: ok(f'{t.__name__} : exécution', False, repr(e)[:300])
         await b.close()
