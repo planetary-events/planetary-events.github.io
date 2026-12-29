@@ -42,14 +42,17 @@
           <a href="#" id="obsOpen" style="margin-left:10px;white-space:nowrap">🌍 Carte des sites d’observation</a>
         </div>
       </div>
-      <div class="spCol spAff"><div class="spH">Affichage</div>
+      <div class="spCol spAff"><div class="spH">Jupiter observable</div>
         <div class="spAffRow">
-          <div class="fgroup fgJmin"><label style="white-space:normal">Hauteur min. de Jupiter</label>
+          <div class="fgroup fgJmin"><label style="white-space:normal">Hauteur min.</label>
             <select id="jmin"><option value="5">5°</option><option value="10">10°</option><option value="15">15°</option><option value="20">20°</option><option value="25">25°</option></select></div>
           <div class="fgroup fgSun"><label>Soleil sous</label>
             <select id="sunmax"><option value="0">0° (Soleil couché)</option><option value="-6">−6° (fin du crépuscule civil)</option><option value="-12">−12° (fin du crépuscule nautique)</option></select></div>
-          <div class="fgroup fgTmode"><label>Heures affichées</label>
-            <select id="tmode"><option value="site">Heure locale du site</option><option value="ut">Temps universel (TU)</option></select></div>
+        </div>
+        <div class="spH spH2">Heures (locale / TU)</div>
+        <div class="spAffRow">
+          <div class="fgroup fgTmode">
+            <select id="tmode"><option value="site">Locale</option><option value="ut">TU</option></select></div>
         </div>
       </div>
     </div>
@@ -285,7 +288,7 @@
   </div>
 </div>
 <footer class="foot">
-  <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 28 décembre 2026<br>
+  <span data-h="foot">Réalisation : <b>Xavier Meex</b>, avec l’aide de Claude (Anthropic) · version du 29 décembre 2026<br>
   Données : IMCCE / Observatoire de Paris (MULTI-SAT, éphémérides des phénomènes des satellites galiléens) · BAA / JUPOS (Grande Tache Rouge) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · théorie E5 (Lieske) et méthodes de J. Meeus · cartes de surface : Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong ; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0 ; ItzImcool, CC BY 4.0 ; J. van Vliet, CC BY-SA ; FarGetaNik, CC BY-NC-SA)</span><br>
   <a href="#" id="obsOpen2" style="display:none;margin-right:14px">🌍 Carte des sites d’observation</a><span style="display:none;margin-right:14px">Cet appareil : <select id="obsMoi" style="font-size:12px"><option value="v">visiteur</option><option value="compte">auteur, compté 1×/jour</option><option value="1">auteur, non compté</option></select></span><a href="#" id="resetAll">Réinitialiser tous les réglages mémorisés</a>
 </footer>
