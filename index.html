@@ -2083,11 +2083,11 @@ function wideWin(e){ if(RANGE==='night'){ const A=nightStartOf(e.tm); return [A,
 // intervalle où le satellite est réellement dans l'ombre de Jupiter.
 // Quand une seule des deux heures est connue, l'autre bout est masqué par le disque : avant l'opposition le satellite
 // disparaît dans l'ombre puis passe derrière Jupiter (il en ressort éclairé) ; après l'opposition il sort de derrière
-// Jupiter déjà dans l'ombre, puis réapparaît. On borne donc l'éclipse au passage derrière le disque (limite 4 h).
+// Jupiter déjà dans l'ombre, puis réapparaît. On borne donc l'éclipse au passage derrière le disque (recherche sur 6 h : les plus longues éclipses de Callisto dépassent 4 h).
 function jeInt(r){ if(r._iv) return r._iv; const s=r[0], D=r[1], R=r[2]; let a=D, b=R;
   const hid=ts=>{ const o=moonsLow(ts)[s-1]; return o.z>0 && o.x*o.x+(o.y*FLAT)**2<1; };
-  if(D!=null&&R==null){ b=D; const lim=D+4*3600000; while(b<lim&&!hid(b)) b+=60000; }
-  if(R!=null&&D==null){ a=R; const lim=R-4*3600000; while(a>lim&&!hid(a)) a-=60000; }
+  if(D!=null&&R==null){ b=D; const lim=D+6*3600000; while(b<lim&&!hid(b)) b+=60000; }
+  if(R!=null&&D==null){ a=R; const lim=R-6*3600000; while(a>lim&&!hid(a)) a-=60000; }
   return (r._iv=[a,b]); }
 /* moment observable quand un bout de l’éclipse est caché : émersion (sortie de derrière le disque, satellite éclairé) ou immersion (entrée derrière le disque) */
 function jeOcc(r){ if(r._oc) return r._oc; const s=r[0], [a,b]=jeInt(r), hid=ts=>{ const o=moonsLow(ts)[s-1]; return o.z>0&&o.x*o.x+(o.y*FLAT)**2<1; }; let em=null, im=null;
