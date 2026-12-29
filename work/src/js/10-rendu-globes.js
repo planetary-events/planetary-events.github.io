@@ -544,7 +544,7 @@ let Z_4 = R_4 * Math.sin(B_4_rad);
   return [[X_1,Y_1,Z_1],[X_2,Y_2,Z_2],[X_3,Y_3,Z_3],[X_4,Y_4,Z_4]].map((p,k)=>{ const a=rot(p[0],p[1],p[2]); let X=a[0]*Math.cos(Dd)-a[2]*Math.sin(Dd), Y=a[0]*Math.sin(Dd)+a[2]*Math.cos(Dd), Z=a[1];
     X+=Math.abs(Z)/K[k]*Math.sqrt(Math.max(0,1-(X/RR[k])**2)); const W=DELTA/(DELTA+Z/2095); return [X*W,Y*W,Z]; }); }
 
-/* Nuits hors de la saison 2026-2027 : passages, ombres et éclipses par Jupiter calculés dans la page (théorie E5), Tache Rouge et ovale BA */
+/* Nuits hors de la saison 2026-2027 : transits, ombres et éclipses par Jupiter calculés dans la page (théorie E5), Tache Rouge et ovale BA */
 var GEN={A:null,tr:[],je:[],ev:[]};
 /* ombres et éclipses vues de la Terre : position du satellite au moment où la lumière part de Jupiter (temps de lumière Jupiter–Terre au lieu de Jupiter–Soleil) */
 const SHDT=q=>0.0057755183*(ltI('jr',q)-jDistAU(q))*DAY;
