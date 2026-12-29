@@ -1,8 +1,12 @@
 "use strict";
 /* ---------- Planetary Events : planète affichée (?planet=, sinon dernier choix, sinon opposition la plus proche) ---------- */
+/* oppositions 2016-2035 (à un jour près) : à la première ouverture, la page montre la planète dont l’opposition la plus proche de la date du jour est la plus proche */
+const OPPL={jupiter:['2016-03-08','2017-04-07','2018-05-09','2019-06-10','2020-07-14','2021-08-20','2022-09-26','2023-11-03','2024-12-07','2026-01-10','2027-02-11','2028-03-12','2029-04-12','2030-05-13','2031-06-15','2032-07-19','2033-08-24','2034-09-29','2035-11-04'],
+  mars:['2016-05-22','2018-07-27','2020-10-13','2022-12-08','2025-01-16','2027-02-19','2029-03-25','2031-05-04','2033-06-27','2035-09-15']};
+const oppNear=(pl,n)=>Math.min(...OPPL[pl].map(d=>Math.abs(Date.parse(d+'T12:00:00Z')-n)));
 const OPPS={jupiter:Date.UTC(2027,1,11,12),mars:Date.UTC(2027,1,19,15)};
 const PLANET=(()=>{ try{ const q=new URLSearchParams(location.search).get('planet'); if(q==='mars'||q==='jupiter'){ localStorage.setItem('pevPlanet',q); return q; } const v=localStorage.getItem('pevPlanet'); if(v==='mars'||v==='jupiter') return v; }catch(_){}
-  const n=Date.now(); return Math.abs(OPPS.mars-n)<Math.abs(OPPS.jupiter-n)?'mars':'jupiter'; })();
+  const n=Date.now(); return oppNear('mars',n)<oppNear('jupiter',n)?'mars':'jupiter'; })();
 const MARS=PLANET==='mars';
 const PW={fr:[/Jupiter/g,'Mars'],en:[/Jupiter/g,'Mars'],nl:[/Jupiter/g,'Mars'],de:[/Jupiter/g,'Mars'],es:[/Júpiter/g,'Marte'],it:[/Giove/g,'Marte'],pt:[/Júpiter/g,'Marte'],ja:[/木星/g,'火星'],zh:[/木星/g,'火星']};
 /* ---------- langues ---------- */

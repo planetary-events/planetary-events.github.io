@@ -7,6 +7,7 @@
 #   mu : [type, A, B, début, fin, maxi, chute]  phénomènes mutuels (pour plus tard)
 import json, glob, datetime as dt, os, sys
 RAW = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/imcce'
+DATE = sys.argv[2] if len(sys.argv) > 2 else dt.date.fromtimestamp(os.path.getmtime(sorted(glob.glob(os.path.join(RAW, 'raw_*.json')))[0])).isoformat()   # date de récupération des données IMCCE
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'saisons')
 CONJ = ['2015-08-26','2016-09-26','2017-10-27','2018-11-26','2019-12-28','2021-01-29','2022-03-06','2023-04-12','2024-05-19','2025-06-25','2026-07-30','2027-08-31','2028-10-01','2029-10-31','2030-12-01','2032-01-01','2033-02-03','2034-03-11','2035-04-17','2036-05-23']
 EP = dt.datetime(1970, 1, 1)
@@ -56,7 +57,7 @@ for i in range(len(C) - 1):
     if a < lo or b > hi: print('saison incomplète ignorée', label(i)); continue
     T0 = C[i] - 3 * DAY; q = lambda t: None if t is None else int(round((t - T0) / 100))
     R = lambda d: None if d is None else round(d, 2)
-    o = {'saison': label(i), 'T0': T0, 'A': C[i], 'B': C[i + 1], 'src': 'IMCCE SSP (INPOP19A / NOE-5-2021), UTC',
+    o = {'saison': label(i), 'date': DATE, 'T0': T0, 'A': C[i], 'B': C[i + 1], 'src': 'IMCCE SSP (INPOP19A / NOE-5-2021), UTC',
          'tr': [[r[0], r[1], q(r[2]), q(r[3]), R(r[4]), R(r[5])] for r in tr if a <= r[2] < b],
          'je': [[r[0], q(r[1]), q(r[2]), R(r[3]), R(r[4])] for r in je if a <= (r[1] if r[1] is not None else r[2]) < b],
          'mu': [[r[0], r[1], r[2], q(r[3]), q(r[4]), q(r[5]), r[6]] for r in mu if a <= r[3] < b]}
