@@ -527,7 +527,7 @@ function sjObjEvents(a,b,lab){ const L=[], hw=90/SROT*DAY;
   return L; }
 /* ---------- globe ---------- */
 /* ---------- textures des satellites (cartes de Stellarium : Oleg Pluton « Helleformer », FarGetaNik — CC BY 4.0 ; Dioné et Encelade : NASA/CICLOPS ;
-   Japet : schéma de Cassini Regio). Toutes recentrées sur la longitude 0°, est vers la droite.
+   Japet : carte de Fridger Schrempp, Celestia, GPL v2+, contraste accentué pour rendre le rapport d’albédo réel d’environ 10 entre Cassini Regio et le reste). Toutes recentrées sur la longitude 0°, est vers la droite.
    Orientation : rotation synchrone, la longitude 0° tournée vers Saturne et 90° O vers l'avant de l'orbite, d'après les positions IMCCE à chaque instant.
    Cela reprend les librations réelles (celle de Mimas, liée à la résonance avec Téthys, atteint une trentaine de degrés, que la formule UAI
    W0 + W1·d sans ses termes périodiques ignore) ; écart restant pour Titan et Japet (orbites un peu excentriques) : ±3° au plus. ---------- */
@@ -547,8 +547,8 @@ function sjMoonTex(x,X,Y,r,m,s,gain){ const G=SJG, Tx=MTEX[s]; if(!G||!Tx||!G.sa
       const L=mu0>0?gain*(0.55*2*mu0/(mu0+mu)+0.45*mu0):0, k=4*(j*N+i), a=Math.min(1,(1-Math.sqrt(rr))*n*1.5+0.15);
       D[k]=Math.min(255,Tx.d[o]*L); D[k+1]=Math.min(255,Tx.d[o+1]*L); D[k+2]=Math.min(255,Tx.d[o+2]*L); D[k+3]=255*Math.min(1,a+0.85); } }
   q.putImageData(im,0,0); x.drawImage(c,X-N/(2*d),Y-N/(2*d),N/d,N/d); return true; }
-function sjMoon(x,X,Y,r,m,s,lab){ const al=Math.min(1.6,SSAT[s].al/0.47), L=m.tv*m.sun*al*m.vis;
-  if(L>0.02&&r>=4&&sjMoonTex(x,X,Y,r,m,s,1.15*m.tv*m.sun*Math.min(1.25,s===8?1:al))){}
+function sjMoon(x,X,Y,r,m,s,lab,minTex=4){ const al=Math.min(1.6,SSAT[s].al/0.47), L=m.tv*m.sun*al*m.vis;
+  if(L>0.02&&r>=minTex&&sjMoonTex(x,X,Y,r,m,s,1.15*m.tv*m.sun*Math.min(1.25,s===8?1:al))){}
   else if(L>0.02){ const g=Math.round(Math.min(255,60+190*Math.min(1,L))); x.fillStyle=`rgb(${g},${Math.round(g*0.97)},${Math.round(g*0.92)})`; x.beginPath(); x.arc(X,Y,r,0,7); x.fill(); }
   else { x.fillStyle='rgba(40,45,60,.55)'; x.beginPath(); x.arc(X,Y,r,0,7); x.fill(); x.strokeStyle='rgba(207,216,227,.6)'; x.setLineDash([2,2]); x.beginPath(); x.arc(X,Y,r+2,0,7); x.stroke(); x.setLineDash([]); }
   if(lab){ const st=m.vis<0.999?'passe derrière le globe':m.sun<0.02?'éclipsé':m.sun<0.98?'entre dans l’ombre ou en sort':m.tv<0.98?'derrière les anneaux':'';
@@ -580,14 +580,16 @@ function sjCfg(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCfg'), {x,
   const JP=G.sat&&G.sat[8]?satMoonState(G,8):null; SJG=G;
   const maxX=Math.max(SK.ROUT+0.5,...M.map(([s,m])=>Math.abs(m.x)+1.5)), maxY=Math.max(1.2,...M.map(([s,m])=>Math.abs(m.y)+0.3)), R=Math.min((w/2-12)/maxX,(h/2-16)/maxY,h/2/(SK.ROUT*1.1)), cx=w/2, cy=h/2;
   const rx=SK.ROUT*R, ry=Math.max(0.6,rx*sb), gy=R*Math.sqrt(SK.BP*SK.BP*(1-sb*sb)+sb*sb);
-  x.strokeStyle='rgba(205,190,160,.75)'; x.lineWidth=Math.max(1,R*0.35); x.beginPath(); x.ellipse(cx,cy,rx*0.88,ry*0.88,0,Math.PI,2*Math.PI,G.B<0); x.stroke();
-  x.fillStyle='#d9c49a'; x.beginPath(); x.ellipse(cx,cy,R,gy,0,0,7); x.fill();
-  x.beginPath(); x.ellipse(cx,cy,rx*0.88,ry*0.88,0,0,Math.PI,G.B<0); x.stroke(); x.lineWidth=1;
+  /* Saturne avec sa texture, ses anneaux et ses ombres, même rendu que l'animation (carte graphique) ; sinon formes simples */
+  let glc=null; try{ const d=DPR(), ro={px:R*d,flipX:false,flipY:false,tex:STEX,W:satW(ts-G.tau)}; glc=satRenderGL(G,cv.width,cv.height,cx*d,cy*d,ro,3); if(glc){ x.save(); x.setTransform(1,0,0,1,0,0); x.drawImage(glc,0,0); x.restore(); } }catch(_){ glc=null; }
+  if(!glc){ x.strokeStyle='rgba(205,190,160,.75)'; x.lineWidth=Math.max(1,R*0.35); x.beginPath(); x.ellipse(cx,cy,rx*0.88,ry*0.88,0,Math.PI,2*Math.PI,G.B<0); x.stroke();
+    x.fillStyle='#d9c49a'; x.beginPath(); x.ellipse(cx,cy,R,gy,0,0,7); x.fill();
+    x.beginPath(); x.ellipse(cx,cy,rx*0.88,ry*0.88,0,0,Math.PI,G.B<0); x.stroke(); x.lineWidth=1; }
   const LB=[]; M.sort((p,q)=>q[1].z-p[1].z).forEach(([s,m])=>{ if(m.hid) return; const X=cx+m.x*R, Y=cy-m.y*R, r=Math.max(3,m.R*R*1.6);
-    sjMoon(x,X,Y,r,m,s,false); if(R<12&&Math.hypot(m.x,m.y)<SK.ROUT+0.3) return;
+    sjMoon(x,X,Y,r,m,s,false,2.5); if(R<12&&Math.hypot(m.x,m.y)<SK.ROUT+0.3) return;
     const tx=SN(s); x.font='11.5px system-ui'; const tw=x.measureText(tx).width, up=LB.some(q=>!q.up&&Math.abs(q.X-X)<(q.w+tw)/2+6); LB.push({X,w:tw,up}); label(x,tx,X,Y+(up?-r-6:r+14),'#c9d2ea','11.5px system-ui'); });
   if(JP&&!JP.hid){ const X=cx+JP.x*R, Y=cy-JP.y*R;
-    if(X>14&&X<w-14&&Y>14&&Y<h-14){ const r=Math.max(3,JP.R*R*1.6); sjMoon(x,X,Y,r,JP,8,false); label(x,SN(8),X,Y+r+14,'#c9d2ea','11.5px system-ui'); }
+    if(X>14&&X<w-14&&Y>14&&Y<h-14){ const r=Math.max(3,JP.R*R*1.6); sjMoon(x,X,Y,r,JP,8,false,2.5); label(x,SN(8),X,Y+r+14,'#c9d2ea','11.5px system-ui'); }
     else { const right=JP.x>0, ay=Math.max(26,Math.min(h-10,cy-JP.y*R*Math.min(1,(w/2-30)/Math.max(1,Math.abs(JP.x*R))))), tx=right?SN(8)+' →':'← '+SN(8);   /* Japet hors du cadre : flèche au bord, du côté où il se trouve */
       x.font='11.5px system-ui'; x.fillStyle='#c9d2ea'; x.textAlign=right?'right':'left'; x.fillText(tx,right?w-8:8,ay); x.textAlign='left'; } }
   x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-8,14); x.textAlign='left'; }
@@ -654,7 +656,7 @@ function satSetup(){ document.body.classList.add('saturne');
   $('h').textContent=t('Saturne cette nuit'); $('cObsL').textContent=t('seulement quand Saturne est observable depuis {0}',SITE.name);
   { const lg=document.getElementById('jnLeg'); if(lg){ const d=document.createElement('div'); d.className='small'; d.id='satSrc'; d.style.cssText='opacity:.75;margin:2px 0 6px'; { const NASA=/nasa/.test((document.getElementById('rset')||{}).textContent||''); d.textContent=t(NASA?'Saturne : phénomènes et positions des satellites de l’IMCCE (service Opale, NOE-6-2018 / INPOP19A) ; globe d’après les cartes Hubble OPAL 2026 et 2018 ; anneaux d’après les profils Voyager du PDS de la NASA (VG_2810, Showalter et Gordon 2004) et l’épaisseur optique Cassini UVIS ; effet d’opposition d’après Salo et French (2010) et Déau et al. (2009).':'Saturne : phénomènes et positions des satellites de l’IMCCE (service Opale, NOE-6-2018 / INPOP19A) ; globe d’après les cartes Hubble OPAL 2026 et 2018 ; profils d’éclat, de couleur et de transparence des anneaux : Björn Jónsson (bjj.mmedia.is), d’après les données Voyager et Cassini (NASA), avec son autorisation ; épaisseur optique Cassini UVIS ; effet d’opposition d’après Salo et French (2010) et Déau et al. (2009).'); if(!NASA){ const a=document.createElement('a'); a.href='https://bjj.mmedia.is/data/s_rings/'; a.target='_blank'; a.rel='noopener'; a.textContent=' ↗'; d.appendChild(a); } } lg.after(d);
     const d2=document.createElement('div'); d2.className='small'; d2.id='satCrit'; d2.style.cssText='opacity:.75;margin:0 0 6px'; d2.textContent=t('Phénomènes des anneaux : une ombre, la division de Cassini ou le globe vu à travers un anneau sont comptés visibles dès que leur largeur apparente atteint 0,1″, seuil à la portée de bons observateurs ; effet d’opposition : angle de phase sous 1°.'); d.after(d2);
-    const d3=document.createElement('div'); d3.className='small'; d3.id='satTexSrc'; d3.style.cssText='opacity:.75;margin:0 0 6px'; d3.textContent=t('Cartes des satellites : Stellarium (Oleg Pluton « Helleformer », FarGetaNik, CC BY 4.0 ; Dioné et Encelade : NASA/CICLOPS) ; Japet : schéma ; rotation synchrone, longitude 0° tournée vers Saturne d’après les positions IMCCE (librations comprises).'); d2.after(d3); } }
+    const d3=document.createElement('div'); d3.className='small'; d3.id='satTexSrc'; d3.style.cssText='opacity:.75;margin:0 0 6px'; d3.textContent=t('Cartes des satellites : Stellarium (Oleg Pluton « Helleformer », FarGetaNik, CC BY 4.0 ; Dioné et Encelade : NASA/CICLOPS) ; Japet : Fridger Schrempp (Celestia, GPL), contraste accentué ; rotation synchrone, longitude 0° tournée vers Saturne d’après les positions IMCCE (librations comprises).'); d2.after(d3); } }
   const h=document.querySelector('header h1'), ttl=()=>{ const lab=sSeasonOf(Date.now()); if(h) h.textContent=t('Saturne, ses satellites et ses anneaux — saison {0}',lab); document.title='Planetary Events — '+t('Saturne'); };
   ttl(); setTimeout(ttl,50);
   const st=document.createElement('style'); st.textContent='#snPanel .sRow,#scPanel .sRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#snPanel .sRow label,#scPanel .sRow label{white-space:nowrap}.sTab{border-collapse:collapse;width:100%}.sTab td{padding:4px 6px;border-top:1px solid var(--line,#222a38);vertical-align:top}.sTab tr[data-t]{cursor:pointer}.sTab tr[data-t]:hover{background:rgba(255,255,255,.04)}.sTab tr.hors{opacity:.5}.sTab .tu{opacity:.7}#snPanel .k,#scPanel .k{font:11px monospace;padding:1px 4px;border-radius:4px;background:#2a3346}.kPA{background:#2c4a6b!important}.kOM{background:#333!important}.kEC{background:#5a3b17!important}.kOC{background:#3b2f5a!important}.kMU{background:#2c5a3b!important}.kAN{background:#1f5a5a!important}.kDR{background:#6b5a1a!important}#s_dt{background:var(--panel,#1d2533);color:inherit;border:1px solid var(--line,#2c3648);border-radius:6px;padding:4px 8px}';

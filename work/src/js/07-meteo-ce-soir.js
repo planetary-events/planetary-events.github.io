@@ -237,7 +237,7 @@ function tonTipTxt(o,dirOK){ if(!o) return '';
   return `<b>${fTU(o.q)}</b> · ☁ ${t('hauts')} ${f0(o.ch)} % · ${t('moyens')} ${f0(o.cm)} % · ${t('bas')} ${f0(o.cl)} % · ${t('pluie {0}',rainTxt(o.w))} · ${t('humidité {0}',humTxt(o.hu))} · ${t('t° {0}',tempTxt(o.w))} · ${fogLev(o.w)>0?'🌫 '+fogTxt(o.w)+' · ':''}${t('vent {0}',windTxt(o.w))} · ${t('jet {0} m/s',f0(o.j))} · `+
     (o.up?`${t('Jupiter à {0}',nf(o.alt,0)+'°')} ${t('azimut {0}°',nf(o.az,0))}${o.dir?'':' ('+t('à la verticale')+')'}`:t('Jupiter couché')); }
 function drawTonCv(cv,cols,ow,dirOK){
-  const mob=document.body.classList.contains('mobile'), big=!mob&&tonPl()!=='mars' /* Jupiter sur ordinateur : lignes 50 % plus hautes */, rh=mob?6:big?10.5:7, gap=big?3:2, top=big?16:12, jetH=big?19.5:13, pl=mob?44:big?84:66;
+  const mob=document.body.classList.contains('mobile'), big=!mob /* sur ordinateur, pour les trois planètes : lignes 50 % plus hautes */, rh=mob?6:big?10.5:7, gap=big?3:2, top=big?16:12, jetH=big?19.5:13, pl=mob?44:big?84:66;
   const AU=FOGON(), NR=AU?6:5; const H=top+3*(rh+gap)+NR*(jetH+gap)+2; const {x,w}=fitCanvas(cv,H); const n=cols.length, cw=(w-pl)/n;
   x.clearRect(0,0,w,H); x.font=(mob?'8.5':big?'11.5':'9.5')+'px system-ui'; x.textBaseline='middle';
   // heures

@@ -8530,15 +8530,15 @@ pt: Dados do IMCCE de {0}.
 
 
 # --- Saturne et nouveautés (reconstruit depuis la page construite, 30 déc. 2026) ---
-@ Cartes des satellites : Stellarium (Oleg Pluton « Helleformer », FarGetaNik, CC BY 4.0 ; Dioné et Encelade : NASA/CICLOPS) ; Japet : schéma ; rotation synchrone, longitude 0° tournée vers Saturne d’après les positions IMCCE (librations comprises).
-en: Satellite maps: Stellarium (Oleg Pluton “Helleformer”, FarGetaNik, CC BY 4.0; Dione and Enceladus: NASA/CICLOPS); Iapetus: schematic; synchronous rotation, longitude 0° facing Saturn from the IMCCE positions (librations included).
-nl: Kaarten van de manen: Stellarium (Oleg Pluton „Helleformer”, FarGetaNik, CC BY 4.0; Dione en Enceladus: NASA/CICLOPS); Iapetus: schema; synchrone rotatie, lengte 0° naar Saturnus gericht volgens de IMCCE-posities (libraties inbegrepen).
-de: Mondkarten: Stellarium (Oleg Pluton „Helleformer“, FarGetaNik, CC BY 4.0; Dione und Enceladus: NASA/CICLOPS); Iapetus: Schema; gebundene Rotation, Länge 0° nach den IMCCE-Positionen zum Saturn gerichtet (Librationen inbegriffen).
-ja: 衛星の地図：Stellarium（Oleg Pluton「Helleformer」、FarGetaNik、CC BY 4.0；ディオネとエンケラドゥス：NASA/CICLOPS）；イアペトゥス：模式図；同期自転、IMCCEの位置から経度0°を土星に向ける（秤動を含む）。
-es: Mapas de los satélites: Stellarium (Oleg Pluton «Helleformer», FarGetaNik, CC BY 4.0; Dione y Encélado: NASA/CICLOPS); Jápeto: esquema; rotación síncrona, longitud 0° orientada hacia Saturno según las posiciones del IMCCE (libraciones incluidas).
-it: Mappe dei satelliti: Stellarium (Oleg Pluton «Helleformer», FarGetaNik, CC BY 4.0; Dione ed Encelado: NASA/CICLOPS); Giapeto: schema; rotazione sincrona, longitudine 0° rivolta verso Saturno secondo le posizioni IMCCE (librazioni comprese).
-zh: 卫星地图：Stellarium（Oleg Pluton「Helleformer」、FarGetaNik，CC BY 4.0；土卫四和土卫二：NASA/CICLOPS）；土卫八：示意图；同步自转，按IMCCE位置使经度0°朝向土星（含天平动）。
-pt: Mapas dos satélites: Stellarium (Oleg Pluton «Helleformer», FarGetaNik, CC BY 4.0; Dione e Encélado: NASA/CICLOPS); Jápeto: esquema; rotação síncrona, longitude 0° voltada para Saturno segundo as posições do IMCCE (librações incluídas).
+@ Cartes des satellites : Stellarium (Oleg Pluton « Helleformer », FarGetaNik, CC BY 4.0 ; Dioné et Encelade : NASA/CICLOPS) ; Japet : Fridger Schrempp (Celestia, GPL), contraste accentué ; rotation synchrone, longitude 0° tournée vers Saturne d’après les positions IMCCE (librations comprises).
+en: Satellite maps: Stellarium (Oleg Pluton “Helleformer”, FarGetaNik, CC BY 4.0; Dione and Enceladus: NASA/CICLOPS); Iapetus: Fridger Schrempp (Celestia, GPL), contrast enhanced; synchronous rotation, longitude 0° facing Saturn from the IMCCE positions (librations included).
+nl: Kaarten van de manen: Stellarium (Oleg Pluton „Helleformer”, FarGetaNik, CC BY 4.0; Dione en Enceladus: NASA/CICLOPS); Iapetus: Fridger Schrempp (Celestia, GPL), contrast versterkt; synchrone rotatie, lengte 0° naar Saturnus gericht volgens de IMCCE-posities (libraties inbegrepen).
+de: Mondkarten: Stellarium (Oleg Pluton „Helleformer“, FarGetaNik, CC BY 4.0; Dione und Enceladus: NASA/CICLOPS); Iapetus: Fridger Schrempp (Celestia, GPL), Kontrast verstärkt; gebundene Rotation, Länge 0° nach den IMCCE-Positionen zum Saturn gerichtet (Librationen inbegriffen).
+ja: 衛星の地図：Stellarium（Oleg Pluton「Helleformer」、FarGetaNik、CC BY 4.0；ディオネとエンケラドゥス：NASA/CICLOPS）；イアペトゥス：Fridger Schrempp（Celestia、GPL）、コントラスト強調；同期自転、IMCCEの位置から経度0°を土星に向ける（秤動を含む）。
+es: Mapas de los satélites: Stellarium (Oleg Pluton «Helleformer», FarGetaNik, CC BY 4.0; Dione y Encélado: NASA/CICLOPS); Jápeto: Fridger Schrempp (Celestia, GPL), contraste acentuado; rotación síncrona, longitud 0° orientada hacia Saturno según las posiciones del IMCCE (libraciones incluidas).
+it: Mappe dei satelliti: Stellarium (Oleg Pluton «Helleformer», FarGetaNik, CC BY 4.0; Dione ed Encelado: NASA/CICLOPS); Giapeto: Fridger Schrempp (Celestia, GPL), contrasto accentuato; rotazione sincrona, longitudine 0° rivolta verso Saturno secondo le posizioni IMCCE (librazioni comprese).
+zh: 卫星地图：Stellarium（Oleg Pluton「Helleformer」、FarGetaNik，CC BY 4.0；土卫四和土卫二：NASA/CICLOPS）；土卫八：Fridger Schrempp（Celestia，GPL），增强对比度；同步自转，按IMCCE位置使经度0°朝向土星（含天平动）。
+pt: Mapas dos satélites: Stellarium (Oleg Pluton «Helleformer», FarGetaNik, CC BY 4.0; Dione e Encélado: NASA/CICLOPS); Jápeto: Fridger Schrempp (Celestia, GPL), contraste acentuado; rotação síncrona, longitude 0° voltada para Saturno segundo as posições do IMCCE (librações incluídas).
 
 @ L’ombre du globe sur les anneaux disparaît derrière le globe (< 0,1″)
 en: The globe’s shadow on the rings disappears behind the globe (< 0.1″)

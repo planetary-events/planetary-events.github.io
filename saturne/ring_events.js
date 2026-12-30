@@ -6,7 +6,7 @@
 //   GS   ombre du globe sur les anneaux, longueur visible le long de l'anneau (anneaux B et A)            GS0 disparaît / GS1 réapparaît
 //   RSG  ombre des anneaux sur le globe, hors de la partie du globe cachée par les anneaux (nord-sud)     RSG2 disparaît / RSG1 réapparaît
 //   CDS  lumière passée par la division de Cassini dans cette ombre (« ombre de la division »)          CDS2 disparaît / CDS1 réapparaît
-//   GCD  globe vu à travers la division de Cassini ; GCC à travers l'anneau C                           …1 début / …2 fin
+//   GCD  globe vu à travers la division de Cassini ; GCC à travers l'anneau C — partie vue à travers et éclairée  …1 début / …2 fin
 //   OEF  effet d'opposition : angle de phase sous 1° (fenêtre de ±45 j autour de l'opposition)
 //   BEQ  B = B′ : la Terre et le Soleil à la même hauteur au-dessus des anneaux (ombre des anneaux juste derrière eux)
 // Lumière traversant un anneau : exp(−τ/|sin B′|) (τ : épaisseur optique normale Cassini UVIS) ; moins de 50 % = ombre.
@@ -42,7 +42,11 @@ function colRun(G,cond){ let best=0; const dy=0.001;
 const vis=(G,S)=>{ const r=planeRho(G,S,W(G)); return r==null||r<SK.RIN||r>SK.ROUT; }, day=(G,S)=>V3.dot(nrmAt(G,S),G.sd)>0.03;
 const wRSG=G=>colRun(G,S=>vis(G,S)&&day(G,S)&&ringTr(planeRho(G,S,G.sd),G.Bs)<0.5);
 const wCDS=G=>colRun(G,S=>vis(G,S)&&day(G,S)&&inK(planeRho(G,S,G.sd),CDK)&&ringTr(planeRho(G,S,G.sd),G.Bs)>=0.5);
-const wGCD=G=>colRun(G,S=>inK(planeRho(G,S,W(G)),CDK)), wGCC=G=>colRun(G,S=>inK(planeRho(G,S,W(G)),CRK));
+/* globe vu à travers la division de Cassini (ou l'anneau C) : la partie du globe vue à travers doit aussi être éclairée — côté jour, et le rayon solaire
+   qui l'atteint garde au moins la moitié de sa lumière (il passe hors des anneaux, par la division elle-même près de B = B′, ou par une zone peu dense) ;
+   sinon elle est dans l'ombre des anneaux et on ne voit rien (cas d'octobre 2026 : rayon solaire à travers l'anneau B) */
+const litS=(G,S)=>day(G,S)&&ringTr(planeRho(G,S,G.sd),G.Bs)>=0.5;
+const wGCD=G=>colRun(G,S=>inK(planeRho(G,S,W(G)),CDK)&&litS(G,S)), wGCC=G=>colRun(G,S=>inK(planeRho(G,S,W(G)),CRK)&&litS(G,S));
 /* ombre du globe sur les anneaux : longueur apparente, le long de l'anneau, de la partie visible (anneaux B et A) */
 function wGS(G){ const [ax,ay]=ringBasis(G), sh=[V3.dot(G.sd,ax),V3.dot(G.sd,ay)]; if(Math.hypot(sh[0],sh[1])<1e-6) return 0; const f0=Math.atan2(-sh[1],-sh[0]); let best=0;
   for(let rr=1.55;rr<=2.21;rr+=0.05){ const ri=ringAt(rr); if(!ri||ri.tau<0.05) continue; const hw=Math.asin(Math.min(1,1/rr))*1.15; let a=null,b=null;
