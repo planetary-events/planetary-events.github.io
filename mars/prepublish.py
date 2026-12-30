@@ -48,7 +48,7 @@ def _inc(t):
 nxt='a' if cur.group(1)!=base else _inc(cur.group(2))
 s=s.replace(cur.group(0),f'pev-v{base}{nxt}'); open(sw,'w').write(s); print('sw →',f'pev-v{base}{nxt}')
 print(run('python3 sitemap_build.py',M).strip())   # plan du site daté du jour, toutes les adresses
-run('mkdir -p pubsite/tex pubsite/saisons && cp ../work/tex/*.jpg pubsite/tex/ && cp ../work/saisons/*.json pubsite/saisons/ && cp proto/index.html pubsite/index.html && cp proto/index.html planetary-events_proposition.html && rm -f Planetary-Events_site.zip && cd pubsite && zip -qr ../Planetary-Events_site.zip .',M)
+run('mkdir -p pubsite/tex pubsite/saisons && cp ../work/tex/*.jpg pubsite/tex/ && cp ../work/saisons/*.json ../work/saisons/*.bin pubsite/saisons/ && cp proto/index.html pubsite/index.html && cp proto/index.html planetary-events_proposition.html && rm -f Planetary-Events_site.zip && cd pubsite && zip -qr ../Planetary-Events_site.zip .',M)
 # fichier proposition autonome : cartes détaillées intégrées (le site publié les charge depuis tex/)
 import base64, json
 _pp=f'{M}/planetary-events_proposition.html'; _s=open(_pp).read()
@@ -77,7 +77,7 @@ for c in COMMON:
 new_j=sorted(jn-mn-{'Cfg','Ev','Kv','Leg','Right','AltT','CfgT','EvT'}); new_m=sorted(mn-jn-{'Alert','Info','Mag','Ph','PhB','Tl'})
 if new_j or new_m: bad.append(f'parité : nouvelle commande d’un seul côté — Jupiter {new_j} / Mars {new_m} (à reporter, ou à déclarer propre à une planète)')
 # fonctions partagées appelées des deux côtés
-for fn in ['pevNight({P:\'jn\',pl:\'jupiter\'','pevNight({P:\'mn\',pl:\'mars\'','watchCv(']:   # lecteur commun des deux planètes
+for fn in ['pevNight({P:\'jn\',pl:JN.pl','pevNight({P:\'mn\',pl:\'mars\'','watchCv(']:   # lecteur commun des deux planètes
   if fn not in h: bad.append('parité : appel manquant '+fn)
 print('''Rappel parité (à confirmer à chaque livraison) — sections communes Jupiter/Mars :
  paramètres d’observation, en-tête/sélecteur, « … cette nuit » (titre, ↺, ‹ ›, ▶ ■, curseur, 🔗, adresse),

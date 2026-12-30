@@ -1,9 +1,9 @@
 /* ---------- filtres ---------- */
-const F_TYPES=MARS?['SYR','OLY','CRU','CRN','KEY','ALR']:['OC','EC','DT'], F_DT=['ombres','satellites','mixte','triple'];
-const F={types:new Set(F_TYPES),dt:new Set(F_DT),sats:new Set([1,2,3,4]),vis:'night',future:true,from:null,to:null,front:false};
+const F_TYPES=MARS?['SYR','OLY','CRU','CRN','KEY','ALR']:SATURNE?['DT','TR','SE','SO','OC','EC','AN','DR']:['OC','EC','DT'], F_SATS=SATURNE?[1,2,3,4,5,6]:[1,2,3,4], F_DT=['ombres','satellites','mixte','triple'];
+const F={types:new Set(F_TYPES),dt:new Set(F_DT),sats:new Set(F_SATS),vis:'night',future:true,from:null,to:null,front:false};
 /* filtres et tri gardés pour la visite seulement (mémoire de session : conservés en passant de Jupiter à Mars, remis à zéro à la visite suivante) ;
    le zoom et la vue du calendrier restent mémorisés durablement */
-const FKEY=MARS?'pevMarsFilters':'phemuFilters';
+const FKEY=MARS?'pevMarsFilters':SATURNE?'pevSatFilters':'phemuFilters';
 function chipGroup(id,set,conv){
   document.querySelectorAll('#'+id+' .chip').forEach(ch=>ch.addEventListener('click',()=>{
     const v=conv(ch.dataset.v);
@@ -19,6 +19,10 @@ if(!SUN_SAVED) F.vis=visFromSun(SUNMAX); // tant que le réglage du Soleil n'a p
 document.getElementById('fVis').value=F.vis; document.getElementById('fFuture').classList.toggle('on',F.future); document.getElementById('fFront').classList.toggle('on',F.front);
 chipGroup('fType',F.types,x=>x); chipGroup('fDT',F.dt,x=>x); chipGroup('fSat',F.sats,x=>+x);
 document.getElementById('fVis').onchange=e=>{F.vis=e.target.value;refresh();};
+/* « À venir seulement » n'a de sens que si le calendrier affiché contient aujourd'hui (saison en cours, ou deux saisons qui se chevauchent) ;
+   ailleurs la case est masquée et sans effet, et elle retrouve son état quand on revient à la saison en cours */
+function futOn(){ if(typeof CS!=='undefined'&&CS.lab) return NOW>=CS.A&&NOW<CS.B; return NOW>=D.meta.T0&&NOW<D.meta.T0+D.meta.NDAYS*DAY; }
+function futUI(){ const b=document.getElementById('fFuture'); if(b) b.style.display=futOn()?'':'none'; }
 const fut=document.getElementById('fFuture'); fut.onclick=()=>{F.future=!F.future;fut.classList.toggle('on',F.future);refresh();};
 const fFrom=document.getElementById('fFrom'), fTo=document.getElementById('fTo');
 /* période : dates à encoder (format du navigateur), bornées à la saison */
@@ -55,14 +59,14 @@ function computeShown(){
 function pass(e,noVis){
   if(!F.types.has(e.k==='GTR'?(isObj(e.f)?'OBJ':(e.f||'GTR')):e.k)) return false;   // un seul filtre pour tous les objets personnalisés
   if(e.k==='DT' && !e.cats.some(c=>F.dt.has(c))) return false;
-  for(const s of sats(e)) if(!F.sats.has(s)) return false;
+  for(const s of sats(e)) if(F_SATS.includes(s)&&!F.sats.has(s)) return false;   // Saturne : Japet sans case, toujours listé
   if(!noVis&&!(MARS&&e.f==='KEY')){
   if(F.vis==='night' && !e.v.night) return false;
   if(F.vis==='up' && !e.v.up) return false;
   if(F.vis==='twil' && !e.v.twil) return false; }
   if(FOCUS){ if(e.t2<FOCUS.a||e.t1>FOCUS.b) return false; }
   else {
-    if(F.future && e.t2<NOW && !(typeof CS!=='undefined'&&CS.lab&&CS.B<NOW)) return false;   /* « à venir » sans objet pour une saison passée */
+    if(F.future && futOn() && e.t2<NOW) return false;   /* « à venir » seulement quand le calendrier affiché contient aujourd'hui */
     const dk=dayKey(e.t1); if(!(fFrom.value&&fTo.value&&fFrom.value>fTo.value)){ if(fFrom.value&&dk<fFrom.value) return false; if(fTo.value&&dk>fTo.value) return false; } }
   if(!inR(e.dur,NUM.dur)||!inR(e.df,NUM.df)||!inR(e.imp,NUM.imp)||!inR(dlOf(e),NUM.dl)) return false;
   if(F.front&&!(dlOf(e)!=null&&e.dl<0)) return false;
@@ -84,7 +88,7 @@ document.getElementById('sortSel').onchange=e=>{ sortKey=e.target.value; sortDir
 document.getElementById('sortDirB').onclick=()=>setSort(sortKey,-sortDir);
 document.getElementById('sortChrono').onclick=ev=>{ ev.preventDefault(); sortKey='t1'; sortDir=1; renderTable(); saveF(); };
 document.getElementById('fReset').onclick=ev=>{ ev.preventDefault();
-  F.types=new Set(F_TYPES); F.dt=new Set(F_DT); F.sats=new Set([1,2,3,4]); F.vis=SUN_SAVED?'night':visFromSun(SUNMAX); F.future=true; F.front=false;
+  F.types=new Set(F_TYPES); F.dt=new Set(F_DT); F.sats=new Set(F_SATS); F.vis=SUN_SAVED?'night':visFromSun(SUNMAX); F.future=true; F.front=false;
   syncChips('fType',F.types,x=>x); syncChips('fDT',F.dt,x=>x); syncChips('fSat',F.sats,x=>+x);
   document.getElementById('fVis').value=F.vis; document.getElementById('fFuture').classList.add('on'); document.getElementById('fFront').classList.remove('on');
   document.querySelectorAll('.fNum').forEach(x=>x.value=''); fFrom.value=SEAS[0]; fTo.value=SEAS[1]; sortKey='t1'; sortDir=1;
@@ -98,7 +102,7 @@ function renderTable(){ try{ updMini(); }catch(_){}
   document.getElementById('sortSel').value=sortKey; document.getElementById('sortDirB').textContent=sortDir>0?'▲':'▼';
   document.getElementById('sortInfo').style.display=(sortKey!=='t1'||sortDir!==1)?'':'none';
   const rows=shown.map(e=>{
-    const tag=e.f?`<span class="tag t-${e.f}">${ftag(e.f)}</span>`:`<span class="tag t-${e.k}">${t(({OC:'Occultation',EC:'Éclipse',DT:'Double transit',TR:'Transit',GTR:'GTR',JE:'Éclipse par Jupiter'})[e.k])}</span>`;
+    const tag=e.f?`<span class="tag t-${e.f}">${ftag(e.f)}</span>`:`<span class="tag t-${e.k}">${t(({OC:'Occultation',EC:'Éclipse',DT:'Double transit',TR:e.sat&&e.sh?'Ombre':'Transit',GTR:'GTR',JE:'Éclipse par Jupiter',SE:'Éclipse par Saturne',SO:'Occultation par Saturne',AN:'Anneaux',DR:'Date remarquable'})[e.k]||e.k)}</span>`;
     const dist = e.dc===undefined?'—':`${t('{0} du centre',nf(e.dc,0)+'″')}<br><span class="small">${e.hidp?t('partiellement masqué par Jupiter'):e.dl<0?nf(e.dl,0)+'″ · '+t('devant le disque'):t('à {0} du bord',nf(e.dl,0)+'″')}</span>`;
     return `<tr data-id="${e.id}" class="${e.t2<NOW?'past':''}${e.tw?' tw':''}">
       <td class="c-main nowrap"><b>${fDate(dT1(e))}</b><br>${e.t1===e.t2?t('à {0}',fTime(dT1(e)))+uT(dT1(e)):fRg(dT1(e),dT2(e))}</td>

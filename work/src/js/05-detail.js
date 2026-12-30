@@ -51,6 +51,8 @@ function openNight(A){
 /* liens vers d'autres phénomènes : on garde l'objet lui-même (il peut venir de la saison intégrée ou d'une autre saison) */
 let LK=[]; function lk(q){ LK.push(q); return LK.length-1; }
 function openDetail(e,rangeOverride){
+  /* Jupiter et Saturne : seuls les phénomènes mutuels (et leurs séquences) ont leur fenêtre d’animation ; les autres vont à « … cette nuit » */
+  if(e&&!MARS&&e.k!=='OC'&&e.k!=='EC'&&e.k!=='NIGHT'&&rangeOverride!=='seq'&&typeof jnGoEv==='function'&&jnGoEv(e)) return;
   if(FS.cv) fsClose(); cur=e; stopPlay(); zmUse(cv1); zmReset(); { const S=ZMS.cv1; if(S){ S.lk=(e.k==='OC'||e.k==='EC')&&!MARS?e.b:0; S.lkd=null; if(S.lk) S.follow=false; zmFbUpd(S); } } dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
   document.getElementById('rangeSel').style.display=''; document.getElementById('icsBtn').style.display='';
   if(rangeOverride){ RANGE=rangeOverride; try{ localStorage.setItem('phemuRange',RANGE); }catch(_){} }
@@ -159,13 +161,13 @@ function winOf(e){ if(WIDE&&e===cur) return WIDE; if(e.k==='DT') return e.frames
 function skyCol(s){ return s>-0.8?'#4a5a86': s>-6?'#30406c': s>-12?'#22305a':'#0a1024'; }
 function drawAlt(e,ts,cvId,win,HH){
   const [ta,tb]=win||winOf(e); const hasWx=!!(wxAt(ta)||wxAt(tb)||wxAt((ta+tb)/2));
-  const c=document.getElementById(cvId||'cv4'); const {x,w,h}=fitCanvas(c,HH||((MHc&&!cvId)?MHc.c4:(hasWx?177:115)));
+  const c=document.getElementById(cvId||'cv4'); const {x,w,h}=fitCanvas(c,HH||((MHc&&!cvId)?MHc.c4:(hasWx?186:115)));
   /* Jupiter cette nuit, sur ordinateur (graphique à côté du globe) : les lignes météo prennent environ 40 % de la hauteur, valeurs inscrites */
   const MINI=cvId==='fsAlt';   /* petit graphique du plein écran : lignes météo sans chiffres, ligne d’infos à part (au-dessus du graphique) */
   const BIG=(hasWx&&cvId==='jnAlt'&&!document.body.classList.contains('mobile')&&h>=240)||(hasWx&&MINI);
-  const BIGL=BIG?(MINI?['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),t('pluie'),t('humidité'),t('rafales'),t('jet')]:['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),t('pluie %'),t('pluie mm'),t('humidité %'),t('rafales km/h'),t('jet m/s')]):null;
-  const BIGF=BIG?Math.max(MINI?9.5:9,Math.min(12.5,(Math.round(h*0.40)-8)/7*0.82*0.72)):0; if(BIG) x.font=BIGF+'px system-ui';
-  const pl=BIG?Math.max(66,Math.ceil(Math.max(...BIGL.map(s=>x.measureText(s).width)))+10):MHc?40:50,pr=12,pt=hasWx?(BIG?Math.round(h*0.40):MHc?45:69):10,pb=22;
+  const BIGL=BIG?(MINI?['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),t('pluie'),t('humidité'),t('rafales'),t('brouillard'),t('jet')]:['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),t('pluie %'),t('pluie mm'),t('humidité %'),t('rafales km/h'),t('brouillard'),t('jet m/s')]):null;
+  const BIGF=BIG?Math.max(MINI?9.5:9,Math.min(12.5,(Math.round(h*0.40)-8)/8*0.82*0.72)):0; if(BIG) x.font=BIGF+'px system-ui';
+  const pl=BIG?Math.max(66,Math.ceil(Math.max(...BIGL.map(s=>x.measureText(s).width)))+10):MHc?40:50,pr=12,pt=hasWx?(BIG?Math.round(h*0.40):MHc?51:78):10,pb=22;
   const n=60, smp=[]; for(let k=0;k<=n;k++){ const t=ta+(tb-ta)*k/n; smp.push([t,altAt(e,t)]); }
   const js=smp.map(p=>p[1].j); let lo=Math.min(-10,Math.floor((Math.min(...js)-4)/10)*10), hi=Math.max(20,Math.ceil((Math.max(...js)+4)/10)*10);
   const X=t=>pl+(t-ta)/(tb-ta)*(w-pl-pr), Y=a=>pt+(hi-a)/(hi-lo)*(h-pt-pb); c._geo={ta,tb,pl,pr,w};
@@ -179,29 +181,30 @@ function drawAlt(e,ts,cvId,win,HH){
   x.setLineDash([4,4]); x.strokeStyle='rgba(255,210,122,.55)'; x.beginPath(); x.moveTo(pl,Y(JMIN)); x.lineTo(w-pr,Y(JMIN)); x.stroke(); x.setLineDash([]);
   x.textAlign='left'; x.fillStyle='#d9b36c'; x.fillText(t('horizon'),pl+4,Y(0)+13);
   if(hasWx&&BIG){ // grandes lignes : une colonne par heure, comme « Conditions cette nuit »
-    const NR=7, step=(pt-8)/NR, rh=Math.max(8,step*0.82), y0=4, H1=3600000, cols=[];
+    const NR=8, step=(pt-8)/NR, rh=Math.max(8,step*0.82), y0=4, H1=3600000, cols=[];
     for(let q=Math.floor(ta/H1)*H1;q<tb;q+=H1){ const a0=Math.max(ta,q), b0=Math.min(tb,q+H1); if(b0<=a0) continue; cols.push([a0,b0,wxAt(q+H1/2)]); }
     const fs=BIGF; x.font=fs+'px system-ui'; x.textBaseline='middle';
-    const keys=[['ch'],['cm'],['cl'],['rain'],['hu'],['g'],['j']];
+    const keys=[['ch'],['cm'],['cl'],['rain'],['hu'],['g'],['fog'],['j']];
     cols.forEach(([a0,b0,ww])=>{ const x0=X(a0), dx=Math.max(1,X(b0)-x0-1), cx=x0+dx/2, roomy=dx>=(fs*1.6);
       keys.forEach(([k],i)=>{ const y=y0+i*step; let col='#1b2340', txt=null, dark=false;
         if(ww){ if(k==='ch'||k==='cm'||k==='cl'){ const v=ww[k]; col=v==null?'#1b2340':`rgba(215,222,236,${(0.06+0.88*v/100).toFixed(2)})`; }
           else if(k==='rain'){ col=rainCol(ww); const rv=ww.p!=null?Math.round(ww.p):ww.pr!=null?nf(ww.pr,1):null; if(rv!=null){ txt=String(rv); dark=rainV(ww)>60; } }
           else if(k==='hu'){ col=humCol(ww.hu); if(ww.hu!=null){ txt=String(Math.round(ww.hu)); dark=ww.hu>=85; } }
           else if(k==='g'){ col=windCol(ww); if(ww.g!=null){ txt=String(Math.round(ww.g)); dark=true; } }
+          else if(k==='fog'){ col=fogCol(ww); if(fogLev(ww)>0){ txt='≋'; dark=fogLev(ww)===2; } }
           else if(k==='j'){ col=jetCol(ww.j); if(ww.j!=null){ txt=String(Math.round(ww.j)); dark=true; } } }
         x.fillStyle=col; x.fillRect(x0+0.5,y,dx,rh);
         if(txt!=null&&roomy&&!MINI){ x.textAlign='center'; x.fillStyle=dark?'#0b1020':'#e8f4f2'; x.fillText(txt,cx,y+rh/2+0.5); } }); });
     x.textAlign='right'; x.fillStyle='#9aa7c7';
-    const lab=MINI?BIGL.slice(0,7):['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),cols.some(o=>o[2]&&o[2].p!=null)?t('pluie %'):t('pluie mm'),t('humidité %'),t('rafales km/h'),t('jet m/s')];
+    const lab=MINI?BIGL.slice(0,8):['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),cols.some(o=>o[2]&&o[2].p!=null)?t('pluie %'):t('pluie mm'),t('humidité %'),t('rafales km/h'),t('brouillard'),t('jet m/s')];
     lab.forEach((s,i)=>x.fillText(s,pl-4,y0+i*step+rh/2)); x.textBaseline='alphabetic'; }
   else if(hasWx){ // trois couches nuageuses (hautes, moyennes, basses) + jet-stream, heure par heure
     const rh=MHc?5:8, gap=MHc?6:9, rows=[['ch',2],['cm',2+gap],['cl',2+2*gap]], jy=2+rows.length*gap+1;
     for(let k=0;k<n;k++){ const w=wxAt((smp[k][0]+smp[k+1][0])/2); if(!w) continue; const x0=X(smp[k][0]), dx=X(smp[k+1][0])-x0+0.6;
       for(const [key,y] of rows){ const v=w[key]; x.fillStyle=v==null?'#1b2340':`rgba(215,222,236,${(0.06+0.88*v/100).toFixed(2)})`; x.fillRect(x0,y,dx,rh); }
-      x.fillStyle=rainCol(w); x.fillRect(x0,jy,dx,rh-2); x.fillStyle=humCol(w.hu); x.fillRect(x0,jy+gap,dx,rh-2); x.fillStyle=windCol(w); x.fillRect(x0,jy+2*gap,dx,rh-2); x.fillStyle=jetCol(w.j); x.fillRect(x0,jy+3*gap,dx,rh-2); }
+      x.fillStyle=rainCol(w); x.fillRect(x0,jy,dx,rh-2); x.fillStyle=humCol(w.hu); x.fillRect(x0,jy+gap,dx,rh-2); x.fillStyle=windCol(w); x.fillRect(x0,jy+2*gap,dx,rh-2); x.fillStyle=fogCol(w); x.fillRect(x0,jy+3*gap,dx,rh-2); x.fillStyle=jetCol(w.j); x.fillRect(x0,jy+4*gap,dx,rh-2); }
     x.font=(MHc?'7':'9')+'px system-ui'; x.textAlign='right'; x.fillStyle='#9aa7c7'; x.textBaseline='middle';
-    rows.forEach(([key,y],i)=>x.fillText('☁ '+[t('hauts'),t('moyens'),t('bas')][i],pl-4,y+rh/2)); x.fillText(t('pluie'),pl-4,jy+(rh-2)/2); x.fillText(t('humidité'),pl-4,jy+gap+(rh-2)/2); x.fillText(t('rafales'),pl-4,jy+2*gap+(rh-2)/2); x.fillText(t('jet'),pl-4,jy+3*gap+(rh-2)/2); x.textBaseline='alphabetic'; }
+    rows.forEach(([key,y],i)=>x.fillText('☁ '+[t('hauts'),t('moyens'),t('bas')][i],pl-4,y+rh/2)); x.fillText(t('pluie'),pl-4,jy+(rh-2)/2); x.fillText(t('humidité'),pl-4,jy+gap+(rh-2)/2); x.fillText(t('rafales'),pl-4,jy+2*gap+(rh-2)/2); x.fillText(t('brouillard'),pl-4,jy+3*gap+(rh-2)/2); x.fillText(t('jet'),pl-4,jy+4*gap+(rh-2)/2); x.textBaseline='alphabetic'; }
   x.strokeStyle='#ffd27a'; x.lineWidth=2.2; x.beginPath(); smp.forEach(([t,v],k)=>{ k?x.lineTo(X(t),Y(v.j)):x.moveTo(X(t),Y(v.j)); }); x.stroke(); x.lineWidth=1;
   // graduations horaires
   x.fillStyle='#9aa7c7'; x.textAlign='center'; const st=tickStep((tb-ta)/60000,w-pl-pr);
@@ -346,6 +349,11 @@ const $=id=>document.getElementById(id);
 const dtVal=ts=>new Date(ts).toISOString().slice(0,16), dtVal2=ts=>new Date(ts).toISOString().slice(0,19);
 const parseUT=v=>{ if(!v) return NaN; return Date.parse(v.length===16?v+':00Z':v+'Z'); };
 /* longitude calculée maintenant et au milieu de la nuit choisie, avec leur date (une décimale, même format pour la GTR, BA et les objets) */
+/* latitude des objets : planétographique (WinJUPOS, par défaut) ou planétocentrique (articles professionnels) ; stockée en planétographique */
+const LATF=()=>{ const q=(typeof SATURNE!=='undefined'&&SATURNE)?54364/60268:66854/71492; return q*q; };
+const latC2G=c=>Math.atan(Math.tan(c*Math.PI/180)/LATF())*180/Math.PI, latG2C=g=>Math.atan(Math.tan(g*Math.PI/180)*LATF())*180/Math.PI;
+const latCen=()=>{ const s=document.getElementById('obLatT'); return !!(s&&s.value==='c'); };
+const latG=v=>isFinite(v)&&latCen()?latC2G(v):v, latOutT=g=>latCen()?latG2C(g):g;
 function lonNowNightTxt(fn){ const now=Date.now(); let A=null; try{ A=tonA(); }catch(_){}
   const s=t('Longitude ({0}) maintenant : {1}° ({2})',SYSN(),nf(lonOut(fn(now),now),1),fDate(now)+' '+fTUp(now));
   if(A==null) return s; const m=A+DAY/2; return s+' · '+t('au milieu de la nuit choisie ({0}) : {1}°',fDate(m)+' '+fTUp(m),nf(lonOut(fn(m),m),1)); }
@@ -358,16 +366,16 @@ function syncSpotUI(){
   { const now=Date.now(); let tr=grsTransit(now); if(tr<now-60000) tr=grsTransit(now+0.6*DAY);
     $('grsSpotInfo').innerHTML=`${escH(lonNowNightTxt(grsL))} · ${t('Latitude {0}° · {1}',nf(GRS_LAT,1),t('prochain passage au méridien central : {0} ({1})',fDate(tr)+' '+fTUp(tr),TMODE==='ut'?UTL:'').replace(/ \(\)$/,''))}<span style="display:none">${t('Longitude et dérive réglables dans la fenêtre de détail d’un passage de la GTR.')}</span>`; }
   const OK=OBJK.filter(k=>SPOTS[k]), O=SPOTS[OBJSEL];
-  $('chipOBJtxt').textContent=OK.length===1?t('Passages de {0}',SPOTS[OK[0]].name||t('l’objet')):OK.length>1?t('Passages des objets ({0})',OK.length):t('Passages de l’objet');
-  $('chipOBJ').title=OK.length?'':t('Aucun objet défini : cliquez pour ouvrir le panneau « Taches et objets sur Jupiter ».');
+  if($('chipOBJtxt')) $('chipOBJtxt').textContent=OK.length===1?t('Passages de {0}',SPOTS[OK[0]].name||t('l’objet')):OK.length>1?t('Passages des objets ({0})',OK.length):t('Passages de l’objet');
+  if($('chipOBJ')) $('chipOBJ').title=OK.length?'':(SATURNE?t('Aucun objet défini : cliquez pour ouvrir le panneau « Objets sur Saturne ».'):t('Aucun objet défini : cliquez pour ouvrir le panneau « Taches et objets sur Jupiter ».'));
   /* onglets des objets : un par objet défini, plus « + Ajouter » tant qu'il reste une place (5 au plus) */
   const free=OBJK.find(k=>!SPOTS[k]);
   $('obTabs').innerHTML=OK.map(k=>`<button class="obTab${k===OBJSEL?' on':''}" data-k="${k}"><i style="background:${objCol(k)}"></i>${escH(spotName(k))}</button>`).join('')
     +(free?`<button class="obTab add${!SPOTS[OBJSEL]?' on':''}" data-k="${free}">+ ${t('Ajouter un objet')}</button>`:'');
-  if(O){ $('obName').value=O.name||''; $('obLat').value=O.lat; $('obD').value=drOut(+O.drift).toFixed(2);
+  if(O){ $('obName').value=O.name||''; $('obLat').value=+latOutT(O.lat).toFixed(2); $('obD').value=drOut(+O.drift).toFixed(2);
     document.querySelector(`input[name=obMode][value=${O.mode||'lon'}]`).checked=true; obModeUI();
     if(O.mode==='disk'){ $('obT2').value=dtVal2(O.tin); $('obX').value=O.x; } else { $('obLon').value=O.Lin; $('obSys').value=String(O.sys); $('obT').value=dtVal(O.tin); }
-    $('obInfo').textContent=lonNowNightTxt(ts=>spotLon(OBJSEL,ts))+' · '+nextTransitTxt(OBJSEL); }
+    $('obInfo').textContent=lonNowNightTxt(ts=>spotLon(OBJSEL,ts))+' · '+t('latitude {0}° planétographique, {1}° planétocentrique',nf(O.lat,1),nf(latG2C(O.lat),1))+' · '+nextTransitTxt(OBJSEL); }
   else { $('obName').value=''; $('obLat').value=''; $('obLon').value=''; $('obD').value='0'; if(!$('obT').value) $('obT').value=dtVal(Date.now()); if(!$('obT2').value) $('obT2').value=dtVal2(Date.now()); $('obInfo').textContent=''; }
 }
 $('obTabs').onclick=e=>{ const b=e.target.closest('.obTab'); if(!b) return; OBJSEL=b.dataset.k; syncSpotUI(); };
@@ -378,10 +386,11 @@ function baApply(){ const L=parseFloat($('baL').value), T=parseUT($('baT').value
   const B=SPOTS.BA; B.drift=drIn(D); B.t0=T; B.L0=lonIn(L,T); saveSpots(); regenGTR(); syncSpotUI(); drawDetail(); }
 ['baL','baT','baD'].forEach(id=>$(id).onchange=baApply);
 $('baReset').onclick=()=>{ SPOTS.BA=Object.assign({},BA_DEF); saveSpots(); regenGTR(); syncSpotUI(); drawDetail(); };
-$('obUconv').onclick=()=>{ const u=parseFloat($('obU').value), la=parseFloat($('obLat').value); if(!isFinite(u)||!isFinite(la)){ $('obInfo').textContent=t('Indiquez la latitude et la vitesse du vent.'); return; }
+{ const lt=$('obLatT'); if(lt){ try{ const v=localStorage.getItem('pevLatT'); if(v==='c'||v==='g') lt.value=v; }catch(_){} let prev=lt.value; lt.onchange=()=>{ const x=parseFloat($('obLat').value); if(isFinite(x)){ const g=prev==='c'?latC2G(x):x; $('obLat').value=+(lt.value==='c'?latG2C(g):g).toFixed(2); } prev=lt.value; try{ localStorage.setItem('pevLatT',lt.value); }catch(_){} }; } }
+$('obUconv').onclick=()=>{ const u=parseFloat($('obU').value), la=latG(parseFloat($('obLat').value)); if(!isFinite(u)||!isFinite(la)){ $('obInfo').textContent=t('Indiquez la latitude et la vitesse du vent.'); return; }
   $('obD').value=drOut(windToDrift(u,la)).toFixed(2); };
 $('obApply').onclick=()=>{
-  const la=parseFloat($('obLat').value), m=document.querySelector('input[name=obMode]:checked').value, dr=drIn(parseFloat($('obD').value)||0);
+  const la=latG(parseFloat($('obLat').value)), m=document.querySelector('input[name=obMode]:checked').value, dr=drIn(parseFloat($('obD').value)||0);
   if(!isFinite(la)||Math.abs(la)>89){ $('obInfo').textContent=t('Latitude invalide.'); return; }
   let O={name:($('obName').value||'').trim().slice(0,40), lat:la, drift:dr, show:true, mode:m};
   if(m==='lon'){ const L=parseFloat($('obLon').value), sys=+$('obSys').value, tin=parseUT($('obT').value);
@@ -398,7 +407,7 @@ function syncLsys(){ document.querySelectorAll('.lsysSel').forEach(s=>s.value=St
   document.querySelectorAll('.lsysLab').forEach(s=>s.textContent=t('Longitude ({0}) :',SYSN()));
   document.querySelectorAll('.lsysD').forEach(s=>s.textContent='('+SYSN()+')');
   if(!SPOTS[OBJSEL]) $('obSys').value=String(LSYS); }
-document.querySelectorAll('.lsysSel').forEach(s=>s.onchange=()=>{ LSYS=+s.value; try{ localStorage.setItem('phemuLsys',String(LSYS)); }catch(_){}
+document.querySelectorAll('.lsysSel').forEach(s=>s.onchange=()=>{ LSYS=+s.value; try{ localStorage.setItem(LSKEY,String(LSYS)); }catch(_){}
   syncLsys(); syncSpotUI(); syncGRSInputs(); renderTable(); if(cur&&dl.style.display==='block'){ if(cur.k==='NIGHT') drawDetail(); else openDetail(cur,RANGE); } });
 syncLsys(); syncSpotUI(); try{ syncGRSInputs(); }catch(_){}
 const realBtn=document.getElementById('realBtn');

@@ -4,9 +4,10 @@ let T0=D.meta.T0, NDAYS=D.meta.NDAYS;
 /* Autres saisons de Jupiter (2016-2035) : calendrier et liste construits à partir du fichier de la saison (heures de l’IMCCE),
    chargé à la demande ; CS.lab = null pour la saison intégrée (phénomènes mutuels compris). */
 const CS={lab:null,cache:{}};
-const EMB_LAB=MARS?null:'2026-2027';
-const SEAS_LABS=(()=>{ if(MARS) return []; const C=CONJ.jupiter.map(Date.parse), L=[]; for(let i=0;i<C.length-1;i++) L.push(seasonOf('jupiter',(C[i]+C[i+1])/2)); return L; })();
-function seasBounds(lab){ const C=CONJ.jupiter.map(Date.parse), i=SEAS_LABS.indexOf(lab); return [Math.max(nightStartOf(C[i]+DAY/2),nightStartOf(PEV_T0)),Math.min(nightStartOf(C[i+1]+DAY/2),nightStartOf(PEV_T1)+DAY)]; }
+const EMB_LAB=SATURNE?null:MARS?seasonOf('mars',D.meta.T0+D.meta.NDAYS*DAY/2):'2026-2027';
+const SPL=MARS?'mars':SATURNE?'saturne':'jupiter', SATKC={SE:'#cfd8e3',SO:'#8fa3c7',AN:'#7fd3d3',DR:'#e8c96a'};
+const SEAS_LABS=(()=>{ const C=CONJ[SPL].map(Date.parse), L=[]; for(let i=0;i<C.length-1;i++) L.push(seasonOf(SPL,(C[i]+C[i+1])/2)); return L; })();
+function seasBounds(lab){ const C=CONJ[SPL].map(Date.parse), i=SEAS_LABS.indexOf(lab); return [Math.max(nightStartOf(C[i]+DAY/2),nightStartOf(PEV_T0)),Math.min(nightStartOf(C[i+1]+DAY/2),nightStartOf(PEV_T1)+DAY)]; }
 function seasMarks(A,B){ const out=[]; let best=null; for(let ts=A;ts<B;ts+=DAY){ const d=Math.abs((((ltI('jra',ts)-ltI('sra',ts))%360)+360)%360-180); if(!best||d<best[1]) best=[ts,d]; }   /* opposition : Jupiter à 180° du Soleil */
   if(best){ let a=best[0]-DAY, b=best[0]+DAY; const f=ts=>Math.abs((((ltI('jra',ts)-ltI('sra',ts))%360)+360)%360-180); for(let k=0;k<30;k++){ const m1=a+(b-a)/3, m2=b-(b-a)/3; if(f(m1)<f(m2)) b=m2; else a=m1; } out.push([(a+b)/2,t('Opposition')]); } return out; }
 function seasEV(lab,F){ if(CS.cache[lab]) return CS.cache[lab]; const [A,B]=seasBounds(lab), q=x=>x==null?null:F.T0+x*100, L=[], sd=t('IMCCE (phénomènes des satellites)');
@@ -23,7 +24,14 @@ function seasEV(lab,F){ if(CS.cache[lab]) return CS.cache[lab]; const [A,B]=seas
   for(const e of L){ e.mutIn=[]; visEv(e); }
   return CS.cache[lab]={L,JR,A,B,marks:seasMarks(A,B)}; }
 let CS_ON=null;   /* transits et éclipses de la saison affichée, ajoutés aux tables communes (dessin des détails) */
-function calSeason(lab,then){ if(MARS) return; if(lab===EMB_LAB) lab=null;
+function calSeason(lab,then){ if(lab===EMB_LAB) lab=null;
+  if(MARS){ /* Mars : calendrier de chaque saison calculé par la page (méridien central des formations, zone à aurores, opposition) */
+    if(lab){ const [A,B]=seasBounds(lab); CS.lab=lab; CS.A=A; CS.B=B; T0=A; NDAYS=Math.round((B-A)/DAY); CS.marks=OPPL.mars.map(d=>Date.parse(d+'T12:00:00Z')).filter(x=>x>=A&&x<B).map(x=>[x,t('Opposition')]); }
+    else { CS.lab=null; T0=D.meta.T0; NDAYS=D.meta.NDAYS; }
+    buildGTR(); for(let i=NBASE+NTR;i<EV.length;i++) visEv(EV[i]);
+    const iso=ts=>isoLocal(ts+3600000); if(lab){ dFrom.min=dTo.min=iso(CS.A); dFrom.max=dTo.max=iso(CS.B-DAY); dFrom.value=iso(CS.A); dTo.value=iso(CS.A+6*DAY); listSeason(iso(CS.A),iso(CS.B-DAY)); }
+    else { dFrom.min=dTo.min=DRANGE0[0]; dFrom.max=dTo.max=DRANGE0[1]; { const a=nightStartOf(NOW); dFrom.value=isoLocal(a+3600000); dTo.value=isoLocal(a+6*DAY+3600000); } listSeason(SEAS0[0],SEAS0[1]); }
+    computeDays(); bgCache=null; geom=null; seasUI(); if(then) then(); else setFocus(null); return; }
   if(lab){ const F=SEASF[lab]; if(!F){ const b=document.getElementById('seasLab'); if(b) b.textContent=t('Chargement…'); seasLoad(lab).then(o=>{ if(o) calSeason(lab,then); else seasUI(); }); return; } }
   if(CS_ON){ CS_ON.L.forEach(e=>{ if(e.k==='TR') trlDel(e); }); CS_ON.rows.forEach(jeDel); CS_ON=null; }
   if(lab&&!CS.lab){ CS.ty0=new Set(F.types); if(!['TR','JE','GTR','DT'].some(k=>F.types.has(k))){ ['DT','JE','GTR'].forEach(k=>F.types.add(k)); syncChips('fType',F.types,x=>x); } }
@@ -34,8 +42,9 @@ function calSeason(lab,then){ if(MARS) return; if(lab===EMB_LAB) lab=null;
   else { CS.lab=null; EV=EV0; T0=D.meta.T0; NDAYS=D.meta.NDAYS; dFrom.min=dTo.min=DRANGE0[0]; dFrom.max=dTo.max=DRANGE0[1]; { const a=nightStartOf(NOW); dFrom.value=isoLocal(a+3600000); dTo.value=isoLocal(a+6*DAY+3600000); } listSeason(SEAS0[0],SEAS0[1]); }
   computeDays(); bgCache=null; geom=null; seasUI(); if(then) then(); else setFocus(null); }
 const H1_0=(document.querySelector('header h1')||{}).textContent;
-function seasUI(){ if(MARS) return; const lab=CS.lab||EMB_LAB, i=SEAS_LABS.indexOf(lab), b=document.getElementById('seasLab');
+function seasUI(){ try{ futUI(); }catch(_){} const lab=CS.lab||EMB_LAB, i=SEAS_LABS.indexOf(lab), b=document.getElementById('seasLab');
   if(b) b.textContent=t('Saison {0}',lab); const p=document.getElementById('seasPrev'), n=document.getElementById('seasNext'); if(p) p.disabled=i<=0; if(n) n.disabled=i<0||i>=SEAS_LABS.length-1;
+  if(MARS){ const o=document.getElementById('seasNote'); if(o){ o.style.display=CS.lab?'':'none'; if(CS.lab) o.textContent=M_('Saison {0}',CS.lab)+' — '+M_('Hors saison 2026-2027 : aspect de Mars calculé (orientation, phase, méridien central, formations), sans bulletin COMEA ni liste des phénomènes de la saison.'); } return; }
   document.querySelectorAll('#fType .chip').forEach(ch=>{ ch.style.display=CS.lab&&!CS.mu&&['OC','EC'].includes(ch.dataset.v)?'none':''; });   /* pas de phénomènes mutuels listés hors de la saison intégrée */  document.querySelectorAll('.legMu').forEach(x=>x.style.display=CS.lab&&!CS.mu?'none':'');
   const o=document.getElementById('seasNote'); if(o){ o.style.display=CS.lab?'':'none'; o.textContent=CS.lab?(CS.mu?t('Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE (transits multiples déduits de ces heures) ; Grande Tache Rouge calculée par la page ; phénomènes mutuels : ceux de la campagne {1} de l’IMCCE qui tombent dans cette saison.',CS.lab,EMB_LAB):t('Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE (transits multiples déduits de ces heures) ; Grande Tache Rouge calculée par la page ; phénomènes mutuels non listés.',CS.lab))+(SEASF[CS.lab]&&SEASF[CS.lab].date?' '+t('Données de l’IMCCE du {0}.',fDate(Date.parse(SEASF[CS.lab].date+'T12:00:00Z'))):''):''; }
   const h=document.querySelector('header h1'); if(h&&CS.lab) h.textContent=t('Satellites galiléens, transits, ombres et Grande Tache Rouge — saison {0}',CS.lab); else if(h&&H1_0&&!CS.lab){ h.textContent=H1_0; try{ pevTitle(); }catch(_){} } }
@@ -154,7 +163,15 @@ function drawChart(){
     const X=PAD.l+(di-g.xoff+0.5)*g.pxd + (big?({GTR:-0.36,TR:-0.24,DT:-0.12,JE:-0.3}[e.k]??0)*g.pxd:0), Y=PAD.t+fy*g.ph;
     if(big){ const yl=e.k==='DT'||e.k==='TR'||e.k==='JE'?PAD.t+xy(e.t1)[1]*g.ph+10:Y+4; x.font='11.5px system-ui'; x.textAlign='left'; x.textBaseline='alphabetic';
       label(x,'',0,0); x.font='11.5px system-ui'; x.textAlign='left'; const txt=e.k==='JE'?`${fTUp(dT1(e))} `+(e.tD&&e.tR?t('{0} éclipsé par Jupiter (jusqu’à {1})',NAMES[e.s],fTUp(e.fR)):e.tD?t('{0} disparaît dans l’ombre de Jupiter',NAMES[e.s]):t('{0} sort de l’ombre de Jupiter',NAMES[e.s])):e.k==='GTR'?`${e.f?t('{0} visible',spotName(e.f)):t('GTR visible')} ${fRgp(dT1(e),dT2(e),'–')} · ${t('CM')} ${fTUp(e.tm)}`:`${fTUp(dT1(e))} ${title(e)}`;
-      LB.push({X,di,y0:yl,txt,col:e.k==='OC'?'#a9d1ff':e.k==='EC'?'#ffd0a3':e.k==='DT'?'#e2c8ff':e.k==='TR'?'#9ff0e6':e.k==='JE'?'#d7e0ee':fcol(e.f,1)}); }
+      LB.push({X,di,y0:yl,txt,col:e.k==='OC'?'#a9d1ff':e.k==='EC'?'#ffd0a3':e.k==='DT'?'#e2c8ff':e.k==='TR'?'#9ff0e6':e.k==='JE'?'#d7e0ee':e.sat?SATKC[e.k]||'#d7e0ee':fcol(e.f,1)}); }
+    if(e.sat&&(e.k==='SE'||e.k==='SO'||e.k==='AN'||e.k==='DR')){ const c=SATKC[e.k], s=g.focus?(g.pxd>110?5:4):3.2; x.fillStyle=c;   /* Saturne : éclipses et occultations par la planète (triangles), anneaux (barre), dates remarquables (losange) */
+      if(e.k==='DR'){ const r=g.focus?6:4.5; x.beginPath(); x.moveTo(X,Y-r); x.lineTo(X+r,Y); x.lineTo(X,Y+r); x.lineTo(X-r,Y); x.closePath(); x.fill(); hits.push({e,x0:X-r-3,x1:X+r+3,y0:Y-r-3,y1:Y+r+3}); continue; }
+      if(e.k==='AN'){ const [d1,y1]=xy(e.t1), [d2,y2]=xy(e.t2); const ya=PAD.t+y1*g.ph, yb=d2===d1?PAD.t+y2*g.ph:PAD.t+g.ph, w=g.focus?Math.min(5,Math.max(1.6,g.pxd*0.12)):Math.max(1.4,Math.min(3,g.pxd*0.45));
+        x.globalAlpha=0.8; x.fillRect(X-w/2+w*1.8,ya,w,Math.max(2,yb-ya)); x.globalAlpha=1; hits.push({e,x0:X-4+w*1.8,x1:X+4+w*1.8,y0:ya-2,y1:Math.max(ya+6,yb)+2}); continue; }
+      const tri=(ts,down)=>{ const [d,fy2]=xy(ts); const XX=X+(d-di)*g.pxd, YY=PAD.t+fy2*g.ph; x.beginPath();
+        if(down){ x.moveTo(XX-s,YY-s*0.8); x.lineTo(XX+s,YY-s*0.8); x.lineTo(XX,YY+s*0.8); } else { x.moveTo(XX-s,YY+s*0.8); x.lineTo(XX+s,YY+s*0.8); x.lineTo(XX,YY-s*0.8); } x.closePath(); x.fill(); };
+      if(e.tD) tri(e.tD,true); if(e.tR) tri(e.tR,false);
+      const ya=PAD.t+xy(e.t1)[1]*g.ph, yb=PAD.t+xy(e.t2)[1]*g.ph; hits.push({e,x0:X-s-3,x1:X+s+3,y0:Math.min(ya,yb)-s-3,y1:Math.max(ya,yb)+s+3}); continue; }
     if(e.k==='JE'){ const s=g.focus?(g.pxd>110?5:4):3.2; x.fillStyle='#cfd8e3';
       const tri=(ts,down)=>{ const [d,fy2]=xy(ts); const XX=X+(d-di)*g.pxd, YY=PAD.t+fy2*g.ph; x.beginPath();
         if(down){ x.moveTo(XX-s,YY-s*0.8); x.lineTo(XX+s,YY-s*0.8); x.lineTo(XX,YY+s*0.8); } else { x.moveTo(XX-s,YY+s*0.8); x.lineTo(XX+s,YY+s*0.8); x.lineTo(XX,YY-s*0.8); } x.closePath(); x.fill(); };
@@ -234,14 +251,15 @@ function setFocus(r,quiet){
   geom=null; refresh(); if(!r) scrollToday(); else wrap.scrollLeft=0;
   if(r&&!quiet) document.getElementById('chartWrap').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-const nowSeas=f=>{ if(!MARS&&CS.lab&&!(NOW>=CS.A&&NOW<CS.B)) calSeason(null,f); else f(); };   /* « Cette nuit », « 3 nuits », « 7 nuits » : retour à la saison en cours */
+const nowSeas=f=>{ if(MARS){ if(CS.lab&&!(NOW>=CS.A&&NOW<CS.B)) calSeason(null,f); else f(); return; } if(SATURNE){ const cur=seasonOf('saturne',NOW); if(CS.lab!==cur&&!(CS.lab&&NOW>=CS.A&&NOW<CS.B)) calSeason(cur,f); else f(); return; } if(!MARS&&CS.lab&&!(NOW>=CS.A&&NOW<CS.B)) calSeason(null,f); else f(); };   /* « Cette nuit », « 3 nuits », « 7 nuits » : retour à la saison en cours */
+document.addEventListener('pevTonight',()=>nowSeas(()=>{}));
 todayBtn.onclick=()=>nowSeas(()=>setFocus(Object.assign(focusRange(3),{zv:'w3'})));
 document.getElementById('weekBtn').onclick=()=>nowSeas(()=>setFocus(Object.assign(focusRange(7),{zv:'w7'})));
 document.getElementById('nextBtn').onclick=()=>nowSeas(()=>setFocus(nextNightRange()));
 document.getElementById('zPrev').onclick=()=>shiftFocus(-1); document.getElementById('zNext').onclick=()=>shiftFocus(1);
 document.getElementById('cPrev').onclick=()=>shiftFocus(-1); document.getElementById('cNext').onclick=()=>shiftFocus(1);
 seasonBtn.onclick=()=>setFocus(null);
-if(!MARS){ document.getElementById('seasPrev').onclick=()=>seasStep(-1); document.getElementById('seasNext').onclick=()=>seasStep(1); setTimeout(seasUI,0); }
+{ document.getElementById('seasPrev').onclick=()=>seasStep(-1); document.getElementById('seasNext').onclick=()=>seasStep(1); setTimeout(seasUI,0); }
 document.getElementById('rangeBtn').onclick=()=>{
   if(!dFrom.value){ dFrom.focus(); return; } let a=dateNoon(dFrom.value), b=dateNoon(dTo.value||dFrom.value)+DAY;
   if(b<=a){ const t=a; a=b-DAY; b=t+DAY; }

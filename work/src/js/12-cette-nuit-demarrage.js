@@ -18,7 +18,7 @@ async function pevCopy(url,btn){ let ok=false; try{ await navigator.clipboard.wr
   if(!ok){ try{ const ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove(); }catch(_){} }
   if(btn){ const old=btn.innerHTML; btn.innerHTML=ok?'✓ '+t('Lien copié'):t('Copie impossible'); btn.title=url; setTimeout(()=>{ btn.innerHTML=old; },2200); } return ok; }
 /* ---------- « Jupiter cette nuit » : globe en gros plan orienté comme dans le ciel, configuration générale et événements de la nuit ---------- */
-const JN={A:null,w:null,play:null,ori:'sky',rows:[],geo:null,range:pevRgGet('jupiter')};
+const JN={A:null,w:null,play:null,ori:'sky',rows:[],geo:null,range:pevRgGet(PLANET==='saturne'?'saturne':'jupiter')};
 // angle de position du pôle nord de Jupiter (compté du nord vers l'est), pôle IAU : α0 = 268,057°, δ0 = 64,495°
 // satellite dans l'ombre de Jupiter (table IMCCE des éclipses, durée réelle via jeInt)
 function jnEcl(s,ts){ return D.je.some(r=>r[0]===s&&Math.abs((r[1]??r[2])-ts)<6*3600000&&(()=>{ const [p,q]=jeInt(r); return p<=ts&&ts<=q; })()); }
@@ -28,7 +28,7 @@ const jnIso=A=>{ const q=A+3600000, d=new Date(q+tzOff(q)*3600000); return d.get
 /* largeur des graphiques : la nuit entière (24 h) ou la fenêtre « Jupiter observable » ± 30 min */
 function jnSpan(){ return JN.range==='24'||!JN.ev?[JN.A,JN.A+DAY]:JN.ev; }   /* même abscisse que « Événements de la nuit » */
 function jnTs(){ return JN.w[0]+(JN.w[1]-JN.w[0])*(+document.getElementById('jnSl').value)/1000; }
-function jnSet(A,keepNow){ A=pevClamp('jupiter',A,'jn'); jnGen(A); JN.A=A; tonNight('jupiter',A); const ow=obsWin({tm:A+DAY/2}); JN.ow=ow; JN.w=JN.range==='24'?[A,A+DAY]:(ow?[ow[0],ow[1]]:[A+6*3600000,A+18*3600000]);
+function jnSet(A,keepNow){ A=pevClamp('jupiter',A,'jn'); jnGen(A); JN.A=A; tonNight(JN.pl||'jupiter',A); const ow=obsWin({tm:A+DAY/2}); JN.ow=ow; JN.w=JN.range==='24'?[A,A+DAY]:(ow?[ow[0],ow[1]]:[A+6*3600000,A+18*3600000]);
   pevDateSet(document.getElementById('jnDate'),jnIso(A)); jnHead(); const now=Date.now(), sl=document.getElementById('jnSl');
   if(!keepNow) sl.value=(now>=JN.w[0]&&now<=JN.w[1])?Math.round((now-JN.w[0])/(JN.w[1]-JN.w[0])*1000):0;
   const d1=A+3600000, d2=A+DAY-3600000;
@@ -89,6 +89,17 @@ function jnEvName(q){ if(q.k==='GTR') return q.f==='BA'?t('Passage de l’ovale 
 // éclipse par Jupiter : durée réelle dans l'ombre (de la disparition jusqu'à la réapparition, ou jusqu'au passage derrière le globe)
 function jnJEInt(q){ const r=D.je.find(r=>r[0]===q.s&&(r[1]??null)===(q.tD??null)&&(r[2]??null)===(q.tR??null)); return r?jeInt(r):[q.t1,q.t2]; }
 function jnEvCol(q){ return q.k==='OC'?'#5aa9ff':q.k==='EC'?'#ffa24a':q.k==='DT'?'#c58cff':q.k==='JE'?'#cfd8e3':q.k==='TR'?(q.sh?'#2a9d92':'#4fd1c5'):q.f==='BA'?'#e8c39e':isObj(q.f)?objCol(q.f):'#e07a5f'; }
+/* même phénomène vu de la liste ou du calendrier (objet distinct pour la nuit) : même type, même(s) satellite(s), même début à une minute près */
+function jnSameEv(q,e){ return q===e||(q.k===e.k&&(q.s||0)===(e.s||0)&&(q.f||'')===(e.f||'')&&(q.k!=='DT'||(q.cat||'')===(e.cat||''))&&Math.abs(q.t1-e.t1)<90000); }
+/* clic sur un phénomène (calendrier, liste, événements de la nuit) : la nuit choisie à l’heure voulue dans « … cette nuit », animation en pause ;
+   instant : premier contact (transit, ombre, éclipse ou occultation par la planète), début de la phase commune (transits multiples), méridien central (taches, objets) */
+function evGoTime(e){ if(e.k==='GTR') return e.tm; if(e.k==='DT') return e.t1; if(e.k==='JE'){ try{ return jnJEInt(e)[0]; }catch(_){ return e.t1; } } return e.f1??e.t1; }
+function jnGoEv(e){ if(!JN.ctl) return false; const ts=evGoTime(e), A=nightStartOf(ts); try{ jnStopPlay(); }catch(_){}
+  { const S=ZMS.jnCv; if(S&&S.lk&&A!==JN.A){ S.lk=0; S.lkd=null; zmFbUpd(S); } }
+  JN.hl=e; if(A!==JN.A) JN.ctl.go(A); if(ts<JN.w[0]||ts>JN.w[1]) JN.ctl.range('24');
+  const sl=document.getElementById('jnSl'); sl.value=Math.max(0,Math.min(1000,(ts-JN.w[0])/(JN.w[1]-JN.w[0])*1000)); jnDraw(); JN.ctl.url();
+  const P=document.getElementById('jnPanel'), r=P&&P.getBoundingClientRect(); if(!P||!P.offsetParent||r.bottom<90||r.top>innerHeight*0.6) try{ pevView('soir'); }catch(_){}
+  return true; }
 function jnEvDraw(ts){ const cv=document.getElementById('jnEv'), rows=JN.rows, mob=document.body.classList.contains('mobile'), rh=mob?20:22;
   const {x,w,h}=fitCanvas(cv,Math.max(mob?56:70,(mob?28:34)+rows.length*rh)); x.fillStyle='#03050c'; x.fillRect(0,0,w,h); x.font='12.5px system-ui';
   const [a,b]=JN.ev, pl=Math.min(mob?w*0.42:w*0.3,Math.max(90,...rows.map(q=>x.measureText(jnEvName(q)).width))+16), pr=12, X=q=>pl+(Math.max(a,Math.min(b,q))-a)/(b-a)*(w-pl-pr);
@@ -98,7 +109,7 @@ function jnEvDraw(ts){ const cv=document.getElementById('jnEv'), rows=JN.rows, m
   for(let q=Math.ceil(a/3600000)*3600000;q<=b;q+=3600000){ const xx=X(q); x.strokeStyle='#1c2747'; x.beginPath(); x.moveTo(xx,4); x.lineTo(xx,h-24); x.stroke(); if(!mob||((q/3600000)%2===0)){ x.fillStyle='#9aa7c7'; x.fillText(fTime(q),xx,h-8); } }
   if(!rows.length){ x.fillStyle='#9aa7c7'; x.textAlign='left'; x.font='12.5px system-ui'; x.fillText(t('aucun phénomène majeur'),12,24); }
   const fit=(tx,mw)=>{ if(x.measureText(tx).width<=mw) return tx; while(tx.length>3&&x.measureText(tx+'…').width>mw) tx=tx.slice(0,-1); return tx+'…'; };
-  rows.forEach((q,i)=>{ const y=10+i*rh+rh/2, c=jnEvCol(q); x.textAlign='left'; x.font=(mob?'11.5px':'12.5px')+' system-ui'; x.fillStyle=(ts>=q.t1&&ts<=q.t2)?'#ffffff':'#d7deee'; x.fillText(fit(jnEvName(q),pl-14),8,y+4);
+  rows.forEach((q,i)=>{ const y=10+i*rh+rh/2, c=jnEvCol(q); if(JN.hl&&jnSameEv(q,JN.hl)){ x.fillStyle='rgba(255,214,102,.16)'; x.fillRect(2,y-rh/2+1,w-4,rh-2); x.strokeStyle='rgba(255,214,102,.55)'; x.strokeRect(2.5,y-rh/2+1.5,w-5,rh-3); } x.textAlign='left'; x.font=(mob?'11.5px':'12.5px')+' system-ui'; x.fillStyle=(ts>=q.t1&&ts<=q.t2)?'#ffffff':'#d7deee'; x.fillText(fit(jnEvName(q),pl-14),8,y+4);
     const [q1,q2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2], x1=X(q1), x2=Math.max(X(q2),x1+4);
     if(q.k==='GTR'){ x.globalAlpha=.3; x.fillStyle=c; x.fillRect(x1,y-6,x2-x1,12); x.globalAlpha=1; x.fillStyle=c; x.fillRect(X(q.tm)-1.5,y-9,3,18); }
     else if(q.k==='JE'){ x.fillStyle='#4a5370'; x.fillRect(x1,y-6,x2-x1,12); x.strokeStyle=c; x.strokeRect(x1+.5,y-5.5,x2-x1-1,11); } // satellite dans l'ombre : barre sombre
@@ -107,8 +118,8 @@ function jnEvDraw(ts){ const cv=document.getElementById('jnEv'), rows=JN.rows, m
     x.fillStyle='#9aa7c7'; x.font='11px system-ui';
     const s0=q.k==='JE'?(q.tD!=null?q.fD:q1):q.k==='GTR'?q.t1:(q.f1??q1), s1=q.k==='JE'?(q.tR!=null?q.fR:q2):q.k==='GTR'?q.t2:(q.f2??q2);
     const ta=fTUp(s0); x.textAlign='right'; if(x1-6-x.measureText(ta).width>pl+4) x.fillText(ta,x1-5,y+4);
-    let tb=fTUp(s1); if(q.k==='JE'){ const oc=jeOccOf(q); if(q.tR==null) tb=t('derrière Jupiter')+(oc.em?' · '+t('émersion {0}',fTUp(oc.em)):''); else if(q.tD==null&&oc.im) tb+=' · '+t('immersion {0}',fTUp(oc.im)); }
-    x.textAlign='left'; if(x2+6+x.measureText(tb).width<w-4) x.fillText(tb,x2+5,y+4); });
+    let tb=q.pt?'':fTUp(s1); if(q.k==='JE'){ const oc=jeOccOf(q); if(q.tR==null) tb=t('derrière Jupiter')+(oc.em?' · '+t('émersion {0}',fTUp(oc.em)):''); else if(q.tD==null&&oc.im) tb+=' · '+t('immersion {0}',fTUp(oc.im)); }
+    x.textAlign='left'; if(tb&&x2+6+x.measureText(tb).width<w-4) x.fillText(tb,x2+5,y+4); });
   const xn=X(ts); x.strokeStyle='#ffd27a'; x.lineWidth=2; x.beginPath(); x.moveTo(xn,3); x.lineTo(xn,h-22); x.stroke(); x.lineWidth=1; }
 function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts), dp=dispAt(aa.alt);
   const nx=f=>{ const q=jnEVs(JN.A).filter(e=>e.k==='GTR'&&(f?e.f===f:!e.f)&&e.tm>=ts).sort((p,q)=>p.tm-q.tm)[0]; return q?fTime(q.tm):'—'; }, nxu=f=>{ const q=jnEVs(JN.A).filter(e=>e.k==='GTR'&&(f?e.f===f:!e.f)&&e.tm>=ts).sort((p,q)=>p.tm-q.tm)[0]; return q?fUT0(q.tm):'—'; };
@@ -143,7 +154,7 @@ function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.conta
     cfH=Math.max(80,Math.round(av*0.12)); alH=Math.max(110,Math.round(av*0.17)); const evH=28+4*20, heads=3*17+6; /* place fixe pour 4 lignes d’événements : le globe garde la même taille d’une nuit à l’autre (au-delà, la page s’allonge) */
     H=Math.round(Math.max(200,Math.min(cv.clientWidth||340,av-evH-cfH-alH-heads))); } // le globe prend la place restante (au moins 200 px)
   else { const top=cv.getBoundingClientRect().top-document.getElementById('jnPanel').getBoundingClientRect().top, av=innerHeight-top-14; /* position dans le cadre, pas dans la page : la taille ne dépend plus de la hauteur de l’encart Conditions */ const H0=Math.round(Math.min(Math.min(520,cv.clientWidth||480)*0.92,Math.max(380,av))); H=Math.min(H0,FITH.jn??H0); pevFit('jn',H0,jnDraw,'jnEv'); }
-  pevBand(document.getElementById('jnSl'),JN.w); pevRgBtn('jnRg',JN.range); jnGlobe(ts,H); jnKv(ts); jnCfg(ts,cfH); jnEvDraw(ts); try{ tonCurUpd('jupiter',ts); }catch(_){}
+  pevBand(document.getElementById('jnSl'),JN.w); pevRgBtn('jnRg',JN.range); jnGlobe(ts,H); jnKv(ts); jnCfg(ts,cfH); jnEvDraw(ts); try{ tonCurUpd(JN.pl||'jupiter',ts); }catch(_){}
   try{ drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'jnAlt',jnSpan(),mob?alH:Math.max(190,H-document.getElementById('jnKv').offsetHeight-38)); }catch(_){} // hauteur de Jupiter, nuages et jet-stream sur la nuit
   if(FS.cv&&FS.cv.id==='jnCv'&&fsMiniOn()){ try{ const H=fsMini._H||200; drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'fsAlt',jnSpan(),Math.round(H*0.72)); fsInfoSet(document.getElementById('fsAlt')); fsEvMini(document.getElementById('fsEv'),ts,JN.rows,JN.ev[0],JN.ev[1],JN.ow,Math.round(H*0.42)); }catch(e){ console.error(e); } }
  }
@@ -152,17 +163,17 @@ function jnHead(){ if(JN.A==null) return;
     o.textContent=out?(GEN.src==='imcce'?t('Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE (transits multiples déduits de ces heures) ; Grande Tache Rouge calculée par la page ; phénomènes mutuels non listés.',seasonOf('jupiter',m))+((()=>{ const F=SEASF[seasonOf('jupiter',m)]; return F&&F.date?' '+t('Données de l’IMCCE du {0}.',fDate(Date.parse(F.date+'T12:00:00Z'))):''; })()):t('Saison {0} — hors de la saison 2026-2027 : transits, ombres, éclipses par Jupiter et Grande Tache Rouge calculés par la page (à 2 ou 3 minutes près) ; phénomènes mutuels et transits multiples non listés.',seasonOf('jupiter',m)))+(m<BA_FROM?' '+t('Ovale BA non affiché avant septembre 2026.'):''):''; } const tn=JN.A===tonightStart(), b=document.getElementById('jnNow');
   document.getElementById('jnH').textContent=tn?t('Jupiter cette nuit'):t('Jupiter, soirée du {0}',pevEveDate(JN.A)); b.style.display=''; b.style.visibility=tn?'hidden':''; b.textContent='↺ '+t('Cette nuit'); b.title=t('Revenir à la nuit en cours'); }
 function jnStopPlay(keepRt){ if(JN.ctl) JN.ctl.stop(keepRt); }
-function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; const P=document.getElementById('jnPanel'); if(!P) return; P.style.display='';
-  JN.ctl=pevNight({P:'jn',pl:'jupiter',st:JN,set:(A,k)=>jnSet(A,k),draw:jnDraw,sim:0.05/1000*12*3600000 /* 36 min par seconde à ×1 */,below:t('Jupiter sous l’horizon'),first:tonightStart}); JN.ctl.init();
+function jnInit(){ if(typeof MARS!=='undefined'&&MARS) return; JN.pl=(typeof SATURNE!=='undefined'&&SATURNE)?'saturne':'jupiter'; const P=document.getElementById('jnPanel'); if(!P) return; P.style.display='';
+  JN.ctl=pevNight({P:'jn',pl:JN.pl,st:JN,set:(A,k)=>jnSet(A,k),draw:jnDraw,sim:0.05/1000*12*3600000 /* 36 min par seconde à ×1 */,below:t('Jupiter sous l’horizon'),first:tonightStart}); JN.ctl.init();
   const jnUrl=JN.ctl.url;
-  PEV_SCR.jupiter={st:()=>JN,ctl:()=>JN.ctl,P:'jn',draw:jnDraw};
+  PEV_SCR[JN.pl]={st:()=>JN,ctl:()=>JN.ctl,P:'jn',draw:jnDraw};
   /* événements de la nuit : clic sur un événement (barre, repère ou nom, avec une marge) = son animation ; ailleurs = heure de la nuit */
   const jnEvHit=ev=>{ const cv=ev.currentTarget, g=JN.geo; if(!g||FS.cv===cv) return null; const r=cv.getBoundingClientRect(), X0=ev.clientX-r.left, i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)) return null;
     if(X0<g.pl) return ()=>openDetail(q);
     const X=t=>g.pl+(Math.max(g.a,Math.min(g.b,t))-g.a)/(g.b-g.a)*(g.w-g.pl-12), [q1,q2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2], x1=X(q1), x2=Math.max(X(q2),x1+4), m=ev.pointerType==='mouse'?6:12;
     return (X0>=x1-m&&X0<=x2+m)||(q.k==='GTR'&&Math.abs(X0-X(q.tm))<=m)?()=>openDetail(q):null; };
-  pevTScrub(document.getElementById('jnEv'),{pl:'jupiter',hit:jnEvHit,xts:ev=>{ const g=JN.geo; if(!g) return null; const r=ev.currentTarget.getBoundingClientRect(), X0=ev.clientX-r.left; if(X0<g.pl) return null; return g.a+Math.max(0,Math.min(1,(X0-g.pl)/(g.w-g.pl-12)))*(g.b-g.a); }});
-  pevTScrub(document.getElementById('jnAlt'),{pl:'jupiter'});
+  pevTScrub(document.getElementById('jnEv'),{pl:JN.pl,hit:jnEvHit,xts:ev=>{ const g=JN.geo; if(!g) return null; const r=ev.currentTarget.getBoundingClientRect(), X0=ev.clientX-r.left; if(X0<g.pl) return null; return g.a+Math.max(0,Math.min(1,(X0-g.pl)/(g.w-g.pl-12)))*(g.b-g.a); }});
+  pevTScrub(document.getElementById('jnAlt'),{pl:JN.pl});
   document.getElementById('jnEv').onmousemove=ev=>{ const g=JN.geo; if(!g) return; const r=ev.currentTarget.getBoundingClientRect(), i=Math.floor((ev.clientY-r.top-g.y0)/g.rh), q=JN.rows[i]; if(!(q&&i>=0)||!jnEvHit(ev)){ ev.currentTarget.title=''; return; } const [p1,p2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2];
     /* mêmes heures que les étiquettes du graphique : premier contact (convention IMCCE) ; bout d’éclipse caché : passage derrière Jupiter et émersion */
     let tt; if(q.k==='GTR') tt=jnEvName(q)+' · '+fRgp(q.t1,q.t2)+' · '+t('méridien central')+' '+fTUp(q.tm);

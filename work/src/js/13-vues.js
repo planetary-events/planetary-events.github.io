@@ -3,8 +3,8 @@
 (()=>{ const W=document.querySelector('.wrap'); if(!W) return; const $=id=>document.getElementById(id);
   const flt=$('fltPanel'), cal=flt&&flt.nextElementSibling, list=cal&&cal.nextElementSibling, meth=W.querySelector('.panel.methods');
   const spot=$('spotPanel'); if(flt&&spot) flt.after(spot);   // réglages des taches (GTR, BA, objet) avec les phénomènes, juste sous les filtres
-  const V={ soir:[$('newAddr'),$('tonPanel'),$('jnPanel'),$('mnPanel'),$('campPanel')], nuits:[$('wxPanel')],
-    phen:[flt,spot,cal,list,$('cards')], regl:[$('sitePanel'),meth] };
+  const V={ soir:[$('newAddr'),$('tonPanel'),$('jnPanel'),$('snPanel'),$('mnPanel'),$('campPanel')], nuits:[$('wxPanel')],
+    phen:[flt,spot,cal,list,$('scPanel'),$('cards')], regl:[$('sitePanel'),meth] };
   const H={soir:'ce-soir',nuits:'prochaines-nuits',phen:'phenomenes',regl:'reglages'};
   const lab={soir:'<span class="pvN">🌙 '+t('Cette nuit')+'</span>',nuits:`🌤 <span class="lf">${t('Prévisions météo')}</span><span class="ls">${t('Prévisions')}</span>`,phen:(typeof MARS!=='undefined'&&MARS?'📅 '+t('Calendrier'):'📅 '+t('Phénomènes')),regl:`⚙ <span class="lf">${t('Réglages & méthodes')}</span><span class="ls">${t('Réglages')}</span>`};
   const tip={nuits:t('météo et seeing des 14 prochaines nuits')};
@@ -39,7 +39,7 @@
   const goSec=(k,noHash)=>{ if(!SEC[k]) return; setOpen(k,true); const y=SEC[k].getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navH'))||0)-4;
     scrollTo({top:Math.max(0,y),behavior:'smooth'}); if(!noHash) history.replaceState(null,'',location.pathname+location.search+'#'+H[k]); };
   window.pevView=goSec;
-  nav.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(b) goSec(b.dataset.v); });
+  nav.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; if(b.dataset.v==='soir'&&b.id!=='pevSite') document.dispatchEvent(new Event('pevTonight')); goSec(b.dataset.v); });
   /* bouton actif : la section en cours de lecture */
   const act=()=>{ const top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navH'))||0)+40; let k='soir';
     for(const v of Object.keys(V)) if(SEC[v].getBoundingClientRect().top<=top) k=v;

@@ -4,19 +4,19 @@
 #   MARS_LAYER (mars_layer.js), MNPANEL (panneau « Mars cette nuit » et campagne), JS_END (fin du script Mars), MDATA (données Mars) ;
 # puis il remplace /*DATA*/, /*I18N*/, /*TEX*/… par les données et écrit proto/index.html.
 import json, os, base64, shutil, re
-W='/home/claude/work'; M='/home/claude/mars'
+W='/home/claude/work'; M='/home/claude/mars'; SA=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','saturne')
 s=open(W+'/template.html',encoding='utf-8').read()
 for _k in ('/*@MARS_LAYER@*/','<!--@MNPANEL@-->','/*@JS_END@*/','<!--@MDATA@-->'): assert s.count(_k)==1, _k
 
-s=s.replace('/*@MARS_LAYER@*/',open(M+'/mars_layer.js',encoding='utf-8').read(),1)   # couche Mars (mars_layer.js) juste après la lecture des données
+s=s.replace('/*@MARS_LAYER@*/',open(M+'/mars_layer.js',encoding='utf-8').read()+'\n'+open(SA+'/integ/sat-layer.js',encoding='utf-8').read(),1)   # couches Mars et Saturne juste après la lecture des données   # couche Mars (mars_layer.js) juste après la lecture des données
 # panneau de la campagne (Mars) après « Ce soir »
 camp=open(M+'/src/campagne.html',encoding='utf-8').read()
 MNPANEL=open(M+'/src/panneau-mars.html',encoding='utf-8').read()
-s=s.replace('<!--@MNPANEL@-->',MNPANEL+camp,1)   # panneau « Mars cette nuit » et campagne
+s=s.replace('<!--@MNPANEL@-->',MNPANEL+camp+open(SA+'/integ/panneaux.html',encoding='utf-8').read(),1)   # + anciens panneaux de Saturne (cachés)   # panneau « Mars cette nuit » et campagne
 mmeth=open(M+'/src/methodes-mars.html',encoding='utf-8').read()
 LEGEND=open(M+'/src/legende.html',encoding='utf-8').read()
 js_end=open(M+'/src/fin-mars.js',encoding='utf-8').read().replace('__MMETH__',json.dumps(mmeth,ensure_ascii=False)).replace('__LEG__',json.dumps(LEGEND,ensure_ascii=False))
-s=s.replace('/*@JS_END@*/',js_end,1)   # fin du script propre à Mars
+s=s.replace('/*@JS_END@*/',js_end+'\n'+open(SA+'/integ/fin-saturne.js',encoding='utf-8').read(),1)   # fin du script propre à Mars, puis Saturne
 # données Mars
 evs=json.load(open(M+'/mars_ev.json'))
 for e in evs:
@@ -39,6 +39,10 @@ for la0 in np.arange(90,-90,-2.5):
         if f>0: la=la0-1.25; _cells.append([round(float(la),2),(360-(lo0+2.5))%360,round(float(f*np.cos(np.radians(la))),4)])
 MAGZ={'s':_b64(_S),'m':_b64(_M),'c':_cells}
 print('cellules zone',len(_cells))
+# données Saturne (éphémérides, anneaux) : profils de Björn Jónsson par défaut (autorisation écrite du 30 déc. 2026), données NASA avec SAT_RINGS=nasa
+_nasa=os.environ.get('SAT_RINGS')=='nasa'
+SATDATA=''.join(f'\n<script id="{k}" type="application/json">'+open(SA+'/'+f,encoding='utf-8').read()+'</script>' for k,f in (('stab','ltab_sat.json'),('rtau','rings_tau.json'),('rcol','rings_col_nasa.json' if _nasa else 'rings_col.json'),('rbjj','rings_nasa.json' if _nasa else 'rings_bjj.json')))+'\n<script id="rset" type="application/json">"%s"</script>'%('nasa' if _nasa else 'bjj')
+s=s.replace('<!--@MDATA@-->',SATDATA+'<!--@MDATA@-->',1)
 s=s.replace('<!--@MDATA@-->','\n<script id="mdata" type="application/json">'+json.dumps(md,separators=(',',':'),ensure_ascii=False)+'</script>\n<script id="magz" type="application/json">'+json.dumps(MAGZ,separators=(',',':'))+'</script>\n<script id="mi18n" type="application/json">'+json.dumps(MI,ensure_ascii=False).replace('</','<\\/')+'</script>',1)   # données Mars, champ magnétique, traductions Mars
 
 # assemblage (comme build.py) avec la texture de Mars en plus

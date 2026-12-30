@@ -94,15 +94,17 @@ function spotName(f){ return f==='BA'?t('Ovale BA'):(SPOTS[f]&&SPOTS[f].name)||(
 function spotLon(f,ts){ const S=SPOTS[f]; return ((S.L0+S.drift*(ts-S.t0)/(30.4375*DAY))%360+360)%360; }
 function spotTransit(f,ts){ const dl=wrap180(spotLon(f,ts)-cmII(ts)); return ts+dl/870.27*DAY; }
 // Système de longitudes affiché/saisi (calculs internes en Système II) : III par défaut
-let LSYS=3; try{ const v=localStorage.getItem('phemuLsys'); if(v==='2'||v==='3') LSYS=+v; }catch(_){}
+// Saturne : calculs internes en Système III, affichage en Système I, II ou III (UAI : 844,3 / 812,0 / 810,7939024 °/jour)
+const LSKEY=SATURNE?'pevSatLsys':'phemuLsys', SATR=[0,844.3,812.0,810.7939024];
+let LSYS=3; try{ const v=localStorage.getItem(LSKEY); if(v==='2'||v==='3'||(SATURNE&&v==='1')) LSYS=+v; }catch(_){}
 const D3M=8.0*30.4375/30;                       // DL3 − DL2 en °/mois
 const d23=ts=>cmSys(ts,3)-cmII(ts);
 const nrm=v=>((v%360)+360)%360;
-function lonOut(L2,ts){ return LSYS===3?nrm(L2+d23(ts)):L2; }
-function lonIn(L,ts){ return LSYS===3?nrm(L-d23(ts)):L; }
-function drOut(d2){ return LSYS===3?d2+D3M:d2; }
-function drIn(d){ return LSYS===3?d-D3M:d; }
-const SYSN=()=>LSYS===3?t('Système III'):t('Système II'), SYSS=()=>LSYS===3?t('Syst. III'):t('Syst. II'), LTAG=()=>LSYS===3?'L3':'L2';
+function lonOut(L2,ts){ if(SATURNE) return nrm(L2+cmSys(ts,LSYS)-cmSys(ts,3)); return LSYS===3?nrm(L2+d23(ts)):L2; }
+function lonIn(L,ts){ if(SATURNE) return nrm(L-cmSys(ts,LSYS)+cmSys(ts,3)); return LSYS===3?nrm(L-d23(ts)):L; }
+function drOut(d2){ if(SATURNE) return d2+(SATR[LSYS]-SATR[3])*30.4375; return LSYS===3?d2+D3M:d2; }
+function drIn(d){ if(SATURNE) return d-(SATR[LSYS]-SATR[3])*30.4375; return LSYS===3?d-D3M:d; }
+const SYSN=()=>LSYS===3?t('Système III'):LSYS===1?t('Système I'):t('Système II'), SYSS=()=>LSYS===3?t('Syst. III'):LSYS===1?t('Syst. I'):t('Syst. II'), LTAG=()=>'L'+LSYS;
 // méridiens centraux des Systèmes I et III à partir du Système II
 function cmSys(ts,sys){ const d=ts/86400000+2440587.5+69.184/86400-2451545, c2=cmII(ts);
   if(sys===1) return ((c2+23.75+7.63*d)%360+360)%360;          // Meeus, ch. 43 : ω1 − ω2

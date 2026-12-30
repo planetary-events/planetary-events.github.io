@@ -1,0 +1,19 @@
+  <div class="panel" id="snPanel" style="display:none">
+   <div class="row sRow"><b class="sH" id="s_h">Saturne cette nuit</b><button id="s_pv" class="btn">◀</button><input type="date" id="s_dt"><button id="s_nx" class="btn">▶</button><button id="s_now" class="btn nowPill" style="visibility:hidden"></button><span id="s_win" class="small"></span></div>
+   <div style="margin:8px 0"><canvas id="s_cv" style="width:100%;display:block;border-radius:8px;background:#000"></canvas></div>
+   <div class="row sRow"><button id="s_pl" class="btn">▶</button><input type="range" id="s_sl" min="0" max="1000" value="0" style="flex:1"></div>
+   <div class="row sRow" style="margin-top:6px"><span id="s_tm"></span></div>
+   <div class="row sRow small" style="margin-top:6px"><label><input type="checkbox" id="s_lab" checked> <span data-t="noms des satellites">noms des satellites</span></label><label><input type="checkbox" id="s_tx" checked> <span data-t="carte du globe (Hubble)">carte du globe (Hubble)</span></label><label><input type="checkbox" id="s_fx"> <span data-t="inverser est-ouest">inverser est-ouest</span></label><label><input type="checkbox" id="s_fy"> <span data-t="inverser nord-sud">inverser nord-sud</span></label><label><span data-t="zoom">zoom</span> <input type="range" id="s_zm" min="0.6" max="4" step="0.05" value="1"></label></div>
+   <p id="s_inf" class="small" style="margin:8px 0 0"></p>
+   <div style="margin-top:10px"><b data-t="Phénomènes de la nuit">Phénomènes de la nuit</b> <span class="small" data-t="(heures du premier et du dernier contact, IMCCE ; cliquer pour y aller ; hauteur de Saturne à droite)">(heures du premier et du dernier contact, IMCCE ; cliquer pour y aller ; hauteur de Saturne à droite)</span>
+   <table id="s_evl" class="sTab"></table><p id="s_seas" class="small" style="margin:8px 0 0"></p></div>
+  </div>
+  <div class="panel" id="scPanel" style="display:none">
+   <div class="row sRow"><b data-t="Calendrier de la saison">Calendrier de la saison</b><button id="s_cPrev" class="btn">◀</button><span id="s_cLab"></span><button id="s_cNext" class="btn">▶</button>
+    <span class="small" data-t="zones claires : Saturne observable (réglages d’observation) ; cliquer pour aller à la nuit et à l’heure">zones claires : Saturne observable (réglages d’observation) ; cliquer pour aller à la nuit et à l’heure</span></div>
+   <div style="margin:8px 0"><canvas id="s_cal" style="width:100%;border-radius:8px"></canvas></div>
+   <div class="row sRow small" id="s_cChips"></div>
+   <div class="row sRow" style="margin-top:8px"><b data-t="Liste">Liste</b> <span id="s_cCount" class="small"></span><label class="small"><input type="checkbox" id="s_cObs" checked> <span id="s_cObsL"></span></label><label class="small" id="s_cFutL"><input type="checkbox" id="s_cFut" checked> <span data-t="À venir seulement">À venir seulement</span></label></div>
+   <div style="max-height:420px;overflow:auto;margin-top:6px"><table id="s_cList" class="sTab"></table></div>
+   <p class="small" id="s_src" style="margin-top:8px"></p>
+  </div>

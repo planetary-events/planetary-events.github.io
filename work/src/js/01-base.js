@@ -2,12 +2,18 @@
 /* ---------- Planetary Events : planète affichée (?planet=, sinon dernier choix, sinon opposition la plus proche) ---------- */
 /* oppositions 2016-2035 (à un jour près) : à la première ouverture, la page montre la planète dont l’opposition la plus proche de la date du jour est la plus proche */
 const OPPL={jupiter:['2016-03-08','2017-04-07','2018-05-09','2019-06-10','2020-07-14','2021-08-20','2022-09-26','2023-11-03','2024-12-07','2026-01-10','2027-02-11','2028-03-12','2029-04-12','2030-05-13','2031-06-15','2032-07-19','2033-08-24','2034-09-29','2035-11-04'],
-  mars:['2016-05-22','2018-07-27','2020-10-13','2022-12-08','2025-01-16','2027-02-19','2029-03-25','2031-05-04','2033-06-27','2035-09-15']};
+  mars:['2016-05-22','2018-07-27','2020-10-13','2022-12-08','2025-01-16','2027-02-19','2029-03-25','2031-05-04','2033-06-27','2035-09-15'],
+  saturne:['2016-06-03','2017-06-15','2018-06-27','2019-07-09','2020-07-20','2021-08-02','2022-08-14','2023-08-27','2024-09-08','2025-09-21','2026-10-04','2027-10-18','2028-10-30','2029-11-13','2030-11-27','2031-12-11','2032-12-24','2034-01-08','2035-01-22']};
 const oppNear=(pl,n)=>Math.min(...OPPL[pl].map(d=>Math.abs(Date.parse(d+'T12:00:00Z')-n)));
 const OPPS={jupiter:Date.UTC(2027,1,11,12),mars:Date.UTC(2027,1,19,15)};
-const PLANET=(()=>{ try{ const q=new URLSearchParams(location.search).get('planet'); if(q==='mars'||q==='jupiter'){ localStorage.setItem('pevPlanet',q); return q; } const v=localStorage.getItem('pevPlanet'); if(v==='mars'||v==='jupiter') return v; }catch(_){}
-  const n=Date.now(); return oppNear('mars',n)<oppNear('jupiter',n)?'mars':'jupiter'; })();
-const MARS=PLANET==='mars';
+const PLANET=(()=>{ try{ const q=new URLSearchParams(location.search).get('planet'); if(q==='mars'||q==='jupiter'||q==='saturne'){ localStorage.setItem('pevPlanet',q); return q; } const v=localStorage.getItem('pevPlanet'); if(v==='mars'||v==='jupiter'||v==='saturne') return v; }catch(_){}
+  const n=Date.now(); return ['jupiter','mars','saturne'].sort((a,b)=>oppNear(a,n)-oppNear(b,n))[0]; })();
+const MARS=PLANET==='mars', SATURNE=PLANET==='saturne';
+/* ordre des boutons du sélecteur : d'abord la planète dont l'opposition la plus proche est la plus proche (même règle que la planète par défaut) */
+(()=>{ const sw=document.querySelector('.pswitch'); if(!sw) return; const n=Date.now();
+  [['jupiter','pJ'],['mars','pM'],['saturne','pS']].sort((a,b)=>oppNear(a[0],n)-oppNear(b[0],n)).forEach(([p,id])=>{ const a=document.getElementById(id); if(a) sw.appendChild(a); }); })();
+/* Saturne : « Jupiter » remplacé dans les textes communs */
+const PWS={fr:[/Jupiter/g,'Saturne'],en:[/Jupiter/g,'Saturn'],nl:[/Jupiter/g,'Saturnus'],de:[/Jupiter/g,'Saturn'],es:[/Júpiter/g,'Saturno'],it:[/Giove/g,'Saturno'],pt:[/Júpiter/g,'Saturno'],ja:[/木星/g,'土星'],zh:[/木星/g,'土星']};
 const PW={fr:[/Jupiter/g,'Mars'],en:[/Jupiter/g,'Mars'],nl:[/Jupiter/g,'Mars'],de:[/Jupiter/g,'Mars'],es:[/Júpiter/g,'Marte'],it:[/Giove/g,'Marte'],pt:[/Júpiter/g,'Marte'],ja:[/木星/g,'火星'],zh:[/木星/g,'火星']};
 /* ---------- langues ---------- */
 const LANGS={fr:'Français',en:'English',nl:'Nederlands',de:'Deutsch',es:'Español',it:'Italiano',pt:'Português',ja:'日本語',zh:'简体中文'};
@@ -16,7 +22,7 @@ try{ const q=new URLSearchParams(location.search).get('lang'); if(q&&LANGS[q]){ 
 if(!LANG){ try{ const s=localStorage.getItem('phemuLang'); if(s&&LANGS[s]) LANG=s; }catch(_){} }
 if(!LANG){ const nl=(navigator.languages||[navigator.language||'fr']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>LANGS[x]); LANG=nl||'en'; }
 const I18N=JSON.parse(document.getElementById('i18n').textContent), TT=I18N[LANG]||{}, MISSING=new Set();
-function t(s,...a){ let r=s; if(LANG!=='fr'){ if(TT[s]!==undefined) r=TT[s]; else MISSING.add(s); } if(MARS){ const p=PW[LANG]||PW.fr; r=r.replace(p[0],p[1]); } return a.length? r.replace(/\{(\d)\}/g,(m,i)=>a[+i]) : r; }
+function t(s,...a){ let r=s; if(LANG!=='fr'){ if(TT[s]!==undefined) r=TT[s]; else MISSING.add(s); } if(MARS){ const p=PW[LANG]||PW.fr; r=r.replace(p[0],p[1]); } else if(SATURNE){ const p=PWS[LANG]||PWS.fr; r=r.replace(p[0],p[1]); } return a.length? r.replace(/\{(\d)\}/g,(m,i)=>a[+i]) : r; }
 const LOCALE={fr:'fr-BE',en:'en-GB',nl:'nl-BE',de:'de-DE',es:'es-ES',it:'it-IT',pt:'pt-BR',ja:'ja-JP',zh:'zh-CN'}[LANG];
 document.documentElement.lang=LANG;
 /* adresse de référence (canonique) propre à chaque langue : ?lang=xx se déclare elle-même, la racine sans paramètre reste la page par défaut (x-default) ;
@@ -117,10 +123,12 @@ const PEV_T0=Date.UTC(2016,0,1,12), PEV_T1=Date.UTC(2035,11,31,12);
 function pevWin(pl){ if(true) return [nightStartOf(PEV_T0),nightStartOf(PEV_T1)]; const a=D.meta.T0, b=a+D.meta.NDAYS*DAY; return [nightStartOf(a+DAY/2),nightStartOf(b-DAY/2)]; }
 /* saisons : d’une conjonction avec le Soleil à la suivante (DE421) ; nom = années de visibilité (un mois après / avant les conjonctions) */
 const CONJ={jupiter:['2015-08-26','2016-09-26','2017-10-27','2018-11-26','2019-12-28','2021-01-29','2022-03-06','2023-04-12','2024-05-19','2025-06-25','2026-07-30','2027-08-31','2028-10-01','2029-10-31','2030-12-01','2032-01-01','2033-02-03','2034-03-11','2035-04-17','2036-05-23'],
-  mars:['2015-06-14','2017-07-27','2019-09-02','2021-10-08','2023-11-18','2026-01-09','2028-03-21','2030-05-25','2032-07-11','2034-08-19','2036-09-28']};
+  mars:['2015-06-14','2017-07-27','2019-09-02','2021-10-08','2023-11-18','2026-01-09','2028-03-21','2030-05-25','2032-07-11','2034-08-19','2036-09-28'],
+  saturne:['2015-11-30','2016-12-10','2017-12-21','2019-01-02','2020-01-13','2021-01-24','2022-02-04','2023-02-16','2024-02-28','2025-03-12','2026-03-25','2027-04-07','2028-04-20','2029-05-04','2030-05-19','2031-06-03','2032-06-17','2033-07-02','2034-07-17','2035-08-01','2036-08-14']};
 function seasonOf(pl,ts){ const C=CONJ[pl].map(Date.parse); let i=0; while(i<C.length-2&&ts>=C[i+1]) i++;
+  if(pl==='mars'){ const o=OPPL.mars.map(d=>Date.parse(d+'T12:00:00Z')).find(x=>x>=C[i]&&x<C[i+1]); if(o){ const y1=new Date(o-150*DAY).getUTCFullYear(), y2=new Date(o+150*DAY).getUTCFullYear(); return y1===y2?String(y1):y1+'-'+y2; } }   /* Mars : années de la période d'observation autour de l'opposition */
   const y1=new Date(C[i]+30*DAY).getUTCFullYear(), y2=new Date(C[i+1]-30*DAY).getUTCFullYear(); return y1===y2?String(y1):y1+'-'+y2; }
-function pevTitle(){ try{ if(typeof MARS!=='undefined'&&MARS) return; const now=Date.now(); if(pevSeason(now)||now<D.meta.T0) return; const S=seasonOf('jupiter',now), h=document.querySelector('header h1');
+function pevTitle(){ try{ if((typeof MARS!=='undefined'&&MARS)||(typeof SATURNE!=='undefined'&&SATURNE)) return; const now=Date.now(); if(pevSeason(now)||now<D.meta.T0) return; const S=seasonOf('jupiter',now), h=document.querySelector('header h1');
     if(h) h.textContent=t('Satellites galiléens, transits, ombres et Grande Tache Rouge — saison {0}',S); document.title='Planetary Events'; }catch(_){} }
 setTimeout(pevTitle,0);
 function pevSeason(ts){ return !!D.meta&&ts>=D.meta.T0&&ts<=D.meta.T0+D.meta.NDAYS*DAY; }
@@ -215,7 +223,7 @@ function titleHTML(e){
   const A=`<span class="sat s${e.a}">${NAMES[e.a]}</span>`, B=`<span class="sat s${e.b}">${NAMES[e.b]}</span>`;
   return (e.k==='OC'? t('{0} occulte {1}',A,B) : t('{0} éclipse {1}',A,B))+` <span class="small">${SUBTXT[e.k][e.sub]||''}</span>`;
 }
-function sats(e){ return e.k==='NIGHT'? new Set([1,2,3,4]) : e.k==='DT'? new Set(e.objs.map(o=>o.s)) : e.k==='TR'||e.k==='JE'? new Set([e.s]) : e.k==='GTR'? new Set() : new Set([e.a,e.b]); }
+function sats(e){ if(e.sat) return e.k==='OC'||e.k==='EC'?new Set([e.a,e.b]):e.k==='DT'?new Set(e.objs.map(o=>o.s)):new Set(e.s?[e.s]:[]); return e.k==='NIGHT'? new Set([1,2,3,4]) : e.k==='DT'? new Set(e.objs.map(o=>o.s)) : e.k==='TR'||e.k==='JE'? new Set([e.s]) : e.k==='GTR'? new Set() : new Set([e.a,e.b]); }
 const isGlobe=e=>e.k==='DT'||e.k==='TR'||e.k==='GTR'||e.k==='JE'||e.k==='JE', isPlain=e=>e.k==='TR'||e.k==='GTR'||e.k==='JE';
 /* heures affichées = premier contact (convention IMCCE depuis 2024, SSP) ; les instants internes t1/t2/tD/tR restent au centre du satellite (géométrie des animations).
    Durées des contacts : SSP dans la saison 2026-2027, valeurs typiques (médianes SSP) en dehors. */

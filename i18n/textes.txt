@@ -5596,15 +5596,6 @@ it: Fenomeni della notte
 zh: 当夜天象
 pt: Fenômenos da noite
 
-@ — tous les phénomènes, même non cochés dans les filtres · cliquez sur un phénomène pour ouvrir son animation détaillée, ailleurs pour aller à cette heure (glissez pour faire défiler)
-en: — all events, even those not ticked in the filters · click an event to open its detailed animation, elsewhere to go to that time (drag to scroll)
-nl: — alle verschijnselen, ook die niet aangevinkt zijn in de filters · klik op een verschijnsel om de gedetailleerde animatie te openen, elders om naar dat tijdstip te gaan (sleep om te verschuiven)
-de: — alle Ereignisse, auch die in den Filtern nicht angekreuzten · ein Ereignis anklicken, um seine ausführliche Animation zu öffnen, anderswo, um zu dieser Zeit zu gehen (ziehen zum Verschieben)
-ja: — フィルターで選んでいない現象も含むすべての現象・現象をクリックすると詳しいアニメーションを開き、それ以外の場所ではその時刻に移動します（ドラッグで時刻が進みます）
-es: — todos los fenómenos, incluso los no marcados en los filtros · haga clic en un fenómeno para abrir su animación detallada, en otro lugar para ir a esa hora (arrastre para desplazarse)
-it: — tutti i fenomeni, anche quelli non selezionati nei filtri · cliccate su un fenomeno per aprire la sua animazione dettagliata, altrove per andare a quell’ora (trascinate per scorrere)
-zh: — 所有天象，包括筛选中未勾选的 · 点击某个天象打开其详细动画，点击其他位置则跳到该时刻（拖动可滚动时间）
-pt: — todos os fenômenos, mesmo os não marcados nos filtros · clique num fenômeno para abrir a sua animação detalhada, noutro sítio para ir a essa hora (arraste para deslizar)
 
 @ barre = durée du phénomène · trait épais = passage au méridien central (GTR, ovale BA) · fond plus clair = Jupiter observable · trait jaune = heure affichée sur le globe
 en: bar = duration of the event · thick line = central-meridian transit (GRS, oval BA) · lighter background = Jupiter observable · yellow line = time shown on the globe
@@ -6697,14 +6688,14 @@ zh: IMCCE PHEMU 2026-2027观测活动：<a href="https://www.imcce.fr/recherche/
 pt: Campanha de observação PHEMU 2026-2027 do IMCCE: <a href="https://www.imcce.fr/recherche/campagnes-observations/phemus/phemu" target="_blank" rel="noopener">imcce.fr — campanha PHEMU</a> (envio de observações: phemu.imcce@obspm.fr).
 
 @ h:foot
-en: Made by <b>Xavier Meex</b>, with the help of Claude (Anthropic) · version of 29 December 2026<br>\n  Data: IMCCE / Paris Observatory (MULTI-SAT, ephemerides of the phenomena of the Galilean satellites) · BAA / JUPOS (Great Red Spot) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · E5 theory (Lieske) and methods of J. Meeus · surface maps: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
-nl: Gemaakt door <b>Xavier Meex</b>, met de hulp van Claude (Anthropic) · versie van 29 december 2026<br>\n  Gegevens: IMCCE / Observatoire de Paris (MULTI-SAT, efemeriden van de verschijnselen van de Galileïsche manen) · BAA / JUPOS (Grote Rode Vlek) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · theorie E5 (Lieske) en methoden van J. Meeus · oppervlaktekaarten: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
-de: Erstellt von <b>Xavier Meex</b>, mit Hilfe von Claude (Anthropic) · Version vom 29. Dezember 2026<br>\n  Daten: IMCCE / Observatoire de Paris (MULTI-SAT, Ephemeriden der Erscheinungen der Galileischen Monde) · BAA / JUPOS (Großer Roter Fleck) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · Theorie E5 (Lieske) und Methoden von J. Meeus · Oberflächenkarten: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
-ja: 制作：<b>Xavier Meex</b>（Claude〔Anthropic〕の協力による）· 2026年12月29日版<br>\n  データ：IMCCE／パリ天文台（MULTI-SAT、ガリレオ衛星の現象暦）· BAA／JUPOS（大赤斑）· JPL DE421 · GeoNames · OpenStreetMap（Nominatim）· E5理論（Lieske）とJ. Meeusの方法 · 表面マップ：ハッブルOPAL（NASA/ESA/STScI, A. Simon, M. H. Wong、木星）· Celestia（A. Anpilogov〔CC BY 3.0〕、ItzImcool〔CC BY 4.0〕、J. van Vliet〔CC BY-SA〕、FarGetaNik〔CC BY-NC-SA〕）
-es: Realización: <b>Xavier Meex</b>, con la ayuda de Claude (Anthropic) · versión del 29 de diciembre de 2026<br>\n  Datos: IMCCE / Observatorio de París (MULTI-SAT, efemérides de los fenómenos de los satélites galileanos) · BAA / JUPOS (Gran Mancha Roja) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoría E5 (Lieske) y métodos de J. Meeus · mapas de superficie: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Júpiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
-it: Realizzazione: <b>Xavier Meex</b>, con l’aiuto di Claude (Anthropic) · versione del 29 dicembre 2026<br>\n  Dati: IMCCE / Osservatorio di Parigi (MULTI-SAT, effemeridi dei fenomeni dei satelliti galileiani) · BAA / JUPOS (Grande Macchia Rossa) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoria E5 (Lieske) e metodi di J. Meeus · mappe di superficie: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Giove) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
-zh: 制作：<b>Xavier Meex</b>，由Claude（Anthropic）协助 · 2026年12月29日版<br>\n  数据：IMCCE / 巴黎天文台（MULTI-SAT、伽利略卫星天象历表）· BAA / JUPOS（大红斑）· JPL DE421 · GeoNames · OpenStreetMap（Nominatim）· E5理论（Lieske）与J. Meeus的方法 · 表面贴图：哈勃OPAL（NASA/ESA/STScI, A. Simon, M. H. Wong；木星）· Celestia（A. Anpilogov，CC BY 3.0；ItzImcool，CC BY 4.0；J. van Vliet，CC BY-SA；FarGetaNik，CC BY-NC-SA）
-pt: Realização: <b>Xavier Meex</b>, com a ajuda do Claude (Anthropic) · versão de 29 de dezembro de 2026<br>\n  Dados: IMCCE / Observatório de Paris (MULTI-SAT, efemérides dos fenômenos dos satélites galileanos) · BAA / JUPOS (Grande Mancha Vermelha) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoria E5 (Lieske) e métodos de J. Meeus · mapas de superfície: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Júpiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
+en: Made by <b>Xavier Meex</b>, with the help of Claude (Anthropic) · version of 30 December 2026<br>\n  Data: IMCCE / Paris Observatory (MULTI-SAT, ephemerides of the phenomena of the Galilean satellites) · BAA / JUPOS (Great Red Spot) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · E5 theory (Lieske) and methods of J. Meeus · surface maps: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
+nl: Gemaakt door <b>Xavier Meex</b>, met de hulp van Claude (Anthropic) · versie van 30 december 2026<br>\n  Gegevens: IMCCE / Observatoire de Paris (MULTI-SAT, efemeriden van de verschijnselen van de Galileïsche manen) · BAA / JUPOS (Grote Rode Vlek) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · theorie E5 (Lieske) en methoden van J. Meeus · oppervlaktekaarten: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
+de: Erstellt von <b>Xavier Meex</b>, mit Hilfe von Claude (Anthropic) · Version vom 30. Dezember 2026<br>\n  Daten: IMCCE / Observatoire de Paris (MULTI-SAT, Ephemeriden der Erscheinungen der Galileischen Monde) · BAA / JUPOS (Großer Roter Fleck) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · Theorie E5 (Lieske) und Methoden von J. Meeus · Oberflächenkarten: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Jupiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
+ja: 制作：<b>Xavier Meex</b>（Claude〔Anthropic〕の協力による）· 2026年12月30日版<br>\n  データ：IMCCE／パリ天文台（MULTI-SAT、ガリレオ衛星の現象暦）· BAA／JUPOS（大赤斑）· JPL DE421 · GeoNames · OpenStreetMap（Nominatim）· E5理論（Lieske）とJ. Meeusの方法 · 表面マップ：ハッブルOPAL（NASA/ESA/STScI, A. Simon, M. H. Wong、木星）· Celestia（A. Anpilogov〔CC BY 3.0〕、ItzImcool〔CC BY 4.0〕、J. van Vliet〔CC BY-SA〕、FarGetaNik〔CC BY-NC-SA〕）
+es: Realización: <b>Xavier Meex</b>, con la ayuda de Claude (Anthropic) · versión del 30 de diciembre de 2026<br>\n  Datos: IMCCE / Observatorio de París (MULTI-SAT, efemérides de los fenómenos de los satélites galileanos) · BAA / JUPOS (Gran Mancha Roja) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoría E5 (Lieske) y métodos de J. Meeus · mapas de superficie: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Júpiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
+it: Realizzazione: <b>Xavier Meex</b>, con l’aiuto di Claude (Anthropic) · versione del 30 dicembre 2026<br>\n  Dati: IMCCE / Osservatorio di Parigi (MULTI-SAT, effemeridi dei fenomeni dei satelliti galileiani) · BAA / JUPOS (Grande Macchia Rossa) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoria E5 (Lieske) e metodi di J. Meeus · mappe di superficie: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Giove) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
+zh: 制作：<b>Xavier Meex</b>，由Claude（Anthropic）协助 · 2026年12月30日版<br>\n  数据：IMCCE / 巴黎天文台（MULTI-SAT、伽利略卫星天象历表）· BAA / JUPOS（大红斑）· JPL DE421 · GeoNames · OpenStreetMap（Nominatim）· E5理论（Lieske）与J. Meeus的方法 · 表面贴图：哈勃OPAL（NASA/ESA/STScI, A. Simon, M. H. Wong；木星）· Celestia（A. Anpilogov，CC BY 3.0；ItzImcool，CC BY 4.0；J. van Vliet，CC BY-SA；FarGetaNik，CC BY-NC-SA）
+pt: Realização: <b>Xavier Meex</b>, com a ajuda do Claude (Anthropic) · versão de 30 de dezembro de 2026<br>\n  Dados: IMCCE / Observatório de Paris (MULTI-SAT, efemérides dos fenômenos dos satélites galileanos) · BAA / JUPOS (Grande Mancha Vermelha) · JPL DE421 · GeoNames · OpenStreetMap (Nominatim) · teoria E5 (Lieske) e métodos de J. Meeus · mapas de superfície: Hubble OPAL (NASA/ESA/STScI, A. Simon, M. H. Wong; Júpiter) · Celestia (A. Anpilogov, CC BY 3.0; ItzImcool, CC BY 4.0; J. van Vliet, CC BY-SA; FarGetaNik, CC BY-NC-SA)
 
 @ h:m30
 en: <b>Satellite positions in the animations</b>: the times of transits, eclipses and mutual events come from the IMCCE ephemerides. Between these times, the page places the satellites with a simplified theory (Meeus, ch. 44) corrected by the positions of the IMCCE ephemerides (Miriade service), tabulated every 3 hours over the season: it accounts for the inclination of the orbits, which shifts the satellites by up to 0.13 Jovian radius to the north or south. Around each transit, the position is also aligned with the IMCCE ingress and egress times, so that the satellite enters and leaves the disc without a jump. Outside transits, the difference from the IMCCE positions stays below 0.001 Jovian radius; during a transit, this alignment can shift the satellite by about 0.01 radius (less than one minute).
@@ -6737,14 +6728,14 @@ zh: <b>动画播放时屏幕常亮</b>：在手机和平板上，只要动画在
 pt: <b>Tela acesa durante as animações</b>: no smartphone e no tablet, a tela fica acesa enquanto uma animação está em andamento (fenômeno de Júpiter ou de Marte, «Marte esta noite») ou um vídeo está sendo gravado; assim que é pausada, termina ou a janela é fechada, o telefone volta à sua configuração habitual de suspensão. Esta função depende do navegador (Chrome, Safari 16.4+ e Firefox recentes); nos demais, a página funciona normalmente sem ela.
 
 @ h:m33
-en: <b>Jupiter tonight</b>: close-up globe of Jupiter for the chosen night. The cloud belts are a fixed map, but the Great Red Spot, oval BA, the satellites and their shadows are at their computed positions. By default the globe is oriented as in the sky (celestial north up, east left): Jupiter’s axis is tilted by the position angle of its north pole, computed from the IAU pole, as in “Mars tonight”. The general configuration keeps Jupiter’s equator horizontal. “Events of the night” shows all the night’s events, even those not ticked in the filters; clicking a line opens the detailed animation. Outside the 2026-2027 season, the Sun and Jupiter come from DE421 tables (one point per day); the satellites are placed with the full E5 theory (Lieske; Meeus, ch. 44) and their transits, shadows and eclipses by Jupiter are computed in the page: over the 2026-2027 season this calculation matches the IMCCE times to 0.2 min (median), 3 min at most. In the past, the Great Red Spot follows the longitudes measured by JUPOS (grs_lon.txt file from Guide, Project Pluto), joined to the page’s fit; in the future it follows the current drift, to be recalibrated with new measurements. Oval BA is shown only from September 2026; mutual events and multiple transits are listed only for the 2026-2027 season. Satellite shadows on Jupiter, here and in the detailed animations, are computed as umbra and penumbra cones (the Sun spans about 6′ as seen from Jupiter) projected onto the oblate globe: each point is darkened according to the fraction of the solar disc hidden by the satellite. The shadow stretches and flattens near the edge of the disc, and the farther the satellite, the smaller the dark core and the wider the penumbra (Callisto). Jupiter’s globe also shows its phase: the thin night-side strip visible from Earth (phase angle up to about 11°, zero at the opposition of 11 February 2027), with a soft terminator due to the atmosphere; a satellite shadow fades into it near the edge. On a computer, the altitude chart sits to the right of the globe, followed by the night’s events and then the general configuration; on smartphones, these windows follow one another vertically.
-nl: <b>Jupiter vannacht</b>: close-up van de bol van Jupiter voor de gekozen nacht. De wolkenbanden zijn een vaste kaart, maar de Grote Rode Vlek, ovaal BA, de manen en hun schaduwen staan op hun berekende positie. Standaard is de bol georiënteerd zoals aan de hemel (hemelnoorden boven, oosten links): de as van Jupiter helt over de positiehoek van zijn noordpool, berekend met de IAU-pool, zoals in „Mars vannacht”. De algemene configuratie houdt de evenaar van Jupiter horizontaal. „Verschijnselen van de nacht” toont alle verschijnselen van de nacht, ook die niet aangevinkt in de filters; een klik op een regel opent de gedetailleerde animatie. Buiten het seizoen 2026-2027 komen de Zon en Jupiter uit DE421-tabellen (één punt per dag); de manen worden geplaatst met de volledige E5-theorie (Lieske; Meeus, hfst. 44) en hun overgangen, schaduwen en verduisteringen door Jupiter worden in de pagina berekend: over het seizoen 2026-2027 komt deze berekening op 0,2 min (mediaan), hoogstens 3 min, overeen met de tijden van het IMCCE. In het verleden volgt de Grote Rode Vlek de door JUPOS gemeten lengtes (bestand grs_lon.txt van Guide, Project Pluto), aangesloten op de aanpassing van de pagina; in de toekomst volgt ze de huidige drift, bij te stellen met nieuwe metingen. Ovaal BA wordt pas vanaf september 2026 getoond; onderlinge verschijnselen en meervoudige overgangen worden alleen voor het seizoen 2026-2027 vermeld. De schaduwen van de manen op Jupiter, hier en in de gedetailleerde animaties, worden berekend als kern- en bijschaduwkegels (de zon is vanaf Jupiter ongeveer 6′ groot) geprojecteerd op de afgeplatte bol: elk punt wordt verduisterd naar het deel van de zonneschijf dat de maan bedekt. Bij de rand van de schijf rekt de schaduw uit en wordt hij platter, en hoe verder de maan, hoe kleiner de donkere kern en hoe breder de bijschaduw (Callisto). De bol van Jupiter toont ook zijn fase: de smalle nachtzijde die vanaf de aarde zichtbaar is (fasehoek tot ongeveer 11°, nul bij de oppositie van 11 februari 2027), met een vage terminator door de atmosfeer; de schaduw van een maan vervaagt erin bij de rand. Op een computer staat de hoogtegrafiek rechts van de globe, gevolgd door de gebeurtenissen van de nacht en daarna de algemene configuratie; op smartphones volgen deze vensters elkaar verticaal op.
-de: <b>Jupiter heute Nacht</b>: Nahaufnahme der Jupiterkugel für die gewählte Nacht. Die Wolkenbänder sind eine feste Karte, aber der Große Rote Fleck, das Oval BA, die Monde und ihre Schatten stehen an ihrer berechneten Position. Standardmäßig ist die Kugel wie am Himmel ausgerichtet (Himmelsnorden oben, Osten links): Jupiters Achse ist um den Positionswinkel seines Nordpols geneigt, berechnet mit dem IAU-Pol, wie in „Mars heute Nacht“. Die Gesamtkonfiguration hält Jupiters Äquator waagerecht. „Ereignisse der Nacht“ zeigt alle Ereignisse der Nacht, auch die in den Filtern nicht angekreuzten; ein Klick auf eine Zeile öffnet die ausführliche Animation. Außerhalb der Saison 2026-2027 stammen Sonne und Jupiter aus DE421-Tabellen (ein Punkt pro Tag); die Monde werden mit der vollständigen Theorie E5 (Lieske; Meeus, Kap. 44) platziert, und ihre Durchgänge, Schatten und Verfinsterungen durch Jupiter werden in der Seite berechnet: Über die Saison 2026-2027 stimmt diese Rechnung im Median auf 0,2 min, höchstens 3 min, mit den Zeiten des IMCCE überein. In der Vergangenheit folgt der Große Rote Fleck den von JUPOS gemessenen Längen (Datei grs_lon.txt von Guide, Project Pluto), angeschlossen an die Anpassung der Seite; in der Zukunft folgt er der aktuellen Drift, die mit neuen Messungen nachzujustieren ist. Oval BA wird erst ab September 2026 gezeigt; gegenseitige Ereignisse und Mehrfachdurchgänge sind nur für die Saison 2026-2027 aufgeführt. Die Schatten der Monde auf Jupiter, hier und in den ausführlichen Animationen, werden als Kern- und Halbschattenkegel berechnet (die Sonne ist von Jupiter aus etwa 6′ groß), projiziert auf die abgeplattete Kugel: Jeder Punkt wird nach dem Anteil der vom Mond verdeckten Sonnenscheibe abgedunkelt. Nahe dem Scheibenrand wird der Schatten gestreckt und abgeflacht, und je weiter der Mond entfernt ist, desto kleiner der dunkle Kern und desto breiter der Halbschatten (Kallisto). Die Jupiterkugel zeigt auch ihre Phase: den schmalen, von der Erde sichtbaren Nachtstreifen (Phasenwinkel bis etwa 11°, null zur Opposition am 11. Februar 2027), mit einem durch die Atmosphäre weichen Terminator; der Schatten eines Mondes verschwimmt darin nahe dem Rand. Am Computer steht die Höhengrafik rechts vom Globus, gefolgt von den Ereignissen der Nacht und dann der Gesamtkonfiguration; auf Smartphones folgen diese Fenster untereinander.
-ja: <b>今夜の木星</b>：選んだ夜の木星を拡大表示します。雲の縞模様は固定の地図ですが、大赤斑、白斑BA、衛星とその影は計算した位置に描かれます。初期状態では空と同じ向き（天の北が上、東が左）で、木星の自転軸はIAUの極から計算した北極の位置角だけ傾いています。（「今夜の火星」と同じ）。全体配置では木星の赤道を水平にしています。「今夜の現象」には、フィルターで選んでいない現象も含め、その夜のすべての現象を表示し、行をクリックすると詳しいアニメーションを開きます。2026～2027年シーズン外では、太陽と木星はDE421の表（1日1点）から求め、衛星は完全なE5理論（Lieske、Meeus 第44章）で配置し、通過・影・木星による食はページ内で計算します。2026～2027年シーズンでは、この計算はIMCCEの時刻と中央値で0.2分、最大3分以内で一致します。過去の大赤斑はJUPOSの測定経度（Guide〔Project Pluto〕のgrs_lon.txt）に従い、ページの近似式につなげています。将来は現在のドリフトに従うため、新しい測定で補正が必要です。白斑BAは2026年9月以降のみ表示し、相互現象と複数同時通過は2026～2027年シーズンのみ一覧にします。木星面に落ちる衛星の影は、ここでも詳しいアニメーションでも、本影と半影の円錐（木星から見た太陽は約6′）を扁平な球面に投影して計算します。各点は、衛星に隠される太陽面の割合に応じて暗くなります。円盤の縁に近いほど影は伸びて平たくなり、衛星が遠いほど暗い中心は小さく、半影は広くなります（カリスト）。木星の球面には位相も表示します。地球から見える細い夜側の帯（位相角は最大約11°、2027年2月11日の衝では0）で、大気のため明暗境界はぼやけています。衛星の影は縁の近くでこの帯に溶け込みます。 パソコンでは高度グラフが球面図の右にあり、その後に夜の現象、全体配置が続きます。スマートフォンではこれらの枠が縦に並びます。
-es: <b>Júpiter esta noche</b>: globo de Júpiter en primer plano para la noche elegida. Las bandas nubosas son un mapa fijo, pero la Gran Mancha Roja, el óvalo BA, los satélites y sus sombras están en su posición calculada. Por defecto, el globo está orientado como en el cielo (norte celeste arriba, este a la izquierda): el eje de Júpiter está inclinado según el ángulo de posición de su polo norte, calculado con el polo de la UAI, como en «Marte esta noche». La configuración general mantiene el ecuador de Júpiter horizontal. «Fenómenos de la noche» muestra todos los fenómenos de la noche, incluso los no marcados en los filtros; un clic en una línea abre la animación detallada. Fuera de la temporada 2026-2027, el Sol y Júpiter proceden de tablas DE421 (un punto por día); los satélites se sitúan con la teoría E5 completa (Lieske; Meeus, cap. 44) y sus tránsitos, sombras y eclipses por Júpiter se calculan en la página: en la temporada 2026-2027 este cálculo coincide con las horas del IMCCE con 0,2 min de mediana, 3 min como máximo. En el pasado, la Gran Mancha Roja sigue las longitudes medidas por JUPOS (archivo grs_lon.txt de Guide, Project Pluto), enlazadas con el ajuste de la página; en el futuro sigue la deriva actual, que habrá que recalibrar con nuevas medidas. El óvalo BA solo se muestra a partir de septiembre de 2026; los fenómenos mutuos y los tránsitos múltiples solo se listan para la temporada 2026-2027. Las sombras de los satélites sobre Júpiter, aquí y en las animaciones detalladas, se calculan como conos de sombra y penumbra (el Sol mide unos 6′ visto desde Júpiter) proyectados sobre el globo achatado: cada punto se oscurece según la fracción del disco solar oculta por el satélite. Cerca del borde del disco la sombra se alarga y se aplana, y cuanto más lejos está el satélite, más pequeño es el núcleo oscuro y más ancha la penumbra (Calisto). El globo de Júpiter muestra también su fase: la estrecha franja nocturna visible desde la Tierra (ángulo de fase de hasta unos 11°, nulo en la oposición del 11 de febrero de 2027), con un terminador difuso por la atmósfera; la sombra de un satélite se funde en ella cerca del borde. En ordenador, el gráfico de altura se sitúa a la derecha del globo, seguido de los eventos de la noche y luego de la configuración general; en smartphone, estas ventanas se suceden verticalmente.
-it: <b>Giove stanotte</b>: globo di Giove in primo piano per la notte scelta. Le bande nuvolose sono una mappa fissa, ma la Grande Macchia Rossa, l’ovale BA, i satelliti e le loro ombre sono nella posizione calcolata. Per impostazione predefinita il globo è orientato come nel cielo (nord celeste in alto, est a sinistra): l’asse di Giove è inclinato dell’angolo di posizione del suo polo nord, calcolato con il polo IAU, come in «Marte stanotte». La configurazione generale mantiene l’equatore di Giove orizzontale. «Fenomeni della notte» mostra tutti i fenomeni della notte, anche quelli non selezionati nei filtri; un clic su una riga apre l’animazione dettagliata. Fuori dalla stagione 2026-2027, il Sole e Giove provengono da tabelle DE421 (un punto al giorno); i satelliti sono posizionati con la teoria E5 completa (Lieske; Meeus, cap. 44) e i loro transiti, ombre ed eclissi da parte di Giove sono calcolati nella pagina: sulla stagione 2026-2027 questo calcolo ritrova gli orari dell’IMCCE entro 0,2 min in mediana, 3 min al massimo. Nel passato la Grande Macchia Rossa segue le longitudini misurate da JUPOS (file grs_lon.txt di Guide, Project Pluto), raccordate all’adattamento della pagina; nel futuro segue la deriva attuale, da ricalibrare con nuove misure. L’ovale BA è mostrato solo da settembre 2026; i fenomeni mutui e i transiti multipli sono elencati solo per la stagione 2026-2027. Le ombre dei satelliti su Giove, qui e nelle animazioni dettagliate, sono calcolate come coni d’ombra e di penombra (il Sole misura circa 6′ visto da Giove) proiettati sul globo schiacciato: ogni punto è scurito secondo la frazione del disco solare nascosta dal satellite. Vicino al bordo del disco l’ombra si allunga e si appiattisce, e più il satellite è lontano, più il nucleo scuro è piccolo e la penombra ampia (Callisto). Il globo di Giove mostra anche la sua fase: la sottile striscia notturna visibile dalla Terra (angolo di fase fino a circa 11°, nullo all’opposizione dell’11 febbraio 2027), con un terminatore sfumato dovuto all’atmosfera; l’ombra di un satellite vi si fonde vicino al bordo. Sul computer il grafico dell’altezza si trova a destra del globo, seguito dagli eventi della notte e poi dalla configurazione generale; sullo smartphone queste finestre si susseguono in verticale.
-zh: <b>今夜木星</b>：所选夜晚的木星特写。云带为固定图像，但大红斑、白卵BA、卫星及其影均位于计算位置。默认情况下球面按天空方向显示（天北朝上，东在左）：木星自转轴按其北极方位角倾斜（用IAU极计算），与“今夜火星”相同。整体构型保持木星赤道水平。“当夜天象”显示当夜所有天象，包括筛选中未勾选的；点击一行可打开详细动画。在2026—2027季节之外，太阳和木星来自DE421表（每天一点）；卫星位置采用完整的E5理论（Lieske；Meeus第44章），其凌日、影凌和木星造成的卫星食在页面中计算：在2026—2027季节，此计算与IMCCE时刻的中位差为0.2分钟，最大3分钟。过去的大红斑沿用JUPOS测得的经度（Guide〔Project Pluto〕的grs_lon.txt文件），并与页面的拟合衔接；将来则沿用当前漂移，需用新的测量重新校准。BA椭圆仅从2026年9月起显示；互掩互食和多重凌日仅列出2026—2027季节。木星上的卫星影子（此处及详细动画中）按本影和半影圆锥（从木星看太阳约6′）投影到扁球面上计算：每一点按卫星遮住太阳圆面的比例变暗。影子在圆面边缘附近被拉长并变扁；卫星越远，暗核越小、半影越宽（木卫四）。木星球面也显示其相位：从地球可见的细窄夜侧（相位角最大约11°，2027年2月11日冲日时为零），因大气而晨昏线模糊；卫星影子在边缘附近与之融合。 在电脑上，高度图位于球面图右侧，其后依次是当晚事件和总体配置；在手机上，这些窗口纵向排列。
-pt: <b>Júpiter esta noite</b>: globo de Júpiter em primeiro plano para a noite escolhida. As faixas de nuvens são um mapa fixo, mas a Grande Mancha Vermelha, a oval BA, os satélites e suas sombras estão na posição calculada. Por padrão, o globo é orientado como no céu (norte celeste em cima, leste à esquerda): o eixo de Júpiter é inclinado pelo ângulo de posição do seu polo norte, calculado com o polo da UAI, como em «Marte esta noite». A configuração geral mantém o equador de Júpiter na horizontal. «Fenômenos da noite» mostra todos os fenômenos da noite, mesmo os não marcados nos filtros; um clique numa linha abre a animação detalhada. Fora da temporada 2026-2027, o Sol e Júpiter vêm de tabelas DE421 (um ponto por dia); os satélites são posicionados com a teoria E5 completa (Lieske; Meeus, cap. 44) e seus trânsitos, sombras e eclipses por Júpiter são calculados na página: na temporada 2026-2027 esse cálculo reencontra os horários do IMCCE com 0,2 min de mediana, 3 min no máximo. No passado, a Grande Mancha Vermelha segue as longitudes medidas pelo JUPOS (arquivo grs_lon.txt do Guide, Project Pluto), ligadas ao ajuste da página; no futuro, segue a deriva atual, a recalibrar com novas medidas. O oval BA só é mostrado a partir de setembro de 2026; fenômenos mútuos e trânsitos múltiplos só são listados para a temporada 2026-2027. As sombras dos satélites sobre Júpiter, aqui e nas animações detalhadas, são calculadas como cones de sombra e penumbra (o Sol mede cerca de 6′ visto de Júpiter) projetados no globo achatado: cada ponto é escurecido segundo a fração do disco solar ocultada pelo satélite. Perto da borda do disco a sombra se alonga e se achata, e quanto mais longe o satélite, menor o núcleo escuro e mais larga a penumbra (Calisto). O globo de Júpiter também mostra sua fase: a estreita faixa noturna visível da Terra (ângulo de fase de até cerca de 11°, nulo na oposição de 11 de fevereiro de 2027), com um terminador difuso devido à atmosfera; a sombra de um satélite se funde nela perto da borda. No computador, o gráfico de altura fica à direita do globo, seguido dos eventos da noite e depois da configuração geral; no smartphone, essas janelas se sucedem verticalmente.
+en: <b>Jupiter tonight</b>: close-up globe of Jupiter for the chosen night. The cloud belts are a fixed map, but the Great Red Spot, oval BA, the satellites and their shadows are at their computed positions. By default the globe is oriented as in the sky (celestial north up, east left): Jupiter’s axis is tilted by the position angle of its north pole, computed from the IAU pole, as in “Mars tonight”. The general configuration keeps Jupiter’s equator horizontal. “Events of the night” shows all the night’s events, even those not ticked in the filters; clicking a line goes to its time (mutual events: detailed animation). Outside the 2026-2027 season, the Sun and Jupiter come from DE421 tables (one point per day); the satellites are placed with the full E5 theory (Lieske; Meeus, ch. 44) and their transits, shadows and eclipses by Jupiter are computed in the page: over the 2026-2027 season this calculation matches the IMCCE times to 0.2 min (median), 3 min at most. In the past, the Great Red Spot follows the longitudes measured by JUPOS (grs_lon.txt file from Guide, Project Pluto), joined to the page’s fit; in the future it follows the current drift, to be recalibrated with new measurements. Oval BA is shown only from September 2026; mutual events and multiple transits are listed only for the 2026-2027 season. Satellite shadows on Jupiter, here and in the detailed animations, are computed as umbra and penumbra cones (the Sun spans about 6′ as seen from Jupiter) projected onto the oblate globe: each point is darkened according to the fraction of the solar disc hidden by the satellite. The shadow stretches and flattens near the edge of the disc, and the farther the satellite, the smaller the dark core and the wider the penumbra (Callisto). Jupiter’s globe also shows its phase: the thin night-side strip visible from Earth (phase angle up to about 11°, zero at the opposition of 11 February 2027), with a soft terminator due to the atmosphere; a satellite shadow fades into it near the edge. On a computer, the altitude chart sits to the right of the globe, followed by the night’s events and then the general configuration; on smartphones, these windows follow one another vertically.
+nl: <b>Jupiter vannacht</b>: close-up van de bol van Jupiter voor de gekozen nacht. De wolkenbanden zijn een vaste kaart, maar de Grote Rode Vlek, ovaal BA, de manen en hun schaduwen staan op hun berekende positie. Standaard is de bol georiënteerd zoals aan de hemel (hemelnoorden boven, oosten links): de as van Jupiter helt over de positiehoek van zijn noordpool, berekend met de IAU-pool, zoals in „Mars vannacht”. De algemene configuratie houdt de evenaar van Jupiter horizontaal. „Verschijnselen van de nacht” toont alle verschijnselen van de nacht, ook die niet aangevinkt in de filters; een klik op een regel gaat naar zijn tijdstip (onderlinge verschijnselen: gedetailleerde animatie). Buiten het seizoen 2026-2027 komen de Zon en Jupiter uit DE421-tabellen (één punt per dag); de manen worden geplaatst met de volledige E5-theorie (Lieske; Meeus, hfst. 44) en hun overgangen, schaduwen en verduisteringen door Jupiter worden in de pagina berekend: over het seizoen 2026-2027 komt deze berekening op 0,2 min (mediaan), hoogstens 3 min, overeen met de tijden van het IMCCE. In het verleden volgt de Grote Rode Vlek de door JUPOS gemeten lengtes (bestand grs_lon.txt van Guide, Project Pluto), aangesloten op de aanpassing van de pagina; in de toekomst volgt ze de huidige drift, bij te stellen met nieuwe metingen. Ovaal BA wordt pas vanaf september 2026 getoond; onderlinge verschijnselen en meervoudige overgangen worden alleen voor het seizoen 2026-2027 vermeld. De schaduwen van de manen op Jupiter, hier en in de gedetailleerde animaties, worden berekend als kern- en bijschaduwkegels (de zon is vanaf Jupiter ongeveer 6′ groot) geprojecteerd op de afgeplatte bol: elk punt wordt verduisterd naar het deel van de zonneschijf dat de maan bedekt. Bij de rand van de schijf rekt de schaduw uit en wordt hij platter, en hoe verder de maan, hoe kleiner de donkere kern en hoe breder de bijschaduw (Callisto). De bol van Jupiter toont ook zijn fase: de smalle nachtzijde die vanaf de aarde zichtbaar is (fasehoek tot ongeveer 11°, nul bij de oppositie van 11 februari 2027), met een vage terminator door de atmosfeer; de schaduw van een maan vervaagt erin bij de rand. Op een computer staat de hoogtegrafiek rechts van de globe, gevolgd door de gebeurtenissen van de nacht en daarna de algemene configuratie; op smartphones volgen deze vensters elkaar verticaal op.
+de: <b>Jupiter heute Nacht</b>: Nahaufnahme der Jupiterkugel für die gewählte Nacht. Die Wolkenbänder sind eine feste Karte, aber der Große Rote Fleck, das Oval BA, die Monde und ihre Schatten stehen an ihrer berechneten Position. Standardmäßig ist die Kugel wie am Himmel ausgerichtet (Himmelsnorden oben, Osten links): Jupiters Achse ist um den Positionswinkel seines Nordpols geneigt, berechnet mit dem IAU-Pol, wie in „Mars heute Nacht“. Die Gesamtkonfiguration hält Jupiters Äquator waagerecht. „Ereignisse der Nacht“ zeigt alle Ereignisse der Nacht, auch die in den Filtern nicht angekreuzten; ein Klick auf eine Zeile führt zu ihrer Zeit (gegenseitige Ereignisse: ausführliche Animation). Außerhalb der Saison 2026-2027 stammen Sonne und Jupiter aus DE421-Tabellen (ein Punkt pro Tag); die Monde werden mit der vollständigen Theorie E5 (Lieske; Meeus, Kap. 44) platziert, und ihre Durchgänge, Schatten und Verfinsterungen durch Jupiter werden in der Seite berechnet: Über die Saison 2026-2027 stimmt diese Rechnung im Median auf 0,2 min, höchstens 3 min, mit den Zeiten des IMCCE überein. In der Vergangenheit folgt der Große Rote Fleck den von JUPOS gemessenen Längen (Datei grs_lon.txt von Guide, Project Pluto), angeschlossen an die Anpassung der Seite; in der Zukunft folgt er der aktuellen Drift, die mit neuen Messungen nachzujustieren ist. Oval BA wird erst ab September 2026 gezeigt; gegenseitige Ereignisse und Mehrfachdurchgänge sind nur für die Saison 2026-2027 aufgeführt. Die Schatten der Monde auf Jupiter, hier und in den ausführlichen Animationen, werden als Kern- und Halbschattenkegel berechnet (die Sonne ist von Jupiter aus etwa 6′ groß), projiziert auf die abgeplattete Kugel: Jeder Punkt wird nach dem Anteil der vom Mond verdeckten Sonnenscheibe abgedunkelt. Nahe dem Scheibenrand wird der Schatten gestreckt und abgeflacht, und je weiter der Mond entfernt ist, desto kleiner der dunkle Kern und desto breiter der Halbschatten (Kallisto). Die Jupiterkugel zeigt auch ihre Phase: den schmalen, von der Erde sichtbaren Nachtstreifen (Phasenwinkel bis etwa 11°, null zur Opposition am 11. Februar 2027), mit einem durch die Atmosphäre weichen Terminator; der Schatten eines Mondes verschwimmt darin nahe dem Rand. Am Computer steht die Höhengrafik rechts vom Globus, gefolgt von den Ereignissen der Nacht und dann der Gesamtkonfiguration; auf Smartphones folgen diese Fenster untereinander.
+ja: <b>今夜の木星</b>：選んだ夜の木星を拡大表示します。雲の縞模様は固定の地図ですが、大赤斑、白斑BA、衛星とその影は計算した位置に描かれます。初期状態では空と同じ向き（天の北が上、東が左）で、木星の自転軸はIAUの極から計算した北極の位置角だけ傾いています。（「今夜の火星」と同じ）。全体配置では木星の赤道を水平にしています。「今夜の現象」には、フィルターで選んでいない現象も含め、その夜のすべての現象を表示し、行をクリックするとその時刻に移動します（相互現象は詳しいアニメーション）。2026～2027年シーズン外では、太陽と木星はDE421の表（1日1点）から求め、衛星は完全なE5理論（Lieske、Meeus 第44章）で配置し、通過・影・木星による食はページ内で計算します。2026～2027年シーズンでは、この計算はIMCCEの時刻と中央値で0.2分、最大3分以内で一致します。過去の大赤斑はJUPOSの測定経度（Guide〔Project Pluto〕のgrs_lon.txt）に従い、ページの近似式につなげています。将来は現在のドリフトに従うため、新しい測定で補正が必要です。白斑BAは2026年9月以降のみ表示し、相互現象と複数同時通過は2026～2027年シーズンのみ一覧にします。木星面に落ちる衛星の影は、ここでも詳しいアニメーションでも、本影と半影の円錐（木星から見た太陽は約6′）を扁平な球面に投影して計算します。各点は、衛星に隠される太陽面の割合に応じて暗くなります。円盤の縁に近いほど影は伸びて平たくなり、衛星が遠いほど暗い中心は小さく、半影は広くなります（カリスト）。木星の球面には位相も表示します。地球から見える細い夜側の帯（位相角は最大約11°、2027年2月11日の衝では0）で、大気のため明暗境界はぼやけています。衛星の影は縁の近くでこの帯に溶け込みます。 パソコンでは高度グラフが球面図の右にあり、その後に夜の現象、全体配置が続きます。スマートフォンではこれらの枠が縦に並びます。
+es: <b>Júpiter esta noche</b>: globo de Júpiter en primer plano para la noche elegida. Las bandas nubosas son un mapa fijo, pero la Gran Mancha Roja, el óvalo BA, los satélites y sus sombras están en su posición calculada. Por defecto, el globo está orientado como en el cielo (norte celeste arriba, este a la izquierda): el eje de Júpiter está inclinado según el ángulo de posición de su polo norte, calculado con el polo de la UAI, como en «Marte esta noche». La configuración general mantiene el ecuador de Júpiter horizontal. «Fenómenos de la noche» muestra todos los fenómenos de la noche, incluso los no marcados en los filtros; un clic en una línea lleva a su hora (fenómenos mutuos: animación detallada). Fuera de la temporada 2026-2027, el Sol y Júpiter proceden de tablas DE421 (un punto por día); los satélites se sitúan con la teoría E5 completa (Lieske; Meeus, cap. 44) y sus tránsitos, sombras y eclipses por Júpiter se calculan en la página: en la temporada 2026-2027 este cálculo coincide con las horas del IMCCE con 0,2 min de mediana, 3 min como máximo. En el pasado, la Gran Mancha Roja sigue las longitudes medidas por JUPOS (archivo grs_lon.txt de Guide, Project Pluto), enlazadas con el ajuste de la página; en el futuro sigue la deriva actual, que habrá que recalibrar con nuevas medidas. El óvalo BA solo se muestra a partir de septiembre de 2026; los fenómenos mutuos y los tránsitos múltiples solo se listan para la temporada 2026-2027. Las sombras de los satélites sobre Júpiter, aquí y en las animaciones detalladas, se calculan como conos de sombra y penumbra (el Sol mide unos 6′ visto desde Júpiter) proyectados sobre el globo achatado: cada punto se oscurece según la fracción del disco solar oculta por el satélite. Cerca del borde del disco la sombra se alarga y se aplana, y cuanto más lejos está el satélite, más pequeño es el núcleo oscuro y más ancha la penumbra (Calisto). El globo de Júpiter muestra también su fase: la estrecha franja nocturna visible desde la Tierra (ángulo de fase de hasta unos 11°, nulo en la oposición del 11 de febrero de 2027), con un terminador difuso por la atmósfera; la sombra de un satélite se funde en ella cerca del borde. En ordenador, el gráfico de altura se sitúa a la derecha del globo, seguido de los eventos de la noche y luego de la configuración general; en smartphone, estas ventanas se suceden verticalmente.
+it: <b>Giove stanotte</b>: globo di Giove in primo piano per la notte scelta. Le bande nuvolose sono una mappa fissa, ma la Grande Macchia Rossa, l’ovale BA, i satelliti e le loro ombre sono nella posizione calcolata. Per impostazione predefinita il globo è orientato come nel cielo (nord celeste in alto, est a sinistra): l’asse di Giove è inclinato dell’angolo di posizione del suo polo nord, calcolato con il polo IAU, come in «Marte stanotte». La configurazione generale mantiene l’equatore di Giove orizzontale. «Fenomeni della notte» mostra tutti i fenomeni della notte, anche quelli non selezionati nei filtri; un clic su una riga porta alla sua ora (fenomeni mutui: animazione dettagliata). Fuori dalla stagione 2026-2027, il Sole e Giove provengono da tabelle DE421 (un punto al giorno); i satelliti sono posizionati con la teoria E5 completa (Lieske; Meeus, cap. 44) e i loro transiti, ombre ed eclissi da parte di Giove sono calcolati nella pagina: sulla stagione 2026-2027 questo calcolo ritrova gli orari dell’IMCCE entro 0,2 min in mediana, 3 min al massimo. Nel passato la Grande Macchia Rossa segue le longitudini misurate da JUPOS (file grs_lon.txt di Guide, Project Pluto), raccordate all’adattamento della pagina; nel futuro segue la deriva attuale, da ricalibrare con nuove misure. L’ovale BA è mostrato solo da settembre 2026; i fenomeni mutui e i transiti multipli sono elencati solo per la stagione 2026-2027. Le ombre dei satelliti su Giove, qui e nelle animazioni dettagliate, sono calcolate come coni d’ombra e di penombra (il Sole misura circa 6′ visto da Giove) proiettati sul globo schiacciato: ogni punto è scurito secondo la frazione del disco solare nascosta dal satellite. Vicino al bordo del disco l’ombra si allunga e si appiattisce, e più il satellite è lontano, più il nucleo scuro è piccolo e la penombra ampia (Callisto). Il globo di Giove mostra anche la sua fase: la sottile striscia notturna visibile dalla Terra (angolo di fase fino a circa 11°, nullo all’opposizione dell’11 febbraio 2027), con un terminatore sfumato dovuto all’atmosfera; l’ombra di un satellite vi si fonde vicino al bordo. Sul computer il grafico dell’altezza si trova a destra del globo, seguito dagli eventi della notte e poi dalla configurazione generale; sullo smartphone queste finestre si susseguono in verticale.
+zh: <b>今夜木星</b>：所选夜晚的木星特写。云带为固定图像，但大红斑、白卵BA、卫星及其影均位于计算位置。默认情况下球面按天空方向显示（天北朝上，东在左）：木星自转轴按其北极方位角倾斜（用IAU极计算），与“今夜火星”相同。整体构型保持木星赤道水平。“当夜天象”显示当夜所有天象，包括筛选中未勾选的；点击一行可跳到其时刻（互掩互食：详细动画）。在2026—2027季节之外，太阳和木星来自DE421表（每天一点）；卫星位置采用完整的E5理论（Lieske；Meeus第44章），其凌日、影凌和木星造成的卫星食在页面中计算：在2026—2027季节，此计算与IMCCE时刻的中位差为0.2分钟，最大3分钟。过去的大红斑沿用JUPOS测得的经度（Guide〔Project Pluto〕的grs_lon.txt文件），并与页面的拟合衔接；将来则沿用当前漂移，需用新的测量重新校准。BA椭圆仅从2026年9月起显示；互掩互食和多重凌日仅列出2026—2027季节。木星上的卫星影子（此处及详细动画中）按本影和半影圆锥（从木星看太阳约6′）投影到扁球面上计算：每一点按卫星遮住太阳圆面的比例变暗。影子在圆面边缘附近被拉长并变扁；卫星越远，暗核越小、半影越宽（木卫四）。木星球面也显示其相位：从地球可见的细窄夜侧（相位角最大约11°，2027年2月11日冲日时为零），因大气而晨昏线模糊；卫星影子在边缘附近与之融合。 在电脑上，高度图位于球面图右侧，其后依次是当晚事件和总体配置；在手机上，这些窗口纵向排列。
+pt: <b>Júpiter esta noite</b>: globo de Júpiter em primeiro plano para a noite escolhida. As faixas de nuvens são um mapa fixo, mas a Grande Mancha Vermelha, a oval BA, os satélites e suas sombras estão na posição calculada. Por padrão, o globo é orientado como no céu (norte celeste em cima, leste à esquerda): o eixo de Júpiter é inclinado pelo ângulo de posição do seu polo norte, calculado com o polo da UAI, como em «Marte esta noite». A configuração geral mantém o equador de Júpiter na horizontal. «Fenômenos da noite» mostra todos os fenômenos da noite, mesmo os não marcados nos filtros; um clique numa linha leva à sua hora (fenômenos mútuos: animação detalhada). Fora da temporada 2026-2027, o Sol e Júpiter vêm de tabelas DE421 (um ponto por dia); os satélites são posicionados com a teoria E5 completa (Lieske; Meeus, cap. 44) e seus trânsitos, sombras e eclipses por Júpiter são calculados na página: na temporada 2026-2027 esse cálculo reencontra os horários do IMCCE com 0,2 min de mediana, 3 min no máximo. No passado, a Grande Mancha Vermelha segue as longitudes medidas pelo JUPOS (arquivo grs_lon.txt do Guide, Project Pluto), ligadas ao ajuste da página; no futuro, segue a deriva atual, a recalibrar com novas medidas. O oval BA só é mostrado a partir de setembro de 2026; fenômenos mútuos e trânsitos múltiplos só são listados para a temporada 2026-2027. As sombras dos satélites sobre Júpiter, aqui e nas animações detalhadas, são calculadas como cones de sombra e penumbra (o Sol mede cerca de 6′ visto de Júpiter) projetados no globo achatado: cada ponto é escurecido segundo a fração do disco solar ocultada pelo satélite. Perto da borda do disco a sombra se alonga e se achata, e quanto mais longe o satélite, menor o núcleo escuro e mais larga a penumbra (Calisto). O globo de Júpiter também mostra sua fase: a estreita faixa noturna visível da Terra (ângulo de fase de até cerca de 11°, nulo na oposição de 11 de fevereiro de 2027), com um terminador difuso devido à atmosfera; a sombra de um satélite se funde nela perto da borda. No computador, o gráfico de altura fica à direita do globo, seguido dos eventos da noite e depois da configuração geral; no smartphone, essas janelas se sucedem verticalmente.
 
 @ h:mc1
 en: <b>Animation controls</b> (event animations, “Jupiter tonight” and “Mars tonight”): <b>playback</b> — a click on the picture plays or pauses the animation, in every animated window (globe, configuration, altitude, phases, timeline; in full screen, also the list of the night’s events); a double-click switches to full screen; grabbing the time bar’s cursor pauses the animation: it follows the cursor and stays at the chosen point; keyboard: space (play / pause), ← → (back / forward), F (full screen). Animations advance at the screen’s pace, at most 60 frames per second (30 when the battery is low). <b>Zoom</b> — wheel or pinch, drag to move, buttons −, + and 1:1 (whole view): up to ×8; in “… tonight” you can also zoom out to see the whole satellite system (up to Callisto for Jupiter, Deimos for Mars), and the wheel only acts there after a click in the window or with the Ctrl key. Zooming goes towards the point aimed at and the picture stays where you put it; the 🎯 frames what is happening at the time shown: in “Jupiter tonight”, once (all ongoing events, moons and shadows); in the animation of an event, it frames it and follows it until you move the picture. <b>Pin</b> (Jupiter, bottom right of the animation): Jupiter, Io, Europa, Ganymede or Callisto stays still where it is, with Jupiter and the other moons moving around it; panning and zooming remain possible. The choice is kept when you change the time or the night in the animation and in full screen, and returns to Jupiter when another night is chosen elsewhere on the page; the animation of a mutual event pins the eclipsed or occulted moon from the start. <b>Small charts in full screen</b> — in full screen of “… tonight”, the altitude with the conditions and the events of the night (Mars: features and aurorae) stay visible at the top left, with the time bar; a click or a drag there sets the time, a click on a small event goes to its start, without zooming; the ▤ button hides or shows them and stays in the same place (hidden by default on a smartphone in portrait). Jupiter and Mars then open slightly shifted to the right. In full screen, the Phobos and Deimos view is always at the bottom right. <b>Full screen</b> — ⤢ button on each window; the picture follows the phone’s orientation, and on Android the ↻ button locks or releases it; on iPhone, Safari’s address bar stays visible unless the page has been added to the home screen. In event animations, a click on the time lets you set it to the second with ▲ ▼, within the limits of the animation; the event information is shown below the time bar.
@@ -6757,14 +6748,14 @@ zh: <b>动画操作</b>（天象动画、“今夜木星”和“今夜火星”
 pt: <b>Comandos das animações</b> (animações dos fenómenos, «Júpiter esta noite» e «Marte esta noite»): <b>reprodução</b> — um clique na imagem inicia ou pausa a animação, em todas as janelas animadas (globo, configuração, altura, fases, cronologia; em ecrã inteiro, também a lista dos fenómenos da noite); um duplo clique passa a ecrã inteiro; ao agarrar o cursor da barra de tempo, a animação entra em pausa: acompanha o cursor e fica no ponto escolhido; teclado: espaço (reproduzir / pausa), ← → (recuar / avançar), F (ecrã inteiro). As animações avançam ao ritmo do ecrã, no máximo 60 imagens por segundo (30 com a bateria fraca). <b>Zoom</b> — roda ou gesto de pinça, arrastar para deslocar, botões −, + e 1:1 (vista inteira): até ×8; em «… esta noite» também é possível afastar até ver todo o sistema de satélites (até Calisto para Júpiter, Deimos para Marte), e a roda só atua ali depois de um clique na janela ou com a tecla Ctrl. O zoom faz-se em direção ao ponto indicado e a imagem fica onde é colocada; o botão 🎯 enquadra o que acontece à hora mostrada: em «Júpiter esta noite», uma só vez (todos os fenômenos em curso, satélites e sombras); na animação de um fenômeno, enquadra-o e segue-o até se deslocar a imagem. <b>Fixar</b> (Júpiter, em baixo à direita da animação): Júpiter, Io, Europa, Ganimedes ou Calisto fica imóvel onde está, com Júpiter e os outros satélites a mover-se à volta; ainda é possível deslocar e ampliar. A escolha mantém-se ao mudar a hora ou a noite na animação e em tela cheia, e volta a Júpiter quando se escolhe outra noite noutra parte da página; a animação de um fenômeno mútuo fixa desde o início o satélite eclipsado ou ocultado. <b>Pequenos gráficos em tela cheia</b> — em tela cheia de «… esta noite», a altura com as condições e os fenômenos da noite (Marte: formações e auroras) continuam visíveis em cima à esquerda, com a barra da hora; um clique ou um arrasto define aí a hora, um clique num pequeno fenômeno vai ao seu início, sem zoom; o botão ▤ oculta-os ou mostra-os e fica no mesmo lugar (ocultos por padrão num smartphone na vertical). Júpiter e Marte abrem então ligeiramente deslocados para a direita. Em tela cheia, a vista de Fobos e Deimos fica sempre em baixo à direita. <b>Ecrã inteiro</b> — botão ⤢ em cada janela; a imagem segue a orientação do telemóvel, e no Android o botão ↻ bloqueia-a ou liberta-a; no iPhone, a barra de endereços do Safari continua visível, exceto se a página tiver sido adicionada ao ecrã principal. Nas animações dos fenómenos, um clique na hora permite ajustá-la ao segundo com ▲ ▼, dentro dos limites da animação; a informação do fenómeno aparece por baixo da barra de tempo.
 
 @ h:mc2
-en: <b>Time bar of “… tonight”</b>: <b>nights and dates</b> — ‹ › arrows to change night, date field, ■ to stop and go back to the start; clicking the date and time to the right of the bar (also in full screen) lets you set the exact date and time, to the second: the ▲ ▼ arrows above and below each field (or ↑ ↓ on the keyboard, ← → to change field) step it forward or back and the picture follows at once; typed digits apply with Enter. Dates can be chosen from 1 January 2016 to 31 December 2035. When another night is chosen, the title becomes “evening of …” and “↺ Tonight” returns to the current night. <b>Range</b> — the bar covers the planet’s observing period, whose start and end depend on the “Sun below” setting in the Observing settings (0° Sun set, −6° or −12°); the “◐ 24 h” button extends it to the 24 hours from noon to noon, and “◐ Jupiter observable” (or “◐ Mars observable”) goes back to it. The 24 h range turns on by itself when the chosen time or real time falls outside the observing period. If real time is running outside the observing period, a click on “◐ Jupiter observable” (or “◐ Mars observable”) stops it and moves playback to the start of the next observing period. The bar’s colour shows the planet observable (yellow), up but too low or in daylight (grey) or below the horizon (dark). In the observing period, playback stops at the end of the night; in the 24 h range, it carries on at noon into the next night, whose date lights up briefly. <b>Speed</b> — from ×½ to ×4, in simulated time (×1: 36 minutes per second for Jupiter, 48 for Mars). “Real speed” plays one second of animation per real second, from any moment (also in event animations). The “● Now” button ties the animation to the clock, at any hour, day or night: it starts by itself when the planet is up as the page opens or rises during the visit (unless a date was chosen), and stops as soon as you pause, move the time bar or change night; the displayed time then notes when the Sun is up or the planet is below the horizon. <b>Address and link</b> — the page address follows the night and time shown: reloading keeps the chosen date, and the “🔗 Link” button copies this address to share it. When switching between Jupiter and Mars, each planet comes back to the night and time it was left at; opening the page anew starts from the current night. <b>Setting the time in the charts</b> — in “Altitude of … above the horizon”, in “Events of the night” and in “Conditions tonight”, a click moves the animation to the clicked time and a horizontal drag scrolls it (on a touch screen, a vertical drag scrolls the page); in “Events of the night”, a click on an event (bar, marker or name) opens its detailed animation. A yellow bar shows the animation time in “Conditions tonight”.
-nl: <b>Tijdbalk van „… vannacht”</b>: <b>nachten en data</b> — pijlen ‹ › om van nacht te wisselen, datumveld, ■ om te stoppen en terug te gaan naar het begin; een klik op de datum en het tijdstip rechts van de balk (ook op volledig scherm) laat toe de exacte datum en tijd te kiezen, tot op de seconde: de pijlen ▲ ▼ boven en onder elk vak (of ↑ ↓ op het toetsenbord, ← → om van vak te wisselen) zetten het stap voor stap vooruit of achteruit en het beeld volgt meteen; getypte cijfers gelden na Enter. Data kunnen gekozen worden van 1 januari 2016 tot 31 december 2035. Wanneer een andere nacht gekozen is, wordt de titel „avond van …” en brengt „↺ Vannacht” terug naar de huidige nacht. <b>Bereik</b> — de balk beslaat de waarneemperiode van de planeet, waarvan begin en einde afhangen van de instelling „Zon onder” in de Waarneeminstellingen (0° Zon onder, −6° of −12°); de knop „◐ 24 h” breidt hem uit tot de 24 uur van middag tot middag, en „◐ Jupiter waarneembaar” (of „◐ Mars waarneembaar”) keert terug. Het 24-uursbereik schakelt vanzelf in als het gekozen tijdstip of de realtime buiten de waarneemperiode valt. Loopt de realtime buiten de waarneemperiode, dan stopt een klik op „◐ Jupiter waarneembaar” (of „◐ Mars waarneembaar”) die en zet het afspelen op het begin van de volgende waarneemperiode. De kleur van de balk toont de planeet waarneembaar (geel), op maar te laag of overdag (grijs) of onder de horizon (donker). In de waarneemperiode stopt het afspelen aan het einde van de nacht; in het 24-uursbereik loopt het om middag door in de volgende nacht, waarvan de datum even oplicht. <b>Snelheid</b> — van ×½ tot ×4, in gesimuleerde tijd (×1: 36 minuten per seconde voor Jupiter, 48 voor Mars). „Echte snelheid” speelt één seconde animatie per echte seconde af, vanaf elk moment (ook in de animaties van verschijnselen). De knop „● Nu” koppelt de animatie aan de klok, op elk uur, dag en nacht: ze start vanzelf als de planeet op is bij het openen van de pagina of opkomt tijdens het bezoek (tenzij een datum gekozen is), en stopt zodra je pauzeert, de tijdbalk verschuift of van nacht wisselt; de getoonde tijd vermeldt dan wanneer de zon op is of de planeet onder de horizon staat. <b>Adres en link</b> — het adres van de pagina volgt de getoonde nacht en tijd: herladen behoudt de gekozen datum, en de knop „🔗 Link” kopieert dit adres om te delen. Bij het wisselen tussen Jupiter en Mars keert elke planeet terug naar de nacht en het tijdstip waarop ze werd achtergelaten; een nieuwe opening van de pagina begint bij de huidige nacht. <b>De tijd instellen in de grafieken</b> — in „Hoogte van … boven de horizon”, in „Verschijnselen van de nacht” en in „Omstandigheden vannacht” zet een klik de animatie op het aangeklikte tijdstip en laat horizontaal slepen haar verschuiven (op een aanraakscherm schuift verticaal slepen de pagina); in „Verschijnselen van de nacht” opent een klik op een verschijnsel (balk, markering of naam) de gedetailleerde animatie. Een gele balk toont het tijdstip van de animatie in „Omstandigheden vannacht”.
-de: <b>Zeitleiste von „… heute Nacht“</b>: <b>Nächte und Daten</b> — Pfeile ‹ › zum Wechseln der Nacht, Datumsfeld, ■ zum Anhalten und Zurückkehren zum Anfang; ein Klick auf Datum und Uhrzeit rechts der Leiste (auch im Vollbild) erlaubt, Datum und Uhrzeit sekundengenau festzulegen: Die Pfeile ▲ ▼ über und unter jedem Feld (oder ↑ ↓ auf der Tastatur, ← → zum Feldwechsel) schalten es schrittweise vor oder zurück, und das Bild folgt sofort; getippte Ziffern gelten nach der Eingabetaste. Wählbar sind Daten zwischen dem 1. Januar 2016 und dem 31. Dezember 2035. Ist eine andere Nacht gewählt, lautet der Titel „Abend des …“, und „↺ Heute Nacht“ führt zur aktuellen Nacht zurück. <b>Bereich</b> — die Leiste umfasst den Beobachtungszeitraum des Planeten, dessen Beginn und Ende von der Einstellung „Sonne unter“ in den Beobachtungseinstellungen abhängen (0° Sonne untergegangen, −6° oder −12°); die Schaltfläche „◐ 24 h“ erweitert ihn auf die 24 Stunden von Mittag bis Mittag, und „◐ Jupiter beobachtbar“ (oder „◐ Mars beobachtbar“) kehrt zurück. Der 24-Stunden-Bereich schaltet sich selbst ein, wenn die gewählte Uhrzeit oder die Echtzeit außerhalb des Beobachtungszeitraums liegt. Läuft die Echtzeit außerhalb des Beobachtungszeitraums, beendet ein Klick auf „◐ Jupiter beobachtbar“ (oder „◐ Mars beobachtbar“) sie und setzt die Wiedergabe an den Anfang des nächsten Beobachtungszeitraums. Die Farbe der Leiste zeigt den Planeten beobachtbar (gelb), aufgegangen, aber zu tief oder am Tag (grau) oder unter dem Horizont (dunkel). Im Beobachtungszeitraum endet die Wiedergabe am Ende der Nacht; im 24-Stunden-Bereich läuft sie mittags in die nächste Nacht weiter, deren Datum kurz aufleuchtet. <b>Geschwindigkeit</b> — von ×½ bis ×4, in simulierter Zeit (×1: 36 Minuten pro Sekunde für Jupiter, 48 für Mars). „Echtzeit-Tempo“ spielt eine Sekunde Animation pro echter Sekunde ab, ab jedem beliebigen Zeitpunkt (auch in den Animationen der Ereignisse). Die Schaltfläche „● Jetzt“ koppelt die Animation an die Uhr, zu jeder Stunde, bei Tag und Nacht: Sie startet von selbst, wenn der Planet beim Öffnen der Seite über dem Horizont steht oder während des Besuchs aufgeht (außer wenn ein Datum gewählt wurde), und endet, sobald man pausiert, die Zeitleiste verschiebt oder die Nacht wechselt; die angezeigte Zeit vermerkt dann, wenn die Sonne aufgegangen oder der Planet unter dem Horizont ist. <b>Adresse und Link</b> — die Adresse der Seite folgt der angezeigten Nacht und Uhrzeit: Ein Neuladen behält das gewählte Datum, und die Schaltfläche „🔗 Link“ kopiert diese Adresse zum Teilen. Beim Wechsel zwischen Jupiter und Mars kehrt jeder Planet zu der Nacht und Uhrzeit zurück, bei der man ihn verlassen hat; ein erneutes Öffnen der Seite beginnt mit der aktuellen Nacht. <b>Zeit in den Diagrammen einstellen</b> — in „Höhe von … über dem Horizont“, in „Ereignisse der Nacht“ und in „Bedingungen heute Nacht“ setzt ein Klick die Animation auf die angeklickte Zeit, waagerechtes Ziehen lässt sie laufen (auf einem Touchscreen scrollt senkrechtes Ziehen die Seite); in „Ereignisse der Nacht“ öffnet ein Klick auf ein Ereignis (Balken, Marke oder Name) dessen ausführliche Animation. Ein gelber Balken zeigt die Animationszeit in „Bedingungen heute Nacht“.
-ja: <b>「今夜の…」の時間バー</b>：<b>夜と日付</b>—‹ › で夜を切り替え、日付欄、■ で停止して最初に戻ります。バー右の日付と時刻をクリックすると（全画面でも）、正確な日付と時刻を秒単位で設定できます。各欄の上下の ▲ ▼（キーボードでは ↑ ↓、欄の移動は ← →）で一段ずつ進めたり戻したりでき、画像もすぐに追従します。入力した数字は Enter で反映されます。2016年1月1日から2035年12月31日までの日付を選べます。別の夜を選ぶと見出しが「…の夜」に変わり、「↺ 今夜」で今夜に戻ります。<b>範囲</b>—バーは惑星の観測可能な時間帯を表し、その始まりと終わりは観測設定の「太陽の高度」（0° 日没後、−6°、−12°）で決まります。「◐ 24 h」ボタンで正午から正午までの24時間に広げ、「◐ 木星が観測可能な時間」（または「◐ 火星観測可能」）で元に戻ります。選んだ時刻やリアルタイムが観測可能な時間帯の外にあると、24時間の範囲が自動的にオンになります。リアルタイムが観測可能な時間帯の外で動いているときに「◐ 木星が観測可能な時間」（または「◐ 火星観測可能」）を押すと、リアルタイムを止め、次の観測可能な時間帯の始まりから再生します。バーの色は、惑星が観測可能（黄）、昇っているが低すぎるか昼間（灰）、地平線下（暗）を示します。観測可能な時間帯では夜の終わりで再生が止まり、24時間の範囲では正午に次の夜へ続き、その日付が一瞬光ります。<b>速度</b>—×½〜×4、シミュレーション時間で表します（×1：木星は毎秒36分、火星は48分）。「実速度」では、任意の時刻から実時間 1 秒につきアニメーション 1 秒で再生します（現象のアニメーションでも使えます）。「● 現在」ボタンを押すと、昼夜を問わずいつでもアニメーションを時計に合わせます。ページを開いたときに惑星が昇っていれば、または閲覧中に昇れば自動的に始まり（日付を選んだ場合を除く）、一時停止、時間バーの操作、夜の切り替えで止まります。表示時刻には太陽が出ていることや惑星が地平線下にあることが示されます。<b>アドレスとリンク</b>—ページのアドレスは表示中の夜と時刻に合わせて変わるため、再読み込みしても選んだ日付が保たれます。「🔗 リンク」ボタンでこのアドレスをコピーして共有できます。木星と火星を切り替えると、それぞれの惑星は前に表示していた夜と時刻に戻ります。ページを新たに開くと今夜から始まります。 <b>グラフで時刻を合わせる</b>—「…の地平高度」「今夜の現象」「今夜の観測条件」では、クリックした時刻にアニメーションを移動し、横にドラッグすると時刻が進みます（タッチ画面では縦のドラッグでページがスクロールします）。「今夜の現象」では現象（バー、目印、名前）をクリックすると詳しいアニメーションが開きます。「今夜の観測条件」では黄色の線がアニメーションの時刻を示します。
-es: <b>Barra de tiempo de «… esta noche»</b>: <b>noches y fechas</b> — flechas ‹ › para cambiar de noche, campo de fecha, ■ para detener y volver al inicio; un clic en la fecha y la hora, a la derecha de la barra (también en pantalla completa), permite elegir la fecha y la hora exactas, al segundo: las flechas ▲ ▼ encima y debajo de cada casilla (o ↑ ↓ en el teclado, ← → para cambiar de casilla) la hacen avanzar o retroceder paso a paso y la imagen sigue al instante; las cifras tecleadas se aplican con Intro. Se pueden elegir fechas del 1 de enero de 2016 al 31 de diciembre de 2035. Cuando se elige otra noche, el título pasa a «noche del …» y «↺ Esta noche» vuelve a la noche actual. <b>Rango</b> — la barra abarca el periodo de observación del planeta, cuyo inicio y fin dependen del ajuste «Sol por debajo de» de los Parámetros de observación (0° Sol puesto, −6° o −12°); el botón «◐ 24 h» lo amplía a las 24 horas de mediodía a mediodía, y «◐ Júpiter observable» (o «◐ Marte observable») vuelve a él. El rango de 24 h se activa solo cuando la hora elegida o el tiempo real quedan fuera del periodo de observación. Si el tiempo real corre fuera del periodo de observación, un clic en «◐ Júpiter observable» (o «◐ Marte observable») lo detiene y lleva la reproducción al inicio del siguiente periodo de observación. El color de la barra indica el planeta observable (amarillo), sobre el horizonte pero demasiado bajo o de día (gris) o bajo el horizonte (oscuro). En el periodo de observación, la reproducción se detiene al final de la noche; en el rango de 24 h, continúa a mediodía en la noche siguiente, cuya fecha se ilumina brevemente. <b>Velocidad</b> — de ×½ a ×4, en tiempo simulado (×1: 36 minutos por segundo para Júpiter, 48 para Marte). «Velocidad real» reproduce un segundo de animación por cada segundo real, desde cualquier momento (también en las animaciones de los fenómenos). El botón «● Ahora» ajusta la animación al reloj, a cualquier hora, de día o de noche: arranca sola si el planeta está sobre el horizonte al abrir la página o sale durante la visita (salvo si se eligió una fecha), y se detiene al pausar, mover la barra de tiempo o cambiar de noche; la hora mostrada indica entonces si el Sol está sobre el horizonte o el planeta bajo el horizonte. <b>Dirección y enlace</b> — la dirección de la página sigue la noche y la hora mostradas: al recargar se conserva la fecha elegida, y el botón «🔗 Enlace» copia esta dirección para compartirla. Al pasar de Júpiter a Marte y viceversa, cada planeta vuelve a la noche y la hora en que se dejó; al abrir de nuevo la página se parte de la noche actual. <b>Ajustar la hora en los gráficos</b> — en «Altura de … sobre el horizonte», en «Fenómenos de la noche» y en «Condiciones esta noche», un clic lleva la animación a la hora pulsada y un arrastre horizontal la hace avanzar (en pantalla táctil, un arrastre vertical desplaza la página); en «Fenómenos de la noche», un clic sobre un fenómeno (barra, marca o nombre) abre su animación detallada. Una barra amarilla muestra la hora de la animación en «Condiciones esta noche».
-it: <b>Barra del tempo di «… stanotte»</b>: <b>notti e date</b> — frecce ‹ › per cambiare notte, campo della data, ■ per fermare e tornare all’inizio; un clic su data e ora, a destra della barra (anche a schermo intero), permette di scegliere data e ora esatte, al secondo: le frecce ▲ ▼ sopra e sotto ogni casella (o ↑ ↓ da tastiera, ← → per cambiare casella) la fanno avanzare o arretrare passo a passo e l’immagine segue subito; le cifre digitate si applicano con Invio. Si possono scegliere date dal 1° gennaio 2016 al 31 dicembre 2035. Quando si sceglie un’altra notte, il titolo diventa «sera del …» e «↺ Stanotte» riporta alla notte in corso. <b>Intervallo</b> — la barra copre il periodo di osservazione del pianeta, il cui inizio e fine dipendono dall’impostazione «Sole sotto» dei Parametri di osservazione (0° Sole tramontato, −6° o −12°); il pulsante «◐ 24 h» lo estende alle 24 ore da mezzogiorno a mezzogiorno, e «◐ Giove osservabile» (o «◐ Marte osservabile») vi ritorna. L’intervallo di 24 ore si attiva da solo quando l’ora scelta o il tempo reale escono dal periodo di osservazione. Se il tempo reale scorre fuori dal periodo di osservazione, un clic su «◐ Giove osservabile» (o «◐ Marte osservabile») lo ferma e porta la riproduzione all’inizio del periodo di osservazione successivo. Il colore della barra indica il pianeta osservabile (giallo), sorto ma troppo basso o di giorno (grigio) o sotto l’orizzonte (scuro). Nel periodo di osservazione la riproduzione si ferma alla fine della notte; nell’intervallo di 24 ore prosegue a mezzogiorno nella notte successiva, la cui data si illumina brevemente. <b>Velocità</b> — da ×½ a ×4, in tempo simulato (×1: 36 minuti al secondo per Giove, 48 per Marte). «Velocità reale» riproduce un secondo di animazione per ogni secondo reale, da qualsiasi momento (anche nelle animazioni dei fenomeni). Il pulsante «● Adesso» aggancia l’animazione all’orologio, a qualsiasi ora, di giorno come di notte: parte da sola se il pianeta è sopra l’orizzonte all’apertura della pagina o sorge durante la visita (salvo se è stata scelta una data), e si ferma appena si mette in pausa, si sposta la barra del tempo o si cambia notte; l’ora mostrata segnala allora il Sole alto o il pianeta sotto l’orizzonte. <b>Indirizzo e link</b> — l’indirizzo della pagina segue la notte e l’ora mostrate: un ricaricamento conserva la data scelta, e il pulsante «🔗 Link» copia questo indirizzo per condividerlo. Passando da Giove a Marte e viceversa, ogni pianeta ritrova la notte e l’ora in cui era stato lasciato; una nuova apertura della pagina riparte dalla notte in corso. <b>Regolare l’ora nei grafici</b> — in «Altezza di … sull’orizzonte», in «Fenomeni della notte» e in «Condizioni stanotte», un clic porta l’animazione all’ora cliccata e un trascinamento orizzontale la fa scorrere (su schermo tattile, un trascinamento verticale fa scorrere la pagina); in «Fenomeni della notte», un clic su un fenomeno (barra, segno o nome) apre la sua animazione dettagliata. Una barra gialla mostra l’ora dell’animazione in «Condizioni stanotte».
-zh: <b>“今晚的…”的时间条</b>：<b>夜晚和日期</b>——用‹ ›切换夜晚，日期栏，■停止并回到开头；单击时间条右侧的日期和时间（全屏时也可），可以设置精确到秒的日期和时间：每格上下的 ▲ ▼（或键盘 ↑ ↓，用 ← → 切换格子）可逐步前进或后退，画面随即更新；输入的数字按回车生效。可选择2016年1月1日至2035年12月31日的日期。选择其他夜晚时，标题变为“……晚上”，“↺ 今夜”可回到当前夜晚。<b>范围</b>——时间条覆盖行星的可观测时段，其开始和结束取决于观测设置中的“太阳低于”（0° 日落后、−6° 或 −12°）；“◐ 24 h”按钮将其扩展为从中午到中午的24小时，“◐ 木星可观测时段”（或“◐ 火星可观测”）则返回可观测时段。当所选时间或实时超出可观测时段时，24小时范围会自动开启。若实时在可观测时段之外运行，点击“◐ 木星可观测时段”（或“◐ 火星可观测”）会停止实时，并将播放移到下一个可观测时段的开始。时间条的颜色表示：行星可观测（黄色）、已升起但太低或在白天（灰色）、在地平线以下（深色）。在可观测时段内，播放到夜晚结束时停止；在24小时范围内，播放到中午会继续进入下一夜，其日期会短暂高亮。<b>速度</b>——×½至×4，以模拟时间计（×1：木星每秒36分钟，火星48分钟）。“真实速度”从任意时刻起按真实 1 秒播放 1 秒动画（天象动画中也可使用）。“● 现在”按钮会让动画与时钟同步，白天黑夜任何时刻均可：若打开页面时行星已升起或在浏览期间升起，会自动开始（选择了日期时除外），一旦暂停、拖动时间条或切换夜晚即停止；显示的时间会注明太阳已升起或行星在地平线以下。<b>地址和链接</b>——页面地址随显示的夜晚和时刻变化：刷新后仍保留所选日期，“🔗 链接”按钮可复制该地址以便分享。在木星和火星之间切换时，每颗行星都会回到离开时的夜晚和时刻；重新打开页面则从当前夜晚开始。 <b>在图表中设置时刻</b>——在“…的地平高度”“当夜天象”和“今夜的观测条件”中，点击可将动画移到所点时刻，水平拖动可让时间滚动（触摸屏上竖直拖动则滚动页面）；在“当夜天象”中，点击某个天象（条、标记或名称）会打开其详细动画。“今夜的观测条件”中的黄色竖线表示动画的时刻。
-pt: <b>Barra de tempo de «… esta noite»</b>: <b>noites e datas</b> — setas ‹ › para mudar de noite, campo de data, ■ para parar e voltar ao início; um clique na data e na hora, à direita da barra (também em ecrã inteiro), permite escolher a data e a hora exatas, ao segundo: as setas ▲ ▼ acima e abaixo de cada casa (ou ↑ ↓ no teclado, ← → para mudar de casa) fazem-na avançar ou recuar passo a passo e a imagem acompanha de imediato; os algarismos digitados aplicam-se com Enter. É possível escolher datas de 1º de janeiro de 2016 a 31 de dezembro de 2035. Quando outra noite é escolhida, o título passa a «noite de …» e «↺ Esta noite» volta à noite atual. <b>Intervalo</b> — a barra cobre o período de observação do planeta, cujo início e fim dependem da configuração «Sol abaixo de» dos Parâmetros de observação (0° Sol posto, −6° ou −12°); o botão «◐ 24 h» alarga-o às 24 horas de meio-dia a meio-dia, e «◐ Júpiter observável» (ou «◐ Marte observável») volta a ele. O intervalo de 24 h ativa-se sozinho quando a hora escolhida ou o tempo real saem do período de observação. Se o tempo real estiver a correr fora do período de observação, um clique em «◐ Júpiter observável» (ou «◐ Marte observável») para-o e leva a reprodução ao início do período de observação seguinte. A cor da barra indica o planeta observável (amarelo), acima do horizonte mas baixo demais ou de dia (cinzento) ou abaixo do horizonte (escuro). No período de observação, a reprodução para no fim da noite; no intervalo de 24 h, continua ao meio-dia na noite seguinte, cuja data se ilumina brevemente. <b>Velocidade</b> — de ×½ a ×4, em tempo simulado (×1: 36 minutos por segundo para Júpiter, 48 para Marte). «Velocidade real» reproduz um segundo de animação por cada segundo real, a partir de qualquer momento (também nas animações dos fenómenos). O botão «● Agora» acerta a animação pelo relógio, a qualquer hora, de dia ou de noite: começa sozinha se o planeta estiver acima do horizonte ao abrir a página ou nascer durante a visita (exceto se tiver sido escolhida uma data), e para assim que se pausa, se move a barra de tempo ou se muda de noite; a hora mostrada indica então o Sol acima do horizonte ou o planeta abaixo do horizonte. <b>Endereço e link</b> — o endereço da página acompanha a noite e a hora mostradas: recarregar mantém a data escolhida, e o botão «🔗 Link» copia este endereço para o partilhar. Ao passar de Júpiter para Marte e vice-versa, cada planeta volta à noite e à hora em que foi deixado; uma nova abertura da página começa pela noite atual. <b>Ajustar a hora nos gráficos</b> — em «Altura de … acima do horizonte», em «Fenômenos da noite» e em «Condições esta noite», um clique leva a animação à hora clicada e um arrasto horizontal fá-la avançar (numa tela sensível ao toque, um arrasto vertical desloca a página); em «Fenômenos da noite», um clique num fenômeno (barra, marca ou nome) abre a sua animação detalhada. Uma barra amarela mostra a hora da animação em «Condições esta noite».
+en: <b>Time bar of “… tonight”</b>: <b>nights and dates</b> — ‹ › arrows to change night, date field, ■ to stop and go back to the start; clicking the date and time to the right of the bar (also in full screen) lets you set the exact date and time, to the second: the ▲ ▼ arrows above and below each field (or ↑ ↓ on the keyboard, ← → to change field) step it forward or back and the picture follows at once; typed digits apply with Enter. Dates can be chosen from 1 January 2016 to 31 December 2035. When another night is chosen, the title becomes “evening of …” and “↺ Tonight” returns to the current night. <b>Range</b> — the bar covers the planet’s observing period, whose start and end depend on the “Sun below” setting in the Observing settings (0° Sun set, −6° or −12°); the “◐ 24 h” button extends it to the 24 hours from noon to noon, and “◐ Jupiter observable” (or “◐ Mars observable”) goes back to it. The 24 h range turns on by itself when the chosen time or real time falls outside the observing period. If real time is running outside the observing period, a click on “◐ Jupiter observable” (or “◐ Mars observable”) stops it and moves playback to the start of the next observing period. The bar’s colour shows the planet observable (yellow), up but too low or in daylight (grey) or below the horizon (dark). In the observing period, playback stops at the end of the night; in the 24 h range, it carries on at noon into the next night, whose date lights up briefly. <b>Speed</b> — from ×½ to ×4, in simulated time (×1: 36 minutes per second for Jupiter, 48 for Mars). “Real speed” plays one second of animation per real second, from any moment (also in event animations). The “● Now” button ties the animation to the clock, at any hour, day or night: it starts by itself when the planet is up as the page opens or rises during the visit (unless a date was chosen), and stops as soon as you pause, move the time bar or change night; the displayed time then notes when the Sun is up or the planet is below the horizon. <b>Address and link</b> — the page address follows the night and time shown: reloading keeps the chosen date, and the “🔗 Link” button copies this address to share it. When switching between Jupiter and Mars, each planet comes back to the night and time it was left at; opening the page anew starts from the current night. <b>Setting the time in the charts</b> — in “Altitude of … above the horizon”, in “Events of the night” and in “Conditions tonight”, a click moves the animation to the clicked time and a horizontal drag scrolls it (on a touch screen, a vertical drag scrolls the page); in “Events of the night”, a click on an event (bar, marker or name) goes to its time, and opens the detailed animation for mutual events. A yellow bar shows the animation time in “Conditions tonight”.
+nl: <b>Tijdbalk van „… vannacht”</b>: <b>nachten en data</b> — pijlen ‹ › om van nacht te wisselen, datumveld, ■ om te stoppen en terug te gaan naar het begin; een klik op de datum en het tijdstip rechts van de balk (ook op volledig scherm) laat toe de exacte datum en tijd te kiezen, tot op de seconde: de pijlen ▲ ▼ boven en onder elk vak (of ↑ ↓ op het toetsenbord, ← → om van vak te wisselen) zetten het stap voor stap vooruit of achteruit en het beeld volgt meteen; getypte cijfers gelden na Enter. Data kunnen gekozen worden van 1 januari 2016 tot 31 december 2035. Wanneer een andere nacht gekozen is, wordt de titel „avond van …” en brengt „↺ Vannacht” terug naar de huidige nacht. <b>Bereik</b> — de balk beslaat de waarneemperiode van de planeet, waarvan begin en einde afhangen van de instelling „Zon onder” in de Waarneeminstellingen (0° Zon onder, −6° of −12°); de knop „◐ 24 h” breidt hem uit tot de 24 uur van middag tot middag, en „◐ Jupiter waarneembaar” (of „◐ Mars waarneembaar”) keert terug. Het 24-uursbereik schakelt vanzelf in als het gekozen tijdstip of de realtime buiten de waarneemperiode valt. Loopt de realtime buiten de waarneemperiode, dan stopt een klik op „◐ Jupiter waarneembaar” (of „◐ Mars waarneembaar”) die en zet het afspelen op het begin van de volgende waarneemperiode. De kleur van de balk toont de planeet waarneembaar (geel), op maar te laag of overdag (grijs) of onder de horizon (donker). In de waarneemperiode stopt het afspelen aan het einde van de nacht; in het 24-uursbereik loopt het om middag door in de volgende nacht, waarvan de datum even oplicht. <b>Snelheid</b> — van ×½ tot ×4, in gesimuleerde tijd (×1: 36 minuten per seconde voor Jupiter, 48 voor Mars). „Echte snelheid” speelt één seconde animatie per echte seconde af, vanaf elk moment (ook in de animaties van verschijnselen). De knop „● Nu” koppelt de animatie aan de klok, op elk uur, dag en nacht: ze start vanzelf als de planeet op is bij het openen van de pagina of opkomt tijdens het bezoek (tenzij een datum gekozen is), en stopt zodra je pauzeert, de tijdbalk verschuift of van nacht wisselt; de getoonde tijd vermeldt dan wanneer de zon op is of de planeet onder de horizon staat. <b>Adres en link</b> — het adres van de pagina volgt de getoonde nacht en tijd: herladen behoudt de gekozen datum, en de knop „🔗 Link” kopieert dit adres om te delen. Bij het wisselen tussen Jupiter en Mars keert elke planeet terug naar de nacht en het tijdstip waarop ze werd achtergelaten; een nieuwe opening van de pagina begint bij de huidige nacht. <b>De tijd instellen in de grafieken</b> — in „Hoogte van … boven de horizon”, in „Verschijnselen van de nacht” en in „Omstandigheden vannacht” zet een klik de animatie op het aangeklikte tijdstip en laat horizontaal slepen haar verschuiven (op een aanraakscherm schuift verticaal slepen de pagina); in „Verschijnselen van de nacht” gaat een klik op een verschijnsel (balk, markering of naam) naar zijn tijdstip, en opent hij voor onderlinge verschijnselen de gedetailleerde animatie. Een gele balk toont het tijdstip van de animatie in „Omstandigheden vannacht”.
+de: <b>Zeitleiste von „… heute Nacht“</b>: <b>Nächte und Daten</b> — Pfeile ‹ › zum Wechseln der Nacht, Datumsfeld, ■ zum Anhalten und Zurückkehren zum Anfang; ein Klick auf Datum und Uhrzeit rechts der Leiste (auch im Vollbild) erlaubt, Datum und Uhrzeit sekundengenau festzulegen: Die Pfeile ▲ ▼ über und unter jedem Feld (oder ↑ ↓ auf der Tastatur, ← → zum Feldwechsel) schalten es schrittweise vor oder zurück, und das Bild folgt sofort; getippte Ziffern gelten nach der Eingabetaste. Wählbar sind Daten zwischen dem 1. Januar 2016 und dem 31. Dezember 2035. Ist eine andere Nacht gewählt, lautet der Titel „Abend des …“, und „↺ Heute Nacht“ führt zur aktuellen Nacht zurück. <b>Bereich</b> — die Leiste umfasst den Beobachtungszeitraum des Planeten, dessen Beginn und Ende von der Einstellung „Sonne unter“ in den Beobachtungseinstellungen abhängen (0° Sonne untergegangen, −6° oder −12°); die Schaltfläche „◐ 24 h“ erweitert ihn auf die 24 Stunden von Mittag bis Mittag, und „◐ Jupiter beobachtbar“ (oder „◐ Mars beobachtbar“) kehrt zurück. Der 24-Stunden-Bereich schaltet sich selbst ein, wenn die gewählte Uhrzeit oder die Echtzeit außerhalb des Beobachtungszeitraums liegt. Läuft die Echtzeit außerhalb des Beobachtungszeitraums, beendet ein Klick auf „◐ Jupiter beobachtbar“ (oder „◐ Mars beobachtbar“) sie und setzt die Wiedergabe an den Anfang des nächsten Beobachtungszeitraums. Die Farbe der Leiste zeigt den Planeten beobachtbar (gelb), aufgegangen, aber zu tief oder am Tag (grau) oder unter dem Horizont (dunkel). Im Beobachtungszeitraum endet die Wiedergabe am Ende der Nacht; im 24-Stunden-Bereich läuft sie mittags in die nächste Nacht weiter, deren Datum kurz aufleuchtet. <b>Geschwindigkeit</b> — von ×½ bis ×4, in simulierter Zeit (×1: 36 Minuten pro Sekunde für Jupiter, 48 für Mars). „Echtzeit-Tempo“ spielt eine Sekunde Animation pro echter Sekunde ab, ab jedem beliebigen Zeitpunkt (auch in den Animationen der Ereignisse). Die Schaltfläche „● Jetzt“ koppelt die Animation an die Uhr, zu jeder Stunde, bei Tag und Nacht: Sie startet von selbst, wenn der Planet beim Öffnen der Seite über dem Horizont steht oder während des Besuchs aufgeht (außer wenn ein Datum gewählt wurde), und endet, sobald man pausiert, die Zeitleiste verschiebt oder die Nacht wechselt; die angezeigte Zeit vermerkt dann, wenn die Sonne aufgegangen oder der Planet unter dem Horizont ist. <b>Adresse und Link</b> — die Adresse der Seite folgt der angezeigten Nacht und Uhrzeit: Ein Neuladen behält das gewählte Datum, und die Schaltfläche „🔗 Link“ kopiert diese Adresse zum Teilen. Beim Wechsel zwischen Jupiter und Mars kehrt jeder Planet zu der Nacht und Uhrzeit zurück, bei der man ihn verlassen hat; ein erneutes Öffnen der Seite beginnt mit der aktuellen Nacht. <b>Zeit in den Diagrammen einstellen</b> — in „Höhe von … über dem Horizont“, in „Ereignisse der Nacht“ und in „Bedingungen heute Nacht“ setzt ein Klick die Animation auf die angeklickte Zeit, waagerechtes Ziehen lässt sie laufen (auf einem Touchscreen scrollt senkrechtes Ziehen die Seite); in „Ereignisse der Nacht“ führt ein Klick auf ein Ereignis (Balken, Marke oder Name) zu seiner Zeit und öffnet bei gegenseitigen Ereignissen die ausführliche Animation. Ein gelber Balken zeigt die Animationszeit in „Bedingungen heute Nacht“.
+ja: <b>「今夜の…」の時間バー</b>：<b>夜と日付</b>—‹ › で夜を切り替え、日付欄、■ で停止して最初に戻ります。バー右の日付と時刻をクリックすると（全画面でも）、正確な日付と時刻を秒単位で設定できます。各欄の上下の ▲ ▼（キーボードでは ↑ ↓、欄の移動は ← →）で一段ずつ進めたり戻したりでき、画像もすぐに追従します。入力した数字は Enter で反映されます。2016年1月1日から2035年12月31日までの日付を選べます。別の夜を選ぶと見出しが「…の夜」に変わり、「↺ 今夜」で今夜に戻ります。<b>範囲</b>—バーは惑星の観測可能な時間帯を表し、その始まりと終わりは観測設定の「太陽の高度」（0° 日没後、−6°、−12°）で決まります。「◐ 24 h」ボタンで正午から正午までの24時間に広げ、「◐ 木星が観測可能な時間」（または「◐ 火星観測可能」）で元に戻ります。選んだ時刻やリアルタイムが観測可能な時間帯の外にあると、24時間の範囲が自動的にオンになります。リアルタイムが観測可能な時間帯の外で動いているときに「◐ 木星が観測可能な時間」（または「◐ 火星観測可能」）を押すと、リアルタイムを止め、次の観測可能な時間帯の始まりから再生します。バーの色は、惑星が観測可能（黄）、昇っているが低すぎるか昼間（灰）、地平線下（暗）を示します。観測可能な時間帯では夜の終わりで再生が止まり、24時間の範囲では正午に次の夜へ続き、その日付が一瞬光ります。<b>速度</b>—×½〜×4、シミュレーション時間で表します（×1：木星は毎秒36分、火星は48分）。「実速度」では、任意の時刻から実時間 1 秒につきアニメーション 1 秒で再生します（現象のアニメーションでも使えます）。「● 現在」ボタンを押すと、昼夜を問わずいつでもアニメーションを時計に合わせます。ページを開いたときに惑星が昇っていれば、または閲覧中に昇れば自動的に始まり（日付を選んだ場合を除く）、一時停止、時間バーの操作、夜の切り替えで止まります。表示時刻には太陽が出ていることや惑星が地平線下にあることが示されます。<b>アドレスとリンク</b>—ページのアドレスは表示中の夜と時刻に合わせて変わるため、再読み込みしても選んだ日付が保たれます。「🔗 リンク」ボタンでこのアドレスをコピーして共有できます。木星と火星を切り替えると、それぞれの惑星は前に表示していた夜と時刻に戻ります。ページを新たに開くと今夜から始まります。 <b>グラフで時刻を合わせる</b>—「…の地平高度」「今夜の現象」「今夜の観測条件」では、クリックした時刻にアニメーションを移動し、横にドラッグすると時刻が進みます（タッチ画面では縦のドラッグでページがスクロールします）。「今夜の現象」では現象（バー、目印、名前）をクリックするとその時刻に移動し、相互現象では詳しいアニメーションが開きます。「今夜の観測条件」では黄色の線がアニメーションの時刻を示します。
+es: <b>Barra de tiempo de «… esta noche»</b>: <b>noches y fechas</b> — flechas ‹ › para cambiar de noche, campo de fecha, ■ para detener y volver al inicio; un clic en la fecha y la hora, a la derecha de la barra (también en pantalla completa), permite elegir la fecha y la hora exactas, al segundo: las flechas ▲ ▼ encima y debajo de cada casilla (o ↑ ↓ en el teclado, ← → para cambiar de casilla) la hacen avanzar o retroceder paso a paso y la imagen sigue al instante; las cifras tecleadas se aplican con Intro. Se pueden elegir fechas del 1 de enero de 2016 al 31 de diciembre de 2035. Cuando se elige otra noche, el título pasa a «noche del …» y «↺ Esta noche» vuelve a la noche actual. <b>Rango</b> — la barra abarca el periodo de observación del planeta, cuyo inicio y fin dependen del ajuste «Sol por debajo de» de los Parámetros de observación (0° Sol puesto, −6° o −12°); el botón «◐ 24 h» lo amplía a las 24 horas de mediodía a mediodía, y «◐ Júpiter observable» (o «◐ Marte observable») vuelve a él. El rango de 24 h se activa solo cuando la hora elegida o el tiempo real quedan fuera del periodo de observación. Si el tiempo real corre fuera del periodo de observación, un clic en «◐ Júpiter observable» (o «◐ Marte observable») lo detiene y lleva la reproducción al inicio del siguiente periodo de observación. El color de la barra indica el planeta observable (amarillo), sobre el horizonte pero demasiado bajo o de día (gris) o bajo el horizonte (oscuro). En el periodo de observación, la reproducción se detiene al final de la noche; en el rango de 24 h, continúa a mediodía en la noche siguiente, cuya fecha se ilumina brevemente. <b>Velocidad</b> — de ×½ a ×4, en tiempo simulado (×1: 36 minutos por segundo para Júpiter, 48 para Marte). «Velocidad real» reproduce un segundo de animación por cada segundo real, desde cualquier momento (también en las animaciones de los fenómenos). El botón «● Ahora» ajusta la animación al reloj, a cualquier hora, de día o de noche: arranca sola si el planeta está sobre el horizonte al abrir la página o sale durante la visita (salvo si se eligió una fecha), y se detiene al pausar, mover la barra de tiempo o cambiar de noche; la hora mostrada indica entonces si el Sol está sobre el horizonte o el planeta bajo el horizonte. <b>Dirección y enlace</b> — la dirección de la página sigue la noche y la hora mostradas: al recargar se conserva la fecha elegida, y el botón «🔗 Enlace» copia esta dirección para compartirla. Al pasar de Júpiter a Marte y viceversa, cada planeta vuelve a la noche y la hora en que se dejó; al abrir de nuevo la página se parte de la noche actual. <b>Ajustar la hora en los gráficos</b> — en «Altura de … sobre el horizonte», en «Fenómenos de la noche» y en «Condiciones esta noche», un clic lleva la animación a la hora pulsada y un arrastre horizontal la hace avanzar (en pantalla táctil, un arrastre vertical desplaza la página); en «Fenómenos de la noche», un clic sobre un fenómeno (barra, marca o nombre) lleva a su hora, y abre la animación detallada para los fenómenos mutuos. Una barra amarilla muestra la hora de la animación en «Condiciones esta noche».
+it: <b>Barra del tempo di «… stanotte»</b>: <b>notti e date</b> — frecce ‹ › per cambiare notte, campo della data, ■ per fermare e tornare all’inizio; un clic su data e ora, a destra della barra (anche a schermo intero), permette di scegliere data e ora esatte, al secondo: le frecce ▲ ▼ sopra e sotto ogni casella (o ↑ ↓ da tastiera, ← → per cambiare casella) la fanno avanzare o arretrare passo a passo e l’immagine segue subito; le cifre digitate si applicano con Invio. Si possono scegliere date dal 1° gennaio 2016 al 31 dicembre 2035. Quando si sceglie un’altra notte, il titolo diventa «sera del …» e «↺ Stanotte» riporta alla notte in corso. <b>Intervallo</b> — la barra copre il periodo di osservazione del pianeta, il cui inizio e fine dipendono dall’impostazione «Sole sotto» dei Parametri di osservazione (0° Sole tramontato, −6° o −12°); il pulsante «◐ 24 h» lo estende alle 24 ore da mezzogiorno a mezzogiorno, e «◐ Giove osservabile» (o «◐ Marte osservabile») vi ritorna. L’intervallo di 24 ore si attiva da solo quando l’ora scelta o il tempo reale escono dal periodo di osservazione. Se il tempo reale scorre fuori dal periodo di osservazione, un clic su «◐ Giove osservabile» (o «◐ Marte osservabile») lo ferma e porta la riproduzione all’inizio del periodo di osservazione successivo. Il colore della barra indica il pianeta osservabile (giallo), sorto ma troppo basso o di giorno (grigio) o sotto l’orizzonte (scuro). Nel periodo di osservazione la riproduzione si ferma alla fine della notte; nell’intervallo di 24 ore prosegue a mezzogiorno nella notte successiva, la cui data si illumina brevemente. <b>Velocità</b> — da ×½ a ×4, in tempo simulato (×1: 36 minuti al secondo per Giove, 48 per Marte). «Velocità reale» riproduce un secondo di animazione per ogni secondo reale, da qualsiasi momento (anche nelle animazioni dei fenomeni). Il pulsante «● Adesso» aggancia l’animazione all’orologio, a qualsiasi ora, di giorno come di notte: parte da sola se il pianeta è sopra l’orizzonte all’apertura della pagina o sorge durante la visita (salvo se è stata scelta una data), e si ferma appena si mette in pausa, si sposta la barra del tempo o si cambia notte; l’ora mostrata segnala allora il Sole alto o il pianeta sotto l’orizzonte. <b>Indirizzo e link</b> — l’indirizzo della pagina segue la notte e l’ora mostrate: un ricaricamento conserva la data scelta, e il pulsante «🔗 Link» copia questo indirizzo per condividerlo. Passando da Giove a Marte e viceversa, ogni pianeta ritrova la notte e l’ora in cui era stato lasciato; una nuova apertura della pagina riparte dalla notte in corso. <b>Regolare l’ora nei grafici</b> — in «Altezza di … sull’orizzonte», in «Fenomeni della notte» e in «Condizioni stanotte», un clic porta l’animazione all’ora cliccata e un trascinamento orizzontale la fa scorrere (su schermo tattile, un trascinamento verticale fa scorrere la pagina); in «Fenomeni della notte», un clic su un fenomeno (barra, segno o nome) porta alla sua ora, e apre l’animazione dettagliata per i fenomeni mutui. Una barra gialla mostra l’ora dell’animazione in «Condizioni stanotte».
+zh: <b>“今晚的…”的时间条</b>：<b>夜晚和日期</b>——用‹ ›切换夜晚，日期栏，■停止并回到开头；单击时间条右侧的日期和时间（全屏时也可），可以设置精确到秒的日期和时间：每格上下的 ▲ ▼（或键盘 ↑ ↓，用 ← → 切换格子）可逐步前进或后退，画面随即更新；输入的数字按回车生效。可选择2016年1月1日至2035年12月31日的日期。选择其他夜晚时，标题变为“……晚上”，“↺ 今夜”可回到当前夜晚。<b>范围</b>——时间条覆盖行星的可观测时段，其开始和结束取决于观测设置中的“太阳低于”（0° 日落后、−6° 或 −12°）；“◐ 24 h”按钮将其扩展为从中午到中午的24小时，“◐ 木星可观测时段”（或“◐ 火星可观测”）则返回可观测时段。当所选时间或实时超出可观测时段时，24小时范围会自动开启。若实时在可观测时段之外运行，点击“◐ 木星可观测时段”（或“◐ 火星可观测”）会停止实时，并将播放移到下一个可观测时段的开始。时间条的颜色表示：行星可观测（黄色）、已升起但太低或在白天（灰色）、在地平线以下（深色）。在可观测时段内，播放到夜晚结束时停止；在24小时范围内，播放到中午会继续进入下一夜，其日期会短暂高亮。<b>速度</b>——×½至×4，以模拟时间计（×1：木星每秒36分钟，火星48分钟）。“真实速度”从任意时刻起按真实 1 秒播放 1 秒动画（天象动画中也可使用）。“● 现在”按钮会让动画与时钟同步，白天黑夜任何时刻均可：若打开页面时行星已升起或在浏览期间升起，会自动开始（选择了日期时除外），一旦暂停、拖动时间条或切换夜晚即停止；显示的时间会注明太阳已升起或行星在地平线以下。<b>地址和链接</b>——页面地址随显示的夜晚和时刻变化：刷新后仍保留所选日期，“🔗 链接”按钮可复制该地址以便分享。在木星和火星之间切换时，每颗行星都会回到离开时的夜晚和时刻；重新打开页面则从当前夜晚开始。 <b>在图表中设置时刻</b>——在“…的地平高度”“当夜天象”和“今夜的观测条件”中，点击可将动画移到所点时刻，水平拖动可让时间滚动（触摸屏上竖直拖动则滚动页面）；在“当夜天象”中，点击某个天象（条、标记或名称）会跳到其时刻，互掩互食则打开详细动画。“今夜的观测条件”中的黄色竖线表示动画的时刻。
+pt: <b>Barra de tempo de «… esta noite»</b>: <b>noites e datas</b> — setas ‹ › para mudar de noite, campo de data, ■ para parar e voltar ao início; um clique na data e na hora, à direita da barra (também em ecrã inteiro), permite escolher a data e a hora exatas, ao segundo: as setas ▲ ▼ acima e abaixo de cada casa (ou ↑ ↓ no teclado, ← → para mudar de casa) fazem-na avançar ou recuar passo a passo e a imagem acompanha de imediato; os algarismos digitados aplicam-se com Enter. É possível escolher datas de 1º de janeiro de 2016 a 31 de dezembro de 2035. Quando outra noite é escolhida, o título passa a «noite de …» e «↺ Esta noite» volta à noite atual. <b>Intervalo</b> — a barra cobre o período de observação do planeta, cujo início e fim dependem da configuração «Sol abaixo de» dos Parâmetros de observação (0° Sol posto, −6° ou −12°); o botão «◐ 24 h» alarga-o às 24 horas de meio-dia a meio-dia, e «◐ Júpiter observável» (ou «◐ Marte observável») volta a ele. O intervalo de 24 h ativa-se sozinho quando a hora escolhida ou o tempo real saem do período de observação. Se o tempo real estiver a correr fora do período de observação, um clique em «◐ Júpiter observável» (ou «◐ Marte observável») para-o e leva a reprodução ao início do período de observação seguinte. A cor da barra indica o planeta observável (amarelo), acima do horizonte mas baixo demais ou de dia (cinzento) ou abaixo do horizonte (escuro). No período de observação, a reprodução para no fim da noite; no intervalo de 24 h, continua ao meio-dia na noite seguinte, cuja data se ilumina brevemente. <b>Velocidade</b> — de ×½ a ×4, em tempo simulado (×1: 36 minutos por segundo para Júpiter, 48 para Marte). «Velocidade real» reproduz um segundo de animação por cada segundo real, a partir de qualquer momento (também nas animações dos fenómenos). O botão «● Agora» acerta a animação pelo relógio, a qualquer hora, de dia ou de noite: começa sozinha se o planeta estiver acima do horizonte ao abrir a página ou nascer durante a visita (exceto se tiver sido escolhida uma data), e para assim que se pausa, se move a barra de tempo ou se muda de noite; a hora mostrada indica então o Sol acima do horizonte ou o planeta abaixo do horizonte. <b>Endereço e link</b> — o endereço da página acompanha a noite e a hora mostradas: recarregar mantém a data escolhida, e o botão «🔗 Link» copia este endereço para o partilhar. Ao passar de Júpiter para Marte e vice-versa, cada planeta volta à noite e à hora em que foi deixado; uma nova abertura da página começa pela noite atual. <b>Ajustar a hora nos gráficos</b> — em «Altura de … acima do horizonte», em «Fenômenos da noite» e em «Condições esta noite», um clique leva a animação à hora clicada e um arrasto horizontal fá-la avançar (numa tela sensível ao toque, um arrasto vertical desloca a página); em «Fenômenos da noite», um clique num fenômeno (barra, marca ou nome) leva à sua hora, e abre a animação detalhada para os fenômenos mútuos. Uma barra amarela mostra a hora da animação em «Condições esta noite».
 
 @ Faites glisser le curseur pour suivre le transit (de 15 min avant à 15 min après). Satellites placés par interpolation entre l’entrée et la sortie du disque ; ombres calculées par projection sur le globe.
 en: Drag the slider to follow the transit (from 15 min before to 15 min after). Satellites are placed by interpolation between ingress and egress; shadows are computed by projection onto the globe.
@@ -8536,6 +8527,1328 @@ es: Datos del IMCCE del {0}.
 it: Dati IMCCE del {0}.
 zh: IMCCE 数据日期：{0}。
 pt: Dados do IMCCE de {0}.
+
+
+# --- Saturne et nouveautés (reconstruit depuis la page construite, 30 déc. 2026) ---
+@ — tous les phénomènes, même non cochés dans les filtres · cliquez sur un phénomène pour aller à son heure (phénomènes mutuels : animation détaillée), ailleurs pour aller à cette heure (glissez pour faire défiler)
+en: — all events, even those not ticked in the filters · click an event to go to its time (mutual events: detailed animation), elsewhere to go to that time (drag to scroll)
+nl: — alle verschijnselen, ook die niet aangevinkt zijn in de filters · klik op een verschijnsel om naar zijn tijdstip te gaan (onderlinge verschijnselen: gedetailleerde animatie), elders om naar dat tijdstip te gaan (sleep om te verschuiven)
+de: — alle Ereignisse, auch die in den Filtern nicht angekreuzten · ein Ereignis anklicken, um zu seiner Zeit zu gehen (gegenseitige Ereignisse: ausführliche Animation), anderswo, um zu dieser Zeit zu gehen (ziehen zum Verschieben)
+ja: — フィルターで選んでいない現象も含むすべての現象・現象をクリックするとその時刻に移動し（相互現象は詳しいアニメーション）、それ以外の場所ではその時刻に移動します（ドラッグで時刻が進みます）
+es: — todos los fenómenos, incluso los no marcados en los filtros · haga clic en un fenómeno para ir a su hora (fenómenos mutuos: animación detallada), en otro lugar para ir a esa hora (arrastre para desplazarse)
+it: — tutti i fenomeni, anche quelli non selezionati nei filtri · cliccate su un fenomeno per andare alla sua ora (fenomeni mutui: animazione dettagliata), altrove per andare a quell’ora (trascinate per scorrere)
+zh: — 所有天象，包括筛选中未勾选的 · 点击某个天象跳到其时刻（互掩互食：详细动画），点击其他位置则跳到该时刻（拖动可滚动时间）
+pt: — todos os fenômenos, mesmo os não marcados nos filtros · clique num fenômeno para ir à sua hora (fenômenos mútuos: animação detalhada), noutro sítio para ir a essa hora (arraste para deslizar)
+
+@ Saturne : phénomènes et positions des satellites de l’IMCCE (service Opale, NOE-6-2018 / INPOP19A) ; globe d’après les cartes Hubble OPAL 2026 et 2018 ; profils d’éclat, de couleur et de transparence des anneaux : Björn Jónsson (bjj.mmedia.is), d’après les données Voyager et Cassini (NASA), avec son autorisation ; épaisseur optique Cassini UVIS ; effet d’opposition d’après Salo et French (2010) et Déau et al. (2009).
+en: Saturn: satellite events and positions from IMCCE (Opale service, NOE-6-2018 / INPOP19A); globe from the Hubble OPAL 2026 and 2018 maps; Saturn ring brightness, colour and transparency profiles: Björn Jónsson (bjj.mmedia.is), derived from Voyager and Cassini data (NASA), used with his permission; Cassini UVIS optical depth; opposition effect after Salo and French (2010) and Déau et al. (2009).
+nl: Saturnus: verschijnselen en posities van de manen van het IMCCE (Opale-dienst, NOE-6-2018 / INPOP19A); bol naar de Hubble OPAL-kaarten 2026 en 2018; profielen van helderheid, kleur en transparantie van de ringen: Björn Jónsson (bjj.mmedia.is), afgeleid uit Voyager- en Cassini-gegevens (NASA), met zijn toestemming; optische diepte Cassini UVIS; oppositie-effect naar Salo en French (2010) en Déau et al. (2009).
+de: Saturn: Ereignisse und Positionen der Monde vom IMCCE (Dienst Opale, NOE-6-2018 / INPOP19A); Kugel nach den Hubble-OPAL-Karten 2026 und 2018; Helligkeits-, Farb- und Transparenzprofile der Ringe: Björn Jónsson (bjj.mmedia.is), abgeleitet aus Voyager- und Cassini-Daten (NASA), mit seiner Genehmigung; optische Dicke Cassini UVIS; Oppositionseffekt nach Salo und French (2010) und Déau et al. (2009).
+ja: 土星：衛星の現象と位置は IMCCE（Opale サービス、NOE-6-2018 / INPOP19A）；本体はハッブル OPAL 2026・2018 年マップ；環の明るさ・色・透過率のプロファイル：Björn Jónsson（bjj.mmedia.is）、ボイジャーとカッシーニのデータ（NASA）から作成、本人の許可を得て使用；カッシーニ UVIS の光学的厚さ；衝効果は Salo・French (2010) と Déau ほか (2009) による。
+es: Saturno: fenómenos y posiciones de los satélites del IMCCE (servicio Opale, NOE-6-2018 / INPOP19A); globo según los mapas Hubble OPAL 2026 y 2018; perfiles de brillo, color y transparencia de los anillos: Björn Jónsson (bjj.mmedia.is), derivados de datos de Voyager y Cassini (NASA), con su autorización; profundidad óptica Cassini UVIS; efecto de oposición según Salo y French (2010) y Déau et al. (2009).
+it: Saturno: fenomeni e posizioni dei satelliti dell’IMCCE (servizio Opale, NOE-6-2018 / INPOP19A); globo secondo le mappe Hubble OPAL 2026 e 2018; profili di luminosità, colore e trasparenza degli anelli: Björn Jónsson (bjj.mmedia.is), derivati da dati Voyager e Cassini (NASA), con il suo permesso; profondità ottica Cassini UVIS; effetto di opposizione secondo Salo e French (2010) e Déau et al. (2009).
+zh: 土星：卫星现象与位置来自 IMCCE（Opale 服务，NOE-6-2018 / INPOP19A）；球体依据哈勃 OPAL 2026 与 2018 年地图；环的亮度、颜色与透明度剖面：Björn Jónsson（bjj.mmedia.is），由旅行者号与卡西尼号数据（NASA）导出，经其许可使用；卡西尼 UVIS 光学厚度；冲效应依据 Salo 与 French (2010) 及 Déau 等 (2009)。
+pt: Saturno: fenómenos e posições dos satélites do IMCCE (serviço Opale, NOE-6-2018 / INPOP19A); globo segundo os mapas Hubble OPAL 2026 e 2018; perfis de brilho, cor e transparência dos anéis: Björn Jónsson (bjj.mmedia.is), derivados de dados Voyager e Cassini (NASA), com a sua autorização; profundidade ótica Cassini UVIS; efeito de oposição segundo Salo e French (2010) e Déau et al. (2009).
+
+@ Objets sur Saturne
+en: Objects on Saturn
+nl: Objecten op Saturnus
+de: Objekte auf Saturn
+ja: 土星上の対象
+es: Objetos en Saturno
+it: Oggetti su Saturno
+zh: 土星上的目标
+pt: Objetos em Saturno
+
+@ Syst. I
+en: Syst. I
+nl: Syst. I
+de: Syst. I
+ja: System I
+es: Sist. I
+it: Sist. I
+zh: 系统 I
+pt: Sist. I
+
+@ planétographique
+en: planetographic
+nl: planetografisch
+de: planetographisch
+ja: 面心緯度
+es: planetográfica
+it: planetografica
+zh: 行星图心纬度
+pt: planetográfica
+
+@ planétocentrique
+en: planetocentric
+nl: planetocentrisch
+de: planetozentrisch
+ja: 中心緯度
+es: planetocéntrica
+it: planetocentrica
+zh: 行星中心纬度
+pt: planetocêntrica
+
+@ latitude {0}° planétographique, {1}° planétocentrique
+en: latitude {0}° planetographic, {1}° planetocentric
+nl: breedte {0}° planetografisch, {1}° planetocentrisch
+de: Breite {0}° planetographisch, {1}° planetozentrisch
+ja: 緯度 面心 {0}°・中心 {1}°
+es: latitud {0}° planetográfica, {1}° planetocéntrica
+it: latitudine {0}° planetografica, {1}° planetocentrica
+zh: 纬度：行星图心 {0}°，行星中心 {1}°
+pt: latitude {0}° planetográfica, {1}° planetocêntrica
+
+@ objets personnalisés (tempête, ovale…) : longitude en Système I, II ou III, latitude planétographique ou planétocentrique
+en: custom objects (storm, oval…): longitude in System I, II or III, planetographic or planetocentric latitude
+nl: eigen objecten (storm, ovaal…): lengte in Systeem I, II of III, planetografische of planetocentrische breedte
+de: eigene Objekte (Sturm, Oval…): Länge in System I, II oder III, planetographische oder planetozentrische Breite
+ja: ユーザー定義の対象（嵐、白斑など）：経度はSystem I・II・III、緯度は面心または中心
+es: objetos personalizados (tormenta, óvalo…): longitud en Sistema I, II o III, latitud planetográfica o planetocéntrica
+it: oggetti personalizzati (tempesta, ovale…): longitudine nel Sistema I, II o III, latitudine planetografica o planetocentrica
+zh: 自定义目标（风暴、卵形斑…）：经度采用System I、II或III，纬度为行星图心或行星中心纬度
+pt: objetos personalizados (tempestade, oval…): longitude no Sistema I, II ou III, latitude planetográfica ou planetocêntrica
+
+@ Système III : rotation du champ magnétique (Voyager, UAI) ; Système I : zone équatoriale ; Système II : latitudes moyennes
+en: System III: rotation of the magnetic field (Voyager, IAU); System I: equatorial zone; System II: mid-latitudes
+nl: Systeem III: rotatie van het magnetisch veld (Voyager, IAU); Systeem I: equatoriale zone; Systeem II: gematigde breedten
+de: System III: Rotation des Magnetfelds (Voyager, IAU); System I: Äquatorzone; System II: mittlere Breiten
+ja: System III：磁場の自転（ボイジャー、IAU）；System I：赤道帯；System II：中緯度
+es: Sistema III: rotación del campo magnético (Voyager, UAI); Sistema I: zona ecuatorial; Sistema II: latitudes medias
+it: Sistema III: rotazione del campo magnetico (Voyager, IAU); Sistema I: zona equatoriale; Sistema II: medie latitudini
+zh: System III：磁场自转（旅行者号，IAU）；System I：赤道带；System II：中纬度
+pt: Sistema III: rotação do campo magnético (Voyager, UAI); Sistema I: zona equatorial; Sistema II: latitudes médias
+
+@ Aucun objet défini : cliquez pour ouvrir le panneau « Objets sur Saturne ».
+en: No object defined: click to open the “Objects on Saturn” panel.
+nl: Geen object gedefinieerd: klik om het paneel „Objecten op Saturnus” te openen.
+de: Kein Objekt definiert: klicken, um das Feld „Objekte auf Saturn“ zu öffnen.
+ja: 対象が未定義です：クリックして「土星上の対象」パネルを開きます。
+es: Ningún objeto definido: haga clic para abrir el panel «Objetos en Saturno».
+it: Nessun oggetto definito: fai clic per aprire il pannello «Oggetti su Saturno».
+zh: 未定义目标：点击打开“土星上的目标”面板。
+pt: Nenhum objeto definido: clique para abrir o painel «Objetos em Saturno».
+
+@ Saturne : phénomènes et positions des satellites de l’IMCCE (service Opale, NOE-6-2018 / INPOP19A) ; globe d’après les cartes Hubble OPAL 2026 et 2018 ; anneaux d’après les profils Voyager du PDS de la NASA (VG_2810, Showalter et Gordon 2004) et l’épaisseur optique Cassini UVIS ; effet d’opposition d’après Salo et French (2010) et Déau et al. (2009).
+en: Saturn: satellite events and positions from IMCCE (Opale service, NOE-6-2018 / INPOP19A); globe after the Hubble OPAL 2026 and 2018 maps; rings after the Voyager profiles of NASA’s PDS (VG_2810, Showalter and Gordon 2004) and the Cassini UVIS optical depth; opposition effect after Salo and French (2010) and Déau et al. (2009).
+nl: Saturnus: verschijnselen en posities van de manen van het IMCCE (Opale-dienst, NOE-6-2018 / INPOP19A); bol naar de Hubble OPAL-kaarten 2026 en 2018; ringen naar de Voyager-profielen van het PDS van de NASA (VG_2810, Showalter en Gordon 2004) en de optische diepte van Cassini UVIS; oppositie-effect naar Salo en French (2010) en Déau et al. (2009).
+de: Saturn: Ereignisse und Positionen der Monde vom IMCCE (Dienst Opale, NOE-6-2018 / INPOP19A); Kugel nach den Hubble-OPAL-Karten 2026 und 2018; Ringe nach den Voyager-Profilen des PDS der NASA (VG_2810, Showalter und Gordon 2004) und der optischen Dicke von Cassini UVIS; Oppositionseffekt nach Salo und French (2010) und Déau et al. (2009).
+ja: 土星：衛星の現象と位置は IMCCE（Opale サービス、NOE-6-2018 / INPOP19A）；本体はハッブル OPAL 2026・2018 年マップ；環は NASA PDS のボイジャー輪郭（VG_2810、Showalter・Gordon 2004）とカッシーニ UVIS の光学的厚さ；衝効果は Salo・French (2010) と Déau ほか (2009) による。
+es: Saturno: fenómenos y posiciones de los satélites del IMCCE (servicio Opale, NOE-6-2018 / INPOP19A); globo según los mapas Hubble OPAL 2026 y 2018; anillos según los perfiles Voyager del PDS de la NASA (VG_2810, Showalter y Gordon 2004) y la profundidad óptica de Cassini UVIS; efecto de oposición según Salo y French (2010) y Déau et al. (2009).
+it: Saturno: fenomeni e posizioni dei satelliti dell’IMCCE (servizio Opale, NOE-6-2018 / INPOP19A); globo secondo le mappe Hubble OPAL 2026 e 2018; anelli secondo i profili Voyager del PDS della NASA (VG_2810, Showalter e Gordon 2004) e la profondità ottica di Cassini UVIS; effetto di opposizione secondo Salo e French (2010) e Déau et al. (2009).
+zh: 土星：卫星现象与位置来自 IMCCE（Opale 服务，NOE-6-2018 / INPOP19A）；球体依据哈勃 OPAL 2026 与 2018 年地图；环依据 NASA PDS 的旅行者号剖面（VG_2810，Showalter 与 Gordon 2004）及卡西尼 UVIS 光学厚度；冲效应依据 Salo 与 French (2010) 及 Déau 等 (2009)。
+pt: Saturno: fenómenos e posições dos satélites do IMCCE (serviço Opale, NOE-6-2018 / INPOP19A); globo segundo os mapas Hubble OPAL 2026 e 2018; anéis segundo os perfis Voyager do PDS da NASA (VG_2810, Showalter e Gordon 2004) e a profundidade ótica da Cassini UVIS; efeito de oposição segundo Salo e French (2010) e Déau et al. (2009).
+
+@ L’ombre de {0} passe sur les anneaux : début
+en: Shadow of {0} crosses the rings: start
+nl: Schaduw van {0} over de ringen: begin
+de: Schatten von {0} auf den Ringen: Beginn
+ja: {0}の影が環の上を通過：開始
+es: La sombra de {0} pasa sobre los anillos: comienzo
+it: L’ombra di {0} passa sugli anelli: inizio
+zh: {0}的影子掠过环：开始
+pt: A sombra de {0} passa sobre os anéis: início
+
+@ L’ombre de {0} passe sur les anneaux : fin
+en: Shadow of {0} crosses the rings: end
+nl: Schaduw van {0} over de ringen: einde
+de: Schatten von {0} auf den Ringen: Ende
+ja: {0}の影が環の上を通過：終了
+es: La sombra de {0} pasa sobre los anillos: fin
+it: L’ombra di {0} passa sugli anelli: fine
+zh: {0}的影子掠过环：结束
+pt: A sombra de {0} passa sobre os anéis: fim
+
+@ Ombre de {0} sur les anneaux
+en: Shadow of {0} on the rings
+nl: Schaduw van {0} op de ringen
+de: Schatten von {0} auf den Ringen
+ja: 環に落ちる{0}の影
+es: Sombra de {0} sobre los anillos
+it: Ombra di {0} sugli anelli
+zh: {0}在环上的影子
+pt: Sombra de {0} sobre os anéis
+
+@ L’ombre du globe sur les anneaux passe derrière le globe
+en: The globe’s shadow on the rings goes behind the globe
+nl: De schaduw van de bol op de ringen verdwijnt achter de bol
+de: Der Schatten der Kugel auf den Ringen verschwindet hinter der Kugel
+ja: 環の上の本体の影が本体の後ろに隠れる
+es: La sombra del globo sobre los anillos pasa detrás del globo
+it: L’ombra del globo sugli anelli passa dietro il globo
+zh: 球体在环上的影子移到球体后面
+pt: A sombra do globo sobre os anéis passa para trás do globo
+
+@ L’ombre du globe sur les anneaux réapparaît
+en: The globe’s shadow on the rings reappears
+nl: De schaduw van de bol op de ringen verschijnt weer
+de: Der Schatten der Kugel auf den Ringen erscheint wieder
+ja: 環の上の本体の影が再び見える
+es: La sombra del globo sobre los anillos reaparece
+it: L’ombra del globo sugli anelli riappare
+zh: 球体在环上的影子重新出现
+pt: A sombra do globo sobre os anéis reaparece
+
+@ Début : ombre de la division de Cassini visible sur le globe
+en: Start: shadow of the Cassini Division visible on the globe
+nl: Begin: schaduw van de Cassinischeiding zichtbaar op de bol
+de: Beginn: Schatten der Cassini-Teilung auf der Kugel sichtbar
+ja: 開始：カッシーニの間隙の影が本体に見える
+es: Comienzo: sombra de la división de Cassini visible sobre el globo
+it: Inizio: ombra della divisione di Cassini visibile sul globo
+zh: 开始：卡西尼环缝的影子在球体上可见
+pt: Início: sombra da divisão de Cassini visível sobre o globo
+
+@ Fin : ombre de la division de Cassini visible sur le globe
+en: End: shadow of the Cassini Division visible on the globe
+nl: Einde: schaduw van de Cassinischeiding zichtbaar op de bol
+de: Ende: Schatten der Cassini-Teilung auf der Kugel sichtbar
+ja: 終了：カッシーニの間隙の影が本体に見える
+es: Fin: sombra de la división de Cassini visible sobre el globo
+it: Fine: ombra della divisione di Cassini visibile sul globo
+zh: 结束：卡西尼环缝的影子在球体上可见
+pt: Fim: sombra da divisão de Cassini visível sobre o globo
+
+@ Début : globe visible à travers la division de Cassini
+en: Start: globe visible through the Cassini Division
+nl: Begin: bol zichtbaar door de Cassinischeiding
+de: Beginn: Kugel durch die Cassini-Teilung sichtbar
+ja: 開始：カッシーニの間隙越しに本体が見える
+es: Comienzo: globo visible a través de la división de Cassini
+it: Inizio: globo visibile attraverso la divisione di Cassini
+zh: 开始：透过卡西尼环缝可见球体
+pt: Início: globo visível através da divisão de Cassini
+
+@ Fin : globe visible à travers la division de Cassini
+en: End: globe visible through the Cassini Division
+nl: Einde: bol zichtbaar door de Cassinischeiding
+de: Ende: Kugel durch die Cassini-Teilung sichtbar
+ja: 終了：カッシーニの間隙越しに本体が見える
+es: Fin: globo visible a través de la división de Cassini
+it: Fine: globo visibile attraverso la divisione di Cassini
+zh: 结束：透过卡西尼环缝可见球体
+pt: Fim: globo visível através da divisão de Cassini
+
+@ Début : globe visible à travers l’anneau C
+en: Start: globe visible through the C ring
+nl: Begin: bol zichtbaar door de C-ring
+de: Beginn: Kugel durch den C-Ring sichtbar
+ja: 開始：C環越しに本体が見える
+es: Comienzo: globo visible a través del anillo C
+it: Inizio: globo visibile attraverso l’anello C
+zh: 开始：透过C环可见球体
+pt: Início: globo visível através do anel C
+
+@ Fin : globe visible à travers l’anneau C
+en: End: globe visible through the C ring
+nl: Einde: bol zichtbaar door de C-ring
+de: Ende: Kugel durch den C-Ring sichtbar
+ja: 終了：C環越しに本体が見える
+es: Fin: globo visible a través del anillo C
+it: Fine: globo visibile attraverso l’anello C
+zh: 结束：透过C环可见球体
+pt: Fim: globo visível através do anel C
+
+@ Début de l’effet d’opposition (anneaux plus brillants, phase sous 1°)
+en: Start of the opposition effect (rings brighter, phase below 1°)
+nl: Begin van het oppositie-effect (ringen helderder, fase onder 1°)
+de: Beginn des Oppositionseffekts (Ringe heller, Phase unter 1°)
+ja: 衝効果の開始（環が明るい、位相角1°未満）
+es: Comienzo del efecto de oposición (anillos más brillantes, fase inferior a 1°)
+it: Inizio dell’effetto di opposizione (anelli più brillanti, fase sotto 1°)
+zh: 冲效应开始（环更亮，相位角小于1°）
+pt: Início do efeito de oposição (anéis mais brilhantes, fase abaixo de 1°)
+
+@ Fin de l’effet d’opposition
+en: End of the opposition effect
+nl: Einde van het oppositie-effect
+de: Ende des Oppositionseffekts
+ja: 衝効果の終了
+es: Fin del efecto de oposición
+it: Fine dell’effetto di opposizione
+zh: 冲效应结束
+pt: Fim do efeito de oposição
+
+@ barre = durée du phénomène · fond plus clair = Saturne observable · trait jaune = heure affichée sur le globe
+en: bar = duration of the event · lighter background = Saturn observable · yellow line = time shown on the globe
+nl: balk = duur van het verschijnsel · lichtere achtergrond = Saturnus waarneembaar · gele lijn = tijdstip op de bol
+de: Balken = Dauer des Ereignisses · hellerer Hintergrund = Saturn beobachtbar · gelbe Linie = auf der Kugel gezeigte Zeit
+ja: バー＝現象の継続時間 · 明るい背景＝土星が観測可能 · 黄線＝本体に表示中の時刻
+es: barra = duración del fenómeno · fondo más claro = Saturno observable · línea amarilla = hora mostrada en el globo
+it: barra = durata del fenomeno · sfondo più chiaro = Saturno osservabile · linea gialla = ora mostrata sul globo
+zh: 横条＝现象持续时间 · 较亮背景＝可观测土星 · 黄线＝球体上显示的时刻
+pt: barra = duração do fenómeno · fundo mais claro = Saturno observável · linha amarela = hora mostrada no globo
+
+@ tous les phénomènes, même non cochés dans les filtres · cliquez sur un phénomène ou ailleurs pour aller à cette heure (glissez pour faire défiler)
+en: all events, even those not ticked in the filters · click an event or elsewhere to go to that time (drag to scroll)
+nl: alle verschijnselen, ook die niet aangevinkt in de filters · klik op een verschijnsel of elders om naar dat tijdstip te gaan (sleep om te scrollen)
+de: alle Ereignisse, auch die in den Filtern nicht angehakten · auf ein Ereignis oder anderswo klicken, um zu dieser Zeit zu springen (ziehen zum Blättern)
+ja: フィルターで選んでいない現象も含むすべて · 現象または他の場所をクリックでその時刻へ（ドラッグでスクロール）
+es: todos los fenómenos, incluso los no marcados en los filtros · pulse un fenómeno u otro lugar para ir a esa hora (arrastre para desplazar)
+it: tutti i fenomeni, anche quelli non selezionati nei filtri · clic su un fenomeno o altrove per andare a quell’ora (trascinare per scorrere)
+zh: 所有现象，包括筛选中未勾选的 · 点击现象或其他位置跳到该时刻（拖动可滚动）
+pt: todos os fenómenos, mesmo os não marcados nos filtros · clicar num fenómeno ou noutro lado para ir a essa hora (arrastar para deslocar)
+
+@ transit ou ombre
+en: transit or shadow
+nl: overgang of schaduw
+de: Durchgang oder Schatten
+ja: 通過または影
+es: tránsito o sombra
+it: transito o ombra
+zh: 凌或影子
+pt: trânsito ou sombra
+
+@ éclipse ou occultation par Saturne : début / fin
+en: eclipse or occultation by Saturn: start / end
+nl: verduistering of bedekking door Saturnus: begin / einde
+de: Verfinsterung oder Bedeckung durch Saturn: Beginn / Ende
+ja: 土星による食または掩蔽：開始／終了
+es: eclipse u ocultación por Saturno: comienzo / fin
+it: eclissi o occultazione da parte di Saturno: inizio / fine
+zh: 土星食或土星掩星：开始／结束
+pt: eclipse ou ocultação por Saturno: início / fim
+
+@ anneaux : satellite devant, derrière ou dans l’ombre des anneaux
+en: rings: satellite in front of, behind or in the shadow of the rings
+nl: ringen: maan voor, achter of in de schaduw van de ringen
+de: Ringe: Mond vor, hinter oder im Schatten der Ringe
+ja: 環：衛星が環の手前・向こう・影の中
+es: anillos: satélite delante, detrás o en la sombra de los anillos
+it: anelli: satellite davanti, dietro o nell’ombra degli anelli
+zh: 环：卫星在环前方、后方或环的阴影中
+pt: anéis: satélite à frente, atrás ou na sombra dos anéis
+
+@ date remarquable (opposition, anneaux)
+en: notable date (opposition, rings)
+nl: opmerkelijke datum (oppositie, ringen)
+de: besonderes Datum (Opposition, Ringe)
+ja: 注目の日付（衝・環）
+es: fecha destacada (oposición, anillos)
+it: data notevole (opposizione, anelli)
+zh: 重要日期（冲日、环）
+pt: data notável (oposição, anéis)
+
+@ Transits et ombres
+en: Transits and shadows
+nl: Overgangen en schaduwen
+de: Durchgänge und Schatten
+ja: 通過と影
+es: Tránsitos y sombras
+it: Transiti e ombre
+zh: 凌与影子
+pt: Trânsitos e sombras
+
+@ Éclipses par Saturne
+en: Eclipses by Saturn
+nl: Verduisteringen door Saturnus
+de: Verfinsterungen durch Saturn
+ja: 土星による食
+es: Eclipses por Saturno
+it: Eclissi da parte di Saturno
+zh: 土星食
+pt: Eclipses por Saturno
+
+@ Occultations par Saturne
+en: Occultations by Saturn
+nl: Bedekkingen door Saturnus
+de: Bedeckungen durch Saturn
+ja: 土星による掩蔽
+es: Ocultaciones por Saturno
+it: Occultazioni da parte di Saturno
+zh: 土星掩星
+pt: Ocultações por Saturno
+
+@ Anneaux
+en: Rings
+nl: Ringen
+de: Ringe
+ja: 環
+es: Anillos
+it: Anelli
+zh: 环
+pt: Anéis
+
+@ Dates remarquables
+en: Notable dates
+nl: Opmerkelijke data
+de: Besondere Daten
+ja: 注目の日付
+es: Fechas destacadas
+it: Date notevoli
+zh: 重要日期
+pt: Datas notáveis
+
+@ Ombre
+en: Shadow
+nl: Schaduw
+de: Schatten
+ja: 影
+es: Sombra
+it: Ombra
+zh: 影子
+pt: Sombra
+
+@ Éclipse par Saturne
+en: Eclipse by Saturn
+nl: Verduistering door Saturnus
+de: Verfinsterung durch Saturn
+ja: 土星による食
+es: Eclipse por Saturno
+it: Eclissi da parte di Saturno
+zh: 土星食
+pt: Eclipse por Saturno
+
+@ Occultation par Saturne
+en: Occultation by Saturn
+nl: Bedekking door Saturnus
+de: Bedeckung durch Saturn
+ja: 土星による掩蔽
+es: Ocultación por Saturno
+it: Occultazione da parte di Saturno
+zh: 土星掩星
+pt: Ocultação por Saturno
+
+@ Date remarquable
+en: Notable date
+nl: Opmerkelijke datum
+de: Besonderes Datum
+ja: 注目の日付
+es: Fecha destacada
+it: Data notevole
+zh: 重要日期
+pt: Data notável
+
+@ ouverture des anneaux vue de la Terre et du Soleil
+en: ring opening seen from Earth and from the Sun
+nl: ringopening gezien vanaf de Aarde en vanaf de Zon
+de: Ringöffnung von der Erde und von der Sonne aus
+ja: 地球と太陽から見た環の傾き
+es: apertura de los anillos vista desde la Tierra y desde el Sol
+it: apertura degli anelli vista dalla Terra e dal Sole
+zh: 从地球和太阳看到的环张角
+pt: abertura dos anéis vista da Terra e do Sol
+
+@ diamètre équatorial · anneaux
+en: equatorial diameter · rings
+nl: equatoriale diameter · ringen
+de: Äquatordurchmesser · Ringe
+ja: 赤道直径 · 環
+es: diámetro ecuatorial · anillos
+it: diametro equatoriale · anelli
+zh: 赤道直径 · 环
+pt: diâmetro equatorial · anéis
+
+@ angle de phase
+en: phase angle
+nl: fasehoek
+de: Phasenwinkel
+ja: 位相角
+es: ángulo de fase
+it: angolo di fase
+zh: 相位角
+pt: ângulo de fase
+
+@ Saison {0}
+en: Season {0}
+nl: Seizoen {0}
+de: Saison {0}
+ja: {0}年シーズン
+es: Temporada {0}
+it: Stagione {0}
+zh: {0}季
+pt: Temporada {0}
+
+@ (Terre et Soleil de part et d’autre du plan des anneaux).
+en: (Earth and Sun on opposite sides of the ring plane).
+nl: (Aarde en Zon aan weerszijden van het ringvlak).
+de: (Erde und Sonne auf entgegengesetzten Seiten der Ringebene).
+ja: （地球と太陽が環の面の反対側にある）。
+es: (la Tierra y el Sol a uno y otro lado del plano de los anillos).
+it: (Terra e Sole da parti opposte del piano degli anelli).
+zh: （地球和太阳位于环面两侧）。
+pt: (Terra e Sol de um e outro lado do plano dos anéis).
+
+@ (heures du premier et du dernier contact, IMCCE ; cliquer pour y aller ; hauteur de Saturne à droite)
+en: (times of first and last contact, IMCCE; click to go there; Saturn’s altitude on the right)
+nl: (tijden van eerste en laatste contact, IMCCE; klik om ernaartoe te gaan; hoogte van Saturnus rechts)
+de: (Zeiten des ersten und letzten Kontakts, IMCCE; anklicken, um dorthin zu springen; Höhe des Saturn rechts)
+ja: （第1・最終接触の時刻、IMCCE；クリックでその時刻へ；右は土星の高度）
+es: (horas del primer y último contacto, IMCCE; pulsar para ir a ellas; altura de Saturno a la derecha)
+it: (orari del primo e dell’ultimo contatto, IMCCE; clic per andarci; altezza di Saturno a destra)
+zh: （首次与末次接触时刻，IMCCE；点击跳转；右侧为土星高度）
+pt: (horas do primeiro e do último contacto, IMCCE; clicar para ir até lá; altura de Saturno à direita)
+
+@ (pas de connexion ? Réessayez en rechoisissant la date.)
+en: (no connection? Try again by choosing the date again.)
+nl: (geen verbinding? Probeer opnieuw door de datum opnieuw te kiezen.)
+de: (keine Verbindung? Wählen Sie das Datum erneut, um es noch einmal zu versuchen.)
+ja: （接続なし？ 日付を選び直して再試行してください。）
+es: (¿sin conexión? Vuelva a intentarlo eligiendo de nuevo la fecha.)
+it: (nessuna connessione? Riprovare scegliendo di nuovo la data.)
+zh: （无网络连接？请重新选择日期再试。）
+pt: (sem ligação? Tente de novo escolhendo outra vez a data.)
+
+@ Aucun phénomène des satellites cette nuit.
+en: No satellite events tonight.
+nl: Geen verschijnselen van de manen vannacht.
+de: Keine Mondereignisse in dieser Nacht.
+ja: 今夜は衛星現象はありません。
+es: Ningún fenómeno de los satélites esta noche.
+it: Nessun fenomeno dei satelliti stanotte.
+zh: 今夜没有卫星现象。
+pt: Nenhum fenómeno dos satélites esta noite.
+
+@ Aucun phénomène des satellites pendant que Saturne est levée.
+en: No satellite events while Saturn is up.
+nl: Geen verschijnselen van de manen terwijl Saturnus boven de horizon staat.
+de: Keine Mondereignisse, während Saturn über dem Horizont steht.
+ja: 土星が地平線上にある間に衛星現象はありません。
+es: Ningún fenómeno de los satélites mientras Saturno está sobre el horizonte.
+it: Nessun fenomeno dei satelliti mentre Saturno è sopra l’orizzonte.
+zh: 土星在地平线上时没有卫星现象。
+pt: Nenhum fenómeno dos satélites enquanto Saturno está acima do horizonte.
+
+@ Aucun phénomène observable depuis {0} pour ces filtres cette saison.
+en: No events observable from {0} for these filters this season.
+nl: Geen verschijnselen waarneembaar vanuit {0} voor deze filters dit seizoen.
+de: Keine von {0} aus beobachtbaren Ereignisse für diese Filter in dieser Saison.
+ja: 今シーズン、この絞り込みで{0}から観測できる現象はありません。
+es: Ningún fenómeno observable desde {0} con estos filtros esta temporada.
+it: Nessun fenomeno osservabile da {0} con questi filtri in questa stagione.
+zh: 本季在这些筛选条件下没有可从{0}观测的现象。
+pt: Nenhum fenómeno observável a partir de {0} com estes filtros nesta temporada.
+
+@ Aucun phénomène pour ces filtres cette saison.
+en: No events for these filters this season.
+nl: Geen verschijnselen voor deze filters dit seizoen.
+de: Keine Ereignisse für diese Filter in dieser Saison.
+ja: 今シーズン、この絞り込みに該当する現象はありません。
+es: Ningún fenómeno con estos filtros esta temporada.
+it: Nessun fenomeno con questi filtri in questa stagione.
+zh: 本季在这些筛选条件下没有现象。
+pt: Nenhum fenómeno com estes filtros nesta temporada.
+
+@ Calendrier de la saison
+en: Season calendar
+nl: Seizoenskalender
+de: Kalender der Saison
+ja: シーズンのカレンダー
+es: Calendario de la temporada
+it: Calendario della stagione
+zh: 本季日历
+pt: Calendário da temporada
+
+@ Diamètre équatorial {0}″ · anneaux {1}″ · ouverture des anneaux vue de la Terre B = {2}° ({3}), vue du Soleil B′ = {4}° · angle de phase {5}°
+en: Equatorial diameter {0}″ · rings {1}″ · ring opening seen from Earth B = {2}° ({3}), seen from the Sun B′ = {4}° · phase angle {5}°
+nl: Equatoriale diameter {0}″ · ringen {1}″ · ringopening gezien vanaf de Aarde B = {2}° ({3}), gezien vanaf de Zon B′ = {4}° · fasehoek {5}°
+de: Äquatordurchmesser {0}″ · Ringe {1}″ · Ringöffnung von der Erde aus B = {2}° ({3}), von der Sonne aus B′ = {4}° · Phasenwinkel {5}°
+ja: 赤道直径 {0}″ · 環 {1}″ · 地球から見た環の傾き B = {2}°（{3}）、太陽から見た傾き B′ = {4}° · 位相角 {5}°
+es: Diámetro ecuatorial {0}″ · anillos {1}″ · apertura de los anillos vista desde la Tierra B = {2}° ({3}), vista desde el Sol B′ = {4}° · ángulo de fase {5}°
+it: Diametro equatoriale {0}″ · anelli {1}″ · apertura degli anelli vista dalla Terra B = {2}° ({3}), vista dal Sole B′ = {4}° · angolo di fase {5}°
+zh: 赤道直径 {0}″ · 环 {1}″ · 从地球看环的张角 B = {2}°（{3}），从太阳看 B′ = {4}° · 相位角 {5}°
+pt: Diâmetro equatorial {0}″ · anéis {1}″ · abertura dos anéis vista da Terra B = {2}° ({3}), vista do Sol B′ = {4}° · ângulo de fase {5}°
+
+@ Données de la saison {0} indisponibles
+en: Data for season {0} unavailable
+nl: Gegevens van seizoen {0} niet beschikbaar
+de: Daten der Saison {0} nicht verfügbar
+ja: シーズン {0} のデータを取得できません
+es: Datos de la temporada {0} no disponibles
+it: Dati della stagione {0} non disponibili
+zh: {0} 季数据不可用
+pt: Dados da temporada {0} indisponíveis
+
+@ Début : face non éclairée des anneaux visible
+en: Start: unlit side of the rings visible
+nl: Begin: onverlichte kant van de ringen zichtbaar
+de: Beginn: unbeleuchtete Seite der Ringe sichtbar
+ja: 開始：環の照らされていない面が見える
+es: Comienzo: cara no iluminada de los anillos visible
+it: Inizio: faccia non illuminata degli anelli visibile
+zh: 开始：可见环的背光面
+pt: Início: face não iluminada dos anéis visível
+
+@ Face non éclairée des anneaux visible
+en: Unlit side of the rings visible
+nl: Onverlichte kant van de ringen zichtbaar
+de: Unbeleuchtete Seite der Ringe sichtbar
+ja: 環の照らされていない面が見える
+es: Cara no iluminada de los anillos visible
+it: Faccia non illuminata degli anelli visibile
+zh: 可见环的背光面
+pt: Face não iluminada dos anéis visível
+
+@ Face éclairée des anneaux visible.
+en: Lit side of the rings visible.
+nl: Verlichte kant van de ringen zichtbaar.
+de: Beleuchtete Seite der Ringe sichtbar.
+ja: 環の照らされた面が見える。
+es: Cara iluminada de los anillos visible.
+it: Faccia illuminata degli anelli visibile.
+zh: 可见环的受光面。
+pt: Face iluminada dos anéis visível.
+
+@ Fin : face non éclairée des anneaux visible
+en: End: unlit side of the rings visible
+nl: Einde: onverlichte kant van de ringen zichtbaar
+de: Ende: unbeleuchtete Seite der Ringe sichtbar
+ja: 終了：環の照らされていない面が見える
+es: Fin: cara no iluminada de los anillos visible
+it: Fine: faccia non illuminata degli anelli visibile
+zh: 结束：可见环的背光面
+pt: Fim: face não iluminada dos anéis visível
+
+@ La Terre passe dans le plan des anneaux (anneaux vus par la tranche)
+en: Earth crosses the ring plane (rings seen edge-on)
+nl: De Aarde gaat door het ringvlak (ringen op de kant gezien)
+de: Die Erde durchquert die Ringebene (Ringe von der Kante gesehen)
+ja: 地球が環の面を通過（環が真横から見える）
+es: La Tierra cruza el plano de los anillos (anillos vistos de canto)
+it: La Terra attraversa il piano degli anelli (anelli visti di taglio)
+zh: 地球穿过环面（环呈侧向）
+pt: A Terra atravessa o plano dos anéis (anéis vistos de perfil)
+
+@ La nuit entière est affichée.
+en: The whole night is shown.
+nl: De hele nacht wordt getoond.
+de: Die ganze Nacht wird angezeigt.
+ja: 夜全体を表示しています。
+es: Se muestra la noche entera.
+it: Viene mostrata l’intera notte.
+zh: 显示整夜。
+pt: É mostrada a noite inteira.
+
+@ Le Soleil passe dans le plan des anneaux (équinoxe de Saturne)
+en: The Sun crosses the ring plane (Saturn’s equinox)
+nl: De Zon gaat door het ringvlak (equinox van Saturnus)
+de: Die Sonne durchquert die Ringebene (Saturn-Äquinoktium)
+ja: 太陽が環の面を通過（土星の分点）
+es: El Sol cruza el plano de los anillos (equinoccio de Saturno)
+it: Il Sole attraversa il piano degli anelli (equinozio di Saturno)
+zh: 太阳穿过环面（土星分点）
+pt: O Sol atravessa o plano dos anéis (equinócio de Saturno)
+
+@ Les satellites et leurs phénomènes ne sont pas affichés.
+en: The satellites and their events are not shown.
+nl: De manen en hun verschijnselen worden niet getoond.
+de: Die Monde und ihre Ereignisse werden nicht angezeigt.
+ja: 衛星とその現象は表示されません。
+es: Los satélites y sus fenómenos no se muestran.
+it: I satelliti e i loro fenomeni non sono mostrati.
+zh: 不显示卫星及其现象。
+pt: Os satélites e os seus fenómenos não são mostrados.
+
+@ Liste
+en: List
+nl: Lijst
+de: Liste
+ja: 一覧
+es: Lista
+it: Elenco
+zh: 列表
+pt: Lista
+
+@ Occultation de {0} par Saturne
+en: Occultation of {0} by Saturn
+nl: Bedekking van {0} door Saturnus
+de: Bedeckung von {0} durch Saturn
+ja: 土星による{0}の掩蔽
+es: Ocultación de {0} por Saturno
+it: Occultazione di {0} da parte di Saturno
+zh: 土星掩{0}
+pt: Ocultação de {0} por Saturno
+
+@ Ombre de {0}
+en: Shadow of {0}
+nl: Schaduw van {0}
+de: Schatten von {0}
+ja: {0}の影
+es: Sombra de {0}
+it: Ombra di {0}
+zh: {0}的影子
+pt: Sombra de {0}
+
+@ Ombre de {0} : début
+en: Shadow of {0}: start
+nl: Schaduw van {0}: begin
+de: Schatten von {0}: Beginn
+ja: {0}の影：開始
+es: Sombra de {0}: comienzo
+it: Ombra di {0}: inizio
+zh: {0}的影子：开始
+pt: Sombra de {0}: início
+
+@ Ombre de {0} : fin
+en: Shadow of {0}: end
+nl: Schaduw van {0}: einde
+de: Schatten von {0}: Ende
+ja: {0}の影：終了
+es: Sombra de {0}: fin
+it: Ombra di {0}: fine
+zh: {0}的影子：结束
+pt: Sombra de {0}: fim
+
+@ Ombre des anneaux sur le globe : {0}.
+en: Ring shadow on the globe: {0}.
+nl: Schaduw van de ringen op de bol: {0}.
+de: Ringschatten auf der Kugel: {0}.
+ja: 本体上の環の影：{0}。
+es: Sombra de los anillos sobre el globo: {0}.
+it: Ombra degli anelli sul globo: {0}.
+zh: 环在球体上的影子：{0}。
+pt: Sombra dos anéis sobre o globo: {0}.
+
+@ Ombre du globe sur les anneaux : {0}.
+en: Globe shadow on the rings: {0}.
+nl: Schaduw van de bol op de ringen: {0}.
+de: Schatten der Kugel auf den Ringen: {0}.
+ja: 環の上の本体の影：{0}。
+es: Sombra del globo sobre los anillos: {0}.
+it: Ombra del globo sugli anelli: {0}.
+zh: 球体在环上的影子：{0}。
+pt: Sombra do globo sobre os anéis: {0}.
+
+@ Opposition de Saturne
+en: Saturn at opposition
+nl: Oppositie van Saturnus
+de: Saturn in Opposition
+ja: 土星の衝
+es: Oposición de Saturno
+it: Opposizione di Saturno
+zh: 土星冲日
+pt: Oposição de Saturno
+
+@ Ouverture maximale des anneaux ({0}°)
+en: Maximum ring opening ({0}°)
+nl: Maximale opening van de ringen ({0}°)
+de: Größte Ringöffnung ({0}°)
+ja: 環の傾きが最大（{0}°）
+es: Apertura máxima de los anillos ({0}°)
+it: Massima apertura degli anelli ({0}°)
+zh: 环张角最大（{0}°）
+pt: Abertura máxima dos anéis ({0}°)
+
+@ Pas de phénomènes cette saison : les satellites passent au-dessus ou au-dessous du globe.
+en: No events this season: the satellites pass above or below the globe.
+nl: Geen verschijnselen dit seizoen: de manen gaan boven of onder de bol langs.
+de: Keine Ereignisse in dieser Saison: Die Monde ziehen über oder unter der Kugel vorbei.
+ja: 今シーズンは現象なし：衛星は本体の上か下を通過します。
+es: Sin fenómenos esta temporada: los satélites pasan por encima o por debajo del globo.
+it: Nessun fenomeno in questa stagione: i satelliti passano sopra o sotto il globo.
+zh: 本季无现象：卫星从球体上方或下方经过。
+pt: Sem fenómenos nesta temporada: os satélites passam acima ou abaixo do globo.
+
+@ Phénomènes et positions des satellites : IMCCE (service Opale, NOE-6-2018 / INPOP19A). Globe : cartes Hubble OPAL 2026 et 2018 (couleurs ramenées vers celles de Cassini). Anneaux : épaisseur optique Cassini UVIS (NASA PDS), éclat et couleur d’après Björn Jónsson ; effet d’opposition d’après Salo et French (2010) et Déau et al. (2009).
+en: Satellite events and positions: IMCCE (Opale service, NOE-6-2018 / INPOP19A). Globe: Hubble OPAL 2026 and 2018 maps (colours brought towards Cassini’s). Rings: Cassini UVIS optical depth (NASA PDS), brightness and colour after Björn Jónsson; opposition effect after Salo and French (2010) and Déau et al. (2009).
+nl: Verschijnselen en posities van de manen: IMCCE (Opale-dienst, NOE-6-2018 / INPOP19A). Bol: Hubble OPAL-kaarten 2026 en 2018 (kleuren naar die van Cassini gebracht). Ringen: optische diepte Cassini UVIS (NASA PDS), helderheid en kleur naar Björn Jónsson; oppositie-effect naar Salo en French (2010) en Déau et al. (2009).
+de: Ereignisse und Positionen der Monde: IMCCE (Dienst Opale, NOE-6-2018 / INPOP19A). Kugel: Hubble-OPAL-Karten 2026 und 2018 (Farben an Cassini angeglichen). Ringe: optische Dicke Cassini UVIS (NASA PDS), Helligkeit und Farbe nach Björn Jónsson; Oppositionseffekt nach Salo und French (2010) und Déau et al. (2009).
+ja: 衛星の現象と位置：IMCCE（Opale サービス、NOE-6-2018 / INPOP19A）。本体：ハッブル OPAL 2026・2018 年マップ（色はカッシーニに近づけたもの）。環：カッシーニ UVIS の光学的厚さ（NASA PDS）、明るさと色は Björn Jónsson による；衝効果は Salo・French (2010) と Déau ほか (2009) による。
+es: Fenómenos y posiciones de los satélites: IMCCE (servicio Opale, NOE-6-2018 / INPOP19A). Globo: mapas Hubble OPAL 2026 y 2018 (colores acercados a los de Cassini). Anillos: profundidad óptica Cassini UVIS (NASA PDS), brillo y color según Björn Jónsson; efecto de oposición según Salo y French (2010) y Déau et al. (2009).
+it: Fenomeni e posizioni dei satelliti: IMCCE (servizio Opale, NOE-6-2018 / INPOP19A). Globo: mappe Hubble OPAL 2026 e 2018 (colori avvicinati a quelli di Cassini). Anelli: profondità ottica Cassini UVIS (NASA PDS), luminosità e colore secondo Björn Jónsson; effetto di opposizione secondo Salo e French (2010) e Déau et al. (2009).
+zh: 卫星现象与位置：IMCCE（Opale 服务，NOE-6-2018 / INPOP19A）。球体：哈勃 OPAL 2026 与 2018 年地图（颜色向卡西尼靠拢）。环：卡西尼 UVIS 光学厚度（NASA PDS），亮度与颜色依据 Björn Jónsson；冲效应依据 Salo 与 French (2010) 及 Déau 等 (2009)。
+pt: Fenómenos e posições dos satélites: IMCCE (serviço Opale, NOE-6-2018 / INPOP19A). Globo: mapas Hubble OPAL 2026 e 2018 (cores aproximadas das da Cassini). Anéis: profundidade ótica Cassini UVIS (NASA PDS), brilho e cor segundo Björn Jónsson; efeito de oposição segundo Salo e French (2010) e Déau et al. (2009).
+
+@ Saison {0} · données IMCCE du {1} ({2})
+en: Season {0} · IMCCE data of {1} ({2})
+nl: Seizoen {0} · IMCCE-gegevens van {1} ({2})
+de: Saison {0} · IMCCE-Daten vom {1} ({2})
+ja: シーズン {0} · IMCCE データ {1}（{2}）
+es: Temporada {0} · datos IMCCE del {1} ({2})
+it: Stagione {0} · dati IMCCE del {1} ({2})
+zh: {0} 季 · IMCCE 数据 {1}（{2}）
+pt: Temporada {0} · dados IMCCE de {1} ({2})
+
+@ Saturne
+en: Saturn
+nl: Saturnus
+de: Saturn
+ja: 土星
+es: Saturno
+it: Saturno
+zh: 土星
+pt: Saturno
+
+@ Saturne cette nuit
+en: Saturn tonight
+nl: Saturnus vannacht
+de: Saturn heute Nacht
+ja: 今夜の土星
+es: Saturno esta noche
+it: Saturno stanotte
+zh: 今夜的土星
+pt: Saturno esta noite
+
+@ Saturne, ses satellites et ses anneaux — saison {0}
+en: Saturn, its satellites and its rings — {0} season
+nl: Saturnus, zijn manen en zijn ringen — seizoen {0}
+de: Saturn, seine Monde und seine Ringe — Saison {0}
+ja: 土星とその衛星・環 — {0} シーズン
+es: Saturno, sus satélites y sus anillos — temporada {0}
+it: Saturno, i suoi satelliti e i suoi anelli — stagione {0}
+zh: 土星及其卫星和环 — {0} 季
+pt: Saturno, os seus satélites e os seus anéis — temporada {0}
+
+@ Transit de {0}
+en: Transit of {0}
+nl: Overgang van {0}
+de: Durchgang von {0}
+ja: {0}の通過
+es: Tránsito de {0}
+it: Transito di {0}
+zh: {0}凌土星
+pt: Trânsito de {0}
+
+@ Transit de {0} : début
+en: Transit of {0}: start
+nl: Overgang van {0}: begin
+de: Durchgang von {0}: Beginn
+ja: {0}の通過：開始
+es: Tránsito de {0}: comienzo
+it: Transito di {0}: inizio
+zh: {0}凌土星：开始
+pt: Trânsito de {0}: início
+
+@ Transit de {0} : fin
+en: Transit of {0}: end
+nl: Overgang van {0}: einde
+de: Durchgang von {0}: Ende
+ja: {0}の通過：終了
+es: Tránsito de {0}: fin
+it: Transito di {0}: fine
+zh: {0}凌土星：结束
+pt: Trânsito de {0}: fim
+
+@ anneaux en train de s’éclaircir à l’approche de l’opposition
+en: rings brightening as opposition approaches
+nl: ringen worden helderder naarmate de oppositie nadert
+de: Ringe werden zur Opposition hin heller
+ja: 衝が近づき環が明るくなりつつある
+es: anillos aclarándose al acercarse la oposición
+it: anelli che si schiariscono avvicinandosi all’opposizione
+zh: 临近冲日，环正在变亮
+pt: anéis a clarear com a aproximação da oposição
+
+@ cachée derrière le globe (opposition)
+en: hidden behind the globe (opposition)
+nl: verborgen achter de bol (oppositie)
+de: hinter der Kugel verborgen (Opposition)
+ja: 本体の後ろに隠れている（衝）
+es: oculta detrás del globo (oposición)
+it: nascosta dietro il globo (opposizione)
+zh: 隐藏在球体后面（冲日）
+pt: escondida atrás do globo (oposição)
+
+@ carte du globe (Hubble)
+en: globe map (Hubble)
+nl: kaart van de bol (Hubble)
+de: Karte der Kugel (Hubble)
+ja: 本体のマップ（ハッブル）
+es: mapa del globo (Hubble)
+it: mappa del globo (Hubble)
+zh: 球体地图（哈勃）
+pt: mapa do globo (Hubble)
+
+@ décalée de {0}°
+en: offset by {0}°
+nl: {0}° verschoven
+de: um {0}° versetzt
+ja: {0}°ずれている
+es: desplazada {0}°
+it: spostata di {0}°
+zh: 偏移 {0}°
+pt: desviada {0}°
+
+@ décalée de {0}° (plus large que l’ouverture vue d’ici)
+en: offset by {0}° (wider than the opening seen from here)
+nl: {0}° verschoven (breder dan de opening zoals die van hier gezien wordt)
+de: um {0}° versetzt (breiter als die von hier gesehene Öffnung)
+ja: {0}°ずれている（ここから見た環の開きより広い）
+es: desplazada {0}° (más ancha que la apertura vista desde aquí)
+it: spostata di {0}° (più larga dell’apertura vista da qui)
+zh: 偏移 {0}°（比从这里看到的张角更宽）
+pt: desviada {0}° (mais larga do que a abertura vista daqui)
+
+@ effet d’opposition : anneaux plus brillants
+en: opposition effect: rings brighter
+nl: oppositie-effect: ringen helderder
+de: Oppositionseffekt: Ringe heller
+ja: 衝効果：環が明るい
+es: efecto de oposición: anillos más brillantes
+it: effetto di opposizione: anelli più brillanti
+zh: 冲效应：环更亮
+pt: efeito de oposição: anéis mais brilhantes
+
+@ face nord
+en: north face
+nl: noordkant
+de: Nordseite
+ja: 北面
+es: cara norte
+it: faccia nord
+zh: 北面
+pt: face norte
+
+@ face sud
+en: south face
+nl: zuidkant
+de: Südseite
+ja: 南面
+es: cara sur
+it: faccia sud
+zh: 南面
+pt: face sul
+
+@ face sombre
+en: dark side
+nl: donkere kant
+de: dunkle Seite
+ja: 暗い面
+es: cara oscura
+it: faccia scura
+zh: 暗面
+pt: face escura
+
+@ inverser est-ouest
+en: flip east–west
+nl: oost-west spiegelen
+de: Ost–West spiegeln
+ja: 東西反転
+es: invertir este-oeste
+it: inverti est-ovest
+zh: 东西翻转
+pt: inverter este-oeste
+
+@ inverser nord-sud
+en: flip north–south
+nl: noord-zuid spiegelen
+de: Nord–Süd spiegeln
+ja: 南北反転
+es: invertir norte-sur
+it: inverti nord-sud
+zh: 南北翻转
+pt: inverter norte-sul
+
+@ noms des satellites
+en: satellite names
+nl: namen van de manen
+de: Namen der Monde
+ja: 衛星名
+es: nombres de los satélites
+it: nomi dei satelliti
+zh: 卫星名称
+pt: nomes dos satélites
+
+@ opposition
+en: opposition
+nl: oppositie
+de: Opposition
+ja: 衝
+es: oposición
+it: opposizione
+zh: 冲日
+pt: oposição
+
+@ ouverture max.
+en: max. opening
+nl: max. opening
+de: max. Öffnung
+ja: 最大傾斜
+es: apertura máx.
+it: apertura max.
+zh: 最大张角
+pt: abertura máx.
+
+@ presque confondue avec les anneaux
+en: almost merged with the rings
+nl: vrijwel samenvallend met de ringen
+de: fast deckungsgleich mit den Ringen
+ja: 環とほぼ重なっている
+es: casi confundida con los anillos
+it: quasi confusa con gli anelli
+zh: 几乎与环重合
+pt: quase confundida com os anéis
+
+@ satellite caché
+en: hidden
+nl: verborgen
+de: verdeckt
+ja: 隠れている
+es: oculto
+it: nascosto
+zh: 被遮挡
+pt: oculto
+
+@ satellite derrière les anneaux
+en: behind the rings
+nl: achter de ringen
+de: hinter den Ringen
+ja: 環の後ろ
+es: detrás de los anillos
+it: dietro gli anelli
+zh: 在环后面
+pt: atrás dos anéis
+
+@ satellite entre dans l’ombre ou en sort
+en: entering or leaving the shadow
+nl: gaat de schaduw in of uit
+de: tritt in den Schatten ein oder aus
+ja: 影に入る／出る
+es: entra en la sombra o sale de ella
+it: entra nell’ombra o ne esce
+zh: 进入或离开阴影
+pt: entra na sombra ou sai dela
+
+@ satellite passe derrière le globe
+en: passing behind the globe
+nl: gaat achter de bol langs
+de: zieht hinter der Kugel vorbei
+ja: 本体の後ろを通過中
+es: pasa detrás del globo
+it: passa dietro il globo
+zh: 从球体后面经过
+pt: passa atrás do globo
+
+@ satellite éclipsé
+en: eclipsed
+nl: verduisterd
+de: verfinstert
+ja: 食の最中
+es: eclipsado
+it: eclissato
+zh: 被食
+pt: eclipsado
+
+@ seulement quand Saturne est observable depuis {0}
+en: only when Saturn is observable from {0}
+nl: alleen wanneer Saturnus waarneembaar is vanuit {0}
+de: nur wenn Saturn von {0} aus beobachtbar ist
+ja: {0}から土星が観測できるときのみ
+es: solo cuando Saturno es observable desde {0}
+it: solo quando Saturno è osservabile da {0}
+zh: 仅在可从{0}观测土星时
+pt: só quando Saturno é observável a partir de {0}
+
+@ zones claires : Saturne observable (réglages d’observation) ; cliquer pour aller à la nuit et à l’heure
+en: light areas: Saturn observable (observing settings); click to go to that night and time
+nl: lichte vlakken: Saturnus waarneembaar (waarneeminstellingen); klik om naar die nacht en dat tijdstip te gaan
+de: helle Flächen: Saturn beobachtbar (Beobachtungseinstellungen); anklicken, um zu dieser Nacht und Uhrzeit zu springen
+ja: 明るい部分：土星が観測可能（観測設定による）；クリックでその夜・時刻へ
+es: zonas claras: Saturno observable (ajustes de observación); pulsar para ir a esa noche y hora
+it: zone chiare: Saturno osservabile (impostazioni di osservazione); clic per andare a quella notte e ora
+zh: 浅色区域：可观测土星（按观测设置）；点击跳到该夜该时刻
+pt: zonas claras: Saturno observável (definições de observação); clicar para ir a essa noite e hora
+
+@ zoom
+en: zoom
+nl: zoom
+de: Zoom
+ja: ズーム
+es: zoom
+it: zoom
+zh: 缩放
+pt: zoom
+
+@ {0} : début d’occultation par Saturne
+en: {0}: occultation by Saturn begins
+nl: {0}: begin van de bedekking door Saturnus
+de: {0}: Beginn der Bedeckung durch Saturn
+ja: {0}：土星による掩蔽の開始
+es: {0}: comienzo de la ocultación por Saturno
+it: {0}: inizio dell’occultazione da parte di Saturno
+zh: {0}：土星掩星开始
+pt: {0}: início da ocultação por Saturno
+
+@ {0} : début d’éclipse par Saturne
+en: {0}: eclipse by Saturn begins
+nl: {0}: begin van de verduistering door Saturnus
+de: {0}: Beginn der Verfinsterung durch Saturn
+ja: {0}：土星による食の開始
+es: {0}: comienzo del eclipse por Saturno
+it: {0}: inizio dell’eclissi da parte di Saturno
+zh: {0}：土星食开始
+pt: {0}: início do eclipse por Saturno
+
+@ {0} : fin d’occultation par Saturne
+en: {0}: occultation by Saturn ends
+nl: {0}: einde van de bedekking door Saturnus
+de: {0}: Ende der Bedeckung durch Saturn
+ja: {0}：土星による掩蔽の終了
+es: {0}: fin de la ocultación por Saturno
+it: {0}: fine dell’occultazione da parte di Saturno
+zh: {0}：土星掩星结束
+pt: {0}: fim da ocultação por Saturno
+
+@ {0} : fin d’éclipse par Saturne
+en: {0}: eclipse by Saturn ends
+nl: {0}: einde van de verduistering door Saturnus
+de: {0}: Ende der Verfinsterung durch Saturn
+ja: {0}：土星による食の終了
+es: {0}: fin del eclipse por Saturno
+it: {0}: fine dell’eclissi da parte di Saturno
+zh: {0}：土星食结束
+pt: {0}: fim do eclipse por Saturno
+
+@ {0} occulte {1} (chute d’éclat {2} %)
+en: {0} occults {1} (brightness drop {2} %)
+nl: {0} bedekt {1} (helderheidsdaling {2} %)
+de: {0} bedeckt {1} (Helligkeitsabfall {2} %)
+ja: {0}が{1}を掩蔽（減光 {2} %）
+es: {0} oculta a {1} (caída de brillo {2} %)
+it: {0} occulta {1} (calo di luminosità {2} %)
+zh: {0}掩{1}（亮度下降 {2} %）
+pt: {0} oculta {1} (queda de brilho {2} %)
+
+@ {0} éclipse {1} (chute d’éclat {2} %)
+en: {0} eclipses {1} (brightness drop {2} %)
+nl: {0} verduistert {1} (helderheidsdaling {2} %)
+de: {0} verfinstert {1} (Helligkeitsabfall {2} %)
+ja: {0}が{1}を食（減光 {2} %）
+es: {0} eclipsa a {1} (caída de brillo {2} %)
+it: {0} eclissa {1} (calo di luminosità {2} %)
+zh: {0}食{1}（亮度下降 {2} %）
+pt: {0} eclipsa {1} (queda de brilho {2} %)
+
+@ {0} phénomène
+en: {0} event
+nl: {0} verschijnsel
+de: {0} Ereignis
+ja: {0} 件の現象
+es: {0} fenómeno
+it: {0} fenomeno
+zh: {0} 个现象
+pt: {0} fenómeno
+
+@ {0} phénomènes
+en: {0} events
+nl: {0} verschijnselen
+de: {0} Ereignisse
+ja: {0} 件の現象
+es: {0} fenómenos
+it: {0} fenomeni
+zh: {0} 个现象
+pt: {0} fenómenos
+
+@ {0} · Saturne à {1}° · Soleil à {2}°
+en: {0} · Saturn at {1}° · Sun at {2}°
+nl: {0} · Saturnus op {1}° · Zon op {2}°
+de: {0} · Saturn auf {1}° · Sonne auf {2}°
+ja: {0} · 土星 {1}° · 太陽 {2}°
+es: {0} · Saturno a {1}° · Sol a {2}°
+it: {0} · Saturno a {1}° · Sole a {2}°
+zh: {0} · 土星 {1}° · 太阳 {2}°
+pt: {0} · Saturno a {1}° · Sol a {2}°
+
+@ Éclipse de {0} par Saturne
+en: Eclipse of {0} by Saturn
+nl: Verduistering van {0} door Saturnus
+de: Verfinsterung von {0} durch Saturn
+ja: 土星による{0}の食
+es: Eclipse de {0} por Saturno
+it: Eclissi di {0} da parte di Saturno
+zh: 土星食{0}
+pt: Eclipse de {0} por Saturno
+
+@ équinoxe
+en: equinox
+nl: equinox
+de: Äquinoktium
+ja: 分点
+es: equinoccio
+it: equinozio
+zh: 分点
+pt: equinócio
+
+@ étiquette : anneaux
+en: rings
+nl: ringen
+de: Ringe
+ja: 環
+es: anillos
+it: anelli
+zh: 环
+pt: anéis
+
+@ étiquette : date
+en: date
+nl: datum
+de: Datum
+ja: 日付
+es: fecha
+it: data
+zh: 日期
+pt: data
+
+@ étiquette : mutuel
+en: mutual
+nl: onderling
+de: gegenseitig
+ja: 相互
+es: mutuo
+it: mutuo
+zh: 互食
+pt: mútuo
+
+@ étiquette : occultation
+en: occultation
+nl: bedekking
+de: Bedeckung
+ja: 掩蔽
+es: ocultación
+it: occultazione
+zh: 掩星
+pt: ocultação
+
+@ étiquette : ombre
+en: shadow
+nl: schaduw
+de: Schatten
+ja: 影
+es: sombra
+it: ombra
+zh: 影子
+pt: sombra
+
+@ étiquette : transit
+en: transit
+nl: overgang
+de: Durchgang
+ja: 通過
+es: tránsito
+it: transito
+zh: 凌
+pt: trânsito
+
+@ étiquette : éclipse
+en: eclipse
+nl: verduistering
+de: Verfinsterung
+ja: 食
+es: eclipse
+it: eclissi
+zh: 食
+pt: eclipse
+
+@ … {0} autres (affinez avec les filtres)
+en: … {0} more (narrow down with the filters)
+nl: … nog {0} (verfijn met de filters)
+de: … {0} weitere (mit den Filtern eingrenzen)
+ja: … ほか {0} 件（絞り込みで減らせます）
+es: … {0} más (afine con los filtros)
+it: … altri {0} (restringere con i filtri)
+zh: … 另有 {0} 个（可用筛选缩小范围）
+pt: … mais {0} (afine com os filtros)
+
+@ {0} passe devant les anneaux : début
+en: {0} passes in front of the rings: start
+nl: {0} gaat voor de ringen langs: begin
+de: {0} zieht vor den Ringen vorbei: Beginn
+ja: {0}が環の手前を通過：開始
+es: {0} pasa por delante de los anillos: comienzo
+it: {0} passa davanti agli anelli: inizio
+zh: {0}从环前方经过：开始
+pt: {0} passa à frente dos anéis: início
+
+@ {0} passe devant les anneaux : fin
+en: {0} passes in front of the rings: end
+nl: {0} gaat voor de ringen langs: einde
+de: {0} zieht vor den Ringen vorbei: Ende
+ja: {0}が環の手前を通過：終了
+es: {0} pasa por delante de los anillos: fin
+it: {0} passa davanti agli anelli: fine
+zh: {0}从环前方经过：结束
+pt: {0} passa à frente dos anéis: fim
+
+@ {0} passe derrière les anneaux (vu à travers) : début
+en: {0} passes behind the rings (seen through them): start
+nl: {0} gaat achter de ringen langs (erdoorheen gezien): begin
+de: {0} zieht hinter den Ringen vorbei (durch sie gesehen): Beginn
+ja: {0}が環の向こうを通過（環越しに見える）：開始
+es: {0} pasa por detrás de los anillos (visto a través): comienzo
+it: {0} passa dietro gli anelli (visto attraverso): inizio
+zh: {0}从环后方经过（透过环可见）：开始
+pt: {0} passa atrás dos anéis (visto através): início
+
+@ {0} passe derrière les anneaux (vu à travers) : fin
+en: {0} passes behind the rings (seen through them): end
+nl: {0} gaat achter de ringen langs (erdoorheen gezien): einde
+de: {0} zieht hinter den Ringen vorbei (durch sie gesehen): Ende
+ja: {0}が環の向こうを通過（環越しに見える）：終了
+es: {0} pasa por detrás de los anillos (visto a través): fin
+it: {0} passa dietro gli anelli (visto attraverso): fine
+zh: {0}从环后方经过（透过环可见）：结束
+pt: {0} passa atrás dos anéis (visto através): fim
+
+@ {0} passe dans l’ombre des anneaux : début
+en: {0} passes into the ring shadow: start
+nl: {0} gaat door de schaduw van de ringen: begin
+de: {0} zieht durch den Ringschatten: Beginn
+ja: {0}が環の影を通過：開始
+es: {0} pasa por la sombra de los anillos: comienzo
+it: {0} passa nell’ombra degli anelli: inizio
+zh: {0}穿过环的阴影：开始
+pt: {0} passa na sombra dos anéis: início
+
+@ {0} passe dans l’ombre des anneaux : fin
+en: {0} passes into the ring shadow: end
+nl: {0} gaat door de schaduw van de ringen: einde
+de: {0} zieht durch den Ringschatten: Ende
+ja: {0}が環の影を通過：終了
+es: {0} pasa por la sombra de los anillos: fin
+it: {0} passa nell’ombra degli anelli: fine
+zh: {0}穿过环的阴影：结束
+pt: {0} passa na sombra dos anéis: fim
+
+@ {0} devant les anneaux
+en: {0} in front of the rings
+nl: {0} voor de ringen
+de: {0} vor den Ringen
+ja: 環の手前の{0}
+es: {0} delante de los anillos
+it: {0} davanti agli anelli
+zh: {0}在环前方
+pt: {0} à frente dos anéis
+
+@ {0} derrière les anneaux (vu à travers)
+en: {0} behind the rings (seen through them)
+nl: {0} achter de ringen (erdoorheen gezien)
+de: {0} hinter den Ringen (durch sie gesehen)
+ja: 環の向こうの{0}（環越しに見える）
+es: {0} detrás de los anillos (visto a través)
+it: {0} dietro gli anelli (visto attraverso)
+zh: {0}在环后方（透过环可见）
+pt: {0} atrás dos anéis (visto através)
+
+@ {0} dans l’ombre des anneaux
+en: {0} in the ring shadow
+nl: {0} in de schaduw van de ringen
+de: {0} im Ringschatten
+ja: 環の影の中の{0}
+es: {0} en la sombra de los anillos
+it: {0} nell’ombra degli anelli
+zh: {0}在环的阴影中
+pt: {0} na sombra dos anéis
+
+@ visible du côté gauche du globe
+en: visible on the left side of the globe
+nl: zichtbaar aan de linkerkant van de bol
+de: links der Kugel sichtbar
+ja: 本体の左側に見える
+es: visible del lado izquierdo del globo
+it: visibile sul lato sinistro del globo
+zh: 在球体左侧可见
+pt: visível do lado esquerdo do globo
+
+@ visible du côté droit du globe
+en: visible on the right side of the globe
+nl: zichtbaar aan de rechterkant van de bol
+de: rechts der Kugel sichtbar
+ja: 本体の右側に見える
+es: visible del lado derecho del globo
+it: visibile sul lato destro del globo
+zh: 在球体右侧可见
+pt: visível do lado direito do globo
 
 [mars]
 

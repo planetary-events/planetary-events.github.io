@@ -50,8 +50,9 @@ function wxCmpEff(){ if(!WXCMP) return ''; if(WXCMP===WXMOD) return ''; if(WXMOD
 try{ WXM=JSON.parse(localStorage.getItem('phemuWx2')||'{}')||{}; }catch(_){ WXM={}; }
 const wxKey=()=>`${SITE.lat.toFixed(2)},${SITE.lon.toFixed(2)}`;
 const wxName=m=>m==='region'&&WXM.region&&WXM.region.id?t('Automatique : {0}',t(WXID_NAME[WXM.region.id]||WXM.region.id)):t(WXMODELS[m].n);
-function wxValid(m=WXMOD){ const W=WXM[m]; return !!(W&&W.k===wxKey()&&W.h&&W.h.length&&W.h[0].length>=13&&(!pevAuthor()||W.vt)); }   /* appareil de l'auteur : cache sans visibilité → rechargé */   /* ancien cache sans pluie, humidité, vent ou température → rechargé */
-/* alerte brouillard en essai : réservée aux appareils de l'auteur (?moi=1 ou ?moi=compte) */
+function wxValid(m=WXMOD){ const W=WXM[m]; return !!(W&&W.k===wxKey()&&W.h&&W.h.length&&W.h[0].length>=13&&(!FOGON()||W.vt)); }   /* appareil de l'auteur : cache sans visibilité → rechargé */   /* ancien cache sans pluie, humidité, vent ou température → rechargé */
+/* brouillard : pour tous (validé sur l'historique de Bierset) ; pevAuthor reste pour les fonctions en essai */
+const FOGON=()=>true;
 const pevAuthor=()=>{ try{ return OBS_MOI==='1'||OBS_MOI==='compte'; }catch(_){ return false; } };
 async function wxFetchVis(res){   // visibilité au sol prévue par ICON-D2 (≈ 2 jours, maille 2 km) → colonne 13
   try{ const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${SITE.lat}&longitude=${SITE.lon}&hourly=visibility&models=icon_d2&forecast_days=3&timeformat=unixtime&timezone=GMT`); if(!r.ok) return;
@@ -62,7 +63,7 @@ async function wxFetch(m){
   // modèle régional à courte échéance : prolongé par ECMWF (jusqu'à ~15 jours)
   if(m!=='ecmwf'&&!/^ecmwf/.test(res.id)&&res.h.length){ try{ const ec=await wxFetch1('ecmwf'), last=res.h[res.h.length-1][0];
       const add=ec.h.filter(x=>x[0]>last); if(add.length){ res.fill=last; res.h=res.h.concat(add); } }catch(_){} }
-  if(pevAuthor()){ res.vt=1; await wxFetchVis(res); }
+  if(FOGON()){ res.vt=1; await wxFetchVis(res); }
   return res; }
 async function wxFetch1(m){
   for(const id of (m==='region'?regionIds():WXMODELS[m].ids)){
@@ -108,9 +109,9 @@ const dg=v=>nf(Math.round(v)||0,0);   /* degrés entiers, sans « -0 » */
 const dewLev=w=>!w||w.te==null||w.td==null?-1:(w.te-w.td)<2?2:(w.te-w.td)<3?1:0;
 const tempCol=w=>['#1b2340','#33507a','#f2c94c','#ff6b6b'][dewLev(w)+1];
 const tempTxt=w=>!w||w.te==null?'–':dg(w.te)+' °C'+(w.td!=null?' · '+t('rosée {0}',dg(w.td)+' °C'):'')+(dewLev(w)>0?' · '+t('buée possible'):'');
-/* brouillard (essai, auteur seulement) : visibilité ICON-D2 < 500 m probable, < 1,5 km possible ;
+/* brouillard : visibilité ICON-D2 < 500 m probable, < 1,5 km possible ;
    au-delà de la portée d'ICON-D2, indice de rayonnement (t° à moins de 1 °C du point de rosée, vent au sol < 5 km/h, ciel < 30 %) */
-const fogLev=w=>{ if(!w||!pevAuthor()) return -1; if(w.vi!=null) return w.vi<500?2:w.vi<1500?1:0;
+const fogLev=w=>{ if(!w||!FOGON()) return -1; if(w.vi!=null) return w.vi<500?2:w.vi<1500?1:0;
   return w.te!=null&&w.td!=null&&w.v!=null&&w.c!=null&&(w.te-w.td)<1&&w.v<5&&w.c<30?3:0; };   // 3 = conditions favorables (indice)
 const fogCol=w=>['#1b2340','#1b2340','#9aa3b5','#eef1f6','#6b7488'][fogLev(w)+1];
 const fogTxt=w=>{ const l=fogLev(w); return l===2?t('brouillard probable (visibilité ≈ {0} m)',Math.round(w.vi/50)*50):l===1?t('brouillard possible (visibilité ≈ {0} km)',nf(w.vi/1000,1)):l===3?t('conditions favorables au brouillard'):''; };
@@ -149,10 +150,10 @@ function wxLegend(){ const sw=c=>`<i style="background:${c}"></i>`;
     `☂ ${t('pluie')} ${sw('#000')}${sw('rgb(40,110,255)')}${sw('#fff')} <span class="dim">0 → 100 %</span>`,
     `💧 ${t('humidité')} ${sw('#2f7d78')}${sw('#f2c94c')}${sw('#ff6b6b')} <span class="dim">≥ 85 % · ≥ 95 %</span>`,
     `🌡 ${t('t° / buée')} ${sw('#33507a')}${sw('#f2c94c')}${sw('#ff6b6b')} <span class="dim">${t('t° − point de rosée < 3 °C · < 2 °C')}</span>`,
-    ...(pevAuthor()?[`🌫 ${t('brouillard (essai)')} ${sw('#6b7488')}${sw('#9aa3b5')}${sw('#eef1f6')} <span class="dim">${t('indice · < 1,5 km · < 500 m')}</span>`]:[]),
+    ...(FOGON()?[`🌫 ${t('brouillard')} ${sw('#6b7488')}${sw('#9aa3b5')}${sw('#eef1f6')} <span class="dim">${t('indice · < 1,5 km · < 500 m')}</span>`]:[]),
     `🌬 ${t('vent au télescope')} ${sw('#4fd18b')}${sw('#f2c94c')}${sw('#ff6b6b')} <span class="dim">${t('< 8 km/h · > 18 km/h ou rafales > 25 km/h')}</span>`,
     `⤳ ${t('jet-stream')} ${sw('#4fd18b')}${sw('#f2c94c')}${sw('#ff6b6b')} <span class="dim">${t('< 20 m/s · > 35 m/s')}</span>`].map(x=>`<span class="nowrap">${x}</span>`).join(' · ')+`</div>`; }
-function wxStrips(ow,m,jet){ let a='',b='',c='',d='',e='',g='',fg=''; const au=pevAuthor(); const hrs=Math.max(1,Math.round((ow[1]-ow[0])/3600000));
+function wxStrips(ow,m,jet){ let a='',b='',c='',d='',e='',g='',fg=''; const au=FOGON(); const hrs=Math.max(1,Math.round((ow[1]-ow[0])/3600000));
   for(let k=0;k<hrs;k++){ const ts=ow[0]+(k+0.5)*(ow[1]-ow[0])/hrs, w=wxAt(ts,m), cc=w&&w.c!=null?w.c:null;
     a+=`<i style="background:${cc==null?'#1b2340':`rgba(215,222,236,${(0.08+0.85*cc/100).toFixed(2)})`}" title="${fTime(ts)} ☁ ${cc==null?'–':Math.round(cc)+' %'}"></i>`;
     if(jet){ b+=`<i style="background:${jetCol(w&&w.j)}" title="${t('jet {0} m/s',w&&w.j!=null?Math.round(w.j):'–')}"></i>`;
@@ -161,11 +162,11 @@ function wxStrips(ow,m,jet){ let a='',b='',c='',d='',e='',g='',fg=''; const au=p
       if(au) fg+=`<i style="background:${fogCol(w)}" title="${fTime(ts)} ${fogTxt(w)||t('pas de brouillard prévu')}"></i>`;
       e+=`<i style="background:${windCol(w)}" title="${fTime(ts)} ${t('vent {0}',windTxt(w))}"></i>`; } }
   const row=(ic,tl,cl,x)=>`<div class="wxrow" title="${tl}"><span>${ic}</span><div class="wxstrip${cl}">${x}</div></div>`;
-  return row('☁',t('nuages'),'',a)+(jet?row('☂',t('pluie'),' jet',c)+row('💧',t('humidité'),' jet',d)+row('🌡',t('température / risque de buée'),' jet',g)+(au?row('🌫',t('brouillard (essai)'),' jet',fg):'')+row('🌬',t('vent'),' jet',e)+row('⤳',t('jet-stream'),' jet',b):''); }
+  return row('☁',t('nuages'),'',a)+(jet?row('☂',t('pluie'),' jet',c)+row('💧',t('humidité'),' jet',d)+row('🌡',t('température / risque de buée'),' jet',g)+(au?row('🌫',t('brouillard'),' jet',fg):'')+row('🌬',t('vent'),' jet',e)+row('⤳',t('jet-stream'),' jet',b):''); }
 
 /* ---------- encart « Ce soir » : météo heure par heure de la nuit, événements, animation ---------- */
 /* nuit choisie dans « … cette nuit » (par planète) : l’encart Conditions la suit */
-window.PEV_NA={}; function tonPl(){ return (typeof MARS!=='undefined'&&MARS)?'mars':'jupiter'; }
+window.PEV_NA={}; function tonPl(){ return (typeof MARS!=='undefined'&&MARS)?'mars':(typeof SATURNE!=='undefined'&&SATURNE)?'saturne':'jupiter'; }
 function tonA(){ const a=PEV_NA[tonPl()]; return a!=null?a:tonightStart(); }
 function tonNight(pl,A){ const ch=PEV_NA[pl]!==A; PEV_NA[pl]=A; if(ch&&pl===tonPl()){ clearTimeout(window._tonS); window._tonS=setTimeout(()=>{ try{ renderWx(); tonDirLoad(); }catch(_){} },0); } }
 function tonGo(A){ try{ if(tonPl()==='mars'){ if(window.mnGoQ) window.mnGoQ(A); } else if(window.jnGo) window.jnGo(A); }catch(_){} }
@@ -237,7 +238,7 @@ function tonTipTxt(o,dirOK){ if(!o) return '';
     (o.up?`${t('Jupiter à {0}',nf(o.alt,0)+'°')} ${t('azimut {0}°',nf(o.az,0))}${o.dir?'':' ('+t('à la verticale')+')'}`:t('Jupiter couché')); }
 function drawTonCv(cv,cols,ow,dirOK){
   const mob=document.body.classList.contains('mobile'), big=!mob&&tonPl()!=='mars' /* Jupiter sur ordinateur : lignes 50 % plus hautes */, rh=mob?6:big?10.5:7, gap=big?3:2, top=big?16:12, jetH=big?19.5:13, pl=mob?44:big?84:66;
-  const AU=pevAuthor(), NR=AU?6:5; const H=top+3*(rh+gap)+NR*(jetH+gap)+2; const {x,w}=fitCanvas(cv,H); const n=cols.length, cw=(w-pl)/n;
+  const AU=FOGON(), NR=AU?6:5; const H=top+3*(rh+gap)+NR*(jetH+gap)+2; const {x,w}=fitCanvas(cv,H); const n=cols.length, cw=(w-pl)/n;
   x.clearRect(0,0,w,H); x.font=(mob?'8.5':big?'11.5':'9.5')+'px system-ui'; x.textBaseline='middle';
   // heures
   const stp=cw<22?(cw<12?3:2):1; x.textAlign='center'; x.fillStyle='#9aa7c7';
@@ -265,7 +266,7 @@ function drawTonCv(cv,cols,ow,dirOK){
   x.textAlign='right'; x.fillStyle='#9aa7c7'; x.fillText(mob?t('rafales'):t('rafales km/h'),pl-4,yv); x.fillText(mob?t('t° / buée'):t('t° °C / buée'),pl-4,yt); if(AU) x.fillText(t('brouillard'),pl-4,yf); x.textAlign='center';
   // fenêtre d'observation de Jupiter soulignée (les teintes restent les mêmes sur toute la nuit)
   if(ow){ const t0=cols[0].q, X=q=>pl+(q-t0)/3600000*cw; x.fillStyle='#ffd27a'; x.fillRect(Math.max(pl,X(ow[0])),top-2,Math.max(2,Math.min(w,X(ow[1]))-Math.max(pl,X(ow[0]))),1.5); }
-  const tip=document.getElementById('tonTip'), def=(dirOK?t('☁ nuages dans la direction de Jupiter'):t('☁ nuages à la verticale du site'))+(mob?'':' · '+t('couverture : hauts > 6 km, moyens 2–6 km, bas < 2 km ; jet-stream < 20 m/s favorable, > 35 m/s défavorable')+' · '+t('humidité : jaune ≥ 85 %, rouge ≥ 95 %')+' · '+t('t° °C / buée : chiffre = température ; jaune si l’écart au point de rosée est < 3 °C, rouge < 2 °C')+(pevAuthor()?' · '+t('brouillard (essai) : blanc = visibilité < 500 m, gris = < 1,5 km (ICON-D2, ≈ 2 jours), gris foncé = conditions favorables (indice, au-delà) ; brouillard bas : souvent ciel clair au-dessus et bon seeing, mais gare à la buée'):'')+' · '+t('vent estimé à hauteur du télescope (≈ 2 m) : vert < 8 km/h et rafales ≤ 15 km/h, rouge > 18 km/h ou rafales > 25 km/h')+' · '+wxName(WXMOD));
+  const tip=document.getElementById('tonTip'), def=(dirOK?t('☁ nuages dans la direction de Jupiter'):t('☁ nuages à la verticale du site'))+(mob?'':' · '+t('couverture : hauts > 6 km, moyens 2–6 km, bas < 2 km ; jet-stream < 20 m/s favorable, > 35 m/s défavorable')+' · '+t('humidité : jaune ≥ 85 %, rouge ≥ 95 %')+' · '+t('t° °C / buée : chiffre = température ; jaune si l’écart au point de rosée est < 3 °C, rouge < 2 °C')+(FOGON()?' · '+t('brouillard (essai) : blanc = visibilité < 500 m, gris = < 1,5 km (ICON-D2, ≈ 2 jours), gris foncé = conditions favorables (indice, au-delà) ; brouillard bas : souvent ciel clair au-dessus et bon seeing, mais gare à la buée'):'')+' · '+t('vent estimé à hauteur du télescope (≈ 2 m) : vert < 8 km/h et rafales ≤ 15 km/h, rouge > 18 km/h ou rafales > 25 km/h')+' · '+wxName(WXMOD));
   tip.innerHTML=def;
   const pick=ev=>{ const r=cv.getBoundingClientRect(), k=Math.floor((ev.clientX-r.left-pl)/cw); return k>=0&&k<n?cols[k]:null; };
   cv.onpointermove=ev=>{ const o=pick(ev); tip.innerHTML=o?tonTipTxt(o,dirOK):def; };
@@ -292,7 +293,7 @@ function updMini(){
       : `<span class="spT">${t('Paramètres d’observation')}</span><span class="miniSep spT">│</span><span class="miniTxt"><span>📍 <b>${escH(SITE.name)}</b>${SITE.cc?', '+escH(ccName(SITE.cc)):''} <span class="small">${fmtCoord(SITE.lat,SITE.lon)}</span></span><span class="dot">·</span><span>${escH(t('Jupiter observable : ≥ {0}°',jm.value))}, ${escH(SUNMAX===0?t('Soleil couché'):t('Soleil < {0}°',String(SUNMAX).replace('-','−')))}</span><span class="dot">·</span><span>🕒 ${escH(tmo.options[tmo.selectedIndex].text)}</span>${obsOk?`<span class="dot">·</span><a href="#" class="miniObs">🌍 ${t('Carte des sites d’observation')}</a>`:''}</span><span class="chev" aria-hidden="true">${CHEV}</span>`;
     const mo=sm.querySelector('.miniObs'); if(mo) mo.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); obsOpenMap(ev); }; }
   const vis=document.getElementById('fVis'), vt=vis.options[vis.selectedIndex]?vis.options[vis.selectedIndex].text:'';
-  fm.innerHTML=`<span>⚙ <b>${t('Filtres')}</b> <span class="small">· ${escH(vt)}${F.future?' · '+t('À venir seulement'):''}</span></span><button class="btn">${fp.classList.contains('open')?t('Fermer'):t('Modifier')}</button>`;
+  fm.innerHTML=`<span>⚙ <b>${t('Filtres')}</b> <span class="small">· ${escH(vt)}${F.future&&futOn()?' · '+t('À venir seulement'):''}</span></span><button class="btn">${fp.classList.contains('open')?t('Fermer'):t('Modifier')}</button>`;
 }
 { const sm=document.getElementById('siteMini'), tg=()=>{ document.getElementById('sitePanel').classList.toggle('open'); updMini(); };
   sm.onclick=tg; sm.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); tg(); } };

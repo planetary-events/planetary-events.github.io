@@ -65,6 +65,7 @@ function mBuild(){ EV.length=NBASE+NTR; const a=T0, b=T0+NDAYS*DAY, hw=30/MROT*D
     for(const [f,ok] of [['CRN',o.night],['CRU',o.face]]){ if(ok&&on[f]===null){ on[f]=q; best[f]=[q,c.vis]; } if(ok&&f==='CRU'&&c.vis>best.CRU[1]) best.CRU=[q,c.vis];
       if((!ok||q+5*60000>b)&&on[f]!==null){ const L=win[f]; if(L.length&&on[f]-L[L.length-1].t2<=30*60000){ L[L.length-1].t2=q; } else L.push({t1:on[f],t2:q,tm:f==='CRU'?best.CRU[0]:(on[f]+q)/2}); on[f]=null; } } }
   for(const f of ['CRN','CRU']) for(const w of win[f]) if(w.t2-w.t1>=20*60000) EV.push({id:EV.length,k:'GTR',f,t1:w.t1,t2:w.t2,tm:f==='CRN'?(w.t1+w.t2)/2:w.tm,dur:(w.t2-w.t1)/60000,src:'calc'});
+  if(CS&&CS.lab){ for(const d of OPPL.mars){ const x=Date.parse(d+'T12:00:00Z'); if(x>=a&&x<b) EV.push({id:EV.length,k:'GTR',f:'KEY',t1:x,t2:x,tm:x,dur:0,src:'calc',name:M_('Opposition de Mars')}); } return; }   /* autre saison : opposition seulement */
   for(const e of MD.ev) EV.push({id:EV.length,k:'GTR',f:'KEY',t1:e.t,t2:e.t,tm:e.t,dur:0,src:'calc',name:M_(e.n,...(e.a||[]).map(v=>nf(v[0],v[1])))});
 }
 function mTitle(e){ if(e.f==='CRU') return M_('Zone à aurores face à la Terre ({0}–{1})',fTUp(e.t1),fTUp(e.t2)); if(e.f==='CRN') return M_('Zone à aurores visible du côté nuit de Mars ({0}–{1})',fTUp(e.t1),fTUp(e.t2)); if(e.f==='KEY') return e.name; return M_('{0} au méridien central ({1})',MF[e.f].n,fTUp(e.tm)); }
