@@ -10270,6 +10270,176 @@ it: niente di particolare per il vostro luogo nelle prossime 7 notti
 zh: 未来7晚在您所在地没有特别的现象
 pt: nada de especial para o seu local nas próximas 7 noites
 
+@ h:m34
+en: <b>To observe this week</b>: the banner at the top of “Tonight” ranks the moments of the next 7 nights by rarity, height of the planet and forecast weather for your site, for all three planets: double shadows and other simultaneous events, mutual events, shadows of Callisto and Titan, notable ring dates, key dates for Mars (collected by the page over 2016–2035, IMCCE times), plus close approaches between planets (under 1°), with the Moon (under 2°, as seen from your site) and with bright stars (under 1°), and occultations by the Moon. Positions of the Moon and planets for these approaches: the <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine ↗</a> library (accuracy ≈ 1′; occultation times within a minute or two). Each line takes you to that moment; 📅 adds it to your calendar.
+nl: <b>Deze week te observeren</b>: de balk bovenaan „Vannacht” rangschikt de momenten van de komende 7 nachten naar zeldzaamheid, hoogte van de planeet en voorspeld weer voor uw locatie, voor de drie planeten: dubbele schaduwen en andere gelijktijdige verschijnselen, onderlinge verschijnselen, schaduwen van Callisto en Titan, bijzondere data van de ringen, belangrijke data van Mars (door de pagina verzameld over 2016–2035, tijden van het IMCCE), en samenstanden tussen planeten (minder dan 1°), met de Maan (minder dan 2°, gezien vanaf uw locatie) en met heldere sterren (minder dan 1°), en bedekkingen door de Maan. Posities van de Maan en de planeten: bibliotheek <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine ↗</a> (nauwkeurigheid ≈ 1′; bedekkingstijden op een à twee minuten). Elke regel brengt u naar dat moment; 📅 zet het in uw agenda.
+de: <b>Diese Woche zu beobachten</b>: Die Leiste oben in „Heute Nacht“ ordnet die Momente der nächsten 7 Nächte nach Seltenheit, Höhe des Planeten und vorhergesagtem Wetter für Ihren Standort, für alle drei Planeten: doppelte Schatten und andere gleichzeitige Ereignisse, gegenseitige Ereignisse, Schatten von Kallisto und Titan, besondere Daten der Ringe, wichtige Daten des Mars (von der Seite für 2016–2035 erfasst, Zeiten des IMCCE), dazu enge Begegnungen zwischen Planeten (unter 1°), mit dem Mond (unter 2°, von Ihrem Standort aus) und mit hellen Sternen (unter 1°) sowie Bedeckungen durch den Mond. Positionen von Mond und Planeten: Bibliothek <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine ↗</a> (Genauigkeit ≈ 1′; Bedeckungszeiten auf ein bis zwei Minuten). Jede Zeile führt zu diesem Zeitpunkt; 📅 trägt ihn in Ihren Kalender ein.
+ja: <b>今週の見どころ</b>：「今夜」の上部の帯は、今後7夜の見どころを、まれさ・惑星の高度・観測地の天気予報で並べます（3惑星すべて）。二重の影などの同時現象、相互現象、カリストとタイタンの影、環の注目日、火星の重要日（2016–2035年をページ自身が集計、時刻はIMCCE）、惑星同士の接近（1°未満）、月との接近（観測地から見て2°未満）、明るい恒星との接近（1°未満）、月による掩蔽を含みます。接近の計算に使う月と惑星の位置：<a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine ↗</a>（精度約1′、掩蔽時刻は1～2分以内）。各行をクリックするとその時刻へ移動し、📅でカレンダーに追加できます。
+es: <b>Para observar esta semana</b>: la franja en la parte superior de «Esta noche» ordena los momentos de las próximas 7 noches por rareza, altura del planeta y tiempo previsto para su lugar, para los tres planetas: dobles sombras y otros fenómenos simultáneos, fenómenos mutuos, sombras de Calisto y Titán, fechas destacadas de los anillos, fechas clave de Marte (recogidos por la página para 2016–2035, horas del IMCCE), además de acercamientos entre planetas (menos de 1°), con la Luna (menos de 2°, vistos desde su lugar) y con estrellas brillantes (menos de 1°), y ocultaciones por la Luna. Posiciones de la Luna y los planetas: biblioteca <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine ↗</a> (precisión ≈ 1′; horas de ocultación con uno o dos minutos de margen). Cada línea lleva a ese momento; 📅 lo añade a su calendario.
+it: <b>Da osservare questa settimana</b>: la fascia in cima a «Stanotte» ordina i momenti delle prossime 7 notti per rarità, altezza del pianeta e meteo previsto per il vostro luogo, per tutti e tre i pianeti: doppie ombre e altri fenomeni simultanei, fenomeni mutui, ombre di Callisto e Titano, date notevoli degli anelli, date chiave di Marte (raccolti dalla pagina sul 2016–2035, orari dell’IMCCE), oltre agli avvicinamenti tra pianeti (meno di 1°), con la Luna (meno di 2°, visti dal vostro luogo) e con stelle luminose (meno di 1°), e alle occultazioni lunari. Posizioni della Luna e dei pianeti: libreria <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine ↗</a> (precisione ≈ 1′; orari delle occultazioni entro uno o due minuti). Ogni riga porta a quel momento; 📅 lo aggiunge al calendario.
+zh: <b>本周看点</b>：“今夜”顶部的横条按罕见程度、行星高度和您所在地的天气预报，对三颗行星未来7晚的看点进行排序：双影及其他同时现象、互掩互食、木卫四和土卫六的影子、光环重要日期、火星关键日期（由本页统计2016–2035年，时刻来自IMCCE），以及行星相互接近（小于1°）、与月球接近（从您所在地看小于2°）、与亮星接近（小于1°）和月掩行星。接近计算所用的月球和行星位置：<a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine ↗</a> 库（精度约1′，月掩时刻误差一两分钟）。点击每一行可跳到该时刻；📅 可加入日历。
+pt: <b>Para observar esta semana</b>: a faixa no topo de «Esta noite» ordena os momentos das próximas 7 noites por raridade, altura do planeta e tempo previsto para o seu local, para os três planetas: sombras duplas e outros fenômenos simultâneos, fenômenos mútuos, sombras de Calisto e Titã, datas notáveis dos anéis, datas-chave de Marte (recolhidos pela página para 2016–2035, horários do IMCCE), além de aproximações entre planetas (menos de 1°), com a Lua (menos de 2°, vistas do seu local) e com estrelas brilhantes (menos de 1°), e ocultações pela Lua. Posições da Lua e dos planetas: biblioteca <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine ↗</a> (precisão ≈ 1′; horários de ocultação com um ou dois minutos de margem). Cada linha leva a esse momento; 📅 adiciona-o à sua agenda.
+
+@ h:m35
+en: <b>Rain</b>: a single colour scale for every hour. At short range the fine-scale model (AROME, ICON-D2…) only gives an amount, converted to an equivalent risk (0.1 mm ≈ 50 %, 0.2 to 0.4 mm ≈ 75 %, 0.5 mm or more = 100 %); beyond that, it is ECMWF’s rain risk in %. A white mark shows where the source changes; the tooltip gives the exact value and the source.
+nl: <b>Regen</b>: één kleurschaal voor elk uur. Op korte termijn geeft het fijnmazige model (AROME, ICON-D2…) alleen een hoeveelheid, omgezet in een gelijkwaardige kans (0,1 mm ≈ 50 %, 0,2 tot 0,4 mm ≈ 75 %, 0,5 mm of meer = 100 %); daarna is het de regenkans in % van ECMWF. Een wit streepje toont waar de bron wisselt; de tooltip geeft de exacte waarde en de bron.
+de: <b>Regen</b>: eine einzige Farbskala für jede Stunde. Kurzfristig liefert das feine Modell (AROME, ICON-D2…) nur eine Menge, umgerechnet in ein gleichwertiges Risiko (0,1 mm ≈ 50 %, 0,2 bis 0,4 mm ≈ 75 %, 0,5 mm oder mehr = 100 %); danach ist es das Regenrisiko in % von ECMWF. Ein weißer Strich markiert den Quellenwechsel; der Tooltip zeigt den genauen Wert und die Quelle.
+ja: <b>雨</b>：どの時間も同じ色の尺度です。短期は高解像度モデル（AROME、ICON-D2 など）が降水量しか出さないため、同等の確率に換算します（0.1 mm ≈ 50 %、0.2～0.4 mm ≈ 75 %、0.5 mm 以上 = 100 %）。その先は ECMWF の降水確率（%）です。白い線が情報源の切り替わりを示し、ツールチップに正確な値と情報源を表示します。
+es: <b>Lluvia</b>: una sola escala de color para todas las horas. A corto plazo el modelo fino (AROME, ICON-D2…) solo da una cantidad, convertida en un riesgo equivalente (0,1 mm ≈ 50 %, 0,2 a 0,4 mm ≈ 75 %, 0,5 mm o más = 100 %); más allá, es el riesgo de lluvia en % de ECMWF. Una marca blanca indica el cambio de fuente; la información emergente da el valor exacto y la fuente.
+it: <b>Pioggia</b>: un’unica scala di colori per tutte le ore. A breve termine il modello fine (AROME, ICON-D2…) dà solo una quantità, convertita in un rischio equivalente (0,1 mm ≈ 50 %, da 0,2 a 0,4 mm ≈ 75 %, 0,5 mm o più = 100 %); oltre, è il rischio di pioggia in % di ECMWF. Un segno bianco indica il cambio di fonte; il suggerimento mostra il valore esatto e la fonte.
+zh: <b>降雨</b>：所有时段使用同一色标。短期内高分辨率模式（AROME、ICON-D2 等）只给出降水量，换算为等效概率（0.1 mm ≈ 50 %，0.2–0.4 mm ≈ 75 %，0.5 mm 及以上 = 100 %）；之后为 ECMWF 的降雨概率（%）。白线标出数据源切换处，提示框显示准确数值和来源。
+pt: <b>Chuva</b>: uma única escala de cores para todas as horas. A curto prazo o modelo fino (AROME, ICON-D2…) só dá uma quantidade, convertida num risco equivalente (0,1 mm ≈ 50 %, 0,2 a 0,4 mm ≈ 75 %, 0,5 mm ou mais = 100 %); depois, é o risco de chuva em % do ECMWF. Uma marca branca indica a mudança de fonte; a dica mostra o valor exato e a fonte.
+
+@ printemps nord : calotte nord en régression ; capuchon polaire sud
+en: northern spring: north cap shrinking; south polar hood
+nl: noordelijke lente: noordkap krimpt; zuidelijke poolkap van wolken
+de: Nordfrühling: Nordkappe schrumpft; südliche Polhaube
+ja: 北半球の春：北極冠が縮小、南極にポーラーフード
+es: primavera boreal: casquete norte en retroceso; capuchón polar sur
+it: primavera boreale: calotta nord in ritiro; cappuccio polare sud
+zh: 北半球春季：北极冠收缩；南极极罩云
+pt: primavera boreal: calota norte em regressão; capuz polar sul
+
+@ été nord : petite calotte résiduelle nord ; capuchon polaire sud
+en: northern summer: small residual north cap; south polar hood
+nl: noordelijke zomer: kleine resterende noordkap; zuidelijke poolkap van wolken
+de: Nordsommer: kleine Rest-Nordkappe; südliche Polhaube
+ja: 北半球の夏：小さな残留北極冠、南極にポーラーフード
+es: verano boreal: pequeño casquete residual norte; capuchón polar sur
+it: estate boreale: piccola calotta residua nord; cappuccio polare sud
+zh: 北半球夏季：残余小北极冠；南极极罩云
+pt: verão boreal: pequena calota residual norte; capuz polar sul
+
+@ printemps sud : calotte sud en régression ; capuchon polaire nord
+en: southern spring: south cap shrinking; north polar hood
+nl: zuidelijke lente: zuidkap krimpt; noordelijke poolkap van wolken
+de: Südfrühling: Südkappe schrumpft; nördliche Polhaube
+ja: 南半球の春：南極冠が縮小、北極にポーラーフード
+es: primavera austral: casquete sur en retroceso; capuchón polar norte
+it: primavera australe: calotta sud in ritiro; cappuccio polare nord
+zh: 南半球春季：南极冠收缩；北极极罩云
+pt: primavera austral: calota sul em regressão; capuz polar norte
+
+@ été sud : petite calotte résiduelle sud ; capuchon polaire nord
+en: southern summer: small residual south cap; north polar hood
+nl: zuidelijke zomer: kleine resterende zuidkap; noordelijke poolkap van wolken
+de: Südsommer: kleine Rest-Südkappe; nördliche Polhaube
+ja: 南半球の夏：小さな残留南極冠、北極にポーラーフード
+es: verano austral: pequeño casquete residual sur; capuchón polar norte
+it: estate australe: piccola calotta residua sud; cappuccio polare nord
+zh: 南半球夏季：残余小南极冠；北极极罩云
+pt: verão austral: pequena calota residual sul; capuz polar norte
+
+@ ceinture de nuages de l’aphélie : nuages de glace fréquents, au limbe et au terminateur
+en: aphelion cloud belt: frequent ice clouds, at the limb and terminator
+nl: wolkengordel van het aphelium: vaak ijswolken, aan de rand en de terminator
+de: Aphel-Wolkengürtel: häufig Eiswolken, am Rand und am Terminator
+ja: 遠日点雲帯：周縁と明暗境界に氷の雲が多い
+es: cinturón de nubes del afelio: nubes de hielo frecuentes, en el limbo y el terminador
+it: cintura di nubi dell’afelio: nubi di ghiaccio frequenti, al lembo e al terminatore
+zh: 远日点云带：边缘和晨昏线处冰云常见
+pt: cinturão de nuvens do afélio: nuvens de gelo frequentes, no limbo e no terminador
+
+@ saison des tempêtes de poussière : surveillez les voiles jaunes
+en: dust storm season: watch for yellow veils
+nl: seizoen van stofstormen: let op gele sluiers
+de: Staubsturm-Saison: auf gelbe Schleier achten
+ja: 砂嵐の季節：黄色いベールに注意
+es: temporada de tormentas de polvo: vigile los velos amarillos
+it: stagione delle tempeste di polvere: attenzione ai veli gialli
+zh: 沙尘暴季节：留意黄色尘幕
+pt: estação das tempestades de poeira: atenção aos véus amarelos
+
+@ limbe nocturne visible (phase {0}°) : bon moment pour les nuages de limbe et de terminateur
+en: night-side limb visible (phase {0}°): good time for limb and terminator clouds
+nl: nachtzijde zichtbaar (fase {0}°): goed moment voor wolken aan de rand en de terminator
+de: Nachtseitenrand sichtbar (Phase {0}°): gute Zeit für Rand- und Terminatorwolken
+ja: 夜側の周縁が見える（位相角{0}°）：周縁・明暗境界の雲に好機
+es: limbo nocturno visible (fase {0}°): buen momento para las nubes del limbo y del terminador
+it: lembo notturno visibile (fase {0}°): buon momento per le nubi al lembo e al terminatore
+zh: 夜侧边缘可见（相位角{0}°）：观测边缘和晨昏线云的好时机
+pt: limbo noturno visível (fase {0}°): bom momento para as nuvens do limbo e do terminador
+
+@ ceinture de nuages de l’aphélie
+en: aphelion cloud belt
+nl: wolkengordel van het aphelium
+de: Aphel-Wolkengürtel
+ja: 遠日点雲帯
+es: cinturón de nubes del afelio
+it: cintura di nubi dell’afelio
+zh: 远日点云带
+pt: cinturão de nuvens do afélio
+
+@ saison des tempêtes de poussière
+en: dust storm season
+nl: seizoen van stofstormen
+de: Staubsturm-Saison
+ja: 砂嵐の季節
+es: temporada de tormentas de polvo
+it: stagione delle tempeste di polvere
+zh: 沙尘暴季节
+pt: estação das tempestades de poeira
+
+@ printemps nord
+en: N. spring
+nl: N-lente
+de: N-Frühling
+ja: 北の春
+es: primavera N
+it: primavera N
+zh: 北半球春
+pt: primavera N
+
+@ été nord
+en: N. summer
+nl: N-zomer
+de: N-Sommer
+ja: 北の夏
+es: verano N
+it: estate N
+zh: 北半球夏
+pt: verão N
+
+@ automne nord
+en: N. autumn
+nl: N-herfst
+de: N-Herbst
+ja: 北の秋
+es: otoño N
+it: autunno N
+zh: 北半球秋
+pt: outono N
+
+@ hiver nord
+en: N. winter
+nl: N-winter
+de: N-Winter
+ja: 北の冬
+es: invierno N
+it: inverno N
+zh: 北半球冬
+pt: inverno N
+
+@ aphélie
+en: aphelion
+nl: aphelium
+de: Aphel
+ja: 遠日点
+es: afelio
+it: afelio
+zh: 远日点
+pt: afélio
+
+@ périhélie
+en: perihelion
+nl: perihelium
+de: Perihel
+ja: 近日点
+es: perihelio
+it: perielio
+zh: 近日点
+pt: periélio
+
 [mars]
 
 @ Cibles

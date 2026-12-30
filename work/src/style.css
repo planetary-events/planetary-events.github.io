@@ -425,3 +425,12 @@ body.mobile #pevNav #pevSite{display:none}
 .sembar .semics{padding:0 5px;font-size:12px;line-height:18px}
 body.mobile .sembar{font-size:13px}
 body.mobile .sembar .semics{padding:0 4px!important;min-height:0!important;height:22px;line-height:20px;font-size:11px;vertical-align:middle}
+/* saison martienne */
+.mseason{margin:6px 0 8px}
+.mseason .msbar{position:relative;height:30px;margin:4px 2px 2px;background:linear-gradient(90deg,#1b2340,#22305a);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.mseason .msb{position:absolute;top:0;bottom:0}
+.mseason .msl{position:absolute;bottom:2px;font-size:10.5px;color:#c9d3ee;padding-left:3px;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap}
+.mseason .mst{position:absolute;top:1px;font-size:10px;color:#ffd27a;transform:translateX(-50%)}
+.mseason .msc{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 4px #fff}
+.mseason .mstx{margin-top:3px;color:#aeb8d6}
+.mseason .mshd{font-size:13px;color:#dfe6f7}
