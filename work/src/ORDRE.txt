@@ -14,4 +14,5 @@ js/10-rendu-globes.js
 js/11-site-observateurs.js
 js/12-cette-nuit-demarrage.js
 js/13-vues.js
+js/14-semaine.js
 fin.html

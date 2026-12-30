@@ -3,7 +3,7 @@
 (()=>{ const W=document.querySelector('.wrap'); if(!W) return; const $=id=>document.getElementById(id);
   const flt=$('fltPanel'), cal=flt&&flt.nextElementSibling, list=cal&&cal.nextElementSibling, meth=W.querySelector('.panel.methods');
   const spot=$('spotPanel'); if(flt&&spot) flt.after(spot);   // réglages des taches (GTR, BA, objet) avec les phénomènes, juste sous les filtres
-  const V={ soir:[$('newAddr'),$('tonPanel'),$('jnPanel'),$('snPanel'),$('mnPanel'),$('campPanel')], nuits:[$('wxPanel')],
+  const V={ soir:[$('newAddr'),$('semBar'),$('tonPanel'),$('jnPanel'),$('snPanel'),$('mnPanel'),$('campPanel')], nuits:[$('wxPanel')],
     phen:[flt,spot,cal,list,$('scPanel'),$('cards')], regl:[$('sitePanel'),meth] };
   const H={soir:'ce-soir',nuits:'prochaines-nuits',phen:'phenomenes',regl:'reglages'};
   const lab={soir:'<span class="pvN">🌙 '+t('Cette nuit')+'</span>',nuits:`🌤 <span class="lf">${t('Prévisions météo')}</span><span class="ls">${t('Prévisions')}</span>`,phen:(typeof MARS!=='undefined'&&MARS?'📅 '+t('Calendrier'):'📅 '+t('Phénomènes')),regl:`⚙ <span class="lf">${t('Réglages & méthodes')}</span><span class="ls">${t('Réglages')}</span>`};

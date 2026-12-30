@@ -10020,6 +10020,256 @@ it: Calcolo in corso…
 zh: 计算中…
 pt: A calcular…
 
+@ À observer cette semaine
+en: To observe this week
+nl: Deze week te observeren
+de: Diese Woche zu beobachten
+ja: 今週の見どころ
+es: Para observar esta semana
+it: Da osservare questa settimana
+zh: 本周看点
+pt: Para observar esta semana
+
+@ Triple phénomène des satellites de {0}
+en: Triple satellite event on {0}
+nl: Drievoudig manenverschijnsel bij {0}
+de: Dreifaches Mondereignis bei {0}
+ja: {0}の衛星の三重現象
+es: Triple fenómeno de los satélites de {0}
+it: Triplo fenomeno dei satelliti di {0}
+zh: {0}卫星三重现象
+pt: Fenômeno triplo dos satélites de {0}
+
+@ Double ombre sur {0}
+en: Double shadow on {0}
+nl: Dubbele schaduw op {0}
+de: Doppelter Schatten auf {0}
+ja: {0}に二つの影
+es: Doble sombra sobre {0}
+it: Doppia ombra su {0}
+zh: {0}上的双影
+pt: Sombra dupla sobre {0}
+
+@ Deux satellites en transit sur {0}
+en: Two satellites transiting {0}
+nl: Twee manen in transit voor {0}
+de: Zwei Monde im Transit vor {0}
+ja: {0}の前を二つの衛星が通過
+es: Dos satélites en tránsito sobre {0}
+it: Due satelliti in transito su {0}
+zh: 两颗卫星凌{0}
+pt: Dois satélites em trânsito sobre {0}
+
+@ Ombre et transit simultanés sur {0}
+en: Shadow and transit at once on {0}
+nl: Schaduw en transit tegelijk op {0}
+de: Schatten und Transit gleichzeitig auf {0}
+ja: {0}で影と通過が同時
+es: Sombra y tránsito simultáneos sobre {0}
+it: Ombra e transito simultanei su {0}
+zh: {0}上影与凌同时
+pt: Sombra e trânsito simultâneos sobre {0}
+
+@ Phénomène mutuel des satellites de {0}
+en: Mutual event of the satellites of {0}
+nl: Onderling verschijnsel van de manen van {0}
+de: Gegenseitiges Ereignis der Monde von {0}
+ja: {0}の衛星の相互現象
+es: Fenómeno mutuo de los satélites de {0}
+it: Fenomeno mutuo dei satelliti di {0}
+zh: {0}卫星互掩互食
+pt: Fenômeno mútuo dos satélites de {0}
+
+@ Ombre de Titan sur {0}
+en: Titan’s shadow on {0}
+nl: Schaduw van Titan op {0}
+de: Titans Schatten auf {0}
+ja: {0}にタイタンの影
+es: Sombra de Titán sobre {0}
+it: Ombra di Titano su {0}
+zh: 土卫六的影子落在{0}上
+pt: Sombra de Titã sobre {0}
+
+@ Ombre de Callisto sur {0}
+en: Callisto’s shadow on {0}
+nl: Schaduw van Callisto op {0}
+de: Kallistos Schatten auf {0}
+ja: {0}にカリストの影
+es: Sombra de Calisto sobre {0}
+it: Ombra di Callisto su {0}
+zh: 木卫四的影子落在{0}上
+pt: Sombra de Calisto sobre {0}
+
+@ Date remarquable des anneaux de {0}
+en: Notable date for the rings of {0}
+nl: Bijzondere datum van de ringen van {0}
+de: Besonderes Datum der Ringe von {0}
+ja: {0}の環の注目日
+es: Fecha destacada de los anillos de {0}
+it: Data notevole degli anelli di {0}
+zh: {0}光环的重要日期
+pt: Data notável dos anéis de {0}
+
+@ Opposition de {0}
+en: Opposition of {0}
+nl: Oppositie van {0}
+de: Opposition von {0}
+ja: {0}の衝
+es: Oposición de {0}
+it: Opposizione di {0}
+zh: {0}冲日
+pt: Oposição de {0}
+
+@ Date clé de {0}
+en: Key date for {0}
+nl: Belangrijke datum van {0}
+de: Wichtiges Datum von {0}
+ja: {0}の重要日
+es: Fecha clave de {0}
+it: Data chiave di {0}
+zh: {0}关键日期
+pt: Data-chave de {0}
+
+@ {0} et {1} à {2} l’une de l’autre
+en: {0} and {1} {2} apart
+nl: {0} en {1} op {2} van elkaar
+de: {0} und {1} {2} voneinander entfernt
+ja: {0}と{1}が{2}まで接近
+es: {0} y {1} a {2} uno de otro
+it: {0} e {1} a {2} l’uno dall’altro
+zh: {0}与{1}相距{2}
+pt: {0} e {1} a {2} um do outro
+
+@ Occultation de {0} par la Lune
+en: Occultation of {0} by the Moon
+nl: Bedekking van {0} door de Maan
+de: Bedeckung von {0} durch den Mond
+ja: 月による{0}の掩蔽
+es: Ocultación de {0} por la Luna
+it: Occultazione di {0} da parte della Luna
+zh: 月掩{0}
+pt: Ocultação de {0} pela Lua
+
+@ {0} à {1} de la Lune
+en: {0} {1} from the Moon
+nl: {0} op {1} van de Maan
+de: {0} {1} vom Mond entfernt
+ja: {0}が月から{1}
+es: {0} a {1} de la Luna
+it: {0} a {1} dalla Luna
+zh: {0}距月球{1}
+pt: {0} a {1} da Lua
+
+@ {0} à {1} de {2}
+en: {0} {1} from {2}
+nl: {0} op {1} van {2}
+de: {0} {1} von {2} entfernt
+ja: {0}が{2}から{1}
+es: {0} a {1} de {2}
+it: {0} a {1} da {2}
+zh: {0}距{2} {1}
+pt: {0} a {1} de {2}
+
+@ très rare
+en: very rare
+nl: zeer zeldzaam
+de: sehr selten
+ja: 非常にまれ
+es: muy raro
+it: molto raro
+zh: 非常罕见
+pt: muito raro
+
+@ rare
+en: rare
+nl: zeldzaam
+de: selten
+ja: まれ
+es: raro
+it: raro
+zh: 罕见
+pt: raro
+
+@ {0} à {1}°
+en: {0} at {1}°
+nl: {0} op {1}°
+de: {0} in {1}°
+ja: {0} 高度{1}°
+es: {0} a {1}°
+it: {0} a {1}°
+zh: {0}高度{1}°
+pt: {0} a {1}°
+
+@ ciel annoncé dégagé
+en: clear sky forecast
+nl: heldere hemel voorspeld
+de: klarer Himmel vorhergesagt
+ja: 晴れの予報
+es: cielo despejado previsto
+it: cielo sereno previsto
+zh: 预报晴朗
+pt: céu limpo previsto
+
+@ ciel annoncé nuageux
+en: cloudy sky forecast
+nl: bewolkte hemel voorspeld
+de: bewölkter Himmel vorhergesagt
+ja: 曇りの予報
+es: cielo nuboso previsto
+it: cielo nuvoloso previsto
+zh: 预报多云
+pt: céu nublado previsto
+
+@ ciel annoncé couvert
+en: overcast sky forecast
+nl: bedekte hemel voorspeld
+de: bedeckter Himmel vorhergesagt
+ja: 本曇りの予報
+es: cielo cubierto previsto
+it: cielo coperto previsto
+zh: 预报阴天
+pt: céu encoberto previsto
+
+@ Ajouter à l’agenda (.ics)
+en: Add to calendar (.ics)
+nl: Aan agenda toevoegen (.ics)
+de: Zum Kalender hinzufügen (.ics)
+ja: カレンダーに追加（.ics）
+es: Añadir al calendario (.ics)
+it: Aggiungi al calendario (.ics)
+zh: 添加到日历（.ics）
+pt: Adicionar à agenda (.ics)
+
+@ +{0} sur {1}
+en: +{0} on {1}
+nl: +{0} bij {1}
+de: +{0} bei {1}
+ja: {1}に+{0}
+es: +{0} en {1}
+it: +{0} su {1}
+zh: {1}另有{0}项
+pt: +{0} em {1}
+
+@ Classement : rareté, hauteur de la planète et météo annoncée pour votre lieu ; cliquez sur une ligne pour aller à ce moment.
+en: Ranking: rarity, height of the planet and forecast weather for your site; click a line to go to that moment.
+nl: Rangschikking: zeldzaamheid, hoogte van de planeet en voorspeld weer voor uw locatie; klik op een regel om naar dat moment te gaan.
+de: Reihenfolge: Seltenheit, Höhe des Planeten und vorhergesagtes Wetter für Ihren Standort; klicken Sie auf eine Zeile, um zu diesem Zeitpunkt zu springen.
+ja: 並び順：まれさ、惑星の高度、観測地の天気予報。行をクリックするとその時刻へ移動します。
+es: Orden: rareza, altura del planeta y tiempo previsto para su lugar; haga clic en una línea para ir a ese momento.
+it: Ordine: rarità, altezza del pianeta e meteo previsto per il vostro luogo; cliccate su una riga per andare a quel momento.
+zh: 排序：罕见程度、行星高度和您所在地的天气预报；点击一行可跳到该时刻。
+pt: Ordem: raridade, altura do planeta e tempo previsto para o seu local; clique numa linha para ir a esse momento.
+
+@ rien de particulier pour votre lieu dans les 7 prochaines nuits
+en: nothing special for your site in the next 7 nights
+nl: niets bijzonders voor uw locatie in de komende 7 nachten
+de: nichts Besonderes für Ihren Standort in den nächsten 7 Nächten
+ja: 今後7夜、観測地で特に目立つものはありません
+es: nada especial para su lugar en las próximas 7 noches
+it: niente di particolare per il vostro luogo nelle prossime 7 notti
+zh: 未来7晚在您所在地没有特别的现象
+pt: nada de especial para o seu local nas próximas 7 noites
+
 [mars]
 
 @ Cibles

@@ -408,3 +408,20 @@ body.mobile #pevNav #pevSite{display:none}
 .obTabs{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px}
 .obTab{background:#111a33;color:#cfd8ee;border:1px solid #24325c;border-radius:14px;padding:4px 10px;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .obTab i{width:9px;height:9px;border-radius:50%;display:inline-block}.obTab.on{background:#23386b;border-color:#4d74c4;color:#fff}.obTab.add{border-style:dashed;color:#9fb3e0}
+
+/* bandeau « À observer cette semaine » */
+.sembar{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 12px;margin-bottom:10px;font-size:14px}
+.sembar .semhead{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.sembar .semt{color:#ffd27a;font-weight:600;white-space:nowrap}
+.sembar .semtop{flex:1;min-width:0}
+.sembar .semtop:hover{text-decoration:underline}
+.sembar .semtg{margin-left:auto;color:#9aa7c7}
+.sembar .semoth{color:#9aa7c7}
+.sembar .semlist{margin-top:6px;border-top:1px solid var(--line);padding-top:4px}
+.sembar .semrow{padding:4px 2px;cursor:pointer;border-radius:6px}
+.sembar .semrow:hover{background:rgba(255,255,255,.05)}
+.sembar .sempl{display:inline-block;min-width:62px;font-size:12px;font-weight:600;border-radius:8px;padding:0 6px;margin-right:6px;text-align:center}
+.sembar .spJ{background:#5a4630;color:#f1d7b0}.sembar .spM{background:#5a2e26;color:#ffb39c}.sembar .spS{background:#4c4a33;color:#efe2a8}
+.sembar .semics{padding:0 5px;font-size:12px;line-height:18px}
+body.mobile .sembar{font-size:13px}
+body.mobile .sembar .semics{padding:0 4px!important;min-height:0!important;height:22px;line-height:20px;font-size:11px;vertical-align:middle}

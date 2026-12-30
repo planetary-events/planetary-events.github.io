@@ -41,7 +41,7 @@ MAGZ={'s':_b64(_S),'m':_b64(_M),'c':_cells}
 print('cellules zone',len(_cells))
 # données Saturne (éphémérides, anneaux) : profils de Björn Jónsson par défaut (autorisation écrite du 30 déc. 2026), données NASA avec SAT_RINGS=nasa
 _nasa=os.environ.get('SAT_RINGS')=='nasa'
-SATDATA=''.join(f'\n<script id="{k}" type="application/json">'+open(SA+'/'+f,encoding='utf-8').read()+'</script>' for k,f in (('stab','ltab_sat.json'),('rtau','rings_tau.json'),('rcol','rings_col_nasa.json' if _nasa else 'rings_col.json'),('rbjj','rings_nasa.json' if _nasa else 'rings_bjj.json')))+'\n<script id="rset" type="application/json">"%s"</script>'%('nasa' if _nasa else 'bjj')
+SATDATA=''.join(f'\n<script id="{k}" type="application/json">'+open(SA+'/'+f,encoding='utf-8').read()+'</script>' for k,f in (('stab','ltab_sat.json'),('rtau','rings_tau.json'),('rcol','rings_col_nasa.json' if _nasa else 'rings_col.json'),('rbjj','rings_nasa.json' if _nasa else 'rings_bjj.json')))+'\n<script id="rset" type="application/json">"%s"</script>'%('nasa' if _nasa else 'bjj')+'\n<script id="rappr" type="application/json">'+open('/home/claude/work/rappr.json').read()+'</script>'+'\n<script id="rares" type="application/json">'+open('/home/claude/work/rares.json').read()+'</script>'
 s=s.replace('<!--@MDATA@-->',SATDATA+'<!--@MDATA@-->',1)
 s=s.replace('<!--@MDATA@-->','\n<script id="mdata" type="application/json">'+json.dumps(md,separators=(',',':'),ensure_ascii=False)+'</script>\n<script id="magz" type="application/json">'+json.dumps(MAGZ,separators=(',',':'))+'</script>\n<script id="mi18n" type="application/json">'+json.dumps(MI,ensure_ascii=False).replace('</','<\\/')+'</script>',1)   # données Mars, champ magnétique, traductions Mars
 

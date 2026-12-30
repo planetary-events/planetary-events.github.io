@@ -7,7 +7,7 @@ pubsite/index.html ne garde intégré que ce qui sert à toutes les planètes ; 
   – traductions de la langue affichée (i18n, mi18n) ;
   – données de Mars (mdata, mi18n) sur la page de Mars, de Saturne (stab, rtau, rcol, rbjj) sur celle de Saturne ;
     planète pas encore connue (première visite sans paramètre) : les deux, la page choisit ensuite.
-Le répertoire des localités (gaz) et le fond de carte (world) sont chargés plus tard, à la demande (gzReady, pevLoad).
+Le répertoire des localités (gaz), le fond de carte (world) et les données du bandeau de la semaine (rappr, rares) sont chargés plus tard, à la demande (gzReady, pevLoad).
 Noms de fichiers avec empreinte du contenu : jamais de version périmée dans un cache.
 Usage : python3 split_build.py [entrée] [répertoire de sortie]
 """
@@ -16,7 +16,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ICI, 'proto', 'index.html')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ICI, 'pubsite')
 LANGS = ['fr', 'en', 'nl', 'de', 'es', 'it', 'pt', 'ja', 'zh']
-WHOLE = ['mdata', 'stab', 'rtau', 'rcol', 'rbjj', 'gaz', 'world']
+WHOLE = ['mdata', 'stab', 'rtau', 'rcol', 'rbjj', 'gaz', 'world', 'rappr', 'rares']
 PERLANG = ['i18n', 'mi18n']
 
 s = open(SRC, encoding='utf-8').read()

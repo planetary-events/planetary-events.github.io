@@ -410,7 +410,7 @@ async def t_saturne(b, U):
        all(jg.get(k, {}).get('det') == 'none' and jg[k]['d'] < 120000 for k in ('TR', 'DT', 'GTR')) and jg.get('EC', {}).get('det') == 'block', jg)
 
 async def t_nouveautes(b, U):
-    print('10. Nouveautés : pluie sur une échelle unique')
+    print('10. Nouveautés : pluie sur une échelle unique, page allégée, bandeau de la semaine')
     for pl in ('jupiter', 'mars', 'saturn'):
         ctx, pg = await page(b, f'{U}?planet={pl}&lang=fr', now=None)
         r = await pg.evaluate("""()=>{ const H=3600000, t0=Math.floor(Date.now()/H)*H-6*H, h=[];
@@ -431,6 +431,17 @@ async def t_nouveautes(b, U):
     ok(f"Page allégée : seules les données utiles sont chargées ({', '.join(r['sc'])}) ; répertoire des localités chargé à part, recherche de lieu opérationnelle",
        'i18n-de' in r['sc'] and 'i18n-en' not in r['sc'] and r['gz'] and 'Liers' in r['sug'] and not r['inl'] and not pg.errs, [r, pg.errs[:2]])
     await ctx.close()
+
+    # bandeau « À observer cette semaine » : 3 planètes, lignes cliquables, occultation de Saturne du 4 janvier 2025 calculée pour Liège
+    for pl in ('jupiter', 'mars', 'saturn'):
+        ctx, pg = await page(b, f'{U}?planet={pl}&lang=en', now='2026-12-30T19:00:00Z')
+        await pg.wait_for_timeout(1500)
+        r = await pg.evaluate("""()=>{ const e=document.getElementById('semBar'); e.querySelector('.semtg').click(); const rows=e.querySelectorAll('.semrow').length;
+            const occ=SEM.data.rappr.pm.filter(r=>new Date(r[0]*60000).toISOString().startsWith('2025-01-04')).map(semMoon)[0];
+            return {vis:getComputedStyle(e).display!=='none', rows, txt:e.innerText.slice(0,200), occ:occ&&occ.occ, ta:occ&&occ.ta&&new Date(occ.ta).toISOString().slice(11,16), miss:[...MISSING].filter(k=>/cette semaine|Ombre de|rare|ciel annoncé|Occultation/.test(k))}; }""")
+        ok(f"Bandeau de la semaine ({pl}) : {r['rows']} lignes, traduit ; occultation de Saturne du 4 janv. 2025 à Liège : disparition {r['ta']} TU (Paris : 17h23 TU selon Stelvision)",
+           r['vis'] and r['rows'] >= 3 and not r['miss'] and r['occ'] and r['ta'] and '17:2' <= r['ta'] <= '17:35' and not pg.errs, [r, pg.errs[:2]])
+        await ctx.close()
 
 async def main():
     os.makedirs(REF, exist_ok=True)
