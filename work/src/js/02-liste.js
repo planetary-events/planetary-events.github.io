@@ -60,7 +60,7 @@ function pass(e,noVis){
   if(!F.types.has(e.k==='GTR'?(isObj(e.f)?'OBJ':(e.f||'GTR')):e.k)) return false;   // un seul filtre pour tous les objets personnalisés
   if(e.k==='DT' && !e.cats.some(c=>F.dt.has(c))) return false;
   for(const s of sats(e)) if(F_SATS.includes(s)&&!F.sats.has(s)) return false;   // Saturne : Japet sans case, toujours listé
-  if(!noVis&&!(MARS&&e.f==='KEY')){
+  if(!noVis&&!(MARS&&e.f==='KEY')&&e.k!=='DR'){   // dates remarquables (Saturne) : un état ou un instant, pas un phénomène à observer à son heure → jamais écartées par la visibilité
   if(F.vis==='night' && !e.v.night) return false;
   if(F.vis==='up' && !e.v.up) return false;
   if(F.vis==='twil' && !e.v.twil) return false; }
