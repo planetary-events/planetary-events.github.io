@@ -376,12 +376,44 @@ async def t_calsaisons(b, U):
     ok(f"transits multiples des autres saisons : la règle redonne les {q['n']} de la saison intégrée à 2 min près", q['n'] == q['g'] and not q['bad'], q)
     ok(f"calendrier : {r['n']} autres saisons affichées (transits, éclipses, GTR, opposition), retour à la saison intégrée sans reste", r['n'] >= 18 and not r['bad'], r['bad'][:4])
 
+# ---------- 9. Saturne (page intégrée dans le cadre commun) ----------
+async def t_saturne(b, U):
+    print('9. Saturne : cadre commun, 9 langues, contacts IMCCE, phénomènes des anneaux, textures des satellites, clics')
+    for L in LANGS:
+        ctx, pg = await page(b, f'{U}?planet=saturne&lang={L}', now=None)
+        await pg.wait_for_timeout(2500)
+        r = await pg.evaluate("""()=>({jn:getComputedStyle(document.getElementById('jnPanel')).display!=='none', sn:getComputedStyle(document.getElementById('snPanel')).display,
+            lab:CS.lab, ev:EV.length, miss:[...MISSING].filter(k=>/Saturne|anneau|Titan|Japet|Rhéa|Dioné|Téthys|Encelade|Mimas|division|0,1″|B′/.test(k)).slice(0,5),
+            undef:EV.filter(e=>e.k==='DR'&&/undefined/.test(e.nm||'')).length, fix:document.querySelectorAll('.fbar2 button').length, sat:document.querySelectorAll('#fSat .chip').length,
+            hyp:EV.filter(e=>e.s===7||e.s2===7).length, crit:!!document.getElementById('satCrit'), tex:!!document.getElementById('satTexSrc')})""")
+        ok(f"Saturne ({L}) : cadre commun, saison {r['lab']}, {r['ev']} phénomènes, aucune traduction manquante, aucune date des anneaux sans nom",
+           r['jn'] and r['sn'] == 'none' and r['ev'] > 100 and not r['miss'] and r['undef'] == 0 and r['fix'] == 7 and r['sat'] == 6 and r['hyp'] == 0 and r['crit'] and r['tex'] and not pg.errs, [r, pg.errs[:2]])
+        await ctx.close()
+    ctx, pg = await page(b, f'{U}?planet=saturne&lang=fr&test=1', now=None)
+    for _ in range(60):
+        r = await pg.evaluate('window.SAT_TEST||null')
+        if r: break
+        await pg.wait_for_timeout(1000)
+    ok(f"Saturne : contacts dessinés aux instants de l'IMCCE ({r['n'] if r else 0} contacts, écart max {r['max']:.2f} s)" if r else "Saturne : contacts IMCCE", bool(r) and r['ok'] and r['n'] > 500 and r['max'] < 1, (r or {}).get('bad', '')[:4] if r else 'pas de résultat')
+    # textures : Japet sombre à l'élongation est (hémisphère avant), clair à l'élongation ouest ; Dioné : terrains filamenteux (arrière) à l'ouest
+    q = await pg.evaluate("""async()=>{ const D=window.SATD; const lum=async u=>{ const im=new Image(); await new Promise(r=>{ im.onload=r; im.src=u; }); const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const x=c.getContext('2d'); x.drawImage(im,0,0); const d=x.getImageData(0,0,c.width,c.height).data; const W=c.width/7; const out=[]; for(let k=0;k<7;k++){ let s=0,n=0; for(let y=10;y<130;y++) for(let xx=Math.round(k*W)+10;xx<Math.round(k*W)+130;xx++){ const o=4*(y*c.width+xx); s+=d[o]+d[o+1]+d[o+2]; n++; } out.push(s/n); } return out; };
+        const a=await lum(D.sheet(Date.parse('2026-10-04T22:00:00Z'),60)), b=await lum(D.sheet(Date.parse('2027-01-20T18:00:00Z'),60)); return {a,b}; }""")
+    ok('Saturne : textures des satellites dessinées, Japet clair à l’ouest (hémisphère arrière) et sombre à l’est (Cassini Regio)', q and min(q['a'][:6]) > 40 and q['a'][6] > 2 * q['b'][6], q)
+    await ctx.close()
+    ctx, pg = await page(b, f'{U}?planet=jupiter&lang=fr', now=None)
+    await pg.wait_for_timeout(2000)
+    jg = await pg.evaluate("""()=>{ const o={}; for(const k of ['TR','DT','GTR','EC']){ const e=EV.find(e=>e.k===k&&e.t1>Date.now()+2*86400000); if(!e) continue; document.getElementById('detail').style.display='none'; openDetail(e);
+        const ts=JN.w[0]+(JN.w[1]-JN.w[0])*(+document.getElementById('jnSl').value)/1000; o[k]={det:document.getElementById('detail').style.display, d:Math.abs(ts-evGoTime(e))}; } return o; }""")
+    await ctx.close()
+    ok("Jupiter : clic sur un phénomène non mutuel = son heure dans « Jupiter cette nuit » ; phénomène mutuel = fenêtre d'animation",
+       all(jg.get(k, {}).get('det') == 'none' and jg[k]['d'] < 120000 for k in ('TR', 'DT', 'GTR')) and jg.get('EC', {}).get('det') == 'block', jg)
+
 async def main():
     os.makedirs(REF, exist_ok=True)
     srv, U = serveur()
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=GL)
-        for t in (t_pages, t_calculs, t_images, t_scenarios, t_calage, t_eclipses, t_saisons, t_calsaisons):
+        for t in (t_pages, t_calculs, t_images, t_scenarios, t_calage, t_eclipses, t_saisons, t_calsaisons, t_saturne):
             try: await t(b, U)
             except Exception as e: ok(f'{t.__name__} : exécution', False, repr(e)[:300])
         await b.close()

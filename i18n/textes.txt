@@ -8530,6 +8530,136 @@ pt: Dados do IMCCE de {0}.
 
 
 # --- Saturne et nouveautés (reconstruit depuis la page construite, 30 déc. 2026) ---
+@ Cartes des satellites : Stellarium (Oleg Pluton « Helleformer », FarGetaNik, CC BY 4.0 ; Dioné et Encelade : NASA/CICLOPS) ; Japet : schéma ; rotation synchrone, longitude 0° tournée vers Saturne d’après les positions IMCCE (librations comprises).
+en: Satellite maps: Stellarium (Oleg Pluton “Helleformer”, FarGetaNik, CC BY 4.0; Dione and Enceladus: NASA/CICLOPS); Iapetus: schematic; synchronous rotation, longitude 0° facing Saturn from the IMCCE positions (librations included).
+nl: Kaarten van de manen: Stellarium (Oleg Pluton „Helleformer”, FarGetaNik, CC BY 4.0; Dione en Enceladus: NASA/CICLOPS); Iapetus: schema; synchrone rotatie, lengte 0° naar Saturnus gericht volgens de IMCCE-posities (libraties inbegrepen).
+de: Mondkarten: Stellarium (Oleg Pluton „Helleformer“, FarGetaNik, CC BY 4.0; Dione und Enceladus: NASA/CICLOPS); Iapetus: Schema; gebundene Rotation, Länge 0° nach den IMCCE-Positionen zum Saturn gerichtet (Librationen inbegriffen).
+ja: 衛星の地図：Stellarium（Oleg Pluton「Helleformer」、FarGetaNik、CC BY 4.0；ディオネとエンケラドゥス：NASA/CICLOPS）；イアペトゥス：模式図；同期自転、IMCCEの位置から経度0°を土星に向ける（秤動を含む）。
+es: Mapas de los satélites: Stellarium (Oleg Pluton «Helleformer», FarGetaNik, CC BY 4.0; Dione y Encélado: NASA/CICLOPS); Jápeto: esquema; rotación síncrona, longitud 0° orientada hacia Saturno según las posiciones del IMCCE (libraciones incluidas).
+it: Mappe dei satelliti: Stellarium (Oleg Pluton «Helleformer», FarGetaNik, CC BY 4.0; Dione ed Encelado: NASA/CICLOPS); Giapeto: schema; rotazione sincrona, longitudine 0° rivolta verso Saturno secondo le posizioni IMCCE (librazioni comprese).
+zh: 卫星地图：Stellarium（Oleg Pluton「Helleformer」、FarGetaNik，CC BY 4.0；土卫四和土卫二：NASA/CICLOPS）；土卫八：示意图；同步自转，按IMCCE位置使经度0°朝向土星（含天平动）。
+pt: Mapas dos satélites: Stellarium (Oleg Pluton «Helleformer», FarGetaNik, CC BY 4.0; Dione e Encélado: NASA/CICLOPS); Jápeto: esquema; rotação síncrona, longitude 0° voltada para Saturno segundo as posições do IMCCE (librações incluídas).
+
+@ L’ombre du globe sur les anneaux disparaît derrière le globe (< 0,1″)
+en: The globe’s shadow on the rings disappears behind the globe (< 0.1″)
+nl: De schaduw van de bol op de ringen verdwijnt achter de bol (< 0,1″)
+de: Der Schatten der Kugel auf den Ringen verschwindet hinter der Kugel (< 0,1″)
+ja: 環の上の本体の影が本体の後ろに隠れる（0.1″未満）
+es: La sombra del globo sobre los anillos desaparece tras el globo (< 0,1″)
+it: L’ombra del globo sugli anelli scompare dietro il globo (< 0,1″)
+zh: 球体在环上的影子隐没到球体后面（小于0.1″）
+pt: A sombra do globo sobre os anéis desaparece atrás do globo (< 0,1″)
+
+@ L’ombre du globe sur les anneaux réapparaît (≥ 0,1″)
+en: The globe’s shadow on the rings reappears (≥ 0.1″)
+nl: De schaduw van de bol op de ringen verschijnt weer (≥ 0,1″)
+de: Der Schatten der Kugel auf den Ringen erscheint wieder (≥ 0,1″)
+ja: 環の上の本体の影が再び見える（0.1″以上）
+es: La sombra del globo sobre los anillos reaparece (≥ 0,1″)
+it: L’ombra del globo sugli anelli ricompare (≥ 0,1″)
+zh: 球体在环上的影子重新出现（不小于0.1″）
+pt: A sombra do globo sobre os anéis reaparece (≥ 0,1″)
+
+@ L’ombre des anneaux sur le globe disparaît derrière les anneaux (< 0,1″)
+en: The rings’ shadow on the globe disappears behind the rings (< 0.1″)
+nl: De schaduw van de ringen op de bol verdwijnt achter de ringen (< 0,1″)
+de: Der Schatten der Ringe auf der Kugel verschwindet hinter den Ringen (< 0,1″)
+ja: 本体の上の環の影が環の後ろに隠れる（0.1″未満）
+es: La sombra de los anillos sobre el globo desaparece tras los anillos (< 0,1″)
+it: L’ombra degli anelli sul globo scompare dietro gli anelli (< 0,1″)
+zh: 环在球体上的影子隐没到环后面（小于0.1″）
+pt: A sombra dos anéis sobre o globo desaparece atrás dos anéis (< 0,1″)
+
+@ L’ombre des anneaux sur le globe réapparaît (≥ 0,1″)
+en: The rings’ shadow on the globe reappears (≥ 0.1″)
+nl: De schaduw van de ringen op de bol verschijnt weer (≥ 0,1″)
+de: Der Schatten der Ringe auf der Kugel erscheint wieder (≥ 0,1″)
+ja: 本体の上の環の影が再び見える（0.1″以上）
+es: La sombra de los anillos sobre el globo reaparece (≥ 0,1″)
+it: L’ombra degli anelli sul globo ricompare (≥ 0,1″)
+zh: 环在球体上的影子重新出现（不小于0.1″）
+pt: A sombra dos anéis sobre o globo reaparece (≥ 0,1″)
+
+@ L’ombre de la division de Cassini sur le globe disparaît (< 0,1″)
+en: The Cassini Division’s shadow on the globe disappears (< 0.1″)
+nl: De schaduw van de scheiding van Cassini op de bol verdwijnt (< 0,1″)
+de: Der Schatten der Cassini-Teilung auf der Kugel verschwindet (< 0,1″)
+ja: 本体の上のカッシーニの間隙の影が消える（0.1″未満）
+es: La sombra de la división de Cassini sobre el globo desaparece (< 0,1″)
+it: L’ombra della divisione di Cassini sul globo scompare (< 0,1″)
+zh: 卡西尼环缝在球体上的影子消失（小于0.1″）
+pt: A sombra da divisão de Cassini sobre o globo desaparece (< 0,1″)
+
+@ L’ombre de la division de Cassini sur le globe réapparaît (≥ 0,1″)
+en: The Cassini Division’s shadow on the globe reappears (≥ 0.1″)
+nl: De schaduw van de scheiding van Cassini op de bol verschijnt weer (≥ 0,1″)
+de: Der Schatten der Cassini-Teilung auf der Kugel erscheint wieder (≥ 0,1″)
+ja: 本体の上のカッシーニの間隙の影が再び見える（0.1″以上）
+es: La sombra de la división de Cassini sobre el globo reaparece (≥ 0,1″)
+it: L’ombra della divisione di Cassini sul globo ricompare (≥ 0,1″)
+zh: 卡西尼环缝在球体上的影子重新出现（不小于0.1″）
+pt: A sombra da divisão de Cassini sobre o globo reaparece (≥ 0,1″)
+
+@ Début : globe visible à travers la division de Cassini (≥ 0,1″)
+en: Start: globe visible through the Cassini Division (≥ 0.1″)
+nl: Begin: bol zichtbaar door de scheiding van Cassini (≥ 0,1″)
+de: Beginn: Kugel durch die Cassini-Teilung sichtbar (≥ 0,1″)
+ja: 開始：カッシーニの間隙越しに本体が見える（0.1″以上）
+es: Inicio: globo visible a través de la división de Cassini (≥ 0,1″)
+it: Inizio: globo visibile attraverso la divisione di Cassini (≥ 0,1″)
+zh: 开始：透过卡西尼环缝可见球体（不小于0.1″）
+pt: Início: globo visível através da divisão de Cassini (≥ 0,1″)
+
+@ Fin : globe visible à travers la division de Cassini (< 0,1″)
+en: End: globe visible through the Cassini Division (< 0.1″)
+nl: Einde: bol zichtbaar door de scheiding van Cassini (< 0,1″)
+de: Ende: Kugel durch die Cassini-Teilung sichtbar (< 0,1″)
+ja: 終了：カッシーニの間隙越しに本体が見える（0.1″未満）
+es: Fin: globo visible a través de la división de Cassini (< 0,1″)
+it: Fine: globo visibile attraverso la divisione di Cassini (< 0,1″)
+zh: 结束：透过卡西尼环缝可见球体（小于0.1″）
+pt: Fim: globo visível através da divisão de Cassini (< 0,1″)
+
+@ Début : globe visible à travers l’anneau C (≥ 0,1″)
+en: Start: globe visible through the C ring (≥ 0.1″)
+nl: Begin: bol zichtbaar door de C-ring (≥ 0,1″)
+de: Beginn: Kugel durch den C-Ring sichtbar (≥ 0,1″)
+ja: 開始：C環越しに本体が見える（0.1″以上）
+es: Inicio: globo visible a través del anillo C (≥ 0,1″)
+it: Inizio: globo visibile attraverso l’anello C (≥ 0,1″)
+zh: 开始：透过C环可见球体（不小于0.1″）
+pt: Início: globo visível através do anel C (≥ 0,1″)
+
+@ Fin : globe visible à travers l’anneau C (< 0,1″)
+en: End: globe visible through the C ring (< 0.1″)
+nl: Einde: bol zichtbaar door de C-ring (< 0,1″)
+de: Ende: Kugel durch den C-Ring sichtbar (< 0,1″)
+ja: 終了：C環越しに本体が見える（0.1″未満）
+es: Fin: globo visible a través del anillo C (< 0,1″)
+it: Fine: globo visibile attraverso l’anello C (< 0,1″)
+zh: 结束：透过C环可见球体（小于0.1″）
+pt: Fim: globo visível através do anel C (< 0,1″)
+
+@ La Terre et le Soleil à la même hauteur sur les anneaux (B = B′) : ombre des anneaux juste derrière eux
+en: Earth and Sun at the same elevation above the rings (B = B′): the rings’ shadow lies just behind them
+nl: Aarde en Zon even hoog boven de ringen (B = B′): de schaduw van de ringen ligt er net achter
+de: Erde und Sonne gleich hoch über den Ringen (B = B′): der Ringschatten liegt genau hinter ihnen
+ja: 地球と太陽が環から同じ高さ（B = B′）：環の影が環のすぐ後ろに隠れる
+es: La Tierra y el Sol a la misma altura sobre los anillos (B = B′): la sombra de los anillos queda justo detrás de ellos
+it: Terra e Sole alla stessa altezza sugli anelli (B = B′): l’ombra degli anelli è proprio dietro di essi
+zh: 地球与太阳在环面上方高度相同（B = B′）：环的影子恰好位于环后面
+pt: A Terra e o Sol à mesma altura sobre os anéis (B = B′): a sombra dos anéis fica logo atrás deles
+
+@ Phénomènes des anneaux : une ombre, la division de Cassini ou le globe vu à travers un anneau sont comptés visibles dès que leur largeur apparente atteint 0,1″, seuil à la portée de bons observateurs ; effet d’opposition : angle de phase sous 1°.
+en: Ring phenomena: a shadow, the Cassini Division or the globe seen through a ring is counted as visible once its apparent width reaches 0.1″, a threshold within reach of good observers; opposition effect: phase angle below 1°.
+nl: Verschijnselen van de ringen: een schaduw, de scheiding van Cassini of de bol gezien door een ring telt als zichtbaar zodra de schijnbare breedte 0,1″ bereikt, een drempel binnen bereik van goede waarnemers; oppositie-effect: fasehoek onder 1°.
+de: Ringphänomene: ein Schatten, die Cassini-Teilung oder die durch einen Ring gesehene Kugel gilt als sichtbar, sobald die scheinbare Breite 0,1″ erreicht, eine Schwelle in Reichweite guter Beobachter; Oppositionseffekt: Phasenwinkel unter 1°.
+ja: 環の現象：影、カッシーニの間隙、環越しに見える本体は、見かけの幅が0.1″に達した時点で見えるものとして扱います（熟練した観測者なら捉えられる値）。衝効果：位相角1°未満。
+es: Fenómenos de los anillos: una sombra, la división de Cassini o el globo visto a través de un anillo se cuentan como visibles en cuanto su anchura aparente alcanza 0,1″, umbral al alcance de buenos observadores; efecto de oposición: ángulo de fase inferior a 1°.
+it: Fenomeni degli anelli: un’ombra, la divisione di Cassini o il globo visto attraverso un anello sono considerati visibili quando la loro larghezza apparente raggiunge 0,1″, soglia alla portata di buoni osservatori; effetto di opposizione: angolo di fase sotto 1°.
+zh: 环的现象：影子、卡西尼环缝或透过环看到的球体，一旦视宽度达到0.1″即视为可见（优秀观测者可达到的门槛）；冲效应：相位角小于1°。
+pt: Fenómenos dos anéis: uma sombra, a divisão de Cassini ou o globo visto através de um anel contam como visíveis assim que a largura aparente atinge 0,1″, limiar ao alcance de bons observadores; efeito de oposição: ângulo de fase inferior a 1°.
+
 @ — tous les phénomènes, même non cochés dans les filtres · cliquez sur un phénomène pour aller à son heure (phénomènes mutuels : animation détaillée), ailleurs pour aller à cette heure (glissez pour faire défiler)
 en: — all events, even those not ticked in the filters · click an event to go to its time (mutual events: detailed animation), elsewhere to go to that time (drag to scroll)
 nl: — alle verschijnselen, ook die niet aangevinkt zijn in de filters · klik op een verschijnsel om naar zijn tijdstip te gaan (onderlinge verschijnselen: gedetailleerde animatie), elders om naar dat tijdstip te gaan (sleep om te verschuiven)
