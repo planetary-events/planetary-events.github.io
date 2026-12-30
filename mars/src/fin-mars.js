@@ -93,7 +93,7 @@ if(MARS){ (()=>{ let last=null;
     const g=mGeo(ts), Ls=((g.Ls%360)+360)%360, key=Math.round(Ls*10)+'|'+Math.round(g.i); if(key===last) return; last=key;
     const P=v=>(v/360*100).toFixed(2)+'%', band=(a,b,c,ti)=>`<i class="msb" style="left:${P(a)};width:${P(b-a)};background:${c}" title="${ti}"></i>`;
     const lab=[[0,t('printemps nord')],[90,t('été nord')],[180,t('automne nord')],[270,t('hiver nord')]];
-    el.innerHTML=`<div class="mshd"><b>${t('Saison martienne')} : Ls ${nf(Ls,1)}°</b> — ${phaseTxt(Ls)}</div>
+    el.innerHTML=`<div class="mshd"><b>${M_('Saison martienne')} : Ls ${nf(Ls,1)}°</b> — ${phaseTxt(Ls)}</div>
       <div class="msbar">${band(40,140,'rgba(150,200,255,.45)',t('ceinture de nuages de l’aphélie'))}${band(180,330,'rgba(230,160,70,.5)',t('saison des tempêtes de poussière'))}
         ${lab.map(([v,s])=>`<span class="msl" style="left:${P(v)}">${s}</span>`).join('')}<span class="mst" style="left:${P(71)}" title="${t('aphélie')}">A</span><span class="mst" style="left:${P(251)}" title="${t('périhélie')}">P</span>
         <span class="msc" style="left:${P(Ls)}"></span></div>

@@ -57,6 +57,8 @@ _n=_s.count('/*TEXHI*/'); assert _n==2, 'marqueur TEXHI'
 _s=re.sub(r'/\*TEXHI\*/.*?/\*TEXHI\*/', lambda m: json.dumps(_emb), _s, count=1, flags=re.S); open(_pp,'w').write(_s)
 # contrôles
 h=open(f'{M}/pubsite/index.html').read(); bad=[]
+import glob as _g
+h+=''.join(open(f).read() for f in _g.glob(f'{M}/pubsite/d/*.js'))   # page allégée : traductions dans d/*.js
 need=[f'version du {"1er" if D==1 else D} {fr[Mo-1]} {Y}',f'version of {D} {en[Mo-1]} {Y}',f'versie van {D} {nl[Mo-1]} {Y}',
  f'Version vom {D}. {de[Mo-1]} {Y}',f'versión del {D} de {es[Mo-1]} de {Y}',f'versione del {D} {it[Mo-1]} {Y}',
  f'versão de {D} de {pt[Mo-1]} de {Y}',f'{Y}年{Mo}月{D}日版']
