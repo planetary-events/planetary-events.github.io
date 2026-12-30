@@ -422,6 +422,16 @@ async def t_nouveautes(b, U):
            r['va'] == 75 and 'AROME' in r['ta'] and 'mm' in r['ta'] and r['vc'] == 30 and 'ECMWF' in r['tc'] and [r['m0'], r['m1'], r['m3'], r['m5']] == [0, 50, 75, 100] and r['sw'] and not pg.errs, [r, pg.errs[:2]])
         await ctx.close()
 
+    # page allégée : données chargées à part, seulement celles de la planète et de la langue ; répertoire des localités à la demande
+    ctx, pg = await page(b, f'{U}?lang=de', now=None)
+    await pg.wait_for_timeout(2500)
+    r = await pg.evaluate("""async()=>{ const sc=[...document.scripts].map(s=>s.src).filter(Boolean).map(s=>s.split('/').pop().split('.')[0]);
+        const s=document.getElementById('siteQ'); s.focus(); s.value='Liers'; s.dispatchEvent(new Event('input')); await new Promise(r=>setTimeout(r,1500));
+        return {sc, pl:PLANET, gz:!!GZ, sug:document.getElementById('siteSug').textContent.slice(0,80), inl:!!document.getElementById('gaz')}; }""")
+    ok(f"Page allégée : seules les données utiles sont chargées ({', '.join(r['sc'])}) ; répertoire des localités chargé à part, recherche de lieu opérationnelle",
+       'i18n-de' in r['sc'] and 'i18n-en' not in r['sc'] and r['gz'] and 'Liers' in r['sug'] and not r['inl'] and not pg.errs, [r, pg.errs[:2]])
+    await ctx.close()
+
 async def main():
     os.makedirs(REF, exist_ok=True)
     srv, U = serveur()

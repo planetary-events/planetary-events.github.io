@@ -48,7 +48,7 @@ def _inc(t):
 nxt='a' if cur.group(1)!=base else _inc(cur.group(2))
 s=s.replace(cur.group(0),f'pev-v{base}{nxt}'); open(sw,'w').write(s); print('sw →',f'pev-v{base}{nxt}')
 print(run('python3 sitemap_build.py',M).strip())   # plan du site daté du jour, toutes les adresses
-run('mkdir -p pubsite/tex pubsite/saisons && cp ../work/tex/*.jpg pubsite/tex/ && cp ../work/saisons/*.json ../work/saisons/*.bin pubsite/saisons/ && cp proto/index.html pubsite/index.html && cp proto/index.html planetary-events_proposition.html && rm -f Planetary-Events_site.zip && cd pubsite && zip -qr ../Planetary-Events_site.zip .',M)
+run('mkdir -p pubsite/tex pubsite/saisons && cp ../work/tex/*.jpg pubsite/tex/ && cp ../work/saisons/*.json ../work/saisons/*.bin pubsite/saisons/ && python3 split_build.py && cp proto/index.html planetary-events_proposition.html && rm -f Planetary-Events_site.zip && cd pubsite && zip -qr ../Planetary-Events_site.zip .',M)
 # fichier proposition autonome : cartes détaillées intégrées (le site publié les charge depuis tex/)
 import base64, json
 _pp=f'{M}/planetary-events_proposition.html'; _s=open(_pp).read()

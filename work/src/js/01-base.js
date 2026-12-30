@@ -17,12 +17,16 @@ const MARS=PLANET==='mars', SATURNE=PLANET==='saturne';
 const PWS={fr:[/Jupiter/g,'Saturne'],en:[/Jupiter/g,'Saturn'],nl:[/Jupiter/g,'Saturnus'],de:[/Jupiter/g,'Saturn'],es:[/Júpiter/g,'Saturno'],it:[/Giove/g,'Saturno'],pt:[/Júpiter/g,'Saturno'],ja:[/木星/g,'土星'],zh:[/木星/g,'土星']};
 const PW={fr:[/Jupiter/g,'Mars'],en:[/Jupiter/g,'Mars'],nl:[/Jupiter/g,'Mars'],de:[/Jupiter/g,'Mars'],es:[/Júpiter/g,'Marte'],it:[/Giove/g,'Marte'],pt:[/Júpiter/g,'Marte'],ja:[/木星/g,'火星'],zh:[/木星/g,'火星']};
 /* ---------- langues ---------- */
+/* données : intégrées à la page (fichier autonome) ou chargées à part par la page publiée (d/*.js, seulement celles de la planète et de la langue affichées) */
+function pevLoad(id){ const P=window.PEVD; if((P&&P[id]!==undefined)||document.getElementById(id)) return Promise.resolve(pevJ(id));
+  return new Promise(res=>{ const f=window.PEVF&&PEVF[id]; if(!f) return res(null); const s=document.createElement('script'); s.src=f; s.onload=()=>res((window.PEVD||{})[id]??null); s.onerror=()=>res(null); document.head.appendChild(s); }); }
+function pevJ(id){ const P=window.PEVD; if(P&&P[id]!==undefined) return P[id]; const e=document.getElementById(id); return e?JSON.parse(e.textContent):null; }
 const LANGS={fr:'Français',en:'English',nl:'Nederlands',de:'Deutsch',es:'Español',it:'Italiano',pt:'Português',ja:'日本語',zh:'简体中文'};
 let LANG=null;
 try{ const q=new URLSearchParams(location.search).get('lang'); if(q&&LANGS[q]){ LANG=q; localStorage.setItem('phemuLang',q); } }catch(_){}
 if(!LANG){ try{ const s=localStorage.getItem('phemuLang'); if(s&&LANGS[s]) LANG=s; }catch(_){} }
 if(!LANG){ const nl=(navigator.languages||[navigator.language||'fr']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>LANGS[x]); LANG=nl||'en'; }
-const I18N=JSON.parse(document.getElementById('i18n').textContent), TT=I18N[LANG]||{}, MISSING=new Set();
+const I18N=pevJ('i18n')||{}, TT=I18N[LANG]||{}, MISSING=new Set();
 function t(s,...a){ let r=s; if(LANG!=='fr'){ if(TT[s]!==undefined) r=TT[s]; else MISSING.add(s); } if(MARS){ const p=PW[LANG]||PW.fr; r=r.replace(p[0],p[1]); } else if(SATURNE){ const p=PWS[LANG]||PWS.fr; r=r.replace(p[0],p[1]); } return a.length? r.replace(/\{(\d)\}/g,(m,i)=>a[+i]) : r; }
 const LOCALE={fr:'fr-BE',en:'en-GB',nl:'nl-BE',de:'de-DE',es:'es-ES',it:'it-IT',pt:'pt-BR',ja:'ja-JP',zh:'zh-CN'}[LANG];
 document.documentElement.lang=LANG;
@@ -165,7 +169,13 @@ function visOf(e){
   return {c:'v-ok',t: s<-18?t('Nuit noire'):t('De nuit'),night:true,up:true};
 }
 function recomputeVis(){ for(const e of EV) visEv(e); try{ if(GEN&&GEN.ev) GEN.ev.forEach(visEv); }catch(_){} }
-function visEv(e){ {
+/* hauteurs du Soleil et de la planète pendant un phénomène : positions interpolées linéairement entre son début et sa fin
+   (≤ 12 h : écart < 0,001°), seul le temps sidéral est recalculé à chaque pas — même résultat, bien plus rapide */
+function altLin(t1,t2){ if(!(t2>t1&&t2-t1<=12*3600000)) return altOf; const sl=Math.sin(SITE.lat*RD), cl=Math.cos(SITE.lat*RD), uw=(a,b)=>b-a>180?b-360:a-b>180?b+360:b;
+  const s1=ephI(EPH.sra,t1,1), s2=uw(s1,ephI(EPH.sra,t2,1)), d1=ephI(EPH.sdec,t1), d2=ephI(EPH.sdec,t2), j1=ephI(EPH.jra,t1,1), j2=uw(j1,ephI(EPH.jra,t2,1)), k1=ephI(EPH.jdec,t1), k2=ephI(EPH.jdec,t2), L=t2-t1;
+  const f=(g,ra,de)=>Math.asin(sl*Math.sin(de*RD)+cl*Math.cos(de*RD)*Math.cos((g-ra)*RD))/RD;
+  return ts=>{ const u=(ts-t1)/L, g=gmst(ts)+SITE.lon; return {s:f(g,s1+(s2-s1)*u,d1+(d2-d1)*u), j:f(g,j1+(j2-j1)*u,k1+(k2-k1)*u)}; }; }
+function visEv(e){ { const altOf=altLin(e.t1,e.t2);
     const a=[altOf(e.t1),altOf(e.tm),altOf(e.t2)];
     e.sun=a.map(v=>Math.round(v.s*10)/10); e.jup=a.map(v=>Math.round(v.j*10)/10);
     { let ok=0,n=0,f=null,l=null; const tl=[]; for(let t=e.t1;t<e.t2;t+=120000) tl.push(t); tl.push(e.t2);   // l'instant final est toujours inclus

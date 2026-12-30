@@ -1,8 +1,8 @@
 
 /* ===================== Planetary Events — couche Mars (proposition) ===================== */
-const MD=MARS?JSON.parse(document.getElementById('mdata').textContent):null;
+const MD=MARS?pevJ('mdata'):null;
 const MRM=3396.19, MROT=350.892;
-const MI=MARS?JSON.parse(document.getElementById('mi18n').textContent):{};
+const MI=MARS?(pevJ('mi18n')||{}):{};
 function M_(s,...a){ let r=(LANG!=='fr'&&MI[LANG]&&MI[LANG][s]!=null)?MI[LANG][s]:s; return a.length?r.replace(/\{(\d)\}/g,(m,i)=>a[+i]):r; }
 const OW=v=>M_('{0}° O',v);
 let MMAG=false; // la vue réaliste s’affiche toujours par défaut
@@ -41,6 +41,12 @@ const CRN_TH=0.003, CRU_TH=0.4, MCELL=12.5*Math.PI*Math.PI/32400; /* zone côté
 function mCrust(g){ const e=mvec(g.De,g.CM), s=mvec(g.Ds,g.SSL); let vis=0,night=0,np=0;
   const G=MCGf(); for(const [p,w] of G.P){ const mu=mdot(p,e); if(mu>0){ vis+=w; if(mdot(p,s)<0){ night+=w; np+=w*mu; } } }
   return {vis:vis/G.W,night:night/G.W,np:np*MCELL/Math.PI}; }
+/* même calcul que mCrust(mGeo(ts)), réduit au nécessaire (4 grandeurs au lieu de 14, grille en tableau plat) : balayage d'une saison ≈ 3 × plus rapide */
+let MCGA=null;
+function mCrustT(ts){ if(!MCGA){ const G=MCGf(), n=G.P.length, A=new Float64Array(4*n); G.P.forEach(([p,w],i)=>{ A[4*i]=p[0]; A[4*i+1]=p[1]; A[4*i+2]=p[2]; A[4*i+3]=w; }); MCGA={A,n,W:G.W}; }
+  const CM=mCM(ts), e=mvec(mI('De',ts),CM), s=mvec(mI('Ds',ts),(CM+mI('dSC',ts,1))%360), A=MCGA.A, e0=e[0],e1=e[1],e2=e[2], s0=s[0],s1=s[1],s2=s[2]; let vis=0,night=0,np=0;
+  for(let i=0,n=MCGA.n*4;i<n;i+=4){ const mu=A[i]*e0+A[i+1]*e1+A[i+2]*e2; if(mu>0){ const w=A[i+3]; vis+=w; if(A[i]*s0+A[i+1]*s1+A[i+2]*s2<0){ night+=w; np+=w*mu; } } }
+  return {vis:vis/MCGA.W,night:night/MCGA.W,np:np*MCELL/Math.PI}; }
 const crOn=c=>({night:c.np>=CRN_TH,face:c.vis>=CRU_TH});
 const MF={SYR:{n:'Syrtis Major',lon:290,lat:8,c:'#62c48e',l:'#a8e8c4'},OLY:{n:'Olympus Mons',lon:134,lat:18,c:'#e07a5f',l:'#ffb39c'},VAL:{n:'Valles Marineris',lon:60,lat:-12,c:'#e8c39e',l:'#f5dcc0'},
   ELY:{n:'Elysium',lon:213,lat:25,c:'#5ad1ff',l:'#9fe6ff'},ACI:{n:'Mare Acidalium',lon:30,lat:45,c:'#9aa7c7',l:'#d0d8ee'},CRU:{n:M_('Zone à aurores face à la Terre'),lon:180,lat:-50,c:'#ff7ad9',l:'#ffc2ee'},
@@ -56,12 +62,17 @@ function mFormOk(f,q){ const g=mGeo(q), p=mvec(MF[f].lat,MF[f].lon); return mdot
 function mFormWin(f,tr){ if(!mFormOk(f,tr)) return [tr,tr]; const st=20*60000, lim=9*3600000;
   const edge=dir=>{ let ok=tr, q=tr; while(Math.abs(q-tr)<lim){ const n=q+dir*st; if(!mFormOk(f,n)) break; ok=q=n; } let lo=ok, hi=ok+dir*st; for(let i=0;i<6;i++){ const m=(lo+hi)/2; if(mFormOk(f,m)) lo=m; else hi=m; } return lo; };
   return [edge(-1),edge(1)]; }
-function mBuild(){ EV.length=NBASE+NTR; const a=T0, b=T0+NDAYS*DAY, hw=30/MROT*DAY;
+/* les passages des formations et les fenêtres des zones à aurores ne dépendent pas du lieu : calculés une fois par saison, puis repris */
+const MB_CACHE=new Map();
+function mBuild(){ const key=T0+','+NDAYS+','+((typeof CS!=='undefined'&&CS&&CS.lab)||''); EV.length=NBASE+NTR; const C=MB_CACHE.get(key);
+  if(C){ for(const o of C) EV.push(Object.assign({},o,{id:EV.length})); return; }
+  const n0=EV.length; mBuild0(); MB_CACHE.set(key,EV.slice(n0).map(e=>({k:e.k,f:e.f,t1:e.t1,t2:e.t2,tm:e.tm,dur:e.dur,src:e.src,name:e.name}))); }
+function mBuild0(){ EV.length=NBASE+NTR; const a=T0, b=T0+NDAYS*DAY, hw=30/MROT*DAY;
   for(const f of ['SYR','OLY','VAL','ELY','ACI']){ const L=MF[f].lon; let t0=a;
     while(t0<b){ let tr=t0+(((L-mCM(t0))%360+360)%360)/MROT*DAY; for(let k=0;k<3;k++) tr+=(((L-mCM(tr)+540)%360)-180)/MROT*DAY;
       if(tr<b){ const [t1,t2]=mFormWin(f,tr); EV.push({id:EV.length,k:'GTR',f,t1,t2,tm:tr,dur:(t2-t1)/60000,src:'calc'}); } t0=tr+0.5*DAY; } }
   const win={CRN:[],CRU:[]}, on={CRN:null,CRU:null}, best={CRU:null};
-  for(let q=a;q<=b;q+=5*60000){ const c=mCrust(mGeo(q)), o=crOn(c);
+  for(let q=a;q<=b;q+=5*60000){ const c=mCrustT(q), o=crOn(c);
     for(const [f,ok] of [['CRN',o.night],['CRU',o.face]]){ if(ok&&on[f]===null){ on[f]=q; best[f]=[q,c.vis]; } if(ok&&f==='CRU'&&c.vis>best.CRU[1]) best.CRU=[q,c.vis];
       if((!ok||q+5*60000>b)&&on[f]!==null){ const L=win[f]; if(L.length&&on[f]-L[L.length-1].t2<=30*60000){ L[L.length-1].t2=q; } else L.push({t1:on[f],t2:q,tm:f==='CRU'?best.CRU[0]:(on[f]+q)/2}); on[f]=null; } } }
   for(const f of ['CRN','CRU']) for(const w of win[f]) if(w.t2-w.t1>=20*60000) EV.push({id:EV.length,k:'GTR',f,t1:w.t1,t2:w.t2,tm:f==='CRN'?(w.t1+w.t2)/2:w.tm,dur:(w.t2-w.t1)/60000,src:'calc'});

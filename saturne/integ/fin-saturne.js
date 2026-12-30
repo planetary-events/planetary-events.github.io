@@ -14,17 +14,17 @@ const SSAT=[null,
 /* anneaux : profil radial d'épaisseur optique normale mesuré par Cassini (UVIS, occultation de bêta Centauri, 2008, pas de 20 km),
    lissé en plusieurs niveaux de détail (60 à 6000 km) selon la taille d'un pixel ; albédo des particules, couleur et ampleur du pic
    d'opposition par région (Déau et al. 2009 : A ≈ 1,45 anneau C, 1,25 anneau B, 1,47 division de Cassini, 1,39 anneau A). */
-const SRP=(()=>{ try{ const j=JSON.parse(document.getElementById('rtau').textContent), bin=atob(j.b), n=j.n, base=new Float32Array(n);
+const SRP=(()=>{ try{ const j=pevJ('rtau'); if(!j) return null; const bin=atob(j.b), n=j.n, base=new Float32Array(n);
   for(let i=0;i<n;i++) base[i]=(bin.charCodeAt(2*i)|bin.charCodeAt(2*i+1)<<8)/j.sc;
   const L=[base], W=[3,10,30,100,300], cs=new Float64Array(n+1); for(let i=0;i<n;i++) cs[i+1]=cs[i]+Math.exp(-base[i]);
   for(const w of W){ const a=new Float32Array(n); for(let i=0;i<n;i++){ const lo=Math.max(0,Math.min(n-w,i-(w>>1))), hi=lo+w; a[i]=-Math.log(Math.max(1e-6,(cs[hi]-cs[lo])/w)); } L.push(a); }
   return {r0:j.r0, dr:j.dr, n, L, Wkm:[20,60,200,600,2000,6000]}; }catch(e){ console.error(e); return null; } })();
 /* couleur des anneaux selon la distance (profil de couleur de Björn Jónsson, d'après une image Cassini, tel que fourni avec Stellarium) */
-const SRC=(()=>{ try{ return JSON.parse(document.getElementById('rcol').textContent); }catch(e){ return null; } })();
+const SRC=(()=>{ try{ return pevJ('rcol'); }catch(e){ return null; } })();
 function ringCol(km){ if(!SRC) return [0.92,0.89,0.85]; const n=SRC.c.length/3, x=Math.max(0,Math.min(n-1.001,(km-SRC.r0)/(SRC.r1-SRC.r0)*n-0.5)), i=Math.floor(x), u=x-i, C=SRC.c;
   return [0,1,2].map(k=>((C[3*i+k]*(1-u)+C[3*i+3+k]*u)/1000)*0.92); }
 /* éclat des anneaux : profils de Björn Jónsson (face éclairée vue du côté du Soleil, face non éclairée, couleur), d'après Voyager et Cassini */
-const SBJ=(()=>{ try{ const j=JSON.parse(document.getElementById('rbjj').textContent), dec=b=>{ const s=atob(b), n=s.length>>1, a=new Float32Array(n); for(let i=0;i<n;i++) a[i]=(s.charCodeAt(2*i)|s.charCodeAt(2*i+1)<<8)/60000; return a; };
+const SBJ=(()=>{ try{ const j=pevJ('rbjj'); if(!j) return null; const dec=b=>{ const s=atob(b), n=s.length>>1, a=new Float32Array(n); for(let i=0;i<n;i++) a[i]=(s.charCodeAt(2*i)|s.charCodeAt(2*i+1)<<8)/60000; return a; };
   const lev=a=>{ const n=a.length, cs=new Float64Array(n+1); for(let i=0;i<n;i++) cs[i+1]=cs[i]+a[i]; const L=[a]; for(const w of [3,10,30,100,300]){ const b=new Float32Array(n); for(let i=0;i<n;i++){ const lo=Math.max(0,Math.min(n-w,i-(w>>1))); b[i]=(cs[lo+w]-cs[lo])/w; } L.push(b); } return L; };
   const c=dec(j.c); for(let i=0;i<c.length;i++) c[i]*=2; return {r0:j.r0,dr:j.dr,n:j.n,BS:lev(dec(j.bs)),UN:lev(dec(j.un)),C:c}; }catch(e){ console.error(e); return null; } })();
 SK.RIN=74490/SK.RE; SK.ROUT=136775/SK.RE; let RLEV=0;
@@ -40,7 +40,7 @@ function ringAt(rho){ if(rho<SK.RIN||rho>SK.ROUT||!SRP) return null; const km=rh
     br=P[k]+(P[k+1]-P[k])*v; un=Q[k]+(Q[k+1]-Q[k])*v; c=[0,1,2].map(q=>C[3*k+q]+(C[3*k+3+q]-C[3*k+q])*v); }
   return {tau,br,un,c,amp:g.amp,nm:g.nm}; }
 /* ---------- table journalière de Saturne ---------- */
-const STAB=(()=>{ try{ const j=JSON.parse(document.getElementById('stab').textContent), bin=atob(j.b), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+const STAB=(()=>{ try{ const j=pevJ('stab'); if(!j) return null; const bin=atob(j.b), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
   const a=new Int32Array(u8.buffer), n=j.n, O={t0:j.t0,step:j.step,n}; j.keys.forEach((k,r)=>{ const f=new Float64Array(n), sc=j.sc[r]; let c=0; for(let i=0;i<n;i++){ c+=a[r*n+i]; f[i]=c/sc; } O[k]=f; }); return O; }catch(e){ console.error(e); return null; } })();
 function stI(k,ts){ const L=STAB, x=(ts-L.t0)/L.step, i=Math.max(0,Math.min(L.n-2,Math.floor(x))), u=x-i, a=L[k][i], b=L[k][i+1]; return a+(b-a)*u; }
 /* interpolation quadratique des vecteurs (précision < 1e-9 ua sur un jour) */

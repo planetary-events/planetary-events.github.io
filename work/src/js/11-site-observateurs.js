@@ -31,18 +31,22 @@ mb.onclick=()=>setMobile(!document.body.classList.contains('mobile'),true);
 
 /* ---------- choix du site ---------- */
 function norm(s){ return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’'`\-,.()]/g,' ').replace(/\s+/g,' ').trim(); }
-const GZ=JSON.parse(document.getElementById('gaz').textContent);
+/* répertoire des localités : chargé à part (≈ 750 ko), juste après l'affichage de la page, ou dès qu'on cherche un lieu */
+let GZ=null, GN=[], ALN=[], CCN={}, gzP=null;
 let DNfr=null, DNen=null, DNloc=null; try{DNfr=new Intl.DisplayNames(['fr'],{type:'region'});}catch(_){} try{DNen=new Intl.DisplayNames(['en'],{type:'region'});}catch(_){} try{DNloc=new Intl.DisplayNames([LANG],{type:'region'});}catch(_){}
 function ccName(cc){ try{ return (DNloc&&cc)?DNloc.of(cc.toUpperCase()):(cc||''); }catch(_){ return cc||''; } }
 function ccNameFr(cc){ try{ return (DNfr&&cc)?DNfr.of(cc.toUpperCase()):(cc||''); }catch(_){ return cc||''; } }
-const GN=GZ.c.map(r=>norm(r[0])), ALN=GZ.a.map(a=>[norm(a[0]),a[1],a[0]]);
-const CCN={}; for(const r of GZ.c){ if(!CCN[r[3]]){ let en=''; try{ en=DNen?norm(DNen.of(r[3])):''; }catch(_){} CCN[r[3]]=[norm(ccNameFr(r[3])),en,r[3].toLowerCase(),norm(ccName(r[3]))]; } }
+function gzInit(j){ if(!j||GZ) return; GZ=j; GN=GZ.c.map(r=>norm(r[0])); ALN=GZ.a.map(a=>[norm(a[0]),a[1],a[0]]); for(const r of GZ.c){ if(!CCN[r[3]]){ let en=''; try{ en=DNen?norm(DNen.of(r[3])):''; }catch(_){} CCN[r[3]]=[norm(ccNameFr(r[3])),en,r[3].toLowerCase(),norm(ccName(r[3]))]; } } }
+function gzReady(){ if(GZ) return Promise.resolve(); const P=window.PEVD; if((P&&P.gaz)||document.getElementById('gaz')){ gzInit(pevJ('gaz')); return Promise.resolve(); }
+  return gzP||(gzP=new Promise(res=>{ const f=window.PEVF&&PEVF.gaz; if(!f) return res(); const s=document.createElement('script'); s.src=f; s.onload=()=>{ try{ gzInit(PEVD.gaz); }catch(_){} res(); }; s.onerror=()=>{ gzP=null; res(); }; document.head.appendChild(s); })); }
+if(document.getElementById('gaz')) gzReady(); else window.addEventListener('load',()=>setTimeout(gzReady,1200));
 function fmtCoord(lat,lon){ return `${nf(Math.abs(lat),3)}° ${lat>=0?'N':'S'} ; ${nf(Math.abs(lon),3)}° ${lon>=0?'E':(LANG==='fr'?'O':'W')}`; }
-function nearestPlace(lat,lon){ let best=null,bd=1e9; const cl=Math.cos(lat*RD);
+function nearestPlace(lat,lon){ if(!GZ) return null; let best=null,bd=1e9; const cl=Math.cos(lat*RD);
   for(const r of GZ.c){ const dx=(r[2]-lon)*cl, dy=r[1]-lat, d=dx*dx+dy*dy; if(d<bd){bd=d;best=r;} } return best?{r:best,km:Math.sqrt(bd)*111.2}:null; }
-function nearestTz(lat,lon){ let best=null,bd=1e9; const cl=Math.cos(lat*RD);
+function nearestTz(lat,lon){ if(!GZ){ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'; }catch(_){ return 'UTC'; } } let best=null,bd=1e9; const cl=Math.cos(lat*RD);
   for(const r of GZ.c){ const dx=(r[2]-lon)*cl, dy=r[1]-lat, d=dx*dx+dy*dy; if(d<bd){bd=d;best=r;} } return best?GZ.tz[best[4]]:'UTC'; }
 function searchLocal(q,retry){
+  if(!GZ) return [];
   let parts=q.split(','); let cq=norm(parts[0]), kq=norm(parts.slice(1).join(' '));
   if(!cq) return [];
   const ccOk = kq ? new Set(Object.keys(CCN).filter(cc=>CCN[cc].some(n=>n&&n.startsWith(kq)))) : null;
@@ -66,7 +70,7 @@ function showSug(list,msg){
   siteSug.style.display='block';
   siteSug.querySelectorAll('div[data-k]').forEach(d=>d.onmousedown=ev=>{ ev.preventDefault(); if(d.dataset.k==='online') searchOnline(); else chooseSite(sugList[+d.dataset.k]); });
 }
-let sT; siteQ.addEventListener('input',()=>{ clearTimeout(sT); sT=setTimeout(()=>{ const q=siteQ.value.trim(); if(q.length<2){showSug([]);return;} const r=searchLocal(q); showSug(r, r.length?'':t('Aucune localité trouvée dans la liste intégrée — appuyez sur « Chercher en ligne ».')); },120); });
+let sT; siteQ.addEventListener('input',()=>{ clearTimeout(sT); sT=setTimeout(async()=>{ await gzReady(); const q=siteQ.value.trim(); if(q.length<2){showSug([]);return;} const r=searchLocal(q); showSug(r, r.length?'':t('Aucune localité trouvée dans la liste intégrée — appuyez sur « Chercher en ligne ».')); },120); });
 siteQ.addEventListener('keydown',ev=>{
   const items=[...siteSug.querySelectorAll('div[data-k]')].filter(d=>d.dataset.k!=='online');
   if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ ev.preventDefault(); if(!items.length) return; sugAct=(sugAct+(ev.key==='ArrowDown'?1:-1)+items.length)%items.length; items.forEach((d,k)=>d.classList.toggle('act',k===sugAct)); }
@@ -134,7 +138,7 @@ async function obsOpenMap(ev){
     if(!obsLMap){ box.textContent=''; box.style.display='block';
       obsLMap=L.map(box,{worldCopyJump:false,maxZoom:9,minZoom:1,maxBounds:[[-85,-200],[85,200]]}).setView([35,10],2);
       // fond de carte intégré (Natural Earth 1:110 M, domaine public) : aucun serveur de tuiles nécessaire
-      const WD=JSON.parse(document.getElementById('world').textContent);
+      const WD=await pevLoad('world');
       L.geoJSON({type:'Feature',geometry:{type:'MultiPolygon',coordinates:WD.land}},{style:{color:'#41558c',weight:0.8,fillColor:'#1c2645',fillOpacity:1},interactive:false}).addTo(obsLMap);
       L.geoJSON({type:'Feature',geometry:{type:'MultiLineString',coordinates:WD.borders}},{style:{color:'#3a4c80',weight:0.6,opacity:0.9},interactive:false}).addTo(obsLMap);
       obsLMap.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>'); }
@@ -234,7 +238,7 @@ function alertSite(m){ document.getElementById('siteCur').innerHTML=`<span style
 document.getElementById('siteGeo').onclick=()=>{
   if(!navigator.geolocation){ alertSite(t('La localisation n’est pas disponible dans ce navigateur.')); return; }
   document.getElementById('siteCur').textContent=t('Localisation en cours…');
-  navigator.geolocation.getCurrentPosition(p=>{
+  navigator.geolocation.getCurrentPosition(async p=>{ await gzReady();
     const la=+p.coords.latitude.toFixed(4), lo=+p.coords.longitude.toFixed(4), np=nearestPlace(la,lo);
     let tz=null; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||null; }catch(_){}
     if(!tz||!GZ.tz.includes(tz)) tz=nearestTz(la,lo);

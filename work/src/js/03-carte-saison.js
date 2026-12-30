@@ -48,7 +48,10 @@ function seasUI(){ try{ futUI(); }catch(_){} const lab=CS.lab||EMB_LAB, i=SEAS_L
   document.querySelectorAll('#fType .chip').forEach(ch=>{ ch.style.display=CS.lab&&!CS.mu&&['OC','EC'].includes(ch.dataset.v)?'none':''; });   /* pas de phénomènes mutuels listés hors de la saison intégrée */  document.querySelectorAll('.legMu').forEach(x=>x.style.display=CS.lab&&!CS.mu?'none':'');
   const o=document.getElementById('seasNote'); if(o){ o.style.display=CS.lab?'':'none'; o.textContent=CS.lab?(CS.mu?t('Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE (transits multiples déduits de ces heures) ; Grande Tache Rouge calculée par la page ; phénomènes mutuels : ceux de la campagne {1} de l’IMCCE qui tombent dans cette saison.',CS.lab,EMB_LAB):t('Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE (transits multiples déduits de ces heures) ; Grande Tache Rouge calculée par la page ; phénomènes mutuels non listés.',CS.lab))+(SEASF[CS.lab]&&SEASF[CS.lab].date?' '+t('Données de l’IMCCE du {0}.',fDate(Date.parse(SEASF[CS.lab].date+'T12:00:00Z'))):''):''; }
   const h=document.querySelector('header h1'); if(h&&CS.lab) h.textContent=t('Satellites galiléens, transits, ombres et Grande Tache Rouge — saison {0}',CS.lab); else if(h&&H1_0&&!CS.lab){ h.textContent=H1_0; try{ pevTitle(); }catch(_){} } }
-function seasStep(d){ const i=SEAS_LABS.indexOf(CS.lab||EMB_LAB); const j=i+d; if(j<0||j>=SEAS_LABS.length) return; calSeason(SEAS_LABS[j]); }
+function seasStep(d){ const i=SEAS_LABS.indexOf(CS.lab||EMB_LAB); const j=i+d; if(j<0||j>=SEAS_LABS.length) return;
+  /* réponse immédiate (le calcul d'une saison de Mars prend une à deux secondes) : libellé « calcul en cours », puis calcul à l'image suivante */
+  const b=document.getElementById('seasLab'); if(b) b.textContent=t('Calcul en cours…'); document.body.style.cursor='progress';
+  setTimeout(()=>{ try{ calSeason(SEAS_LABS[j]); } finally{ document.body.style.cursor=''; } },30); }
 let day0Local = 0;
 function computeDays(){ day0Local=Math.floor((T0+tzOff(T0)*3600000-12*3600000)/DAY); }
 function xy(ts){ const l=ts+tzOff(ts)*3600000-12*3600000; return [Math.floor(l/DAY)-day0Local, (l/DAY)-Math.floor(l/DAY)]; }

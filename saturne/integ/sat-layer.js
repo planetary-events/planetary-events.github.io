@@ -1,6 +1,6 @@
 /* ===================== Planetary Events — couche Saturne (avant la lecture des phénomènes) ===================== */
 if(SATURNE){ try{
-  const j=JSON.parse(document.getElementById('stab').textContent), bin=atob(j.b), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+  const j=pevJ('stab'), bin=atob(j.b), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
   const a=new Int32Array(u8.buffer), n=j.n, col=k=>{ const r=j.keys.indexOf(k), f=new Array(n), sc=j.sc[r]; let c=0; for(let i=0;i<n;i++){ c+=a[r*n+i]; f[i]=c/sc; } return f; };
   D.events=[]; D.tr=[]; D.je=[]; D.eph={t0:j.t0,step:j.step,jra:col('kra').map(v=>((v%360)+360)%360),jdec:col('kdec'),sra:col('sra').map(v=>((v%360)+360)%360),sdec:col('sdec')};
   /* saison en cours : de la conjonction précédente à la suivante */
