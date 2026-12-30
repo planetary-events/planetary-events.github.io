@@ -595,15 +595,20 @@ function sjCfg(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCfg'), {x,
   x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-8,14); x.textAlign='left'; }
 /* cases d'information (à droite du globe) */
 function sjKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), G=sjGeom(ts), dp=dispAt(aa.alt), B=G.B/RAD_R, Bs=G.Bs/RAD_R, ph=G.ph/RAD_R, same=Math.sign(B)===Math.sign(Bs), sdR=Math.abs(B-Bs);
-  const card=(b,s)=>`<div><b>${b}</b><span>${s}</span></div>`;
+  /* cases courtes (une ou deux lignes, comme pour Jupiter) : le détail est dans l'infobulle, pour laisser la hauteur au graphique de hauteur et des conditions */
+  const card=(b,s,ti)=>`<div${ti?` title="${escH(ti)}"`:''}><b>${b}</b><span>${s}</span></div>`;
+  const left=skyXY(sjPoleUp(G),G.sd)[0]>0, gS=T('Ombre du globe sur les anneaux : {0}.',T(left?'visible du côté gauche du globe':'visible du côté droit du globe')),
+    rS=T('Ombre des anneaux sur le globe : {0}.',sdR<0.15?T('presque confondue avec les anneaux'):Math.abs(Bs)>Math.abs(B)?T('décalée de {0}° (plus large que l’ouverture vue d’ici)',nf(sdR,1)):T('décalée de {0}°',nf(sdR,1))),
+    oS=ph<1?T('effet d’opposition : anneaux plus brillants'):ph<2?T('anneaux en train de s’éclaircir à l’approche de l’opposition'):'';
   document.getElementById('jnKv').innerHTML=[
     card(`${nf(aa.alt,0)}°`,t('hauteur de Jupiter (azimut {0}°) · Soleil {1}°',nf(aa.az,0),nf(v.s,0))),
-    card(`B ${nf(B,1)}° · B′ ${nf(Bs,1)}°`,T('ouverture des anneaux vue de la Terre et du Soleil')+' · '+T(B>=0?'face nord':'face sud')+(same?'':' · <b>'+T('Face non éclairée des anneaux visible')+'</b>')),
+    card(`B ${nf(B,1)}° · B′ ${nf(Bs,1)}°`+(same?'':' ◐'),T('ouverture des anneaux (Terre · Soleil)')+' · '+T(B>=0?'face nord':'face sud'),
+      T('ouverture des anneaux vue de la Terre et du Soleil')+' · '+T(B>=0?'face nord':'face sud')+(same?'':' · '+T('Face non éclairée des anneaux visible'))),
     card(`${nf(2*G.sz,1)}″ · ${nf(2*G.sz*SK.ROUT,1)}″`,T('diamètre équatorial · anneaux')+` · ${nf(G.D,3)} ${t('ua')}`),
     card(`${nf(G.PA/RAD_R,1)}°`,t('angle du pôle nord (orientation du globe dans le ciel)')),
     card(dp===null?'—':`${nf(dp,1)}″`,t('dispersion atmosphérique')+(dp===null?'':' · '+dispShort(dp))),
-    card(`${nf(ph,1)}°`,T('angle de phase')+' · '+(ph<1?T('effet d’opposition : anneaux plus brillants'):ph<2?T('anneaux en train de s’éclaircir à l’approche de l’opposition'):T('Ombre du globe sur les anneaux : {0}.',T(skyXY(sjPoleUp(G),G.sd)[0]>0?'visible du côté gauche du globe':'visible du côté droit du globe')).replace(/\.$/,''))+' · '+
-      T('Ombre des anneaux sur le globe : {0}.',sdR<0.15?T('presque confondue avec les anneaux'):Math.abs(Bs)>Math.abs(B)?T('décalée de {0}° (plus large que l’ouverture vue d’ici)',nf(sdR,1)):T('décalée de {0}°',nf(sdR,1))).replace(/\.$/,''))
+    card(`${nf(ph,1)}°`,T('angle de phase')+' · '+(ph<1?T('effet d’opposition'):ph<2?T('opposition proche'):T(left?'ombre du globe à gauche':'ombre du globe à droite')),
+      [T('angle de phase')+' '+nf(ph,1)+'°',oS,gS,rS].filter(Boolean).join(' · ').replace(/\.( ·|$)/g,'$1'))
   ].join(''); }
 /* clic sur un phénomène : on va à son début dans l'animation (pas de fenêtre séparée pour Saturne) */
 function sjGoTs(ts){ const A=nightStartOf(ts); if(A!==JN.A) JN.ctl.go(A); if(ts<JN.w[0]||ts>JN.w[1]) JN.ctl.range('24');

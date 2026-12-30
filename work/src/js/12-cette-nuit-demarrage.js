@@ -155,7 +155,7 @@ function jnDraw(){ if(JN.A==null) return; jnLayout(document.body.classList.conta
     H=Math.round(Math.max(200,Math.min(cv.clientWidth||340,av-evH-cfH-alH-heads))); } // le globe prend la place restante (au moins 200 px)
   else { const top=cv.getBoundingClientRect().top-document.getElementById('jnPanel').getBoundingClientRect().top, av=innerHeight-top-14; /* position dans le cadre, pas dans la page : la taille ne dépend plus de la hauteur de l’encart Conditions */ const H0=Math.round(Math.min(Math.min(520,cv.clientWidth||480)*0.92,Math.max(380,av))); H=Math.min(H0,FITH.jn??H0); pevFit('jn',H0,jnDraw,'jnEv'); }
   pevBand(document.getElementById('jnSl'),JN.w); pevRgBtn('jnRg',JN.range); jnGlobe(ts,H); jnKv(ts); jnCfg(ts,cfH); jnEvDraw(ts); try{ tonCurUpd(JN.pl||'jupiter',ts); }catch(_){}
-  try{ drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'jnAlt',jnSpan(),mob?alH:Math.max(190,H-document.getElementById('jnKv').offsetHeight-38)); }catch(_){} // hauteur de Jupiter, nuages et jet-stream sur la nuit
+  try{ drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'jnAlt',jnSpan(),mob?alH:Math.max(250,H-document.getElementById('jnKv').offsetHeight-38)); }catch(_){} // hauteur de Jupiter, nuages et jet-stream sur la nuit
   if(FS.cv&&FS.cv.id==='jnCv'&&fsMiniOn()){ try{ const H=fsMini._H||200; drawAlt({tm:JN.A+DAY/2,t1:JN.A,t2:JN.A+DAY,k:'GTR'},ts,'fsAlt',jnSpan(),Math.round(H*0.72)); fsInfoSet(document.getElementById('fsAlt')); fsEvMini(document.getElementById('fsEv'),ts,JN.rows,JN.ev[0],JN.ev[1],JN.ow,Math.round(H*0.42)); }catch(e){ console.error(e); } }
  }
 function jnHead(){ if(JN.A==null) return;

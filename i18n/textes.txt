@@ -10440,6 +10440,56 @@ it: perielio
 zh: 近日点
 pt: periélio
 
+@ ouverture des anneaux (Terre · Soleil)
+en: ring opening (Earth · Sun)
+nl: ringopening (Aarde · Zon)
+de: Ringöffnung (Erde · Sonne)
+ja: 環の傾き（地球・太陽）
+es: apertura de los anillos (Tierra · Sol)
+it: apertura degli anelli (Terra · Sole)
+zh: 光环张角（地球·太阳）
+pt: abertura dos anéis (Terra · Sol)
+
+@ effet d’opposition
+en: opposition effect
+nl: oppositie-effect
+de: Oppositionseffekt
+ja: 衝効果
+es: efecto de oposición
+it: effetto di opposizione
+zh: 冲日效应
+pt: efeito de oposição
+
+@ opposition proche
+en: opposition near
+nl: oppositie nabij
+de: Opposition nahe
+ja: 衝が近い
+es: oposición cercana
+it: opposizione vicina
+zh: 临近冲日
+pt: oposição próxima
+
+@ ombre du globe à gauche
+en: globe’s shadow on the left
+nl: schaduw van de bol links
+de: Globusschatten links
+ja: 本体の影は左側
+es: sombra del globo a la izquierda
+it: ombra del globo a sinistra
+zh: 本体影子在左侧
+pt: sombra do globo à esquerda
+
+@ ombre du globe à droite
+en: globe’s shadow on the right
+nl: schaduw van de bol rechts
+de: Globusschatten rechts
+ja: 本体の影は右側
+es: sombra del globo a la derecha
+it: ombra del globo a destra
+zh: 本体影子在右侧
+pt: sombra do globo à direita
+
 [mars]
 
 @ Cibles
