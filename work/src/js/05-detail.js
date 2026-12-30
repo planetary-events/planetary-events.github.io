@@ -165,7 +165,7 @@ function drawAlt(e,ts,cvId,win,HH){
   /* Jupiter cette nuit, sur ordinateur (graphique à côté du globe) : les lignes météo prennent environ 40 % de la hauteur, valeurs inscrites */
   const MINI=cvId==='fsAlt';   /* petit graphique du plein écran : lignes météo sans chiffres, ligne d’infos à part (au-dessus du graphique) */
   const BIG=(hasWx&&cvId==='jnAlt'&&!document.body.classList.contains('mobile')&&h>=240)||(hasWx&&MINI);
-  const BIGL=BIG?(MINI?['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),t('pluie'),t('humidité'),t('rafales'),t('brouillard'),t('jet')]:['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),t('pluie %'),t('pluie mm'),t('humidité %'),t('rafales km/h'),t('brouillard'),t('jet m/s')]):null;
+  const BIGL=BIG?(MINI?['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),t('pluie'),t('humidité'),t('rafales'),t('brouillard'),t('jet')]:['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),t('pluie'),t('humidité %'),t('rafales km/h'),t('brouillard'),t('jet m/s')]):null;
   const BIGF=BIG?Math.max(MINI?9.5:9,Math.min(12.5,(Math.round(h*0.40)-8)/8*0.82*0.72)):0; if(BIG) x.font=BIGF+'px system-ui';
   const pl=BIG?Math.max(66,Math.ceil(Math.max(...BIGL.map(s=>x.measureText(s).width)))+10):MHc?40:50,pr=12,pt=hasWx?(BIG?Math.round(h*0.40):MHc?51:78):10,pb=22;
   const n=60, smp=[]; for(let k=0;k<=n;k++){ const t=ta+(tb-ta)*k/n; smp.push([t,altAt(e,t)]); }
@@ -188,7 +188,7 @@ function drawAlt(e,ts,cvId,win,HH){
     cols.forEach(([a0,b0,ww])=>{ const x0=X(a0), dx=Math.max(1,X(b0)-x0-1), cx=x0+dx/2, roomy=dx>=(fs*1.6);
       keys.forEach(([k],i)=>{ const y=y0+i*step; let col='#1b2340', txt=null, dark=false;
         if(ww){ if(k==='ch'||k==='cm'||k==='cl'){ const v=ww[k]; col=v==null?'#1b2340':`rgba(215,222,236,${(0.06+0.88*v/100).toFixed(2)})`; }
-          else if(k==='rain'){ col=rainCol(ww); const rv=ww.p!=null?Math.round(ww.p):ww.pr!=null?nf(ww.pr,1):null; if(rv!=null){ txt=String(rv); dark=rainV(ww)>60; } }
+          else if(k==='rain'){ col=rainCol(ww); const rv=rainCell(ww); if(rv!=null){ txt=String(rv); dark=rainV(ww)>60; } }
           else if(k==='hu'){ col=humCol(ww.hu); if(ww.hu!=null){ txt=String(Math.round(ww.hu)); dark=ww.hu>=85; } }
           else if(k==='g'){ col=windCol(ww); if(ww.g!=null){ txt=String(Math.round(ww.g)); dark=true; } }
           else if(k==='fog'){ col=fogCol(ww); if(fogLev(ww)>0){ txt='≋'; dark=fogLev(ww)===2; } }
@@ -196,7 +196,8 @@ function drawAlt(e,ts,cvId,win,HH){
         x.fillStyle=col; x.fillRect(x0+0.5,y,dx,rh);
         if(txt!=null&&roomy&&!MINI){ x.textAlign='center'; x.fillStyle=dark?'#0b1020':'#e8f4f2'; x.fillText(txt,cx,y+rh/2+0.5); } }); });
     x.textAlign='right'; x.fillStyle='#9aa7c7';
-    const lab=MINI?BIGL.slice(0,8):['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),cols.some(o=>o[2]&&o[2].p!=null)?t('pluie %'):t('pluie mm'),t('humidité %'),t('rafales km/h'),t('brouillard'),t('jet m/s')];
+    const lab=MINI?BIGL.slice(0,8):['☁ '+t('hauts'),'☁ '+t('moyens'),'☁ '+t('bas'),t('pluie'),t('humidité %'),t('rafales km/h'),t('brouillard'),t('jet m/s')];
+    { const sw=wxSwitchAt(ta,tb); if(sw){ x.fillStyle='rgba(255,255,255,.55)'; x.fillRect(Math.round(X(sw))-0.5,y0+3*step-1,1,rh+2); } }   /* repère : modèle fin (mm) → risque ECMWF (%) */
     lab.forEach((s,i)=>x.fillText(s,pl-4,y0+i*step+rh/2)); x.textBaseline='alphabetic'; }
   else if(hasWx){ // trois couches nuageuses (hautes, moyennes, basses) + jet-stream, heure par heure
     const rh=MHc?5:8, gap=MHc?6:9, rows=[['ch',2],['cm',2+gap],['cl',2+2*gap]], jy=2+rows.length*gap+1;

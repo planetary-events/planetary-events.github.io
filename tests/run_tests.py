@@ -28,6 +28,7 @@ GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 LANGS = ['fr', 'en', 'nl', 'de', 'es', 'it', 'pt', 'ja', 'zh']
 NOUVELLE_REF = '--nouvelle-ref' in sys.argv
 RAPIDE = '--rapide' in sys.argv
+SEUL = [a[7:] for a in sys.argv if a.startswith('--seul=')]
 NOW = '2026-12-15T06:10:00Z'   # « maintenant » simulé : Jupiter et Mars sont levées à Liers
 # textes français qui ne doivent pas apparaître dans les autres langues ('Campagne' est aussi le mot néerlandais)
 FR = re.compile(r"\b(zone à aurores|méridien central|côté nuit|éclairé|nuit du|lever du jour|hauteur de|Chargement|Afficher|Niveaux|Conseils|À définir|cette nuit|Phase et face|formation au|date clé|ligne verte|Éphémérides|Quadrature ouest|Opposition de Mars|saison martienne|du soir martien|du matin martien|Plus courte|Dates clés|temps réel|Soleil levé|sous l’horizon|Plage de lecture)\b", re.I)
@@ -408,12 +409,26 @@ async def t_saturne(b, U):
     ok("Jupiter : clic sur un phénomène non mutuel = son heure dans « Jupiter cette nuit » ; phénomène mutuel = fenêtre d'animation",
        all(jg.get(k, {}).get('det') == 'none' and jg[k]['d'] < 120000 for k in ('TR', 'DT', 'GTR')) and jg.get('EC', {}).get('det') == 'block', jg)
 
+async def t_nouveautes(b, U):
+    print('10. Nouveautés : pluie sur une échelle unique')
+    for pl in ('jupiter', 'mars', 'saturn'):
+        ctx, pg = await page(b, f'{U}?planet={pl}&lang=fr', now=None)
+        r = await pg.evaluate("""()=>{ const H=3600000, t0=Math.floor(Date.now()/H)*H-6*H, h=[];
+            for(let k=0;k<120;k++){ const reg=k<40; h.push([t0+k*H,10,0,0,10,15,reg?null:30,reg?(k%4===0?0.4:0):0.2,70,2,4,5,1,null]); }
+            WXM.region={k:wxKey(),ft:Date.now(),id:'meteofrance_seamless',fill:t0+39*H,fid:'ecmwf_ifs025',vt:1,h}; WXMOD='region';
+            const a=wxAt(t0+8*H), c=wxAt(t0+60*H);
+            return {va:rainV(a), ta:rainTxt(a), vc:rainV(c), tc:rainTxt(c), m0:rainMm2P(0), m1:rainMm2P(0.1), m3:rainMm2P(0.3), m5:rainMm2P(0.6), sw:wxSwitchAt(t0,t0+100*H)===t0+39*H}; }""")
+        ok(f"Pluie ({pl}) : mm du modèle fin et % d'ECMWF sur la même échelle, source indiquée, repère au changement",
+           r['va'] == 75 and 'AROME' in r['ta'] and 'mm' in r['ta'] and r['vc'] == 30 and 'ECMWF' in r['tc'] and [r['m0'], r['m1'], r['m3'], r['m5']] == [0, 50, 75, 100] and r['sw'] and not pg.errs, [r, pg.errs[:2]])
+        await ctx.close()
+
 async def main():
     os.makedirs(REF, exist_ok=True)
     srv, U = serveur()
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=GL)
-        for t in (t_pages, t_calculs, t_images, t_scenarios, t_calage, t_eclipses, t_saisons, t_calsaisons, t_saturne):
+        for t in (t_pages, t_calculs, t_images, t_scenarios, t_calage, t_eclipses, t_saisons, t_calsaisons, t_saturne, t_nouveautes):
+            if SEUL and t.__name__ not in SEUL: continue
             try: await t(b, U)
             except Exception as e: ok(f'{t.__name__} : exécution', False, repr(e)[:300])
         await b.close()

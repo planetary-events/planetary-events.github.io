@@ -62,7 +62,7 @@ async function wxFetch(m){
   const res=await wxFetch1(m);
   // modèle régional à courte échéance : prolongé par ECMWF (jusqu'à ~15 jours)
   if(m!=='ecmwf'&&!/^ecmwf/.test(res.id)&&res.h.length){ try{ const ec=await wxFetch1('ecmwf'), last=res.h[res.h.length-1][0];
-      const add=ec.h.filter(x=>x[0]>last); if(add.length){ res.fill=last; res.h=res.h.concat(add); } }catch(_){} }
+      const add=ec.h.filter(x=>x[0]>last); if(add.length){ res.fill=last; res.fid=ec.id; res.h=res.h.concat(add); } }catch(_){} }
   if(FOGON()){ res.vt=1; await wxFetchVis(res); }
   return res; }
 async function wxFetch1(m){
@@ -90,13 +90,24 @@ async function wxLoad(force){
 }
 function wxAt(ts,m=WXMOD){ if(!wxValid(m)) return null; const h=WXM[m].h, k=(ts-h[0][0])/3600000; if(k<0||k>h.length-1) return null;
   const i=Math.min(h.length-2,Math.floor(k)), u=k-i, f=c=>h[i][c]==null||h[i+1][c]==null?(h[i][c]??h[i+1][c]??null):h[i][c]+(h[i+1][c]-h[i][c])*u;
-  const r={c:f(1),cl:f(2),cm:f(3),ch:f(4),j:f(5),p:f(6),pr:f(7),hu:f(8),v:f(9)==null?null:f(9)*3.6*WV2,g:f(10)==null?null:f(10)*3.6*WG2,te:f(11),td:f(12),vi:h[i][13]==null&&h[i+1][13]==null?null:f(13)}; return r.c==null&&r.j==null?null:r; }
-/* pluie : probabilité (%) si le modèle la fournit, sinon quantité prévue (mm/h) ; humidité relative à 2 m */
-const rainV=w=>!w?null:w.p!=null?w.p:w.pr!=null?Math.min(100,w.pr*50):null;
+  const r={c:f(1),cl:f(2),cm:f(3),ch:f(4),j:f(5),p:f(6),pr:f(7),hu:f(8),v:f(9)==null?null:f(9)*3.6*WV2,g:f(10)==null?null:f(10)*3.6*WG2,te:f(11),td:f(12),vi:h[i][13]==null&&h[i+1][13]==null?null:f(13),s:WXM[m].fill&&ts>WXM[m].fill?WXM[m].fid:WXM[m].id}; return r.c==null&&r.j==null?null:r; }
+/* pluie, une seule échelle pour toutes les heures, planètes et modèles :
+   – modèle fin à courte échéance (pas de probabilité) : sa quantité prévue, traduite en équivalent de risque :
+     0 mm → 0 %, 0,1 mm → ≈ 50 %, 0,2 à 0,4 mm → ≈ 75 %, 0,5 mm ou plus → 100 % (le modèle fin se trompe rarement d'heure : pluie annoncée = remballer)
+   – au-delà (ECMWF) : le risque de pluie en % du modèle (part des scénarios de l'ensemble qui donnent de la pluie) */
+const rainMm2P=r=>r<0.05?0:r<0.15?50:r<0.45?75:100;
+const rainV=w=>!w?null:w.p!=null?w.p:w.pr!=null?rainMm2P(w.pr):null;
 /* pluie : noir (0 %) → bleu → blanc (100 %) */
 const rainCol=w=>{ const v=rainV(w); if(v==null) return '#1b2340'; const u=Math.max(0,Math.min(1,v/100)), A=[0,0,0], B=[40,110,255], C=[255,255,255], m=(a,b,s)=>a.map((x,i)=>Math.round(x+(b[i]-x)*s));
   return 'rgb('+(u<0.5?m(A,B,u*2):m(B,C,(u-0.5)*2)).join(',')+')'; };
-const rainTxt=w=>!w?'–':w.p!=null?nf(w.p,0)+' %':w.pr!=null?nf(w.pr,1)+' mm':'–';
+/* nom court de la source d'une heure (noms propres des modèles : non traduits) */
+const wxSrcN=id=>!id?'':/meteofrance/.test(id)?'AROME':/ukmo/.test(id)?'UKMO':/metno/.test(id)?'MET Norway':/icon_d2/.test(id)?'ICON-D2':/icon/.test(id)?'ICON':/ecmwf/.test(id)?'ECMWF':/gfs/.test(id)?'GFS':/gem/.test(id)?'GEM':/jma/.test(id)?'JMA':'Open-Meteo';
+const rainNum=w=>!w?null:w.p!=null?nf(w.p,0)+' %':w.pr!=null?nf(w.pr,1)+' mm':null;
+const rainTxt=w=>{ const v=rainNum(w); return v==null?'–':v+(w.s?' ('+wxSrcN(w.s)+')':''); };
+/* chiffre inscrit dans la case : % (entier) ou mm (avec décimale) */
+const rainCell=w=>!w?null:w.p!=null?String(Math.round(w.p)):w.pr!=null?nf(w.pr,1):null;
+/* heure où l'on passe du modèle fin (mm) au risque ECMWF (%), si elle tombe dans [a, b] */
+const wxSwitchAt=(a,b,m=WXMOD)=>{ const W=WXM[m]; return W&&W.fill&&W.fill>a&&W.fill<b?W.fill:null; };
 const humCol=h=>h==null?'#1b2340':h>=95?'#ff6b6b':h>=85?'#f2c94c':'#2f7d78';
 const humTxt=h=>h==null?'–':nf(h,0)+' %';
 /* vent à hauteur du télescope (≈ 2 m), estimé depuis le modèle à 10 m : vent moyen × 0,6, rafales × 0,75 (profil logarithmique, jardin avec haies) ;
@@ -116,12 +127,12 @@ const fogLev=w=>{ if(!w||!FOGON()) return -1; if(w.vi!=null) return w.vi<500?2:w
 const fogCol=w=>['#1b2340','#1b2340','#9aa3b5','#eef1f6','#6b7488'][fogLev(w)+1];
 const fogTxt=w=>{ const l=fogLev(w); return l===2?t('brouillard probable (visibilité ≈ {0} m)',Math.round(w.vi/50)*50):l===1?t('brouillard possible (visibilité ≈ {0} km)',nf(w.vi/1000,1)):l===3?t('conditions favorables au brouillard'):''; };
 const windTxt=w=>!w||(w.v==null&&w.g==null)?'–':t('{0} km/h, rafales {1} km/h',f0(w.v),f0(w.g));
-function wxRH(S){ const p=S.map(s=>s.p).filter(v=>v!=null), r=S.map(s=>s.pr).filter(v=>v!=null), h=S.map(s=>s.hu).filter(v=>v!=null);
+function wxRH(S){ const p=S.map(s=>s.p).filter(v=>v!=null), r=S.filter(s=>s.p==null).map(s=>s.pr).filter(v=>v!=null), h=S.map(s=>s.hu).filter(v=>v!=null);
   const vv=S.map(s=>s.v).filter(v=>v!=null), gg=S.map(s=>s.g).filter(v=>v!=null);
   const tt=S.filter(s=>s.te!=null), dl=Math.max(-1,...S.map(dewLev)), dd=S.map(s=>s.td).filter(v=>v!=null);
   const fl=S.map(fogLev), fm=fl.includes(2)?2:fl.includes(1)?1:fl.includes(3)?3:0;
   return {fm, dmax:dd.length?Math.max(...dd):null, t1:tt.length?tt[0].te:null, t2:tt.length?tt[tt.length-1].te:null, dl, v:vv.length?Math.max(...vv):null, g:gg.length?Math.max(...gg):null, p:p.length?Math.max(...p):null, pr:r.length?Math.max(...r):null, hl:h.length?Math.min(...h):null, hh:h.length?Math.max(...h):null}; }
-function rhHTML(q){ if(!q) return ''; const rp=q.p!=null?t('pluie max {0}',nf(q.p,0)+' %'):q.pr!=null?t('pluie max {0}',nf(q.pr,1)+' mm/h'):'';
+function rhHTML(q){ if(!q) return ''; const rp=q.p!=null||q.pr!=null?t('pluie max {0}',[q.pr!=null?nf(q.pr,1)+' mm':'',q.p!=null?nf(q.p,0)+' %':''].filter(Boolean).join(' · ')):'';
   const hu=q.hl!=null?`<span style="color:${humCol(q.hh)}">${t('humidité {0}',q.hl===q.hh||Math.round(q.hl)===Math.round(q.hh)?nf(q.hh,0)+' %':nf(q.hl,0)+'–'+nf(q.hh,0)+' %')}</span>`:'';
   const wd=q.v!=null||q.g!=null?`<span style="color:${windCol(q)}">${t('vent max {0}',windTxt(q))}</span>`:'';
   const te=q.t1!=null?`<span style="color:${q.dl>0?['','#f2c94c','#ff6b6b'][q.dl]:'#9fc3ef'}">${t('t° {0}',Math.round(q.t1)===Math.round(q.t2)?dg(q.t1)+' °C':dg(q.t1)+' → '+dg(q.t2)+' °C')}${q.dmax!=null?' · '+t('rosée {0}',dg(q.dmax)+' °C'):''}${q.dl>0?' · '+t('buée possible'):''}</span>`:'';
@@ -147,7 +158,7 @@ function wxNowHTML(ts){ const w=wxAt(ts); if(!w) return '';
 function wxLegend(){ const sw=c=>`<i style="background:${c}"></i>`;
   return `<div class="small wxleg">`+[
     `☁ ${t('nuages')} ${sw('rgba(215,222,236,.15)')}→${sw('rgba(215,222,236,.93)')} <span class="dim">${t('plus clair = plus couvert')}</span>`,
-    `☂ ${t('pluie')} ${sw('#000')}${sw('rgb(40,110,255)')}${sw('#fff')} <span class="dim">0 → 100 %</span>`,
+    `☂ ${t('pluie')} ${sw('#000')}${sw('rgb(40,110,255)')}${sw('#fff')} <span class="dim">${t('risque 0 → 100 % ; court terme : modèle fin en mm (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %)')}</span>`,
     `💧 ${t('humidité')} ${sw('#2f7d78')}${sw('#f2c94c')}${sw('#ff6b6b')} <span class="dim">≥ 85 % · ≥ 95 %</span>`,
     `🌡 ${t('t° / buée')} ${sw('#33507a')}${sw('#f2c94c')}${sw('#ff6b6b')} <span class="dim">${t('t° − point de rosée < 3 °C · < 2 °C')}</span>`,
     ...(FOGON()?[`🌫 ${t('brouillard')} ${sw('#6b7488')}${sw('#9aa3b5')}${sw('#eef1f6')} <span class="dim">${t('indice · < 1,5 km · < 500 m')}</span>`]:[]),
@@ -252,10 +263,10 @@ function drawTonCv(cv,cols,ow,dirOK){
   cols.forEach((o,k)=>{ x.fillStyle=o.j==null?'#1b2340':jetCol(o.j); x.fillRect(pl+k*cw+0.5,yj-jetH/2+1,cw-1,jetH-2);
     if(o.j!=null&&!(k%js)){ x.fillStyle='#0b1020'; x.fillText(String(Math.round(o.j)),pl+(k+0.5)*cw,yj+0.5); } });
   // pluie (% ou mm/h) et humidité relative (%)
-  const yp=top+3*(rh+gap)+jetH/2, yh=yp+jetH+gap, yt=yh+jetH+gap, yf=yt+jetH+gap, yv=(AU?yf:yt)+jetH+gap; x.textAlign='right'; x.fillStyle='#9aa7c7'; x.fillText(cols.some(o=>o.w&&o.w.p!=null)?t('pluie %'):t('pluie mm'),pl-4,yp); x.fillText(t('humidité %'),pl-4,yh); x.textAlign='center';
+  const yp=top+3*(rh+gap)+jetH/2, yh=yp+jetH+gap, yt=yh+jetH+gap, yf=yt+jetH+gap, yv=(AU?yf:yt)+jetH+gap; x.textAlign='right'; x.fillStyle='#9aa7c7'; x.fillText(t('pluie'),pl-4,yp); x.fillText(t('humidité %'),pl-4,yh); x.textAlign='center';
   cols.forEach((o,k)=>{ const X0=pl+k*cw+0.5, cx=pl+(k+0.5)*cw;
     x.fillStyle=rainCol(o.w); x.fillRect(X0,yp-jetH/2+1,cw-1,jetH-2);
-    const rv=o.w?(o.w.p!=null?Math.round(o.w.p):o.w.pr!=null?nf(o.w.pr,1):null):null; if(rv!=null&&!(k%js)){ x.fillStyle=rainV(o.w)>60?'#0b1020':'#ffffff'; x.fillText(String(rv),cx,yp+0.5); }
+    const rv=rainCell(o.w); if(rv!=null&&!(k%js)){ x.fillStyle=rainV(o.w)>60?'#0b1020':'#ffffff'; x.fillText(String(rv),cx,yp+0.5); }
     x.fillStyle=humCol(o.hu); x.fillRect(X0,yh-jetH/2+1,cw-1,jetH-2);
     if(o.hu!=null&&!(k%js)){ x.fillStyle=o.hu>=85?'#0b1020':'#e8f4f2'; x.fillText(String(Math.round(o.hu)),cx,yh+0.5); }
     x.fillStyle=tempCol(o.w); x.fillRect(X0,yt-jetH/2+1,cw-1,jetH-2);
@@ -265,8 +276,9 @@ function drawTonCv(cv,cols,ow,dirOK){
     if(o.w&&o.w.g!=null&&!(k%js)){ x.fillStyle='#0b1020'; x.fillText(String(Math.round(o.w.g)),cx,yv+0.5); } });
   x.textAlign='right'; x.fillStyle='#9aa7c7'; x.fillText(mob?t('rafales'):t('rafales km/h'),pl-4,yv); x.fillText(mob?t('t° / buée'):t('t° °C / buée'),pl-4,yt); if(AU) x.fillText(t('brouillard'),pl-4,yf); x.textAlign='center';
   // fenêtre d'observation de Jupiter soulignée (les teintes restent les mêmes sur toute la nuit)
+  { const t0=cols[0].q, sw=wxSwitchAt(t0,t0+n*3600000); if(sw){ const xs=pl+(sw-t0)/3600000*cw; x.fillStyle='rgba(255,255,255,.55)'; x.fillRect(Math.round(xs)-0.5,yp-jetH/2-1,1,jetH+2); } }   /* repère : modèle fin (mm) → risque ECMWF (%) */
   if(ow){ const t0=cols[0].q, X=q=>pl+(q-t0)/3600000*cw; x.fillStyle='#ffd27a'; x.fillRect(Math.max(pl,X(ow[0])),top-2,Math.max(2,Math.min(w,X(ow[1]))-Math.max(pl,X(ow[0]))),1.5); }
-  const tip=document.getElementById('tonTip'), def=(dirOK?t('☁ nuages dans la direction de Jupiter'):t('☁ nuages à la verticale du site'))+(mob?'':' · '+t('couverture : hauts > 6 km, moyens 2–6 km, bas < 2 km ; jet-stream < 20 m/s favorable, > 35 m/s défavorable')+' · '+t('humidité : jaune ≥ 85 %, rouge ≥ 95 %')+' · '+t('t° °C / buée : chiffre = température ; jaune si l’écart au point de rosée est < 3 °C, rouge < 2 °C')+(FOGON()?' · '+t('brouillard (essai) : blanc = visibilité < 500 m, gris = < 1,5 km (ICON-D2, ≈ 2 jours), gris foncé = conditions favorables (indice, au-delà) ; brouillard bas : souvent ciel clair au-dessus et bon seeing, mais gare à la buée'):'')+' · '+t('vent estimé à hauteur du télescope (≈ 2 m) : vert < 8 km/h et rafales ≤ 15 km/h, rouge > 18 km/h ou rafales > 25 km/h')+' · '+wxName(WXMOD));
+  const tip=document.getElementById('tonTip'), def=(dirOK?t('☁ nuages dans la direction de Jupiter'):t('☁ nuages à la verticale du site'))+(mob?'':' · '+t('couverture : hauts > 6 km, moyens 2–6 km, bas < 2 km ; jet-stream < 20 m/s favorable, > 35 m/s défavorable')+' · '+t('pluie : même échelle partout ; mm du modèle fin à court terme (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %), puis risque en % (ECMWF) après le trait blanc')+' · '+t('humidité : jaune ≥ 85 %, rouge ≥ 95 %')+' · '+t('t° °C / buée : chiffre = température ; jaune si l’écart au point de rosée est < 3 °C, rouge < 2 °C')+(FOGON()?' · '+t('brouillard (essai) : blanc = visibilité < 500 m, gris = < 1,5 km (ICON-D2, ≈ 2 jours), gris foncé = conditions favorables (indice, au-delà) ; brouillard bas : souvent ciel clair au-dessus et bon seeing, mais gare à la buée'):'')+' · '+t('vent estimé à hauteur du télescope (≈ 2 m) : vert < 8 km/h et rafales ≤ 15 km/h, rouge > 18 km/h ou rafales > 25 km/h')+' · '+wxName(WXMOD));
   tip.innerHTML=def;
   const pick=ev=>{ const r=cv.getBoundingClientRect(), k=Math.floor((ev.clientX-r.left-pl)/cw); return k>=0&&k<n?cols[k]:null; };
   cv.onpointermove=ev=>{ const o=pick(ev); tip.innerHTML=o?tonTipTxt(o,dirOK):def; };

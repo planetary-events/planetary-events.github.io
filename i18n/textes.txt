@@ -9990,6 +9990,26 @@ it: visibile sul lato destro del globo
 zh: 在球体右侧可见
 pt: visível do lado direito do globo
 
+@ risque 0 → 100 % ; court terme : modèle fin en mm (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %)
+en: risk 0 → 100 %; short range: fine-scale model in mm (0.1 mm ≈ 50 %, ≥ 0.5 mm = 100 %)
+nl: kans 0 → 100 %; korte termijn: fijnmazig model in mm (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %)
+de: Risiko 0 → 100 %; kurzfristig: feines Modell in mm (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %)
+ja: 確率 0 → 100 %；短期：高解像度モデルの mm（0.1 mm ≈ 50 %、0.5 mm 以上 = 100 %）
+es: riesgo 0 → 100 %; a corto plazo: modelo fino en mm (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %)
+it: rischio 0 → 100 %; a breve termine: modello fine in mm (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %)
+zh: 概率 0 → 100 %；短期：高分辨率模式的毫米数（0.1 mm ≈ 50 %，≥ 0.5 mm = 100 %）
+pt: risco 0 → 100 %; a curto prazo: modelo fino em mm (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %)
+
+@ pluie : même échelle partout ; mm du modèle fin à court terme (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %), puis risque en % (ECMWF) après le trait blanc
+en: rain: same scale everywhere; fine-scale model in mm at short range (0.1 mm ≈ 50 %, ≥ 0.5 mm = 100 %), then risk in % (ECMWF) after the white mark
+nl: regen: overal dezelfde schaal; fijnmazig model in mm op korte termijn (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %), daarna kans in % (ECMWF) na het witte streepje
+de: Regen: überall dieselbe Skala; kurzfristig feines Modell in mm (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %), nach dem weißen Strich Risiko in % (ECMWF)
+ja: 雨：どこでも同じ尺度。短期は高解像度モデルの mm（0.1 mm ≈ 50 %、0.5 mm 以上 = 100 %）、白い線のあとは確率 %（ECMWF）
+es: lluvia: misma escala en todas partes; modelo fino en mm a corto plazo (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %), luego riesgo en % (ECMWF) tras la marca blanca
+it: pioggia: stessa scala ovunque; modello fine in mm a breve termine (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %), poi rischio in % (ECMWF) dopo il segno bianco
+zh: 降雨：处处同一色标；短期为高分辨率模式的毫米数（0.1 mm ≈ 50 %，≥ 0.5 mm = 100 %），白线之后为概率 %（ECMWF）
+pt: chuva: mesma escala em todo lado; modelo fino em mm a curto prazo (0,1 mm ≈ 50 %, ≥ 0,5 mm = 100 %), depois risco em % (ECMWF) após a marca branca
+
 [mars]
 
 @ Cibles
