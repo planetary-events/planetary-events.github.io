@@ -2,9 +2,9 @@ import asyncio, base64
 from playwright.async_api import async_playwright
 b64=lambda f:'data:image/png;base64,'+base64.b64encode(open(f,'rb').read()).decode()
 html=f'''<html><head><meta charset="utf-8"></head><body style="margin:0;width:1200px;height:630px;background:#03050c;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
-<img src="{b64('og/jup_globe.png')}" style="position:absolute;left:6px;top:14px;width:410px;height:402px">
+<img src="{b64('og/jup_globe.png')}" style="position:absolute;left:0px;top:22px;width:420px;height:412px">
 <img src="{b64('og/mars_globe.png')}" style="position:absolute;left:392px;top:150px;width:220px;height:220px;filter:drop-shadow(0 0 16px #000)">
-<img src="{b64('og/sat_globe_t.png')}" style="position:absolute;left:40px;top:398px;width:560px;filter:drop-shadow(0 0 16px #000)">
+<img src="{b64('og/sat_globe_t.png')}" style="position:absolute;left:28px;top:372px;width:600px;filter:drop-shadow(0 0 16px #000)">
 <div style="position:absolute;left:664px;top:70px;color:#eef2ff;width:520px">
  <div style="font-size:54px;font-weight:800;line-height:1.08"><span style="color:#ffd27a">Jupiter</span> · <span style="color:#ff9a6a">Mars</span><br><span style="color:#e9d9a8">Saturne</span></div>
  <div style="font-size:24px;font-weight:600;line-height:1.55;margin-top:22px">Phénomènes mutuels · transits · GTR<br>Mars : phase, face nocturne, aurores<br>Saturne : satellites, ombres des anneaux<br>Mutual events · rings · Martian aurora</div>
