@@ -8530,6 +8530,16 @@ pt: Dados do IMCCE de {0}.
 
 
 # --- Saturne et nouveautés (reconstruit depuis la page construite, 30 déc. 2026) ---
+@ Saturne : satellites et leurs ombres (IMCCE), anneaux, ombres des anneaux et division de Cassini. Animations, météo et heures pour votre lieu. 9 langues.
+en: Saturn: satellites and their shadows (IMCCE), rings, ring shadows and the Cassini Division. Animations, weather and times for your location. 9 languages.
+nl: Saturnus: manen en hun schaduwen (IMCCE), ringen, schaduwen van de ringen en de scheiding van Cassini. Animaties, weer en tijden voor uw plaats. 9 talen.
+de: Saturn: Monde und ihre Schatten (IMCCE), Ringe, Ringschatten und Cassini-Teilung. Animationen, Wetter und Zeiten für Ihren Ort. 9 Sprachen.
+ja: 土星：衛星とその影（IMCCE）、環、環の影とカッシーニの間隙。アニメーション、天気、あなたの場所の時刻。9言語。
+es: Saturno: satélites y sus sombras (IMCCE), anillos, sombras de los anillos y división de Cassini. Animaciones, tiempo y horas para su lugar. 9 idiomas.
+it: Saturno: satelliti e le loro ombre (IMCCE), anelli, ombre degli anelli e divisione di Cassini. Animazioni, meteo e orari per il vostro luogo. 9 lingue.
+zh: 土星：卫星及其影子（IMCCE）、环、环的影子与卡西尼环缝。动画、天气和您所在地点的时刻。9 种语言。
+pt: Saturno: satélites e as suas sombras (IMCCE), anéis, sombras dos anéis e divisão de Cassini. Animações, meteorologia e horas para o seu local. 9 idiomas.
+
 @ Cartes des satellites : Stellarium (Oleg Pluton « Helleformer », FarGetaNik, CC BY 4.0 ; Dioné et Encelade : NASA/CICLOPS) ; Japet : Fridger Schrempp (Celestia, GPL), contraste accentué ; rotation synchrone, longitude 0° tournée vers Saturne d’après les positions IMCCE (librations comprises).
 en: Satellite maps: Stellarium (Oleg Pluton “Helleformer”, FarGetaNik, CC BY 4.0; Dione and Enceladus: NASA/CICLOPS); Iapetus: Fridger Schrempp (Celestia, GPL), contrast enhanced; synchronous rotation, longitude 0° facing Saturn from the IMCCE positions (librations included).
 nl: Kaarten van de manen: Stellarium (Oleg Pluton „Helleformer”, FarGetaNik, CC BY 4.0; Dione en Enceladus: NASA/CICLOPS); Iapetus: Fridger Schrempp (Celestia, GPL), contrast versterkt; synchrone rotatie, lengte 0° naar Saturnus gericht volgens de IMCCE-posities (libraties inbegrepen).
@@ -10262,15 +10272,15 @@ pt: violeta: solo muito magnético (violeta vivo: zona de auroras)
 ja: 紫：磁場の強い地殻（鮮やかな紫：オーロラ帯）
 zh: 紫色：强磁性地壳（亮紫色：极光区）
 
-@ Mars 2026-2027 : phase, face nocturne, méridien central et zone à aurores, avec la campagne d’observation des aurores. Animations et météo, 9 langues.
-en: Mars 2026-2027: phase, night side, central meridian and aurora zone, with the Mars aurora observing campaign. Animations and weather, 9 languages.
-nl: Mars 2026-2027: fase, nachtzijde, centrale meridiaan en poollichtzone, met de waarneemcampagne voor poollicht. Animaties en weer, 9 talen.
-de: Mars 2026-2027: Phase, Nachtseite, Zentralmeridian und Polarlichtzone, mit der Beobachtungskampagne für Polarlichter. Animationen und Wetter, 9 Sprachen.
-es: Marte 2026-2027: fase, cara nocturna, meridiano central y zona de auroras, con la campaña de observación de auroras. Animaciones y tiempo, 9 idiomas.
-it: Marte 2026-2027: fase, lato notturno, meridiano centrale e zona delle aurore, con la campagna di osservazione delle aurore. Animazioni e meteo, 9 lingue.
-pt: Marte 2026-2027: fase, face noturna, meridiano central e zona de auroras, com a campanha de observação de auroras. Animações e meteorologia, 9 línguas.
-ja: 火星 2026-2027：位相、夜側、中央子午線、オーロラ帯と火星オーロラ観測キャンペーン。アニメーションと天気、9言語。
-zh: 火星 2026-2027：相位、夜面、中央经线和极光区，以及火星极光观测活动。动画与天气，9 种语言。
+@ Mars : phase, face nocturne, méridien central et zone à aurores, avec la campagne d’observation des aurores. Animations et météo, 9 langues.
+en: Mars: phase, night side, central meridian and aurora zone, with the Mars aurora observing campaign. Animations and weather, 9 languages.
+nl: Mars: fase, nachtzijde, centrale meridiaan en poollichtzone, met de waarneemcampagne voor poollicht. Animaties en weer, 9 talen.
+de: Mars: Phase, Nachtseite, Zentralmeridian und Polarlichtzone, mit der Beobachtungskampagne für Polarlichter. Animationen und Wetter, 9 Sprachen.
+es: Marte: fase, cara nocturna, meridiano central y zona de auroras, con la campaña de observación de auroras. Animaciones y tiempo, 9 idiomas.
+it: Marte: fase, lato notturno, meridiano centrale e zona delle aurore, con la campagna di osservazione delle aurore. Animazioni e meteo, 9 lingue.
+pt: Marte: fase, face noturna, meridiano central e zona de auroras, com a campanha de observação de auroras. Animações e meteorologia, 9 línguas.
+ja: 火星：位相、夜側、中央子午線、オーロラ帯と火星オーロラ観測キャンペーン。アニメーションと天気、9言語。
+zh: 火星：相位、夜面、中央经线和极光区，以及火星极光观测活动。动画与天气，9 种语言。
 
 @ Niveau d’alerte aurore (COMEA) :
 en: Aurora alert level (COMEA):

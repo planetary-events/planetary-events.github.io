@@ -648,7 +648,7 @@ if(SATURNE){
 }
 
 /* ---------- mise en place dans la page ---------- */
-function satSetup(){ document.body.classList.add('saturne');
+function satSetup(){ try{ const md=document.getElementById('metaDesc'); if(md) md.setAttribute('content',t('Saturne : satellites et leurs ombres (IMCCE), anneaux, ombres des anneaux et division de Cassini. Animations, météo et heures pour votre lieu. 9 langues.')); }catch(_){} document.body.classList.add('saturne');
   const f=document.getElementById('fltPanel'), cal=f&&f.nextElementSibling, list=cal&&cal.nextElementSibling;
   [document.getElementById('snPanel'),document.getElementById('scPanel'),document.getElementById('cards')].forEach(e=>{ if(e) e.style.display='none'; });
   [].forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display=''; });
@@ -675,6 +675,6 @@ function satSetup(){ document.body.classList.add('saturne');
   { const lg=document.getElementById('jnLeg'); if(lg) lg.textContent=t('barre = durée du phénomène · fond plus clair = Saturne observable · trait jaune = heure affichée sur le globe'); }
   { const et=document.getElementById('jnEvT'); if(et) et.innerHTML=t('Événements de la nuit')+' <span class="jnsub">— '+t('tous les phénomènes, même non cochés dans les filtres · cliquez sur un phénomène ou ailleurs pour aller à cette heure (glissez pour faire défiler)')+'</span>'; }
   setTimeout(()=>{ try{ calSeason(seasonOf('saturne',Date.now())); }catch(e){ console.error(e); } },0); Promise.all([loadTex(),loadMTex()]).then(()=>{ try{ if(JN.A!=null) jnDraw(); }catch(_){} });
-  { const q=new URLSearchParams(location.search); if(q.get('test')){ window.SATD={sjGeom,satMoonState,MTEX,sjMoonTex,get SJG(){ return SJG; },sheet:(ts,r)=>{ const c=document.createElement('canvas'); c.width=7*(2*r+20); c.height=2*r+40; const x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,c.width,c.height); x.fillStyle='#ccc'; x.font='12px system-ui'; const G=sjGeom(ts); SJG=G; DRAW_TS=ts; let X=r+10; for(const s of [1,2,3,4,5,6,8]){ const m=satMoonState(G,s); if(m){ m.vis=1; m.tv=1; m.sun=1; sjMoonTex(x,X,r+10,r,m,s,1.15*(s===8?1:Math.min(1.25,SSAT[s].al/0.47))); x.fillText(SN(s),X-r,2*r+32); } X+=2*r+20; } return c.toDataURL(); }}; satSelfTest().then(r=>{ window.SAT_TEST=r; }); } } }
+  { const q=new URLSearchParams(location.search); if(q.get('test')){ window.SATD={big:(ts,W,H)=>{ const G=sjPoleUp(sjGeom(ts)), px=W/2/SK.ROUT*0.97, ro={px,flipX:false,flipY:false,tex:STEX,W:satW(ts-G.tau)}, g=satRenderGL(G,W,H,W/2,H/2,ro,4); const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.fillStyle='#03050c'; x.fillRect(0,0,W,H); if(g) x.drawImage(g,0,0); return c.toDataURL('image/png'); },sjGeom,satMoonState,MTEX,sjMoonTex,get SJG(){ return SJG; },sheet:(ts,r)=>{ const c=document.createElement('canvas'); c.width=7*(2*r+20); c.height=2*r+40; const x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,c.width,c.height); x.fillStyle='#ccc'; x.font='12px system-ui'; const G=sjGeom(ts); SJG=G; DRAW_TS=ts; let X=r+10; for(const s of [1,2,3,4,5,6,8]){ const m=satMoonState(G,s); if(m){ m.vis=1; m.tv=1; m.sun=1; sjMoonTex(x,X,r+10,r,m,s,1.15*(s===8?1:Math.min(1.25,SSAT[s].al/0.47))); x.fillText(SN(s),X-r,2*r+32); } X+=2*r+20; } return c.toDataURL(); }}; satSelfTest().then(r=>{ window.SAT_TEST=r; }); } } }
 if(SATURNE) satSetup();
 })();
