@@ -3,7 +3,7 @@
    – planète–planète (Jupiter, Mars, Saturne) : séparation géocentrique minimale < 1° ;
    – Lune–planète : séparation géocentrique minimale < 3° ; la page calcule la séparation vue du lieu (parallaxe lunaire jusqu'à 1°)
      et l'occultation, à partir de la position et du mouvement de la Lune et de la planète à l'instant du minimum ;
-   – planète–étoile brillante (mag ≤ 2, près de l'écliptique) : séparation < 1°.
+   – planète–étoile brillante (mag ≤ 2, près de l'écliptique) : séparation < 30′.
    Sortie : work/rappr.json (temps en minutes depuis 1970, angles en degrés). Usage : node rappr.js [--check] */
 const A = require('astronomy-engine');
 const fs = require('fs'), path = require('path');
@@ -43,7 +43,7 @@ for (const k of K) {
     /* Lune : AD, Déc., distance (km), mouvement par heure ; planète : AD, Déc., mouvement par heure */
     pm.push([mn(m.t), k, r3(a.ra), r3(a.dec), Math.round(a.dist * A.KM_PER_AU), r3(w(a.ra, a2.ra)), r3(a2.dec - a.dec), r3(p.ra), r3(p.dec), r3(w(p.ra, p2.ra)), r3(p2.dec - p.dec), r3(m.s)]);
   }
-  STARS.forEach((s, i) => { for (const m of minima(t => eq(PL[k], t), t => eq(SB[i], t), 12 * H, 1)) { const a = eq(PL[k], m.t); ps.push([mn(m.t), k, s[0], r3(m.s), r3(a.ra), r3(a.dec), s[3]]); } });
+  STARS.forEach((s, i) => { for (const m of minima(t => eq(PL[k], t), t => eq(SB[i], t), 12 * H, 0.5)) { const a = eq(PL[k], m.t); ps.push([mn(m.t), k, s[0], r3(m.s), r3(a.ra), r3(a.dec), s[3]]); } });
 }
 const O = { src: 'Astronomy Engine 2 (VSOP87, ELP/MPP02)', pp: pp.sort((a, b) => a[0] - b[0]), pm: pm.sort((a, b) => a[0] - b[0]), ps: ps.sort((a, b) => a[0] - b[0]) };
 const F = path.join(__dirname, '..', '..', 'work', 'rappr.json'); fs.writeFileSync(F, JSON.stringify(O));

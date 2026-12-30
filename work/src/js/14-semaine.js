@@ -40,7 +40,7 @@ function semCandidates(A,B){ const L=[], RA=SEM.data||{}, cur=SEM_CUR;
     const base=m.occ?10:m.sep<1?6:4, ts=m.occ&&m.ta?m.ta:m.tm, pa=r[7]+r[9]*(ts-t0)/H1S, pd=r[8]+r[10]*(ts-t0)/H1S;
     add({pl:r[1],c:m.occ?'OCC':'PM',sep:m.sep,ra:pa,dec:pd,ts,pt:true,ta:m.ta,tb:m.tb,base,rare:base>=6}); }
   for(const r of (RA.rappr&&RA.rappr.ps)||[]){ const ts=r[0]*60000; if(ts<A-DAY||ts>B+DAY) continue;
-    add({pl:r[1],c:'PS',star:r[2],sep:r[3],ra:r[4],dec:r[5],ts:Math.max(A,Math.min(B,ts)),t1:Math.max(A,ts-6*H1S),t2:Math.min(B,ts+6*H1S),base:r[3]<0.5?5:3,rare:false}); }
+    add({pl:r[1],c:'PS',star:r[2],sep:r[3],ra:r[4],dec:r[5],ts:Math.max(A,Math.min(B,ts)),t1:Math.max(A,ts-6*H1S),t2:Math.min(B,ts+6*H1S),base:5,rare:true}); }
   /* phénomènes courants de la planète affichée (pour qu'il y ait toujours un « meilleur moment ») */
   try{ for(const e of EV){ if(e.tm<A||e.tm>B||e.vis!==2) continue; const ok=MARS?(e.k==='GTR'&&MF[e.f]&&['SYR','OLY','VAL','ELY','ACI'].includes(e.f)):SATURNE?(e.k==='TR'&&[3,4,6].includes(e.s)):(e.k==='GTR'&&!e.f)||(e.k==='TR'&&e.sh);
       if(!ok) continue; add({pl:cur,c:'EV',e,pt:e.k==='GTR',ra:ephI(EPH.jra,e.tm,1),dec:ephI(EPH.jdec,e.tm),ts:e.tm,t1:e.k==='GTR'?e.tm-20*60000:e.t1,t2:e.k==='GTR'?e.tm+20*60000:e.t2,base:e.k==='TR'&&e.sh?2:1.5,rare:false}); } }catch(_){}
