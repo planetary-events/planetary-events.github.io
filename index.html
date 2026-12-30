@@ -1483,7 +1483,7 @@ function pass(e,noVis){
   if(!F.types.has(e.k==='GTR'?(isObj(e.f)?'OBJ':(e.f||'GTR')):e.k)) return false;   // un seul filtre pour tous les objets personnalisés
   if(e.k==='DT' && !e.cats.some(c=>F.dt.has(c))) return false;
   for(const s of sats(e)) if(F_SATS.includes(s)&&!F.sats.has(s)) return false;   // Saturne : Japet sans case, toujours listé
-  if(!noVis&&!(MARS&&e.f==='KEY')){
+  if(!noVis&&!(MARS&&e.f==='KEY')&&e.k!=='DR'){   // dates remarquables (Saturne) : un état ou un instant, pas un phénomène à observer à son heure → jamais écartées par la visibilité
   if(F.vis==='night' && !e.v.night) return false;
   if(F.vis==='up' && !e.v.up) return false;
   if(F.vis==='twil' && !e.v.twil) return false; }
@@ -1704,11 +1704,20 @@ function drawChart(){
   geom=g; cv.width=g.W*dpr; cv.height=g.H*dpr; cv.style.width=g.W+'px'; cv.style.height=g.H+'px';
   const x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.drawImage(bgCache,0,0);
   hits=[];
+  /* Saturne : états des anneaux qui durent (de la date de début à celle de fin), en barres fines en haut du calendrier */
+  if(SATURNE&&F.types.has('DR')&&CS.lab){ try{ const [SA,SB]=seasBounds(CS.lab), FAM=[['GS','GS1','GS0','#c9b27a'],['RSG','RSG1','RSG2','#9fb7e8'],['CDS','CDS1','CDS2','#e7d38a'],['GCD','GCD1','GCD2','#8fe3c2'],['GCC','GCC1','GCC2','#7fc7d9'],['OEF','OEF1','OEF2','#ffd27a']];
+      const D=EV.filter(e=>e.k==='DR'&&e.sat).sort((a,b)=>a.t1-b.t1), xOf=(t,end)=>{ const di=xy(t)[0]; return PAD.l+(Math.max(g.xoff,Math.min(g.xoff+g.nd,di+(end?1:0)))-g.xoff)*g.pxd; };
+      let row=0; for(const [fam,c1,c2,col] of FAM){ const L=D.filter(e=>e.dk===c1||e.dk===c2); if(!L.length) continue; const segs=[]; let open=L[0].dk===c2?{t:SA,e:L[0]}:null;
+        for(const e of L){ if(e.dk===c1){ if(!open) open={t:e.t1,e}; } else if(open){ segs.push([open.t,e.t1,open.e===e?e:open.e,e]); open=null; } else segs.push([SA,e.t1,e,e]); }
+        if(open) segs.push([open.t,SB,open.e,null]);
+        const y=PAD.t+3+row*5; row++;
+        for(const [a,b,e0,e1] of segs){ const x0=xOf(a,false), x1=xOf(b,true); if(x1<=x0) continue; x.fillStyle=col; x.globalAlpha=0.85; x.fillRect(x0,y,x1-x0,3); x.globalAlpha=1;
+          hits.push({e:e0.dk===c2&&e1?e1:e0,x0,x1,y0:y-2,y1:y+5}); } } }catch(err){ console.error(err); } }
   const rank={GTR:0,JE:0.5,TR:1,DT:2}; const placed=[], LB=[];
   for(const e of shown.slice().sort((a,b)=>g.focus? a.t1-b.t1 : (rank[a.k]??3)-(rank[b.k]??3))){
     const [di,fy]=xy(e.tm); if(di<g.xoff||di>=g.xoff+g.nd) continue;
     const big=g.focus&&g.pxd>110;
-    const X=PAD.l+(di-g.xoff+0.5)*g.pxd + (big?({GTR:-0.36,TR:-0.24,DT:-0.12,JE:-0.3}[e.k]??0)*g.pxd:0), Y=PAD.t+fy*g.ph;
+    const X=PAD.l+(di-g.xoff+0.5)*g.pxd + (big?({GTR:-0.36,TR:-0.24,DT:-0.12,JE:-0.3}[e.k]??0)*g.pxd:0), Y=e.k==='DR'&&e.sat?PAD.t+40:PAD.t+fy*g.ph;   /* dates remarquables de Saturne : sur leur jour, à hauteur fixe (l'heure n'a pas de sens pour un état) */
     if(big){ const yl=e.k==='DT'||e.k==='TR'||e.k==='JE'?PAD.t+xy(e.t1)[1]*g.ph+10:Y+4; x.font='11.5px system-ui'; x.textAlign='left'; x.textBaseline='alphabetic';
       label(x,'',0,0); x.font='11.5px system-ui'; x.textAlign='left'; const txt=e.k==='JE'?`${fTUp(dT1(e))} `+(e.tD&&e.tR?t('{0} éclipsé par Jupiter (jusqu’à {1})',NAMES[e.s],fTUp(e.fR)):e.tD?t('{0} disparaît dans l’ombre de Jupiter',NAMES[e.s]):t('{0} sort de l’ombre de Jupiter',NAMES[e.s])):e.k==='GTR'?`${e.f?t('{0} visible',spotName(e.f)):t('GTR visible')} ${fRgp(dT1(e),dT2(e),'–')} · ${t('CM')} ${fTUp(e.tm)}`:`${fTUp(dT1(e))} ${title(e)}`;
       LB.push({X,di,y0:yl,txt,col:e.k==='OC'?'#a9d1ff':e.k==='EC'?'#ffd0a3':e.k==='DT'?'#e2c8ff':e.k==='TR'?'#9ff0e6':e.k==='JE'?'#d7e0ee':e.sat?SATKC[e.k]||'#d7e0ee':fcol(e.f,1)}); }
