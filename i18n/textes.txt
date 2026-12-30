@@ -10490,6 +10490,76 @@ it: ombra del globo a destra
 zh: 本体影子在右侧
 pt: sombra do globo à direita
 
+@ Lieux
+en: Places
+nl: Plaatsen
+de: Orte
+ja: 地点
+es: Lugares
+it: Luoghi
+zh: 地点
+pt: Locais
+
+@ lieu enregistré, mais connexion du visiteur localisée dans un autre pays
+en: place saved, but the visitor’s connection was located in another country
+nl: plaats opgeslagen, maar de verbinding van de bezoeker werd in een ander land gelokaliseerd
+de: Ort gespeichert, aber die Verbindung des Besuchers wurde in einem anderen Land verortet
+ja: 地点は登録済みですが、訪問者の接続は別の国と判定されました
+es: lugar registrado, pero la conexión del visitante se localizó en otro país
+it: luogo registrato, ma la connessione del visitatore è stata localizzata in un altro paese
+zh: 地点已登记，但访问者的网络连接被定位在其他国家
+pt: local registado, mas a ligação do visitante foi localizada noutro país
+
+@ Lieux d’observation
+en: Observing sites
+nl: Waarneemlocaties
+de: Beobachtungsorte
+ja: 観測地
+es: Lugares de observación
+it: Luoghi di osservazione
+zh: 观测地点
+pt: Locais de observação
+
+@ appareils = nombre d’appareils qui ont enregistré ce lieu (chaque appareil une seule fois) ; visites = une par appareil et par jour
+en: devices = number of devices that saved this place (each device only once); visits = one per device per day
+nl: apparaten = aantal apparaten dat deze plaats opsloeg (elk apparaat één keer); bezoeken = één per apparaat per dag
+de: Geräte = Anzahl der Geräte, die diesen Ort gespeichert haben (jedes Gerät nur einmal); Besuche = einer pro Gerät und Tag
+ja: 端末＝この地点を登録した端末の数（各端末1回のみ）、訪問＝端末ごとに1日1回
+es: dispositivos = número de dispositivos que registraron este lugar (cada uno una sola vez); visitas = una por dispositivo y día
+it: dispositivi = numero di dispositivi che hanno registrato questo luogo (ognuno una sola volta); visite = una per dispositivo al giorno
+zh: 设备＝登记此地点的设备数（每台设备仅一次）；访问＝每台设备每天一次
+pt: dispositivos = número de dispositivos que registaram este local (cada um uma só vez); visitas = uma por dispositivo e por dia
+
+@ Appareils
+en: Devices
+nl: Apparaten
+de: Geräte
+ja: 端末
+es: Dispositivos
+it: Dispositivi
+zh: 设备
+pt: Dispositivos
+
+@ Première fois
+en: First time
+nl: Eerste keer
+de: Erstes Mal
+ja: 初回
+es: Primera vez
+it: Prima volta
+zh: 首次
+pt: Primeira vez
+
+@ Dernière visite
+en: Last visit
+nl: Laatste bezoek
+de: Letzter Besuch
+ja: 最終訪問
+es: Última visita
+it: Ultima visita
+zh: 最近访问
+pt: Última visita
+
 [mars]
 
 @ Cibles

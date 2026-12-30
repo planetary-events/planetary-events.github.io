@@ -154,13 +154,13 @@ function obsDrawSites(data,per){ if(!obsLMap) return; const cnt=document.getElem
   OBS_LAST={sites:data.sites||[],per};
     /* sites : les lieux à moins de 10 km sont regroupés autour du premier lieu enregistré (pas de nombre d’observateurs : on ne sait pas compter des personnes) */
     const mine=obsKey(), [mla,mlo]=mine.split(',').map(Number), km=(a,b,c,d)=>{ const r=Math.PI/180, x=(d-b)*r*Math.cos((a+c)/2*r), y=(c-a)*r; return 6371*Math.hypot(x,y); };
-    const S=[]; for(const [la,lo,nm,cc,,lv,pn] of (data.sites||[])){ const nn=x=>norm(String(x||'').split(',')[0]), g=S.find(q=>km(q.la,q.lo,la,lo)<12&&(!nm||!q.nms.length||q.nms.some(n=>nn(n)===nn(nm))));   /* même localité (ou lieu sans nom) : deux localités choisies différentes restent deux sites */   /* 10 km + marge d’arrondi : deux cases voisines de 0,1° (11 km nord-sud) fusionnent */ const key=la.toFixed(1)+','+lo.toFixed(1); if(g){ if(nm&&!g.nms.includes(nm)) g.nms.push(nm); if(!g.cc&&cc) g.cc=cc; g.keys.push(key); if(lv&&lv>(g.lv||'')) g.lv=lv; g.pn+=pn||0; continue; } S.push({la,lo,nms:nm?[nm]:[],cc,keys:[key],lv:lv||'',pn:pn||0}); }
+    const S=[]; for(const [la,lo,nm,cc,nd,lv,pn,fi] of (data.sites||[])){ const nn=x=>norm(String(x||'').split(',')[0]), g=S.find(q=>km(q.la,q.lo,la,lo)<12&&(!nm||!q.nms.length||q.nms.some(n=>nn(n)===nn(nm))));   /* même localité (ou lieu sans nom) : deux localités choisies différentes restent deux sites */   /* 10 km + marge d’arrondi : deux cases voisines de 0,1° (11 km nord-sud) fusionnent */ const key=la.toFixed(1)+','+lo.toFixed(1); if(g){ if(nm&&!g.nms.includes(nm)) g.nms.push(nm); if(!g.cc&&cc) g.cc=cc; g.keys.push(key); if(lv&&lv>(g.lv||'')) g.lv=lv; if(fi&&(!g.fi||fi<g.fi)) g.fi=fi; g.pn+=pn||0; g.nd+=nd||0; continue; } S.push({la,lo,nms:nm?[nm]:[],cc,keys:[key],lv:lv||'',fi:fi||'',pn:pn||0,nd:nd||0}); }
     for(const q of S) q.nm=q.nms.slice(0,4).join(' · ')+(q.nms.length>4?' …':'');
     const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
     for(const q of S){ const me=q.keys.includes(mine);
       L.circleMarker([q.la,q.lo],{radius:6,color:me?'#1f9d55':'#b5651d',weight:1.5,fillColor:me?'#45d483':'#f5a142',fillOpacity:.75})
         .bindTooltip(`<b>${esc(q.nm||fmtCoord(q.la,q.lo))}</b>${q.cc?' ('+esc(ccName(q.cc))+')':''}${per&&q.pn?'<br>'+t('{0} visites sur la période',q.pn):''}${q.lv?'<br>'+t('dernière visite le {0}',fDate(Date.parse(q.lv+'T12:00:00Z'))):''}${me?'<br><i>'+t('Votre site')+'</i>':''}`,{direction:'top',offset:[0,-4],opacity:0.95}).addTo(obsLMap); }
-    obsCountryMarks(S,per);
+    obsCountryMarks(S,per); OBS_GROUPS={S,per}; visTabHTML(); visSitesHTML();
     const ncc=new Set(S.map(q=>q.cc).filter(Boolean)).size;
     cnt.textContent=(per?t('Lieux d’où la page a été consultée pendant la période')+' · ':'')+(S.length>1?t('{0} sites d’observation dans {1} pays',S.length,ncc):t('{0} site d’observation dans {1} pays',S.length,ncc))+(OBS_MOI==='1'?' · '+t('cet appareil n’est pas compté'):OBS_MOI==='compte'?' · '+t('cet appareil compte au plus une visite par jour'):'')+(per&&per[0]<='2026-12-24'?' · '+t('avant le 24/12/2026, seule la dernière visite de chaque lieu est connue'):'');
 }
@@ -204,12 +204,25 @@ function visDraw(){ const cv=document.getElementById('visCv'), out=document.getE
   out.innerHTML=`<b>${t('{0} visites',tot)}</b>`+(op?` · ${t('{0} ouvertures de la page',op)}`:'')+` · ${t('du {0} au {1}',fDate(Date.parse(a+'T12:00:00Z')),fDate(Date.parse(b+'T12:00:00Z')))} · ${t('{0} pays',Object.keys(cc).filter(c=>c!=='XX').length)}`+(top?`<br><span class="small">${top}</span>`:'')+(VIS.since&&a<VIS.since?`<br><span class="small">${t('Compteur en service depuis le {0}.',fDate(Date.parse(VIS.since+'T12:00:00Z')))}</span>`:'');
   document.getElementById('visDay').textContent=''; }
 /* tableau par pays (visites et ouvertures) et carte : pour le jour choisi, sinon pour la période */
+/* tableau par pays : visites (une par appareil et par jour, pays de la connexion), ouvertures, lieux enregistrés (pays du lieu choisi) ;
+   un pays qui a un lieu sur la carte apparaît même si la connexion du visiteur a été localisée ailleurs */
+function visTabHTML(){ const T=VIS.tab; if(!T) return; const cc=T.cc, oc=T.oc, lc={};
+  for(const q of (OBS_GROUPS&&OBS_GROUPS.S)||[]) if(q.cc) lc[q.cc]=(lc[q.cc]||0)+1;
+  const ks=[...new Set([...Object.keys(cc),...Object.keys(oc),...Object.keys(lc)])].sort((p,q)=>(cc[q]||0)-(cc[p]||0)||(oc[q]||0)-(oc[p]||0)||(lc[q]||0)-(lc[p]||0)||ccName(p).localeCompare(ccName(q)));
+  const hasO=Object.keys(oc).length>0, hasL=!!OBS_GROUPS;
+  document.getElementById('visTab').innerHTML=ks.length?`<table class="visT"><thead><tr><th>${t('Pays')}</th><th>${t('Visites')}</th>${hasO?`<th>${t('Ouvertures')}</th>`:''}${hasL?`<th>${t('Lieux')}</th>`:''}</tr></thead><tbody>${ks.map(c=>`<tr><td>${c==='XX'?t('inconnu'):ccName(c)}${lc[c]&&!cc[c]?` <span class="small dim" title="${t('lieu enregistré, mais connexion du visiteur localisée dans un autre pays')}">*</span>`:''}</td><td>${cc[c]||0}</td>${hasO?`<td>${oc[c]||0}</td>`:''}${hasL?`<td>${lc[c]||0}</td>`:''}</tr>`).join('')}</tbody></table>`:''; }
+/* liste des lieux : un lieu par ligne (lieux à moins de 10 km regroupés comme sur la carte), du plus récemment utilisé au plus ancien */
+function visSitesHTML(){ const el=document.getElementById('visSites'); if(!el) return; const G=OBS_GROUPS; if(!G||!G.S.length){ el.innerHTML=''; return; }
+  const per=G.per, esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]), fd=d=>d?fDate(Date.parse(d+'T12:00:00Z')):'—';
+  const L=G.S.slice().sort((a,b)=>(b.lv||'').localeCompare(a.lv||'')||(b.nd-a.nd));
+  el.innerHTML=`<div class="small" style="margin:10px 0 2px"><b>${t('Lieux d’observation')}</b> — ${t('appareils = nombre d’appareils qui ont enregistré ce lieu (chaque appareil une seule fois) ; visites = une par appareil et par jour')}</div>
+    <table class="visT visS"><thead><tr><th>${t('Lieu')}</th><th>${t('Pays')}</th><th>${t('Appareils')}</th>${per?`<th>${t('Visites')}</th>`:''}<th>${t('Première fois')}</th><th>${t('Dernière visite')}</th></tr></thead><tbody>${L.map((q,i)=>`<tr data-i="${i}" style="cursor:pointer"><td>${esc(q.nm||fmtCoord(q.la,q.lo))}</td><td>${q.cc?esc(ccName(q.cc)):'—'}</td><td>${q.nd||'—'}</td>${per?`<td>${q.pn||0}</td>`:''}<td>${fd(q.fi)}</td><td>${fd(q.lv)}</td></tr>`).join('')}</tbody></table>`;
+  el.querySelectorAll('tr[data-i]').forEach(tr=>tr.onclick=()=>{ const q=L[+tr.dataset.i]; try{ obsLMap.setView([q.la,q.lo],Math.max(obsLMap.getZoom(),7)); document.getElementById('obsLeaflet').scrollIntoView({behavior:'smooth',block:'center'}); }catch(_){} }); }
+let OBS_GROUPS=null;
 function visTable(d){ const inR=r=>d?r[0]===d:true, cc={}, oc={};
   for(const r of (VIS.rows||[])) if(inR(r)) cc[r[1]]=(cc[r[1]]||0)+r[2];
   for(const r of (VIS.opens||[])) if(inR(r)) oc[r[1]]=(oc[r[1]]||0)+r[2];
-  const ks=[...new Set([...Object.keys(cc),...Object.keys(oc)])].sort((p,q)=>(cc[q]||0)-(cc[p]||0)||(oc[q]||0)-(oc[p]||0)||ccName(p).localeCompare(ccName(q)));
-  const hasO=Object.keys(oc).length>0;
-  document.getElementById('visTab').innerHTML=ks.length?`<table class="visT"><thead><tr><th>${t('Pays')}</th><th>${t('Visites')}</th>${hasO?`<th>${t('Ouvertures')}</th>`:''}</tr></thead><tbody>${ks.map(c=>`<tr><td>${c==='XX'?t('inconnu'):ccName(c)}</td><td>${cc[c]||0}</td>${hasO?`<td>${oc[c]||0}</td>`:''}</tr>`).join('')}</tbody></table>`:'';
+  VIS.tab={cc,oc}; OBS_GROUPS=null; visTabHTML(); document.getElementById('visSites').innerHTML='';
   if(!d&&VIS.all) obsSitesFor(null); else obsSitesFor(d||VIS.a,d||VIS.b); }   // « Tout » : tous les lieux, même ceux sans date
 function visDay(d){ if(!d) return; if(VIS.sel===d){ VIS.sel=null; document.getElementById('visDay').textContent=''; visTable(null); return; }   // second clic sur le même jour : retour à la période
   VIS.sel=d; const L=(VIS.rows||[]).filter(r=>r[0]===d).sort((p,q)=>q[2]-p[2]), n=L.reduce((s,r)=>s+r[2],0), o=(VIS.opens||[]).filter(r=>r[0]===d).reduce((s,r)=>s+r[2],0);

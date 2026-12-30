@@ -144,10 +144,11 @@ export default {
       // ?from=AAAA-MM-JJ&to=AAAA-MM-JJ : seulement les lieux vus pendant la période (jours de visite ; avant le 24/12/2026, date de dernière visite) + nombre de visites du lieu sur la période
       const re = /^\d{4}-\d{2}-\d{2}$/, f = url.searchParams.get('from') || '', t = url.searchParams.get('to') || '', per = re.test(f) && re.test(t) && f <= t;
       const r = per
-        ? await env.DB.prepare(`SELECT s.lat, s.lon, s.name, s.cc, s.n, s.lv, COALESCE(SUM(sd.n), 0) AS pn FROM sites s LEFT JOIN site_days sd ON sd.k = s.k AND sd.d >= ? AND sd.d <= ?
+        ? await env.DB.prepare(`SELECT s.lat, s.lon, s.name, s.cc, s.n, s.lv, s.first, COALESCE(SUM(sd.n), 0) AS pn FROM sites s LEFT JOIN site_days sd ON sd.k = s.k AND sd.d >= ? AND sd.d <= ?
             GROUP BY s.k HAVING pn > 0 OR (s.lv >= ? AND s.lv <= ? AND s.lv <= '2026-12-24')`).bind(f, t, f, t).all()
-        : await env.DB.prepare('SELECT lat, lon, name, cc, n, lv FROM sites').all();
-      const sites = r.results.map(s => per ? [s.lat, s.lon, s.name, s.cc, s.n, s.lv || '', s.pn] : [s.lat, s.lon, s.name, s.cc, s.n, s.lv || '']);
+        : await env.DB.prepare('SELECT lat, lon, name, cc, n, lv, first FROM sites').all();
+      // [lat, lon, nom, pays, appareils qui ont enregistré le lieu, dernière visite, visites sur la période (null sans période), première date]
+      const sites = r.results.map(s => [s.lat, s.lon, s.name, s.cc, s.n, s.lv || '', per ? s.pn : null, s.first || '']);
       const d = today(), m = d.slice(0, 7);
       const sum = async p => ((await env.DB.prepare('SELECT COALESCE(SUM(n), 0) AS n FROM visits WHERE p = ?').bind(p).first()) || {}).n || 0;
       const nc = ((await env.DB.prepare("SELECT COUNT(*) AS n FROM visits WHERE p = 'ALL' AND cc <> 'XX'").first()) || {}).n || 0;
