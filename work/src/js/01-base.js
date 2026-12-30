@@ -6,7 +6,8 @@ const OPPL={jupiter:['2016-03-08','2017-04-07','2018-05-09','2019-06-10','2020-0
   saturne:['2016-06-03','2017-06-15','2018-06-27','2019-07-09','2020-07-20','2021-08-02','2022-08-14','2023-08-27','2024-09-08','2025-09-21','2026-10-04','2027-10-18','2028-10-30','2029-11-13','2030-11-27','2031-12-11','2032-12-24','2034-01-08','2035-01-22']};
 const oppNear=(pl,n)=>Math.min(...OPPL[pl].map(d=>Math.abs(Date.parse(d+'T12:00:00Z')-n)));
 const OPPS={jupiter:Date.UTC(2027,1,11,12),mars:Date.UTC(2027,1,19,15)};
-const PLANET=(()=>{ try{ const q=new URLSearchParams(location.search).get('planet'); if(q==='mars'||q==='jupiter'||q==='saturne'){ localStorage.setItem('pevPlanet',q); return q; } const v=localStorage.getItem('pevPlanet'); if(v==='mars'||v==='jupiter'||v==='saturne') return v; }catch(_){}
+/* adresse : ?planet=saturn (anglais) ; ?planet=saturne reste accepté ; en interne, la planète s'appelle « saturne » */
+const PLANET=(()=>{ try{ let q=new URLSearchParams(location.search).get('planet'); if(q==='saturn') q='saturne'; if(q==='mars'||q==='jupiter'||q==='saturne'){ localStorage.setItem('pevPlanet',q); return q; } const v=localStorage.getItem('pevPlanet'); if(v==='mars'||v==='jupiter'||v==='saturne') return v; }catch(_){}
   const n=Date.now(); return ['jupiter','mars','saturne'].sort((a,b)=>oppNear(a,n)-oppNear(b,n))[0]; })();
 const MARS=PLANET==='mars', SATURNE=PLANET==='saturne';
 /* ordre des boutons du sélecteur : d'abord la planète dont l'opposition la plus proche est la plus proche (même règle que la planète par défaut) */
@@ -27,8 +28,8 @@ const LOCALE={fr:'fr-BE',en:'en-GB',nl:'nl-BE',de:'de-DE',es:'es-ES',it:'it-IT',
 document.documentElement.lang=LANG;
 /* adresse de référence (canonique) propre à chaque langue : ?lang=xx se déclare elle-même, la racine sans paramètre reste la page par défaut (x-default) ;
    même chose pour l'adresse de partage. Une seule balise fixe pour toutes les langues faisait exclure ?lang=fr de l'index Google (21/12/2026). */
-try{ const q=new URLSearchParams(location.search), lp=q.get('lang'), pm=q.get('planet')==='mars', B='https://planetary-events.github.io/';
-  const ps=[]; if(pm) ps.push('planet=mars'); if(lp&&LANGS[lp]) ps.push('lang='+lp); const cu=B+(ps.length?'?'+ps.join('&'):'');
+try{ const q=new URLSearchParams(location.search), lp=q.get('lang'), pm=q.get('planet')==='mars'?'mars':['saturn','saturne'].includes(q.get('planet'))?'saturn':'', B='https://planetary-events.github.io/';
+  const ps=[]; if(pm) ps.push('planet='+pm); if(lp&&LANGS[lp]) ps.push('lang='+lp); const cu=B+(ps.length?'?'+ps.join('&'):'');
   let c=document.querySelector('link[rel=canonical]'); if(!c){ c=document.createElement('link'); c.rel='canonical'; document.head.appendChild(c); } c.href=cu;
   const o=document.querySelector('meta[property="og:url"]'); if(o) o.content=cu; }catch(_){}
 function i18nStatic(){

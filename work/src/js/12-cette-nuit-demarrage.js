@@ -6,7 +6,7 @@ function pevDateField(el,apply){ let tm=0; const go=()=>{ clearTimeout(tm); tm=0
 function pevDateSet(el,v){ if(document.activeElement!==el&&el.value!==v) el.value=v; }
 const PEV_SW=(()=>{ try{ return sessionStorage.getItem('pevSw')==='1'; }catch(_){ return false; } })();   // arrivée par le sélecteur de planète : pas de défilement automatique
 const PEV_T=(()=>{ try{ const v=new URLSearchParams(location.search).get('t'); if(!v) return null; const q=Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(v)?v+'T20:00Z':v); /* date seule : soirée de cette date */ return isFinite(q)?q:null; }catch(_){ return null; } })();
-function pevShareUrl(planet,ts,extra){ const u=new URL(location.href); u.hash=''; const q=new URLSearchParams(); q.set('planet',planet); if(LANG!=='fr') q.set('lang',LANG);
+function pevShareUrl(planet,ts,extra){ const u=new URL(location.href); u.hash=''; const q=new URLSearchParams(); q.set('planet',planet==='saturne'?'saturn':planet); if(LANG!=='fr') q.set('lang',LANG);
   { const r=Math.round(ts/1000)*1000, iso=new Date(r).toISOString(); q.set('t',(r%60000?iso.slice(0,19):iso.slice(0,16))+'Z'); }   /* à la seconde si l’heure a été choisie à la seconde */ for(const [k,v] of Object.entries(extra||{})) q.set(k,v); u.search=q.toString().replace(/%3A/g,':'); return u.toString(); }
 // l'adresse suit la nuit et l'heure affichées (sans nouvelle entrée dans l'historique) ; « Cette nuit » la remet sans date
 function pevSetUrl(planet,ts){ try{ history.replaceState(history.state,'',ts==null?(()=>{ const u=new URL(location.href); u.searchParams.delete('t'); return u.toString().replace(/%3A/g,':'); })():pevShareUrl(planet,ts)); }catch(_){} }

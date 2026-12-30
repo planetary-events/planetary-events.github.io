@@ -380,7 +380,7 @@ async def t_calsaisons(b, U):
 async def t_saturne(b, U):
     print('9. Saturne : cadre commun, 9 langues, contacts IMCCE, phénomènes des anneaux, textures des satellites, clics')
     for L in LANGS:
-        ctx, pg = await page(b, f'{U}?planet=saturne&lang={L}', now=None)
+        ctx, pg = await page(b, f'{U}?planet=saturn&lang={L}', now=None)
         await pg.wait_for_timeout(2500)
         r = await pg.evaluate("""()=>({jn:getComputedStyle(document.getElementById('jnPanel')).display!=='none', sn:getComputedStyle(document.getElementById('snPanel')).display,
             lab:CS.lab, ev:EV.length, miss:[...MISSING].filter(k=>/Saturne|anneau|Titan|Japet|Rhéa|Dioné|Téthys|Encelade|Mimas|division|0,1″|B′/.test(k)).slice(0,5),

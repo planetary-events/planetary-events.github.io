@@ -15,6 +15,9 @@
 //
 // Aucune adresse IP ni aucun identifiant n'est enregistré : seulement le lieu arrondi (≈ 10 km),
 // le nom de la localité, le code pays, des nombres et des dates.
+// Contrôle de cohérence de /add : la position approximative de la connexion (request.cf.latitude/longitude, fournie par Cloudflare
+// d'après l'adresse IP) est comparée au lieu déclaré au moment de la requête, puis oubliée ; à plus de 500 km, le lieu n'est pas enregistré
+// (réponse {ok:true, saved:false}). Sans position de connexion, le lieu est enregistré comme avant.
 //
 // Corrections à la main (console D1 du tableau de bord Cloudflare), par exemple :
 //   SELECT * FROM sites ORDER BY n DESC;
@@ -24,6 +27,16 @@
 const ALLOWED_ORIGINS = ['https://planetary-events.github.io', 'https://xaviermeex.github.io', 'null']; // 'null' = page ouverte depuis un fichier local
 const KEY = 'all';          // ancien stockage KV : tous les lieux dans une seule entrée
 const MAX_SITES = 20000;
+const MAX_KM = 500;         // distance maximale entre la position approximative de la connexion et le lieu déclaré
+
+/* lieu déclaré trop loin de la connexion ? (rien n'est gardé : la position de connexion ne sert qu'à cette comparaison) */
+function tooFar(req, lat, lon) {
+  const cf = req.cf || {}, la = Number(cf.latitude), lo = Number(cf.longitude);
+  if (!Number.isFinite(la) || !Number.isFinite(lo)) return false;
+  const r = Math.PI / 180, dla = (lat - la) * r, dlo = (lon - lo) * r;
+  const a = Math.sin(dla / 2) ** 2 + Math.cos(la * r) * Math.cos(lat * r) * Math.sin(dlo / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a))) > MAX_KM;
+}
 
 function cors(req) {
   const o = req.headers.get('Origin') || '';
@@ -100,6 +113,7 @@ export default {
         let b; try { b = await req.json(); } catch { return json(req, { ok: false, error: 'json' }, 400); }
         const lat = Number(b.lat), lon = Number(b.lon);
         if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return json(req, { ok: false, error: 'coords' }, 400);
+        if (tooFar(req, lat, lon)) return json(req, { ok: true, saved: false });
         const la = Math.round(lat * 10) / 10, lo = Math.round(lon * 10) / 10, k = la.toFixed(1) + ',' + lo.toFixed(1);
         const all = (await env.SITES.get(KEY, 'json')) || {};
         if (!all[k] && Object.keys(all).length >= MAX_SITES) return json(req, { ok: false, error: 'full' }, 507);
@@ -148,6 +162,7 @@ export default {
       let b; try { b = await req.json(); } catch { return json(req, { ok: false, error: 'json' }, 400); }
       const lat = Number(b.lat), lon = Number(b.lon);
       if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return json(req, { ok: false, error: 'coords' }, 400);
+      if (tooFar(req, lat, lon)) return json(req, { ok: true, saved: false });
       const la = Math.round(lat * 10) / 10, lo = Math.round(lon * 10) / 10, k = la.toFixed(1) + ',' + lo.toFixed(1);
       const nb = ((await env.DB.prepare('SELECT COUNT(*) AS n FROM sites').first()) || {}).n || 0;
       if (nb >= MAX_SITES && !(await env.DB.prepare('SELECT 1 FROM sites WHERE k = ?').bind(k).first())) return json(req, { ok: false, error: 'full' }, 507);
