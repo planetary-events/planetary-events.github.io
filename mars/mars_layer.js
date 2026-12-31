@@ -288,6 +288,6 @@ if(MARS){
   { const g=ft&&ft.closest('.fgroup'), l=g&&g.querySelector('label'); if(l) l.textContent=M_('Cibles'); /* Mars : pas d’événement à suivre, seules « Mars observable » et « Nuit entière » ont un sens */ document.querySelectorAll('#rangeSel option').forEach(o=>{ if(!/^(obs|night)$/.test(o.value)) o.remove(); }); }
   for(const id of ['fDT','fSat','fDf']){ const el=document.getElementById(id); if(el&&el.closest('.fgroup')) el.closest('.fgroup').style.display='none'; }
   const sp=document.getElementById('spotPanel'); if(sp) sp.style.display='none';
-  setTimeout(()=>{ const h1=document.querySelector('header h1'); if(h1) h1.textContent=mOut(Date.now())&&Date.now()>MD.e.t0?M_('Mars {0} — phase, face nocturne et méridien central',seasonOf('mars',Date.now())):M_('Mars 2026-2027 — phase, face nocturne, méridien central et campagne aurores et nuages'); },0);
+  setTimeout(()=>{ try{ pevHead(); }catch(_){} },0);   /* titre unifié (15-titres.js) */
   const hs=document.querySelector('header .sub'); if(hs) hs.innerHTML=M_('Phase et face nocturne visible, méridien central, zone à aurores, saison martienne (Ls), météo dans la direction de Mars et bulletin d’alerte de la campagne')+' · '+M_('visibilité calculée pour')+' <b class="siteName"></b> (<span id="siteCoord"></span>) · '+M_('heures en')+' <b id="tzName"></b>';
 }

@@ -10560,6 +10560,116 @@ it: Ultima visita
 zh: 最近访问
 pt: Última visita
 
+@ Jupiter · saison {0} — satellites galiléens, phénomènes mutuels et Grande Tache Rouge
+en: Jupiter · {0} season — Galilean satellites, mutual events and Great Red Spot
+nl: Jupiter · seizoen {0} — Galileïsche manen, onderlinge verschijnselen en Grote Rode Vlek
+de: Jupiter · Saison {0} — Galileische Monde, gegenseitige Ereignisse und Großer Roter Fleck
+ja: 木星 · {0}シーズン — ガリレオ衛星、相互現象、大赤斑
+es: Júpiter · temporada {0} — satélites galileanos, fenómenos mutuos y Gran Mancha Roja
+it: Giove · stagione {0} — satelliti medicei, fenomeni mutui e Grande Macchia Rossa
+zh: 木星 · {0}观测季 — 伽利略卫星、互掩互食与大红斑
+pt: Júpiter · temporada {0} — satélites galileanos, fenômenos mútuos e Grande Mancha Vermelha
+
+@ Jupiter · saison {0} — satellites galiléens et Grande Tache Rouge
+en: Jupiter · {0} season — Galilean satellites and Great Red Spot
+nl: Jupiter · seizoen {0} — Galileïsche manen en Grote Rode Vlek
+de: Jupiter · Saison {0} — Galileische Monde und Großer Roter Fleck
+ja: 木星 · {0}シーズン — ガリレオ衛星と大赤斑
+es: Júpiter · temporada {0} — satélites galileanos y Gran Mancha Roja
+it: Giove · stagione {0} — satelliti medicei e Grande Macchia Rossa
+zh: 木星 · {0}观测季 — 伽利略卫星与大红斑
+pt: Júpiter · temporada {0} — satélites galileanos e Grande Mancha Vermelha
+
+@ Saturne · saison {0} — satellites, phénomènes mutuels, anneaux et leurs ombres
+en: Saturn · {0} season — satellites, mutual events, rings and their shadows
+nl: Saturnus · seizoen {0} — manen, onderlinge verschijnselen, ringen en hun schaduwen
+de: Saturn · Saison {0} — Monde, gegenseitige Ereignisse, Ringe und ihre Schatten
+ja: 土星 · {0}シーズン — 衛星、相互現象、環とその影
+es: Saturno · temporada {0} — satélites, fenómenos mutuos, anillos y sus sombras
+it: Saturno · stagione {0} — satelliti, fenomeni mutui, anelli e loro ombre
+zh: 土星 · {0}观测季 — 卫星、互掩互食、光环及其影子
+pt: Saturno · temporada {0} — satélites, fenômenos mútuos, anéis e suas sombras
+
+@ Saturne · saison {0} — satellites, anneaux et leurs ombres
+en: Saturn · {0} season — satellites, rings and their shadows
+nl: Saturnus · seizoen {0} — manen, ringen en hun schaduwen
+de: Saturn · Saison {0} — Monde, Ringe und ihre Schatten
+ja: 土星 · {0}シーズン — 衛星、環とその影
+es: Saturno · temporada {0} — satélites, anillos y sus sombras
+it: Saturno · stagione {0} — satelliti, anelli e loro ombre
+zh: 土星 · {0}观测季 — 卫星、光环及其影子
+pt: Saturno · temporada {0} — satélites, anéis e suas sombras
+
+@ Mars · saison {0} — phase, face nocturne, méridien central et campagne aurores et nuages
+en: Mars · {0} season — phase, night side, central meridian and aurora and cloud campaign
+nl: Mars · seizoen {0} — fase, nachtzijde, centrale meridiaan en campagne poollicht en wolken
+de: Mars · Saison {0} — Phase, Nachtseite, Zentralmeridian und Polarlicht- und Wolkenkampagne
+ja: 火星 · {0}シーズン — 位相、夜側、中央子午線、オーロラと雲の観測キャンペーン
+es: Marte · temporada {0} — fase, cara nocturna, meridiano central y campaña de auroras y nubes
+it: Marte · stagione {0} — fase, lato notturno, meridiano centrale e campagna aurore e nubi
+zh: 火星 · {0}观测季 — 相位、夜侧、中央经线与极光和云观测活动
+pt: Marte · temporada {0} — fase, face noturna, meridiano central e campanha de auroras e nuvens
+
+@ Mars · saison {0} — phase, face nocturne et méridien central
+en: Mars · {0} season — phase, night side and central meridian
+nl: Mars · seizoen {0} — fase, nachtzijde en centrale meridiaan
+de: Mars · Saison {0} — Phase, Nachtseite und Zentralmeridian
+ja: 火星 · {0}シーズン — 位相、夜側、中央子午線
+es: Marte · temporada {0} — fase, cara nocturna y meridiano central
+it: Marte · stagione {0} — fase, lato notturno e meridiano centrale
+zh: 火星 · {0}观测季 — 相位、夜侧与中央经线
+pt: Marte · temporada {0} — fase, face noturna e meridiano central
+
+@ Transits et ombres des satellites, doubles phénomènes, phénomènes mutuels (occultations et éclipses entre Io, Europe, Ganymède et Callisto), Grande Tache Rouge et ovale BA au méridien central
+en: Satellite transits and shadows, double events, mutual events (occultations and eclipses between Io, Europa, Ganymede and Callisto), Great Red Spot and Oval BA on the central meridian
+nl: Overgangen en schaduwen van de manen, dubbele verschijnselen, onderlinge verschijnselen (bedekkingen en verduisteringen tussen Io, Europa, Ganymedes en Callisto), Grote Rode Vlek en ovaal BA op de centrale meridiaan
+de: Transits und Schatten der Monde, Doppelereignisse, gegenseitige Ereignisse (Bedeckungen und Verfinsterungen zwischen Io, Europa, Ganymed und Kallisto), Großer Roter Fleck und Oval BA am Zentralmeridian
+ja: 衛星の経過と影、二重現象、相互現象（イオ・エウロパ・ガニメデ・カリスト間の掩蔽と食）、中央子午線の大赤斑とBA白斑
+es: Tránsitos y sombras de los satélites, fenómenos dobles, fenómenos mutuos (ocultaciones y eclipses entre Ío, Europa, Ganímedes y Calisto), Gran Mancha Roja y óvalo BA en el meridiano central
+it: Transiti e ombre dei satelliti, fenomeni doppi, fenomeni mutui (occultazioni ed eclissi tra Io, Europa, Ganimede e Callisto), Grande Macchia Rossa e ovale BA al meridiano centrale
+zh: 卫星凌与卫星影、双重现象、互掩互食（木卫一至木卫四之间的掩与食）、经过中央经线的大红斑与BA椭圆
+pt: Trânsitos e sombras dos satélites, fenômenos duplos, fenômenos mútuos (ocultações e eclipses entre Io, Europa, Ganimedes e Calisto), Grande Mancha Vermelha e oval BA no meridiano central
+
+@ Transits et ombres des satellites, doubles phénomènes, Grande Tache Rouge et ovale BA au méridien central
+en: Satellite transits and shadows, double events, Great Red Spot and Oval BA on the central meridian
+nl: Overgangen en schaduwen van de manen, dubbele verschijnselen, Grote Rode Vlek en ovaal BA op de centrale meridiaan
+de: Transits und Schatten der Monde, Doppelereignisse, Großer Roter Fleck und Oval BA am Zentralmeridian
+ja: 衛星の経過と影、二重現象、中央子午線の大赤斑とBA白斑
+es: Tránsitos y sombras de los satélites, fenómenos dobles, Gran Mancha Roja y óvalo BA en el meridiano central
+it: Transiti e ombre dei satelliti, fenomeni doppi, Grande Macchia Rossa e ovale BA al meridiano centrale
+zh: 卫星凌与卫星影、双重现象、经过中央经线的大红斑与BA椭圆
+pt: Trânsitos e sombras dos satélites, fenômenos duplos, Grande Mancha Vermelha e oval BA no meridiano central
+
+@ Transits, ombres, éclipses et occultations des satellites, phénomènes mutuels entre satellites, phénomènes des anneaux (ombre du globe, ombre des anneaux, opposition) et dates remarquables
+en: Transits, shadows, eclipses and occultations of the satellites, mutual events between satellites, ring phenomena (globe shadow, ring shadow, opposition) and notable dates
+nl: Overgangen, schaduwen, verduisteringen en bedekkingen van de manen, onderlinge verschijnselen, ringverschijnselen (schaduw van de bol, schaduw van de ringen, oppositie) en bijzondere data
+de: Transits, Schatten, Verfinsterungen und Bedeckungen der Monde, gegenseitige Ereignisse, Ringphänomene (Globusschatten, Ringschatten, Opposition) und besondere Daten
+ja: 衛星の経過・影・食・掩蔽、衛星間の相互現象、環の現象（本体の影、環の影、衝）と注目日
+es: Tránsitos, sombras, eclipses y ocultaciones de los satélites, fenómenos mutuos entre satélites, fenómenos de los anillos (sombra del globo, sombra de los anillos, oposición) y fechas destacadas
+it: Transiti, ombre, eclissi e occultazioni dei satelliti, fenomeni mutui tra satelliti, fenomeni degli anelli (ombra del globo, ombra degli anelli, opposizione) e date notevoli
+zh: 卫星的凌、影、食与掩，卫星互掩互食，光环现象（本体影、光环影、冲）与重要日期
+pt: Trânsitos, sombras, eclipses e ocultações dos satélites, fenômenos mútuos entre satélites, fenômenos dos anéis (sombra do globo, sombra dos anéis, oposição) e datas notáveis
+
+@ Transits, ombres, éclipses et occultations des satellites, phénomènes des anneaux (ombre du globe, ombre des anneaux, opposition) et dates remarquables
+en: Transits, shadows, eclipses and occultations of the satellites, ring phenomena (globe shadow, ring shadow, opposition) and notable dates
+nl: Overgangen, schaduwen, verduisteringen en bedekkingen van de manen, ringverschijnselen (schaduw van de bol, schaduw van de ringen, oppositie) en bijzondere data
+de: Transits, Schatten, Verfinsterungen und Bedeckungen der Monde, Ringphänomene (Globusschatten, Ringschatten, Opposition) und besondere Daten
+ja: 衛星の経過・影・食・掩蔽、環の現象（本体の影、環の影、衝）と注目日
+es: Tránsitos, sombras, eclipses y ocultaciones de los satélites, fenómenos de los anillos (sombra del globo, sombra de los anillos, oposición) y fechas destacadas
+it: Transiti, ombre, eclissi e occultazioni dei satelliti, fenomeni degli anelli (ombra del globo, ombra degli anelli, opposizione) e date notevoli
+zh: 卫星的凌、影、食与掩，光环现象（本体影、光环影、冲）与重要日期
+pt: Trânsitos, sombras, eclipses e ocultações dos satélites, fenômenos dos anéis (sombra do globo, sombra dos anéis, oposição) e datas notáveis
+
+@ Phase et face nocturne visible, méridien central, zone à aurores, saison martienne (Ls) et météo dans la direction de Mars
+en: Phase and visible night side, central meridian, aurora zone, Martian season (Ls) and weather toward Mars
+nl: Fase en zichtbare nachtzijde, centrale meridiaan, poollichtzone, Marsseizoen (Ls) en weer in de richting van Mars
+de: Phase und sichtbare Nachtseite, Zentralmeridian, Polarlichtzone, Marsjahreszeit (Ls) und Wetter in Richtung Mars
+ja: 位相と見える夜側、中央子午線、オーロラ帯、火星の季節（Ls）、火星方向の天気
+es: Fase y cara nocturna visible, meridiano central, zona de auroras, estación marciana (Ls) y tiempo en dirección a Marte
+it: Fase e lato notturno visibile, meridiano centrale, zona delle aurore, stagione marziana (Ls) e meteo in direzione di Marte
+zh: 相位与可见夜侧、中央经线、极光区、火星季节（Ls）及火星方向的天气
+pt: Fase e face noturna visível, meridiano central, zona de auroras, estação marciana (Ls) e tempo na direção de Marte
+
 [mars]
 
 @ Cibles

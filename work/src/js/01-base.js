@@ -134,7 +134,7 @@ function seasonOf(pl,ts){ const C=CONJ[pl].map(Date.parse); let i=0; while(i<C.l
   if(pl==='mars'){ const o=OPPL.mars.map(d=>Date.parse(d+'T12:00:00Z')).find(x=>x>=C[i]&&x<C[i+1]); if(o){ const y1=new Date(o-150*DAY).getUTCFullYear(), y2=new Date(o+150*DAY).getUTCFullYear(); return y1===y2?String(y1):y1+'-'+y2; } }   /* Mars : années de la période d'observation autour de l'opposition */
   const y1=new Date(C[i]+30*DAY).getUTCFullYear(), y2=new Date(C[i+1]-30*DAY).getUTCFullYear(); return y1===y2?String(y1):y1+'-'+y2; }
 function pevTitle(){ try{ if((typeof MARS!=='undefined'&&MARS)||(typeof SATURNE!=='undefined'&&SATURNE)) return; const now=Date.now(); if(pevSeason(now)||now<D.meta.T0) return; const S=seasonOf('jupiter',now), h=document.querySelector('header h1');
-    if(h) h.textContent=t('Satellites galiléens, transits, ombres et Grande Tache Rouge — saison {0}',S); document.title='Planetary Events'; }catch(_){} }
+    pevHead(); }catch(_){} }
 setTimeout(pevTitle,0);
 function pevSeason(ts){ return !!D.meta&&ts>=D.meta.T0&&ts<=D.meta.T0+D.meta.NDAYS*DAY; }
 /* nuit ramenée dans la fenêtre ; bornes du calendrier, flèches et message */

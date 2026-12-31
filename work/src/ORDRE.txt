@@ -15,4 +15,5 @@ js/11-site-observateurs.js
 js/12-cette-nuit-demarrage.js
 js/13-vues.js
 js/14-semaine.js
+js/15-titres.js
 fin.html

@@ -277,7 +277,7 @@ function applySite(redraw){ try{ tzTitles(); }catch(_){}
   document.getElementById('optTwil').textContent=t('Visibles de nuit ou au crépuscule nautique (Soleil < −6°, Jupiter > {0}°)',JMIN);
   document.getElementById('optUp').textContent=t('Jupiter levé (> {0}°), même au crépuscule',JMIN);
   document.getElementById('jmin').value=String(JMIN); document.getElementById('tmode').value=TMODE; document.getElementById('sunmax').value=String(SUNMAX);
-  document.title='Planetary Events';   /* nom repris par les raccourcis et les onglets (le titre de la planète et le lieu restent dans la page) */ { const h=document.querySelector('header h1'); if(h) h.textContent=MARS?M_('Mars 2026-2027 — phase, face nocturne, méridien central et campagne aurores et nuages'):jupTitle(); } document.documentElement.classList.add('hdrOk');
+  pevHead();   /* titre, sous-titre et onglet : voir 15-titres.js */ document.documentElement.classList.add('hdrOk');
   try{ if(MARS) document.getElementById('metaDesc').setAttribute('content',M_('Mars : phase, face nocturne, méridien central et zone à aurores, avec la campagne d’observation des aurores. Animations et météo, 9 langues.')); else document.getElementById('metaDesc').setAttribute('content',t('Phénomènes mutuels des satellites de Jupiter, transits, ombres et Grande Tache Rouge : animations, météo et heures pour votre lieu. Gratuit, 9 langues.')); }catch(_){}
   recomputeVis(); renderCards(); geom=null; shown=computeShown(); renderTable(); drawChart();
   try{ wxLoad(false); }catch(_){}
