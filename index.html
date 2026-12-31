@@ -5631,12 +5631,17 @@ requestAnimationFrame(()=>document.documentElement.classList.remove('pevBoot'));
   const goSec=(k,noHash)=>{ if(!SEC[k]) return; setOpen(k,true); const y=SEC[k].getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navH'))||0)-4;
     scrollTo({top:Math.max(0,y),behavior:'smooth'}); if(!noHash) history.replaceState(null,'',location.pathname+location.search+'#'+H[k]); };
   window.pevView=goSec;
-  nav.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; if(b.dataset.v==='soir'&&b.id!=='pevSite') document.dispatchEvent(new Event('pevTonight')); goSec(b.dataset.v);
+  /* bouton cliqué : reste surligné jusqu'à ce que l'utilisateur fasse lui-même défiler la page (la dernière section ne peut pas monter en haut de l'écran) */
+  let PIN=null; const unpin=()=>{ if(PIN){ PIN=null; act(); } }; ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,unpin,{passive:true}));
+  nav.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; if(b.dataset.v==='soir'&&b.id!=='pevSite') document.dispatchEvent(new Event('pevTonight')); goSec(b.dataset.v); PIN=b.dataset.v; act();
     /* lieu (en haut à droite) : réglages, paramètres d'observation dépliés et amenés à l'écran */
     if(b.id==='pevSite'){ try{ const sp=$('sitePanel'); if(sp&&!sp.classList.contains('open')){ sp.classList.add('open'); updMini(); } setTimeout(()=>{ const m=$('siteMini'); if(m) m.scrollIntoView({behavior:'smooth',block:'start'}); },60); }catch(_){} } });
   /* bouton actif : la section en cours de lecture */
-  const act=()=>{ const top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navH'))||0)+40; let k='soir';
+  function act(){ const top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navH'))||0)+40; let k='soir';
     for(const v of Object.keys(V)) if(SEC[v].getBoundingClientRect().top<=top) k=v;
+    /* bas de page atteint : la dernière section dont le titre est dans la moitié haute de l'écran */
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) for(const v of Object.keys(V)) if(SEC[v].getBoundingClientRect().top<innerHeight*0.5) k=v;
+    if(PIN) k=PIN;
     nav.querySelectorAll('button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k&&b.id!=='pevSite')); };
   addEventListener('scroll',act,{passive:true});
   /* un lien interne (ouvrir une nuit, un phénomène) qui vise un cadre d'une section repliée l'ouvre d'abord */
