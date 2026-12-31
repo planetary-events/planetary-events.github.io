@@ -108,12 +108,12 @@ function fsEvMini(cv,ts,rows,a,b,ow,H){ const {x,w,h}=fitCanvas(cv,H); x.fillSty
   if(!rows.length){ x.fillStyle='#9aa7c7'; x.textAlign='left'; x.font='11px system-ui'; x.fillText(t('aucun phénomène majeur'),6,14); }
   cv._rows.forEach(({q,y0,y1,x1,x2,xm})=>{ const y=(y0+y1)/2, c=jnEvCol(q), bh=Math.max(5,rh*0.62); x.textAlign='left'; x.font=fs+'px system-ui'; x.fillStyle=(ts>=q.t1&&ts<=q.t2)?'#ffffff':'#c9d2e8'; x.fillText(fit(jnEvName(q),pl-8),4,y+fs*0.36);
     if(q.k==='GTR'){ x.globalAlpha=.3; x.fillStyle=c; x.fillRect(x1,y-bh/2,x2-x1,bh); x.globalAlpha=1; x.fillStyle=c; x.fillRect(xm-1,y-bh/2-2,2.5,bh+4); }
-    else if(q.k==='JE'){ x.fillStyle='#4a5370'; x.fillRect(x1,y-bh/2,x2-x1,bh); x.strokeStyle=c; x.strokeRect(x1+.5,y-bh/2+.5,x2-x1-1,bh-1); }
+    else if(q.k==='JE') jeBar(x,X,q,y,bh);
     else { x.globalAlpha=.88; x.fillStyle=c; x.fillRect(x1,y-bh/2,x2-x1,bh); x.globalAlpha=1; } });
   const xn=X(ts); x.strokeStyle='#ffd27a'; x.lineWidth=2; x.beginPath(); x.moveTo(xn,1); x.lineTo(xn,h-13); x.stroke(); x.lineWidth=1; }
 function fsEvMiniHit(ev){ const cv=ev.currentTarget, R=cv._rows; if(!R) return null; const r=cv.getBoundingClientRect(), X0=ev.clientX-r.left, Y0=ev.clientY-r.top, m=ev.pointerType==='mouse'?5:10;
   const o=R.find(o=>Y0>=o.y0&&Y0<o.y1); if(!o) return null; if(X0<cv._geo.pl||(X0>=o.x1-m&&X0<=o.x2+m)||(o.xm!=null&&Math.abs(X0-o.xm)<=m)) return ()=>fsEvMiniGo(o.q); return null; }
-function fsEvMiniGo(q){ const s0=q.k==='JE'?(q.tD!=null?q.fD:jnJEInt(q)[0]):q.k==='GTR'?q.tm:(q.f1??q.t1); pevScrubSet(JN.pl||'jupiter',s0+60000); }   /* seulement l’heure : ni zoom ni changement de cadrage */
+function fsEvMiniGo(q){ const s0=q.k==='JE'?jnJEInt(q)[0]:q.k==='GTR'?q.tm:(q.f1??q.t1); pevScrubSet(JN.pl||'jupiter',s0+60000); }   /* seulement l’heure : ni zoom ni changement de cadrage */
 function fsCtx(c){ const id=c.id, p=id.startsWith('jn')?'jn':id.startsWith('mn')?'mn':''; return p?{play:p+'Play',stop:p+'Stop',sl:p+'Sl',time:p+'Time',spd:p+'Spd'}:{play:'playBtn',stop:'stopBtn',sl:'slider',time:'tlabel',spd:'speedSel'}; }
 function fsRedraw(){ const c=FS.cv; if(!c) return; const a=document.getElementById('fsArea'); c._fsH=Math.max(120,a.clientHeight); fsMiniUpd(); try{ (c._redraw||drawDetail)(); }catch(_){} }
 const pevL2=x=>x.replace(/\s+/g,' ').trim().replace(' · ','\n');   /* plein écran : date et heure, puis les mentions sur une 2e ligne */

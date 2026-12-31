@@ -219,11 +219,11 @@ function title(e){
   if(e.k==='TR') return e.sh?t('Ombre {0} sur Jupiter',NAMES_DE[e.s]):t('Transit {0}',NAMES_DE[e.s]);
   if(e.k==='GTR'&&e.f) return t('{0} visible (méridien central à {1})',spotName(e.f),fTUp(e.tm));
   if(e.k==='GTR') return t('Grande Tache Rouge visible (méridien central à {0})',fTUp(e.tm));
-  if(e.k==='JE') return t('Éclipse {0} par Jupiter ({1})',NAMES_DE[e.s],jeTxt(e));
+  if(e.k==='JE') return jeName(e);
   return e.k==='OC'? t('{0} occulte {1}',NAMES[e.a],NAMES[e.b]) : t('{0} éclipse {1}',NAMES[e.a],NAMES[e.b]);
 }
 function titleHTML(e){
-  if(e.k==='JE') return t('{0} éclipsé par Jupiter',`<span class="sat s${e.s}">${NAMES[e.s]}</span>`)+` <span class="small">(${jeTxt(e)})</span>`;
+  if(e.k==='JE'){ const r=jeFull(e); return jeName(e).replace(NAMES[e.s],`<span class="sat s${e.s}">${NAMES[e.s]}</span>`)+(r.k!=='ec'?` <span class="small">(${t('invisible pendant {0}',fDur((r.b-r.a)/60000))})</span>`:''); }
   if(e.k==='TR') return e.sh?t('Ombre {0} sur Jupiter',`<span class="sat s${e.s}">${NAMES_DE[e.s]}</span>`):t('Transit {0}',`<span class="sat s${e.s}">${NAMES_DE[e.s]}</span>`);
   if(e.k==='GTR'&&e.f) return t('{0} visible',`<b>${escH(spotName(e.f))}</b>`)+` · <b>${t('méridien central à {0}',fTU(e.tm))}</b> <span class="small">(${LTAG()} ${nf(lonOut(spotLon(e.f,e.tm),e.tm),0)}° · ${nf(SPOTS[e.f].lat,1)}°)</span>`;
   if(e.k==='GTR') return t('Grande Tache Rouge visible')+` · <b>${t('méridien central à {0}',fTU(e.tm))}</b> <span class="small">(${LTAG()} ${nf(lonOut(grsL(e.tm),e.tm),0)}°)</span>`;
@@ -240,7 +240,7 @@ const isGlobe=e=>e.k==='DT'||e.k==='TR'||e.k==='GTR'||e.k==='JE'||e.k==='JE', is
    Durées des contacts : SSP dans la saison 2026-2027, valeurs typiques (médianes SSP) en dehors. */
 function durTyp(k,s){ return ((D.durt||{})[k+s])||[0,3.6,3.85,8.15,10.1][s]; }
 function fcAt(c,d){ return c==null?null:c-d*30000; }
-function dT1(e){ return e.f1??e.t1; } function dT2(e){ return e.f2??e.t2; }
+function dT1(e){ return e.k==='JE'?jeFull(e).a:e.f1??e.t1; } function dT2(e){ return e.k==='JE'?jeFull(e).b:e.f2??e.t2; }
 function setFC(e,d1,d2){ if(e.k==='TR'){ const k=e.sh?'OM':'PA'; e.d1=d1??durTyp(k,e.s); e.d2=d2??durTyp(k,e.s); e.f1=fcAt(e.t1,e.d1); e.f2=fcAt(e.t2,e.d2); }
   else if(e.k==='JE'){ e.dD=d1??durTyp('ÉC',e.s); e.dR=d2??durTyp('ÉC',e.s); e.fD=fcAt(e.tD,e.dD); e.fR=fcAt(e.tR,e.dR); e.f1=e.fD??e.fR; e.f2=e.fR??e.fD; } return e; }
 /* doubles passages : chaque objet reprend le premier contact de son passage ; début et fin affichés = premier contact de l’objet qui les détermine */

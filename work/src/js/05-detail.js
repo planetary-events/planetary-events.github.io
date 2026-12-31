@@ -65,7 +65,8 @@ function openDetail(e,rangeOverride){
   document.getElementById('dSub').innerHTML=(e.k==='JE'?`${fDate(dT1(e))} · ${e.tD?t('disparition {0}',fTU(e.fD)):t('disparition cachée derrière le globe')+(jeOccOf(e).im?' · '+t('immersion au bord {0}',fTU(jeOccOf(e).im)):'')} · ${e.tR?t('réapparition {0}',fTU(e.fR)):t('réapparition cachée derrière le globe')+(jeOccOf(e).em?' · '+t('émersion au bord {0}',fTU(jeOccOf(e).em)):'')}${tzU()}`:MARS?mSub(e):e.k==='GTR'?`${fDate(dT1(e))} · ${t('apparition au bord est {0}',fTU(dT1(e)))} · <b>${t('méridien central {0}',fTU(e.tm))}</b> · ${t('disparition au bord ouest {0}',fTU(dT2(e)))}${tzU()}`:`${fDate(dT1(e))} · ${fRg(dT1(e),dT2(e),' → ')}${tzU()}`)+` · ${t('site : {0}',SITE.name)}`;
   const v=e.v;
   let facts=[fact(t('Visibilité depuis {0}',SITE.name),`<span class="tag ${v.c}">${v.t}</span>`)];
-  if(e.k==='JE') facts.push(fact(t('Disparition dans l’ombre'),e.tD?`${fTU(e.fD)}`:t('non visible (derrière le globe)')),
+  if(e.k==='JE'){ const r=jeFull(e); facts.push(fact(t('Contacts (premier → dernier contact)'),jeFullC(e).map(c=>`${t(c.lab)} : ${fTU(c.t-c.d*30000)} → ${fTU(c.t+c.d*30000)}${c.v?'':' <span class="small">('+t('non observable')+')</span>'}`).join('<br>'))); if(r.k!=='ec') facts.push(fact(t('Satellite invisible'),`${fTU(r.a)} → ${fTU(r.b)} · ${fDur((r.b-r.a)/60000)}`)); }
+  if(e.k==='JE'&&false) facts.push(fact(t('Disparition dans l’ombre'),e.tD?`${fTU(e.fD)}`:t('non visible (derrière le globe)')),
     fact(t('Réapparition'),e.tR?`${fTU(e.fR)}`:t('non visible (derrière le globe)')),
     ...(jeOccOf(e).im?[fact(t('Immersion (entrée derrière le disque)'),`${fTU(jeOccOf(e).im)}`)]:[]),
     ...(jeOccOf(e).em?[fact(t('Émersion (sortie de derrière le disque)'),`${fTU(jeOccOf(e).em)}`)]:[]),
@@ -257,6 +258,28 @@ function jeOcc(r){ if(r._oc) return r._oc; const s=r[0], [a,b]=jeInt(r), hid=ts=
   return (r._oc={im,em}); }
 function jeOccOf(e){ const r=D.je.find(r=>r[0]===e.s&&(r[1]??null)===(e.tD??null)&&(r[2]??null)===(e.tR??null)); if(!r) return {im:null,em:null}; const o=jeOcc(r), d=durTyp('OC',e.s)*30000;   /* affichage : premier contact avec le bord */
   return {im:o.im!=null?o.im-d:null, em:o.em!=null?o.em-d:null}; }
+/* éclipse par Jupiter et passage derrière le disque, réunis : contacts observables et cachés, durée où le satellite est invisible.
+   ecoc : éclipse puis occultation (avant l'opposition) ; ocec : occultation puis éclipse (après) ; ec : éclipse seule (ombre hors du disque).
+   Heures au centre du satellite ; d = durée du contact (premier au dernier contact), en minutes. */
+function jeFull(e){ if(e._jf) return e._jf; const s=e.s, hid=ts=>{ const o=moonsLow(ts)[s-1]; return o.z>0&&o.x*o.x+(o.y*FLAT)**2<1; };
+  const find=(t0,dir,pred,lim=6*3600000)=>{ let q=t0, n=0; while(n*60000<lim&&!pred(q)){ q+=dir*60000; n++; } if(!pred(q)) return null; let lo=q-dir*60000, hi=q; for(let k=0;k<10;k++){ const m=(lo+hi)/2; if(pred(m)) hi=m; else lo=m; } return Math.round(hi); };
+  const dO=durTyp('OC',s), dD=e.dD||durTyp('ÉC',s), dR=e.dR||durTyp('ÉC',s); let r;
+  if(e.tD!=null&&e.tR==null){ const im=find(e.tD,1,hid), em=im!=null?find(im,1,q=>!hid(q)):null;
+    r={k:'ecoc',a:e.tD,b:em??im??e.tD,segS:[e.tD,im??e.tD],segD:im!=null?[im,em??im]:null,C:[{lab:'entrée dans l’ombre',t:e.tD,v:1,d:dD},{lab:'passage derrière le disque',t:im,v:0,d:dO},{lab:'sortie de l’ombre',t:null,v:0,d:dR,sx:1},{lab:'réapparition au bord du disque',t:em,v:1,d:dO}]}; }
+  else if(e.tD==null&&e.tR!=null){ const em=find(e.tR,-1,hid), im=em!=null?find(em,-1,q=>!hid(q)):null;
+    r={k:'ocec',a:im??em??e.tR,b:e.tR,segD:em!=null?[im??em,em]:null,segS:[em??e.tR,e.tR],C:[{lab:'disparition derrière le disque',t:im,v:1,d:dO},{lab:'entrée dans l’ombre',t:null,v:0,d:dD,sx:-1},{lab:'sortie de derrière le disque',t:em,v:0,d:dO},{lab:'sortie de l’ombre',t:e.tR,v:1,d:dR}]}; }
+  else r={k:'ec',a:e.tD??e.t1,b:e.tR??e.t2,segS:[e.tD??e.t1,e.tR??e.t2],segD:null,C:[{lab:'entrée dans l’ombre',t:e.tD,v:1,d:dD},{lab:'sortie de l’ombre',t:e.tR,v:1,d:dR}]};
+  r.C=r.C.filter(c=>c.t!=null||c.sx); return (e._jf=r); }
+/* contact caché avec l'ombre (le satellite est déjà derrière le disque) : calculé à la demande (lumière du satellite) */
+function jeFullC(e){ const r=jeFull(e); for(const c of r.C){ if(!c.sx||c.t!=null) continue; try{ const [p,q]=r.segD||[r.a,r.b], lit=ts=>satLight(e.s,ts)>0.5;
+      if(c.sx>0){ let ts=p; while(ts<q&&!lit(ts)) ts+=60000; if(ts<q){ let lo=ts-60000, hi=ts; for(let k=0;k<8;k++){ const m=(lo+hi)/2; if(lit(m)) hi=m; else lo=m; } c.t=Math.round(hi); } }
+      else { let ts=q; while(ts>p&&!lit(ts)) ts-=60000; if(ts>p){ let lo=ts, hi=ts+60000; for(let k=0;k<8;k++){ const m=(lo+hi)/2; if(lit(m)) lo=m; else hi=m; } c.t=Math.round(lo); } } }catch(_){} }
+  return r.C.filter(c=>c.t!=null); }
+function jeName(e){ const k=jeFull(e).k; return k==='ecoc'?t('Éclipse puis occultation {0} par Jupiter',NAMES_DE[e.s]):k==='ocec'?t('Occultation puis éclipse {0} par Jupiter',NAMES_DE[e.s]):t('Éclipse {0} par Jupiter',NAMES_DE[e.s]); }
+/* barre d'un phénomène JE (événements de la nuit) : ombre (gris), derrière le disque (bleu gris), contacts observables (pleins) et cachés (creux) */
+function jeBar(x,X,q,y,bh){ const r=jeFull(q), seg=(p,c)=>{ if(!p) return; const a=X(p[0]), b=Math.max(X(p[1]),a+2); x.fillStyle=c; x.fillRect(a,y-bh/2,b-a,bh); };
+  seg(r.segS,'#4a5370'); seg(r.segD,'#7f9cc9');
+  const rr=Math.max(2.5,bh*0.36); for(const c of jeFullC(q)){ const xx=X(c.t); x.beginPath(); x.arc(xx,y,rr,0,7); if(c.v){ x.fillStyle='#ffffff'; x.fill(); } else { x.fillStyle='#0b1024'; x.fill(); x.strokeStyle='#9aa7c7'; x.lineWidth=1.2; x.stroke(); x.lineWidth=1; } } }
 function prepWide(e){
   const [a,b]=WIDE; WOBJS=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2}));
   WMUT=EV0.filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b); WJE=D.je.filter(r=>{ const [p,q]=jeInt(r); return q>a&&p<b; });

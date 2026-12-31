@@ -85,9 +85,9 @@ function jnCfg(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCfg'), {x,
     if(R<30&&Math.hypot(o.x,o.y)<1.8) return; const tx=NAMES[s]+(ecl?' '+t('(dans l’ombre)'):''); x.font='11.5px system-ui'; const tw=x.measureText(tx).width;
     const up=LB.some(q=>!q.up&&Math.abs(q.X-X)<(q.w+tw)/2+6); LB.push({X,w:tw,up}); label(x,tx,X,Y+(up?-r-6:r+14),ecl?'#8f9bb8':SCOL[s],'11.5px system-ui'); });
   x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(t('N ↑   O →'),w-8,14); }
-function jnEvName(q){ if(q.k==='GTR') return q.f==='BA'?t('Passage de l’ovale BA'):isObj(q.f)?title(q):t('Passage de la GTR'); if(q.k==='JE') return t('Éclipse {0} par Jupiter',NAMES_DE[q.s]); return title(q); }
+function jnEvName(q){ if(q.k==='GTR') return q.f==='BA'?t('Passage de l’ovale BA'):isObj(q.f)?title(q):t('Passage de la GTR'); if(q.k==='JE') return jeName(q); return title(q); }
 // éclipse par Jupiter : durée réelle dans l'ombre (de la disparition jusqu'à la réapparition, ou jusqu'au passage derrière le globe)
-function jnJEInt(q){ const r=D.je.find(r=>r[0]===q.s&&(r[1]??null)===(q.tD??null)&&(r[2]??null)===(q.tR??null)); return r?jeInt(r):[q.t1,q.t2]; }
+function jnJEInt(q){ const r=jeFull(q); return [r.a,r.b]; }   /* éclipse et passage derrière le disque réunis : tout le temps où le satellite est invisible */
 function jnEvCol(q){ return q.k==='OC'?'#5aa9ff':q.k==='EC'?'#ffa24a':q.k==='DT'?'#c58cff':q.k==='JE'?'#cfd8e3':q.k==='TR'?(q.sh?'#2a9d92':'#4fd1c5'):q.f==='BA'?'#e8c39e':isObj(q.f)?objCol(q.f):'#e07a5f'; }
 /* même phénomène vu de la liste ou du calendrier (objet distinct pour la nuit) : même type, même(s) satellite(s), même début à une minute près */
 function jnSameEv(q,e){ return q===e||(q.k===e.k&&(q.s||0)===(e.s||0)&&(q.f||'')===(e.f||'')&&(q.k!=='DT'||(q.cat||'')===(e.cat||''))&&Math.abs(q.t1-e.t1)<90000); }
@@ -112,13 +112,13 @@ function jnEvDraw(ts){ const cv=document.getElementById('jnEv'), rows=JN.rows, m
   rows.forEach((q,i)=>{ const y=10+i*rh+rh/2, c=jnEvCol(q); if(JN.hl&&jnSameEv(q,JN.hl)){ x.fillStyle='rgba(255,214,102,.16)'; x.fillRect(2,y-rh/2+1,w-4,rh-2); x.strokeStyle='rgba(255,214,102,.55)'; x.strokeRect(2.5,y-rh/2+1.5,w-5,rh-3); } x.textAlign='left'; x.font=(mob?'11.5px':'12.5px')+' system-ui'; x.fillStyle=(ts>=q.t1&&ts<=q.t2)?'#ffffff':'#d7deee'; x.fillText(fit(jnEvName(q),pl-14),8,y+4);
     const [q1,q2]=q.k==='JE'?jnJEInt(q):[q.t1,q.t2], x1=X(q1), x2=Math.max(X(q2),x1+4);
     if(q.k==='GTR'){ x.globalAlpha=.3; x.fillStyle=c; x.fillRect(x1,y-6,x2-x1,12); x.globalAlpha=1; x.fillStyle=c; x.fillRect(X(q.tm)-1.5,y-9,3,18); }
-    else if(q.k==='JE'){ x.fillStyle='#4a5370'; x.fillRect(x1,y-6,x2-x1,12); x.strokeStyle=c; x.strokeRect(x1+.5,y-5.5,x2-x1-1,11); } // satellite dans l'ombre : barre sombre
+    else if(q.k==='JE') jeBar(x,X,q,y,12);   // ombre, derrière le disque, contacts observables et cachés
     else { x.globalAlpha=.85; x.fillStyle=c; x.fillRect(x1,y-6,x2-x1,12); x.globalAlpha=1; }
     /* heures de début (avant la barre) et de fin (après), avec le TU ; omises s’il n’y a pas la place (l’infobulle les donne) */
     x.fillStyle='#9aa7c7'; x.font='11px system-ui';
-    const s0=q.k==='JE'?(q.tD!=null?q.fD:q1):q.k==='GTR'?q.t1:(q.f1??q1), s1=q.k==='JE'?(q.tR!=null?q.fR:q2):q.k==='GTR'?q.t2:(q.f2??q2);
+    const s0=q.k==='JE'?q1:q.k==='GTR'?q.t1:(q.f1??q1), s1=q.k==='JE'?q2:q.k==='GTR'?q.t2:(q.f2??q2);
     const ta=fTUp(s0); x.textAlign='right'; if(x1-6-x.measureText(ta).width>pl+4) x.fillText(ta,x1-5,y+4);
-    let tb=q.pt?'':fTUp(s1); if(q.k==='JE'){ const oc=jeOccOf(q); if(q.tR==null) tb=t('derrière Jupiter')+(oc.em?' · '+t('émersion {0}',fTUp(oc.em)):''); else if(q.tD==null&&oc.im) tb+=' · '+t('immersion {0}',fTUp(oc.im)); }
+    let tb=q.pt?'':fTUp(s1);
     x.textAlign='left'; if(tb&&x2+6+x.measureText(tb).width<w-4) x.fillText(tb,x2+5,y+4); });
   const xn=X(ts); x.strokeStyle='#ffd27a'; x.lineWidth=2; x.beginPath(); x.moveTo(xn,3); x.lineTo(xn,h-22); x.stroke(); x.lineWidth=1; }
 function jnKv(ts){ const v=altOf(ts), aa=jupAltAz(ts), d=jDistAU(ts), P=jnPA(ts), dp=dispAt(aa.alt);

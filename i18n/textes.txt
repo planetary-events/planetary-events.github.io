@@ -10670,6 +10670,156 @@ it: Fase e lato notturno visibile, meridiano centrale, zona delle aurore, stagio
 zh: 相位与可见夜侧、中央经线、极光区、火星季节（Ls）及火星方向的天气
 pt: Fase e face noturna visível, meridiano central, zona de auroras, estação marciana (Ls) e tempo na direção de Marte
 
+@ Éclipse puis occultation {0} par Jupiter
+en: Eclipse then occultation {0} by Jupiter
+nl: Verduistering en daarna bedekking {0} door Jupiter
+de: Verfinsterung, dann Bedeckung {0} durch Jupiter
+ja: 木星による{0}の食、続いて掩蔽
+es: Eclipse y luego ocultación {0} por Júpiter
+it: Eclisse poi occultazione {0} da parte di Giove
+zh: 木星食{0}后又掩{0}
+pt: Eclipse e depois ocultação {0} por Júpiter
+
+@ Occultation puis éclipse {0} par Jupiter
+en: Occultation then eclipse {0} by Jupiter
+nl: Bedekking en daarna verduistering {0} door Jupiter
+de: Bedeckung, dann Verfinsterung {0} durch Jupiter
+ja: 木星による{0}の掩蔽、続いて食
+es: Ocultación y luego eclipse {0} por Júpiter
+it: Occultazione poi eclisse {0} da parte di Giove
+zh: 木星掩{0}后又食{0}
+pt: Ocultação e depois eclipse {0} por Júpiter
+
+@ invisible pendant {0}
+en: invisible for {0}
+nl: onzichtbaar gedurende {0}
+de: unsichtbar während {0}
+ja: {0}のあいだ見えない
+es: invisible durante {0}
+it: invisibile per {0}
+zh: 不可见 {0}
+pt: invisível durante {0}
+
+@ Contacts (premier → dernier contact)
+en: Contacts (first → last contact)
+nl: Contacten (eerste → laatste contact)
+de: Kontakte (erster → letzter Kontakt)
+ja: 接触（第一接触 → 最終接触）
+es: Contactos (primer → último contacto)
+it: Contatti (primo → ultimo contatto)
+zh: 接触（初切 → 末切）
+pt: Contactos (primeiro → último contacto)
+
+@ non observable
+en: not observable
+nl: niet waarneembaar
+de: nicht beobachtbar
+ja: 観測不可
+es: no observable
+it: non osservabile
+zh: 不可观测
+pt: não observável
+
+@ Satellite invisible
+en: Satellite invisible
+nl: Maan onzichtbaar
+de: Mond unsichtbar
+ja: 衛星が見えない時間
+es: Satélite invisible
+it: Satellite invisibile
+zh: 卫星不可见
+pt: Satélite invisível
+
+@ entrée dans l’ombre
+en: entry into the shadow
+nl: intrede in de schaduw
+de: Eintritt in den Schatten
+ja: 影への入り
+es: entrada en la sombra
+it: ingresso nell’ombra
+zh: 进入影子
+pt: entrada na sombra
+
+@ passage derrière le disque
+en: passage behind the disk
+nl: doorgang achter de schijf
+de: Durchgang hinter der Scheibe
+ja: 本体の後ろへ
+es: paso detrás del disco
+it: passaggio dietro il disco
+zh: 移到本体后方
+pt: passagem por trás do disco
+
+@ sortie de l’ombre
+en: exit from the shadow
+nl: uittrede uit de schaduw
+de: Austritt aus dem Schatten
+ja: 影からの出
+es: salida de la sombra
+it: uscita dall’ombra
+zh: 离开影子
+pt: saída da sombra
+
+@ réapparition au bord du disque
+en: reappearance at the disk’s limb
+nl: terugkeer aan de rand van de schijf
+de: Wiedererscheinen am Scheibenrand
+ja: 本体の縁から再出現
+es: reaparición en el borde del disco
+it: ricomparsa al bordo del disco
+zh: 从本体边缘重现
+pt: reaparecimento no bordo do disco
+
+@ disparition derrière le disque
+en: disappearance behind the disk
+nl: verdwijning achter de schijf
+de: Verschwinden hinter der Scheibe
+ja: 本体の後ろへ消える
+es: desaparición detrás del disco
+it: scomparsa dietro il disco
+zh: 消失于本体后方
+pt: desaparecimento por trás do disco
+
+@ sortie de derrière le disque
+en: emergence from behind the disk
+nl: tevoorschijn komen achter de schijf
+de: Hervortreten hinter der Scheibe
+ja: 本体の後ろから出る
+es: salida de detrás del disco
+it: uscita da dietro il disco
+zh: 从本体后方出现
+pt: saída de trás do disco
+
+@ éclipse par Jupiter : gris = dans l’ombre, bleu = derrière le disque, ● contact observable, ○ contact caché
+en: eclipse by Jupiter: grey = in the shadow, blue = behind the disk, ● observable contact, ○ hidden contact
+nl: verduistering door Jupiter: grijs = in de schaduw, blauw = achter de schijf, ● waarneembaar contact, ○ verborgen contact
+de: Verfinsterung durch Jupiter: grau = im Schatten, blau = hinter der Scheibe, ● beobachtbarer Kontakt, ○ verborgener Kontakt
+ja: 木星による食：灰色＝影の中、青＝本体の後ろ、●＝観測できる接触、○＝隠れた接触
+es: eclipse por Júpiter: gris = en la sombra, azul = detrás del disco, ● contacto observable, ○ contacto oculto
+it: eclisse da parte di Giove: grigio = nell’ombra, blu = dietro il disco, ● contatto osservabile, ○ contatto nascosto
+zh: 木星食：灰色＝在影子中，蓝色＝在本体后方，●＝可观测的接触，○＝被遮挡的接触
+pt: eclipse por Júpiter: cinzento = na sombra, azul = por trás do disco, ● contacto observável, ○ contacto oculto
+
+@ Éclipse puis occultation de {0} par Saturne
+en: Eclipse then occultation of {0} by Saturn
+nl: Verduistering en daarna bedekking van {0} door Saturnus
+de: Verfinsterung, dann Bedeckung von {0} durch Saturn
+ja: 土星による{0}の食、続いて掩蔽
+es: Eclipse y luego ocultación de {0} por Saturno
+it: Eclisse poi occultazione di {0} da parte di Saturno
+zh: 土星食{0}后又掩{0}
+pt: Eclipse e depois ocultação de {0} por Saturno
+
+@ Occultation puis éclipse de {0} par Saturne
+en: Occultation then eclipse of {0} by Saturn
+nl: Bedekking en daarna verduistering van {0} door Saturnus
+de: Bedeckung, dann Verfinsterung von {0} durch Saturn
+ja: 土星による{0}の掩蔽、続いて食
+es: Ocultación y luego eclipse de {0} por Saturno
+it: Occultazione poi eclisse di {0} da parte di Saturno
+zh: 土星掩{0}后又食{0}
+pt: Ocultação e depois eclipse de {0} por Saturno
+
 [mars]
 
 @ Cibles
