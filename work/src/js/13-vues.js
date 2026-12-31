@@ -39,7 +39,9 @@
   const goSec=(k,noHash)=>{ if(!SEC[k]) return; setOpen(k,true); const y=SEC[k].getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navH'))||0)-4;
     scrollTo({top:Math.max(0,y),behavior:'smooth'}); if(!noHash) history.replaceState(null,'',location.pathname+location.search+'#'+H[k]); };
   window.pevView=goSec;
-  nav.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; if(b.dataset.v==='soir'&&b.id!=='pevSite') document.dispatchEvent(new Event('pevTonight')); goSec(b.dataset.v); });
+  nav.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; if(b.dataset.v==='soir'&&b.id!=='pevSite') document.dispatchEvent(new Event('pevTonight')); goSec(b.dataset.v);
+    /* lieu (en haut à droite) : réglages, paramètres d'observation dépliés et amenés à l'écran */
+    if(b.id==='pevSite'){ try{ const sp=$('sitePanel'); if(sp&&!sp.classList.contains('open')){ sp.classList.add('open'); updMini(); } setTimeout(()=>{ const m=$('siteMini'); if(m) m.scrollIntoView({behavior:'smooth',block:'start'}); },60); }catch(_){} } });
   /* bouton actif : la section en cours de lecture */
   const act=()=>{ const top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navH'))||0)+40; let k='soir';
     for(const v of Object.keys(V)) if(SEC[v].getBoundingClientRect().top<=top) k=v;
