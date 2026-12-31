@@ -87,7 +87,7 @@ tbody tr{cursor:pointer}
 tbody tr:hover{background:#1a2547}
 tr.past{opacity:.5}
 .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
-.t-OC{background:#173a66;color:#a9d1ff}.t-JE{background:#2b3442;color:#d7e0ee}.t-TR{background:#123f3c;color:#9ff0e6}.t-GTR{background:#4a1e16;color:#ffb39c}.t-BA{background:#4a3a28;color:#f5dcc0}.t-OBJ{background:#123a4a;color:#9fe6ff}.t-EC{background:#5a3412;color:#ffd0a3}.t-DT{background:#3d2563;color:#e2c8ff}
+.t-OC{background:#173a66;color:#a9d1ff}.t-JE{background:#2b3442;color:#d7e0ee}.t-JO{background:#24304a;color:#b9c9e6}.t-TR{background:#123f3c;color:#9ff0e6}.t-GTR{background:#4a1e16;color:#ffb39c}.t-BA{background:#4a3a28;color:#f5dcc0}.t-OBJ{background:#123a4a;color:#9fe6ff}.t-EC{background:#5a3412;color:#ffd0a3}.t-DT{background:#3d2563;color:#e2c8ff}
 .v-ok{background:#123d2a;color:#7ff0b0}.v-tw{background:#4a3c0f;color:#ffe39a}.v-day{background:#3b2a2a;color:#ffb3b3}.v-low{background:#2a2f3f;color:#a8b2cc}
 .small{font-size:12.5px;color:var(--mut)}
 .nowrap{white-space:nowrap}

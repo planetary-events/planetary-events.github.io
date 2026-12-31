@@ -60,12 +60,15 @@ function openDetail(e,rangeOverride){
   document.getElementById('rangeSel').value=RANGE; pevRealLab(); document.getElementById('speedSel').value=String(SPEED);
   WIDE=RANGE==='evt'?null:wideWin(e); if(WIDE) prepWide(e);
   document.getElementById('zoomSel').style.display=WIDE?'':'none';
-  const TAGS={OC:t('Occultation'),EC:t('Éclipse'),TR:t('Transit simple'),GTR:t('Grande Tache Rouge'),JE:t('Éclipse par Jupiter')};
+  const TAGS={OC:t('Occultation'),EC:t('Éclipse'),TR:t('Transit simple'),GTR:t('Grande Tache Rouge'),JE:t('Éclipse par Jupiter'),JO:t('Occultation par Jupiter')};
   document.getElementById('dTitle').innerHTML=(e.k==='DT'?'':e.f?`<span class="tag t-${e.f}">${ftag(e.f)}</span> `:`<span class="tag t-${e.k}">${TAGS[e.k]}</span> `)+titleHTML(e);
-  document.getElementById('dSub').innerHTML=(e.k==='JE'?`${fDate(dT1(e))} · ${e.tD?t('disparition {0}',fTU(e.fD)):t('disparition cachée derrière le globe')+(jeOccOf(e).im?' · '+t('immersion au bord {0}',fTU(jeOccOf(e).im)):'')} · ${e.tR?t('réapparition {0}',fTU(e.fR)):t('réapparition cachée derrière le globe')+(jeOccOf(e).em?' · '+t('émersion au bord {0}',fTU(jeOccOf(e).em)):'')}${tzU()}`:MARS?mSub(e):e.k==='GTR'?`${fDate(dT1(e))} · ${t('apparition au bord est {0}',fTU(dT1(e)))} · <b>${t('méridien central {0}',fTU(e.tm))}</b> · ${t('disparition au bord ouest {0}',fTU(dT2(e)))}${tzU()}`:`${fDate(dT1(e))} · ${fRg(dT1(e),dT2(e),' → ')}${tzU()}`)+` · ${t('site : {0}',SITE.name)}`;
+  document.getElementById('dSub').innerHTML=(e.k==='JO'?`${fDate(e.tI)} · ${t('immersion derrière le disque')} ${fTU(e.tI-e.dO*30000)}${e.vI?'':' ('+t('non observable')+')'} · ${t('émersion du disque')} ${fTU(e.tE-e.dO*30000)}${e.vE?'':' ('+t('non observable')+')'}${tzU()}`:e.k==='JE'?`${fDate(dT1(e))} · ${e.tD?t('disparition {0}',fTU(e.fD)):t('disparition cachée derrière le globe')+(jeOccOf(e).im?' · '+t('immersion au bord {0}',fTU(jeOccOf(e).im)):'')} · ${e.tR?t('réapparition {0}',fTU(e.fR)):t('réapparition cachée derrière le globe')+(jeOccOf(e).em?' · '+t('émersion au bord {0}',fTU(jeOccOf(e).em)):'')}${tzU()}`:MARS?mSub(e):e.k==='GTR'?`${fDate(dT1(e))} · ${t('apparition au bord est {0}',fTU(dT1(e)))} · <b>${t('méridien central {0}',fTU(e.tm))}</b> · ${t('disparition au bord ouest {0}',fTU(dT2(e)))}${tzU()}`:`${fDate(dT1(e))} · ${fRg(dT1(e),dT2(e),' → ')}${tzU()}`)+` · ${t('site : {0}',SITE.name)}`;
   const v=e.v;
   let facts=[fact(t('Visibilité depuis {0}',SITE.name),`<span class="tag ${v.c}">${v.t}</span>`)];
   if(e.k==='JE'){ const r=jeFull(e); facts.push(fact(t('Contacts (premier → dernier contact)'),jeFullC(e).map(c=>`${t(c.lab)} : ${fTU(c.t-c.d*30000)} → ${fTU(c.t+c.d*30000)}${c.v?'':' <span class="small">('+t('non observable')+')</span>'}`).join('<br>'))); if(r.k!=='ec') facts.push(fact(t('Satellite invisible'),`${fTU(r.a)} → ${fTU(r.b)} · ${fDur((r.b-r.a)/60000)}`)); }
+  if(e.k==='JO'){ const C=e._je?jeFullC(e._je):[{lab:'immersion derrière le disque',t:e.tI,v:e.vI,d:e.dO},{lab:'émersion du disque',t:e.tE,v:e.vE,d:e.dO}];
+    facts.push(fact(t('Contacts (premier → dernier contact)'),C.map(c=>`${t(c.lab)} : ${fTU(c.t-c.d*30000)} → ${fTU(c.t+c.d*30000)}${c.v?'':' <span class="small">('+t('non observable')+')</span>'}`).join('<br>')));
+    const nt=jvNote(e); if(nt) facts.push(fact(t('Remarque'),nt)); facts.push(fact(t('Source des heures'),t('calcul de la page (théorie E5)'))); }
   if(e.k==='JE'&&false) facts.push(fact(t('Disparition dans l’ombre'),e.tD?`${fTU(e.fD)}`:t('non visible (derrière le globe)')),
     fact(t('Réapparition'),e.tR?`${fTU(e.fR)}`:t('non visible (derrière le globe)')),
     ...(jeOccOf(e).im?[fact(t('Immersion (entrée derrière le disque)'),`${fTU(jeOccOf(e).im)}`)]:[]),
@@ -85,11 +88,11 @@ function openDetail(e,rangeOverride){
   if(WIDE&&RANGE==='seq'){ const s=seqOf(e); facts.push(fact(t('Séquence de la nuit ({0} → {1})',fTU(s.a),fTU(s.b)),s.list.map(q=>`<a href="#" data-open="${lk(q)}">${title(q)}</a> <span class="small">${q.t1===q.t2?fTU(dT1(q)):fRg(dT1(q),dT2(q),'–')}</span>`).join('<br>'))); }
   if(isGlobe(e)){ const [a,b]=winOf(e); e.mut=EV0.filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b);
     if(e.mut.length) facts.push(fact(t('Phénomène mutuel pendant cette période'),e.mut.map(m=>`<a href="#" data-open="${lk(m)}">${title(m)}</a> <span class="small">${fRg(dT1(m),dT2(m),'–')} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span></span>`).join('<br>'))); }
-  if(MARS){} else if(isPlain(e)&&e.k!=='JE'){ const [a,b]=winOf(e); e.objs=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2,self:o===e}));
+  if(MARS){} else if(isPlain(e)&&!isJ(e)){ const [a,b]=winOf(e); e.objs=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2,self:o===e}));
     if(e.k==='TR'){ if(e.nightwin) facts.push(fact(t('Observable de nuit depuis {0}',SITE.name),`${fRg(e.nightwin[0],e.nightwin[1],' → ')}`)); facts.push(fact(t('Diamètre apparent de Jupiter'),nf(2*e.rj,1)+'″')); facts.push(fact(t('Source des heures'),t(e.srcd))); const f5=e5Fact(e); if(f5) facts.push(f5); }
     const oth=e.objs.filter(o=>!o.self); facts.push(fact(e.k==='TR'?t('Autres objets sur le disque'):t('Satellites / ombres sur le disque'),oth.length?oth.map(o=>`${dtObjTxt(o)} <span class="small">${fRg(dT1(o),dT2(o),'–')}</span>`).join('<br>'):t('aucun')));
   }
-  else if(e.k!=='DT'&&e.k!=='JE'){
+  else if(e.k!=='DT'&&!isJ(e)){
     facts.push(fact(t('Chute d’éclat (les deux satellites)'),`${nf(e.df,0)} % <span class="small">· Δm ${nf(e.dm,2)} mag</span>`));
     facts.push(fact(t('Paramètre d’impact'),nf(e.imp,3)));
     facts.push(fact(t('Distance de {0} au centre de Jupiter',NAMES[e.b]),nf(e.dc,1)+'″'));
@@ -119,7 +122,7 @@ function openDetail(e,rangeOverride){
     sl.value=Math.max(0,Math.round((e.t1-5*60000-wa)/60000)); // départ 5 min avant le début du phénomène
     document.getElementById('v1t').textContent=t('Globe de Jupiter (satellites et ombres)');
     document.getElementById('v2t').textContent=t('Chronologie des transits'); document.getElementById('v2t').setAttribute('data-tzt',''); tzTitles();
-    document.getElementById('dNote').innerHTML=(e.k==='JE'?t('Faites glisser le curseur pour voir le satellite s’éteindre ou se rallumer en entrant dans l’ombre de Jupiter ou en en sortant (de 15 min avant à 15 min après). Positions des satellites calculées (méthode simplifiée).'):e.k==='GTR'&&e.f?t('Faites glisser le curseur pour suivre la rotation de Jupiter : {0} apparaît au bord est (gauche) et disparaît au bord ouest (droite). Satellites sur le disque placés par interpolation ; ombres calculées par projection sur le globe.',spotName(e.f)):e.k==='GTR'?t('Faites glisser le curseur pour suivre la rotation de Jupiter, de l’apparition de la GTR au bord est (gauche) à sa disparition au bord ouest (droite). Satellites sur le disque placés par interpolation ; ombres calculées par projection sur le globe.'):e.k==='TR'?t('Faites glisser le curseur pour suivre le transit (de 15 min avant à 15 min après). Satellites placés par interpolation entre l’entrée et la sortie du disque ; ombres calculées par projection sur le globe.'):t('Faites glisser le curseur pour suivre le phénomène (de 15 min avant à 15 min après).'))+' '+t('Les ombres sont en noir, les satellites en couleur, la Grande Tache Rouge en rouge brique (position réglable ci-dessus). Schéma calculé (théorie E5), équateur de Jupiter horizontal, Nord en haut, Ouest à droite.');
+    document.getElementById('dNote').innerHTML=(e.k==='JO'?t('Faites glisser le curseur pour voir le satellite passer derrière le disque de Jupiter puis en ressortir (de 15 min avant à 15 min après). Positions des satellites calculées (méthode simplifiée).'):e.k==='JE'?t('Faites glisser le curseur pour voir le satellite s’éteindre ou se rallumer en entrant dans l’ombre de Jupiter ou en en sortant (de 15 min avant à 15 min après). Positions des satellites calculées (méthode simplifiée).'):e.k==='GTR'&&e.f?t('Faites glisser le curseur pour suivre la rotation de Jupiter : {0} apparaît au bord est (gauche) et disparaît au bord ouest (droite). Satellites sur le disque placés par interpolation ; ombres calculées par projection sur le globe.',spotName(e.f)):e.k==='GTR'?t('Faites glisser le curseur pour suivre la rotation de Jupiter, de l’apparition de la GTR au bord est (gauche) à sa disparition au bord ouest (droite). Satellites sur le disque placés par interpolation ; ombres calculées par projection sur le globe.'):e.k==='TR'?t('Faites glisser le curseur pour suivre le transit (de 15 min avant à 15 min après). Satellites placés par interpolation entre l’entrée et la sortie du disque ; ombres calculées par projection sur le globe.'):t('Faites glisser le curseur pour suivre le phénomène (de 15 min avant à 15 min après).'))+' '+t('Les ombres sont en noir, les satellites en couleur, la Grande Tache Rouge en rouge brique (position réglable ci-dessus). Schéma calculé (théorie E5), équateur de Jupiter horizontal, Nord en haut, Ouest à droite.');
   } else {
     sl.min=-e.half; sl.max=e.half; sl.step='any'; sl.value=Math.max(-e.half,Math.min(e.half,(e.t1-5*60000-e.tm)/60000)); // 5 min avant le début
     curve=[]; for(let m=-e.half;m<=e.half;m+=0.5) curve.push([m,lossAt(e,m)]);
@@ -157,7 +160,7 @@ function mobH(){
 }
 function altAt(e,ts){ return altOf(ts); }
 function winOf(e){ if(WIDE&&e===cur) return WIDE; if(e.k==='DT') return e.frames?[e.fs, e.fs+(e.frames.length-1)*e.fstep]:[e.t1-20*60000,e.t2+20*60000];
-  if(e.k==='TR') return [e.t1-15*60000, e.t2+15*60000]; if(e.k==='GTR'||e.k==='JE') return [e.t1-15*60000, e.t2+15*60000];
+  if(e.k==='TR') return [e.t1-15*60000, e.t2+15*60000]; if(e.k==='GTR'||isJ(e)) return [e.t1-15*60000, e.t2+15*60000];
   return [e.tm-e.half*60000, e.tm+e.half*60000]; }
 function skyCol(s){ return s>-0.8?'#4a5a86': s>-6?'#30406c': s>-12?'#22305a':'#0a1024'; }
 function drawAlt(e,ts,cvId,win,HH){
@@ -228,7 +231,7 @@ function sliderTime(){ const e=cur, m=+sl.value; return (isGlobe(e)||WIDE)? winO
 /* ---------- plage élargie : ±1 h, ±2 h, séquence de phénomènes enchaînés ---------- */
 function seqOf(e){ if(e._seq&&e._seqK===SITE.tz) return e._seq; e._seqK=SITE.tz;
   const A0=nightStartOf(e.tm), B0=A0+DAY, G=45*60000;
-  const pool=(e.gen?GEN.ev:EV).filter(q=>(q.k==='OC'||q.k==='EC'||q.k==='TR'||q.k==='DT'||q.k==='JE')&&q.t2>A0&&q.t1<B0);
+  const pool=(e.gen?GEN.ev:EV).filter(q=>(q.k==='OC'||q.k==='EC'||q.k==='TR'||q.k==='DT'||isJ(q))&&q.t2>A0&&q.t1<B0);
   let a=e.t1,b=e.t2,ch=true; const S=new Set([e]);
   while(ch){ ch=false; for(const q of pool){ if(S.has(q)) continue; if(q.t1<=b+G&&q.t2>=a-G){ S.add(q); a=Math.min(a,q.t1); b=Math.max(b,q.t2); ch=true; } } }
   e._seq={a:Math.max(a,A0),b:Math.min(b,B0),list:[...S].sort((p,q)=>p.t1-q.t1)}; return e._seq; }
@@ -265,9 +268,9 @@ function jeFull(e){ if(e._jf) return e._jf; const s=e.s, hid=ts=>{ const o=moons
   const find=(t0,dir,pred,lim=6*3600000)=>{ let q=t0, n=0; while(n*60000<lim&&!pred(q)){ q+=dir*60000; n++; } if(!pred(q)) return null; let lo=q-dir*60000, hi=q; for(let k=0;k<10;k++){ const m=(lo+hi)/2; if(pred(m)) hi=m; else lo=m; } return Math.round(hi); };
   const dO=durTyp('OC',s), dD=e.dD||durTyp('ÉC',s), dR=e.dR||durTyp('ÉC',s); let r;
   if(e.tD!=null&&e.tR==null){ const im=find(e.tD,1,hid), em=im!=null?find(im,1,q=>!hid(q)):null;
-    r={k:'ecoc',a:e.tD,b:em??im??e.tD,segS:[e.tD,im??e.tD],segD:im!=null?[im,em??im]:null,C:[{lab:'entrée dans l’ombre',t:e.tD,v:1,d:dD},{lab:'passage derrière le disque',t:im,v:0,d:dO},{lab:'sortie de l’ombre',t:null,v:0,d:dR,sx:1},{lab:'réapparition au bord du disque',t:em,v:1,d:dO}]}; }
+    r={k:'ecoc',a:e.tD,b:em??im??e.tD,segS:[e.tD,im??e.tD],segD:im!=null?[im,em??im]:null,C:[{lab:'entrée dans l’ombre',t:e.tD,v:1,d:dD},{lab:'immersion derrière le disque',t:im,v:0,d:dO},{lab:'sortie de l’ombre',t:null,v:0,d:dR,sx:1},{lab:'émersion du disque',t:em,v:1,d:dO}]}; }
   else if(e.tD==null&&e.tR!=null){ const em=find(e.tR,-1,hid), im=em!=null?find(em,-1,q=>!hid(q)):null;
-    r={k:'ocec',a:im??em??e.tR,b:e.tR,segD:em!=null?[im??em,em]:null,segS:[em??e.tR,e.tR],C:[{lab:'disparition derrière le disque',t:im,v:1,d:dO},{lab:'entrée dans l’ombre',t:null,v:0,d:dD,sx:-1},{lab:'sortie de derrière le disque',t:em,v:0,d:dO},{lab:'sortie de l’ombre',t:e.tR,v:1,d:dR}]}; }
+    r={k:'ocec',a:im??em??e.tR,b:e.tR,segD:em!=null?[im??em,em]:null,segS:[em??e.tR,e.tR],C:[{lab:'immersion derrière le disque',t:im,v:1,d:dO},{lab:'entrée dans l’ombre',t:null,v:0,d:dD,sx:-1},{lab:'émersion du disque',t:em,v:0,d:dO},{lab:'sortie de l’ombre',t:e.tR,v:1,d:dR}]}; }
   else r={k:'ec',a:e.tD??e.t1,b:e.tR??e.t2,segS:[e.tD??e.t1,e.tR??e.t2],segD:null,C:[{lab:'entrée dans l’ombre',t:e.tD,v:1,d:dD},{lab:'sortie de l’ombre',t:e.tR,v:1,d:dR}]};
   r.C=r.C.filter(c=>c.t!=null||c.sx); return (e._jf=r); }
 /* contact caché avec l'ombre (le satellite est déjà derrière le disque) : calculé à la demande (lumière du satellite) */
@@ -280,6 +283,48 @@ function jeName(e){ const k=jeFull(e).k; return k==='ecoc'?t('Éclipse puis occu
 function jeBar(x,X,q,y,bh){ const r=jeFull(q), seg=(p,c)=>{ if(!p) return; const a=X(p[0]), b=Math.max(X(p[1]),a+2); x.fillStyle=c; x.fillRect(a,y-bh/2,b-a,bh); };
   seg(r.segS,'#4a5370'); seg(r.segD,'#7f9cc9');
   const rr=Math.max(2.5,bh*0.36); for(const c of jeFullC(q)){ const xx=X(c.t); x.beginPath(); x.arc(xx,y,rr,0,7); if(c.v){ x.fillStyle='#ffffff'; x.fill(); } else { x.fillStyle='#0b1024'; x.fill(); x.strokeStyle='#9aa7c7'; x.lineWidth=1.2; x.stroke(); x.lineWidth=1; } } }
+/* ---------- occultations par Jupiter (calcul de la page : centre du satellite derrière le limbe) ---------- */
+const JOV=[0,1.0,0.8,0.65,0.5];   /* borne de la vitesse apparente en x de chaque satellite (rayons de Jupiter par heure) : pas adaptatif loin du disque */
+function joHid(s,ts){ const o=moonsLow(ts)[s-1]; return o.z>0&&o.x*o.x+(o.y*FLAT)**2<1; }
+function joScan(a,b){ const out=[], A=a-12*3600000, B=b+12*3600000;
+  const hidO=o=>o.z>0&&o.x*o.x+(o.y*FLAT)**2<1;
+  for(let s=1;s<=4;s++){ let q=A, o=moonsLow(q)[s-1], prev=hidO(o), tI=null;
+    while(q<B){ const far=Math.abs(o.x)-1.1, st=far>0?Math.max(300000,far/JOV[s]*3600000):300000, n=q+st, on=moonsLow(n)[s-1], h=hidO(on); o=on;
+      if(h!==prev){ let lo=q, hi=n; for(let k=0;k<14;k++){ const m=(lo+hi)/2; if(joHid(s,m)===h) hi=m; else lo=m; } const tc=Math.round(hi/1000)*1000;
+        if(h) tI=tc; else if(tI!=null){ if(tc>=a&&tI<b) out.push([s,tI,tc]); tI=null; } }
+      prev=h; q=n; } }
+  return out.sort((x,y)=>x[1]-y[1]); }
+/* événements « occultation par Jupiter » : tD / tR = immersion / émersion quand elles sont observables (satellite éclairé), null quand le satellite est dans l'ombre */
+function joEvents(a,b,extra){ const L=[];
+  for(const [s,tI,tE] of joScan(a,b)){ const lit=ts=>{ try{ return satLight(s,ts)>0.5; }catch(_){ return true; } }, vI=lit(tI-60000)?1:0, vE=lit(tE+60000)?1:0; if(!vI&&!vE) continue;   /* entièrement dans l'ombre : rien à observer */
+    const dO=durTyp('OC',s); L.push(Object.assign({k:'JO',s,tI,tE,vI,vE,dO,tD:vI?tI:null,tR:vE?tE:null,t1:tI,t2:tE,f1:tI,f2:tE,tm:(tI+tE)/2,dur:(tE-tI)/60000},extra||{})); }
+  return L; }
+/* éclipse et occultation qui s'enchaînent sans que le satellite réapparaisse entre les deux */
+function joPair(L){ const JO=L.filter(e=>e.k==='JO'); for(const o of JO) o._je=null;
+  for(const e of L){ if(e.k!=='JE') continue; e._jo=null; let p=null;
+    if(e.tD!=null&&e.tR==null) p=JO.filter(o=>o.s===e.s&&!o.vI&&o.tI>=e.tD-60000&&o.tI<e.tD+10*3600000).sort((x,y)=>x.tI-y.tI)[0];
+    else if(e.tD==null&&e.tR!=null) p=JO.filter(o=>o.s===e.s&&!o.vE&&o.tE<=e.tR+60000&&o.tE>e.tR-10*3600000).sort((x,y)=>y.tE-x.tE)[0];
+    if(p){ e._jo=p; p._je=e; } } }
+/* liste et calendrier : la ligne réunie seulement quand les deux cases sont cochées ; sinon chaque phénomène avec ses vrais instants */
+function jeComb(){ try{ return F.types.has('JE')&&F.types.has('JO'); }catch(_){ return true; } }
+function jeSolo(e){ if(e._js) return e._js; const C=jeFullC(e), g=l=>(C.find(c=>c.lab===l)||{}).t, r=jeFull(e);
+  return (e._js={a:e.tD??g('entrée dans l’ombre')??r.a, b:e.tR??g('sortie de l’ombre')??r.b, va:e.tD!=null?1:0, vb:e.tR!=null?1:0}); }
+function jv(e){ if(e.k==='JO') return {a:e.tI,b:e.tE,va:e.vI,vb:e.vE};
+  const r=jeFull(e); if(r.k==='ec'||jeComb()) return {a:r.a,b:r.b,va:1,vb:1,comb:r.k!=='ec'}; return jeSolo(e); }
+function jvName(e){ if(e.k==='JO') return t('Occultation {0} par Jupiter',NAMES_DE[e.s]); return jeComb()?jeName(e):t('Éclipse {0} par Jupiter',NAMES_DE[e.s]); }
+/* instant où le satellite entre dans l'ombre ou en sort, cherché depuis t0 (dir −1 : en arrière) */
+function litEdge(s,t0,dir){ const lit=ts=>satLight(s,ts)>0.5; let q=t0, n=0; while(n<720&&!lit(q)){ q+=dir*60000; n++; } return n<720?q:null; }
+/* contact masqué par l'autre phénomène : court commentaire */
+function jvNote(e){ const v=jv(e), N=NAMES[e.s]; if(v.comb||(v.va&&v.vb)) return '';
+  try{ if(e.k==='JE'){ const o=e._jo; if(!v.vb){ const im=o?o.tI:null; return im?t('fin cachée : {0} derrière le disque dès {1}',N,fTUp(im)):t('fin cachée : satellite derrière le disque'); }
+      const em=o?o.tE:null; return em?t('début caché : {0} derrière le disque jusqu’à {1}',N,fTUp(em)):t('début caché : satellite derrière le disque'); }
+    const je=e._je; if(!v.va){ const tS=je&&je.tD!=null?je.tD:litEdge(e.s,e.tI,-1); return tS?t('début caché : {0} déjà dans l’ombre depuis {1}',N,fTUp(tS)):t('début caché : satellite dans l’ombre'); }
+    const tS=je&&je.tR!=null?je.tR:litEdge(e.s,e.tE,1); return tS?t('fin cachée : {0} encore dans l’ombre jusqu’à {1}',N,fTUp(tS)):t('fin cachée : satellite dans l’ombre'); }catch(_){ return ''; } }
+/* heures d'une ligne JE / JO : contact masqué entre parenthèses */
+function jvRg(e){ const v=jv(e), P=(ts,ok)=>ok?fTime(ts):'('+fTime(ts)+')'; return P(v.a,v.va)+' → '+P(v.b,v.vb)+uR(v.a,v.b,' → '); }
+/* barre d'une occultation seule (événements de la nuit) : derrière le disque, contacts observables (pleins) ou cachés (creux) */
+function joBar(x,X,q,y,bh){ const a=X(q.tI), b=Math.max(X(q.tE),a+2); x.fillStyle='#7f9cc9'; x.fillRect(a,y-bh/2,b-a,bh);
+  const rr=Math.max(2.5,bh*0.36); for(const [ts,v] of [[q.tI,q.vI],[q.tE,q.vE]]){ x.beginPath(); x.arc(X(ts),y,rr,0,7); if(v){ x.fillStyle='#ffffff'; x.fill(); } else { x.fillStyle='#0b1024'; x.fill(); x.strokeStyle='#9aa6bd'; x.lineWidth=1.2; x.stroke(); } } }
 function prepWide(e){
   const [a,b]=WIDE; WOBJS=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2}));
   WMUT=EV0.filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b); WJE=D.je.filter(r=>{ const [p,q]=jeInt(r); return q>a&&p<b; });

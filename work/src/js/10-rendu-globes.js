@@ -189,7 +189,7 @@ function drawSystem(c,S,inv,H){
 }
 function drawTimeline(e,ts){
   if(WIDE) return drawTimelineW(e,ts);
-  if(e.k==='JE'&&!e.objs){ const [a,b]=winOf(e); e.objs=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2})); }
+  if(isJ(e)&&!e.objs){ const [a,b]=winOf(e); e.objs=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2})); }
   const mut=e.mut||[];
   const nR=Math.max(1,e.objs.length+mut.length), {x,w,h}=fitCanvas(cv2,MHc?MHc.c2:Math.max(110,40+nR*26));
   const rh=MHc?Math.max(11,Math.min(26,(h-30)/nR)):26, bh=Math.min(14,rh-2), y0=MHc?5:14, fs=MHc&&rh<18?10.5:12;
@@ -198,7 +198,7 @@ function drawTimeline(e,ts){
   const X=t=>pl+(t-a)/(b-a)*(w-pl-pr);
   x.fillStyle=e.k==='TR'?'rgba(79,209,197,.14)':e.k==='GTR'?'rgba(224,122,95,.14)':'rgba(197,140,255,.16)'; x.fillRect(X(e.t1),4,X(e.t2)-X(e.t1),h-26);
   if(e.k==='GTR'){ x.fillStyle='rgba(224,122,95,.22)'; x.fillRect(X(e.tm-3600000),4,X(e.tm+3600000)-X(e.tm-3600000),h-26); }
-  if(e.k==='JE'){ for(const [tt,lab] of [[e.tD,t('disparition')],[e.tR,t('réapparition')]]){ if(!tt) continue; x.strokeStyle='#cfd8e3'; x.setLineDash([4,3]); x.beginPath(); x.moveTo(X(tt),4); x.lineTo(X(tt),h-22); x.stroke(); x.setLineDash([]); x.fillStyle='#d7e0ee'; x.font='bold 11px system-ui'; x.textAlign='center'; x.fillText(lab,X(tt),h-24); } }
+  if(isJ(e)){ for(const [tt,lab] of (e.k==='JO'?[[e.tI,t('immersion')],[e.tE,t('émersion')]]:[[e.tD,t('disparition')],[e.tR,t('réapparition')]])){ if(!tt) continue; x.strokeStyle='#cfd8e3'; x.setLineDash([4,3]); x.beginPath(); x.moveTo(X(tt),4); x.lineTo(X(tt),h-22); x.stroke(); x.setLineDash([]); x.fillStyle='#d7e0ee'; x.font='bold 11px system-ui'; x.textAlign='center'; x.fillText(lab,X(tt),h-24); } }
   if(GRS.show){ const seen=new Set(); for(const q of [a,(a+b)/2,b]){ const tr=grsTransit(q), k=Math.round(tr/60000); if(tr<a||tr>b||seen.has(k)) continue; seen.add(k);
     x.strokeStyle='#e07a5f'; x.setLineDash([4,3]); x.beginPath(); x.moveTo(X(tr),4); x.lineTo(X(tr),h-22); x.stroke(); x.setLineDash([]);
     x.fillStyle='#ffb39c'; x.font='bold 11px system-ui'; x.textAlign='center'; x.fillText(t('GTR'),X(tr),h-24); } }
@@ -585,7 +585,7 @@ function jnGen(A){ if(GEN.A===A) return;
         GEN.je.push(jeAdd(s,tD,tR,[r[3],r[4]]));
         GEN.ev.push(setFC({id:'g'+GEN.ev.length,k:'JE',s,tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'IMCCE',srcd:sd,gen:1},r[3],r[4])); }
       for(const e of dtFromTR(GEN.ev,o=>Object.assign(o,{id:'g'+GEN.ev.length,gen:1}))){ e.id='g'+GEN.ev.length; GEN.ev.push(e); }
-      jnGenSpots(A); return; } }
+      genJO(A); jnGenSpots(A); return; } }
   const a=A-12*3600000, b=A+DAY+12*3600000, st=120000, inD=(x,y)=>x*x+(y*FLAT)**2<1;
   const stOf=q=>{ const E=e5Sat(q), S=e5Sat(q+SHDT(q),1); return E.map((p,i)=>{ const z=S[i]; return [p[2]<0&&inD(p[0],p[1]), z[2]<0&&inD(z[0],z[1]), p[2]>0&&inD(p[0],p[1]), z[2]>0&&inD(z[0],z[1])]; }); };
   const edge=(q0,q1,i,k)=>{ const v0=stOf(q0)[i][k]; for(let n=0;n<7;n++){ const m=(q0+q1)/2; if(stOf(m)[i][k]===v0) q0=m; else q1=m; } return Math.round((q0+q1)/2/1000)*1000; };
@@ -599,7 +599,9 @@ function jnGen(A){ if(GEN.A===A) return;
     for(const [e1,e2] of IV[i][3]){ if(e2<A||e1>A+DAY) continue; const tD=hidAt(i,e1-60000)?null:e1, tR=hidAt(i,e2+60000)?null:e2; if(tD==null&&tR==null) continue;
       GEN.je.push(jeAdd(s,tD,tR,[])); const t1=tD??tR, t2=tR??tD;
       GEN.ev.push(setFC({id:'g'+GEN.ev.length,k:'JE',s,tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'calc',srcd:t('calcul de la page (théorie E5)'),gen:1})); } }
-  jnGenSpots(A); }
+  genJO(A); jnGenSpots(A); }
+/* occultations par Jupiter d'une nuit calculée (hors saison intégrée) */
+function genJO(A){ for(const e of joEvents(A-6*3600000,A+DAY,{src:'calc',srcd:'calcul de la page (théorie E5)',gen:1})){ e.id='g'+GEN.ev.length; GEN.ev.push(e); } joPair(GEN.ev); }
 function jnGenSpots(A){
   const hw=90/870.27*DAY, spots=[[null,grsL]].concat(SPOTS.BA&&A>=BA_FROM?[['BA',ts=>spotLon('BA',ts)]]:[]);
   for(const [f,L] of spots){ let q=A; while(q<A+DAY){ let tr=q+(((L(q)-cmII(q))%360+360)%360)/870.27*DAY; tr+=wrap180(L(tr)-cmII(tr))/870.27*DAY; tr+=wrap180(L(tr)-cmII(tr))/870.27*DAY;
@@ -682,7 +684,7 @@ function drawGlobePlain(e,ts){
   const H=MHc?MHc.c1:Math.min(380,Math.max(250,cv1.clientWidth*0.62));
   const {x,w,h}=fitCanvas(cv1,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   const ML=moonsLow(ts);
-  const ext=e.k==='JE'?Math.max(2.6,Math.abs(ML[e.s-1].x)+0.9):2.6; const R=Math.min(w/2/ext, h/2/1.45); const cx=w/2, cy=h/2;
+  const ext=isJ(e)?Math.max(2.6,Math.abs(ML[e.s-1].x)+0.9):2.6; const R=Math.min(w/2/ext, h/2/1.45); const cx=w/2, cy=h/2;
   zmApply(x,w,h,cx,cy,R,jTarget(e,ts));
   /* tous les satellites, pas seulement ceux du phénomène : ceux de derrière avant le globe (sortie d’occultation progressive), les autres après */
   const LBK=[]; zOrd(ML).forEach(([o,i])=>{ const s=i+1; if(o.z>0){ const P=satXY(s,ts,o); o={...o,x:P[0],y:P[1]}; } if(o.z<=0||(Math.abs(o.x)>ext&&(ZS>=1&&!(ZM.u||ZM.v)))||Math.hypot(o.x,o.y*FLAT)<1-RKM[s]/RJ*1.1) return; const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R), l=satLight(s,ts);
@@ -692,7 +694,7 @@ function drawGlobePlain(e,ts){
       let dark=false; if(e.k==='JE'&&s===e.s){ dark = (e.tD&&e.tR)? (ts>=e.tD&&ts<=e.tR) : e.tD? ts>=e.tD : ts<=e.tR; }
       const X=cx+o.x*R, Y=cy-o.y*R, r=Math.max(2.5/ZS,RKM[s]/RJ*R); satBody(x,X,Y,r,s,satLight(s,ts));
       if(dark){ x.strokeStyle='rgba(207,216,227,.6)'; x.lineWidth=1/ZS; x.setLineDash([2/ZS,2/ZS]); x.beginPath(); x.arc(X,Y,r+2/ZS,0,7); x.stroke(); x.setLineDash([]); x.lineWidth=1; }
-      label(x,NAMES[s]+(dark?' '+t('(dans l’ombre)'):''),X,Y-r-6/ZS,e.k==='JE'&&s===e.s?SCOL[s]:'#c9d2ea',(e.k==='JE'&&s===e.s?'bold ':'')+'12px system-ui'); }); }
+      label(x,NAMES[s]+(dark?' '+t('(dans l’ombre)'):''),X,Y-r-6/ZS,isJ(e)&&s===e.s?SCOL[s]:'#c9d2ea',(isJ(e)&&s===e.s?'bold ':'')+'12px system-ui'); }); }
   const near=TRL.filter(o=>o.t1-25*60000<=ts && ts<=o.t2+25*60000);
   drawShadows(x,cx,cy,R,ts);
   near.filter(o=>!o.sh).sort((p,q)=>ML[q.s-1].z-ML[p.s-1].z).forEach(o=>{ const [px,py]=satXY(o.s,ts,ML[o.s-1]); if(Math.abs(px)>2.5&&(ZS>=1&&!(ZM.u||ZM.v))) return; const X=cx+px*R, Y=cy-py*R, r=Math.max(2.5/ZS,RKM[o.s]/RJ*R);

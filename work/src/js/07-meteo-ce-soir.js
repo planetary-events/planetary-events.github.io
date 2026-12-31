@@ -337,7 +337,7 @@ function renderWx(loading){
     const far=n>=10?2:n>=5?1:0, farTxt=far?`<div class="small wxfar${far}">⚠ ${far===2?t('très incertain (> 10 jours)'):t('tendance (> 5 jours)')}</div>`:'';
     /* calendrier unique : phénomènes de la nuit (Jupiter) pendant la fenêtre d'observation, sous la météo */
     let evTxt=''; try{ if(!(typeof MARS!=='undefined'&&MARS)&&typeof jnEVs==='function'){ const ow2=obsWin({tm:A+DAY/2}), tk=q=>q.k==='GTR'?q.tm:q.t1;
-      const L=ow2?jnEVs(A).filter(q=>q.k!=='NIGHT'&&tk(q)>=ow2[0]&&tk(q)<=ow2[1]).sort((p,q)=>tk(p)-tk(q)):[];
+      const L=ow2?jnEVs(A).filter(q=>q.k!=='NIGHT'&&!(q.k==='JO'&&q._je)&&!q._part&&tk(q)>=ow2[0]&&tk(q)<=ow2[1]).sort((p,q)=>tk(p)-tk(q)):[];
       evTxt=`<div class="small wxev">🔭 `+(L.length?`<b>${t('{0} phénomène(s) observable(s)',L.length)}</b>`+L.slice(0,3).map(q=>`<br>${fTime(tk(q))} ${jnEvName(q)}`).join('')+(L.length>3?'<br>…':''):`<span class="dim">${t('aucun phénomène observable')}</span>`)+`</div>`; } }catch(_){}
     cards.push(`<div class="wxcard${A===tonA()?' wxSel':''}${far?' far'+far:''}" data-night="${A}" title="${t('Afficher cette nuit')}"><div class="wxh">${fDay(d1)} → ${fDay(d2)}</div>${farTxt}${body}${evTxt}</div>`); }
   const age=Math.round((Date.now()-WXM[WXMOD].ft)/60000), p3=WXM[WXMOD].p300||(cmp&&WXM[CE]&&WXM[CE].p300);

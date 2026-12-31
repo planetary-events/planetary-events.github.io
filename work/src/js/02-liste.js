@@ -56,14 +56,19 @@ function computeShown(){
   if(F.vis==='night') for(const e of EV){ if((e.k==='OC'||e.k==='EC') && !set.has(e) && e.v.twil && !e.v.night && pass(e,true)){ e.tw=true; S.push(e); } }
   return S;
 }
+/* éclipse puis occultation réunies : la ligne est observable si l'une des deux parties l'est (souvent seule l'émersion se voit) */
+function evV(e){ if(e.k==='JE'&&e._jo&&e._jo.v&&jeComb()){ const r=v=>v.night?3:v.twil?2:v.up?1:0; return r(e._jo.v)>r(e.v)?e._jo.v:e.v; } return e.v; }
 function pass(e,noVis){
   if(!F.types.has(e.k==='GTR'?(isObj(e.f)?'OBJ':(e.f||'GTR')):e.k)) return false;   // un seul filtre pour tous les objets personnalisés
   if(e.k==='DT' && !e.cats.some(c=>F.dt.has(c))) return false;
+  if(e.k==='JO' && e._je && jeComb()) return false;
+  if(e.comb || e._part){ const both=F.types.has('SE')&&F.types.has('SO'); if(e.comb?!both:both) return false; }   // Saturne : éclipse puis occultation réunies seulement quand les deux cases sont cochées   // déjà dans la ligne « éclipse puis occultation » (les deux cases cochées)
   for(const s of sats(e)) if(F_SATS.includes(s)&&!F.sats.has(s)) return false;   // Saturne : Japet sans case, toujours listé
   if(!noVis&&!(MARS&&e.f==='KEY')&&e.k!=='DR'){   // dates remarquables (Saturne) : un état ou un instant, pas un phénomène à observer à son heure → jamais écartées par la visibilité
-  if(F.vis==='night' && !e.v.night) return false;
-  if(F.vis==='up' && !e.v.up) return false;
-  if(F.vis==='twil' && !e.v.twil) return false; }
+  const V=evV(e);
+  if(F.vis==='night' && !V.night) return false;
+  if(F.vis==='up' && !V.up) return false;
+  if(F.vis==='twil' && !V.twil) return false; }
   if(FOCUS){ if(e.t2<FOCUS.a||e.t1>FOCUS.b) return false; }
   else {
     if(F.future && futOn() && e.t2<NOW) return false;   /* « à venir » seulement quand le calendrier affiché contient aujourd'hui */
@@ -102,16 +107,16 @@ function renderTable(){ try{ updMini(); }catch(_){}
   document.getElementById('sortSel').value=sortKey; document.getElementById('sortDirB').textContent=sortDir>0?'▲':'▼';
   document.getElementById('sortInfo').style.display=(sortKey!=='t1'||sortDir!==1)?'':'none';
   const rows=shown.map(e=>{
-    const tag=e.f?`<span class="tag t-${e.f}">${ftag(e.f)}</span>`:`<span class="tag t-${e.k}">${t(({OC:'Occultation',EC:'Éclipse',DT:'Double transit',TR:e.sat&&e.sh?'Ombre':'Transit',GTR:'GTR',JE:'Éclipse par Jupiter',SE:'Éclipse par Saturne',SO:'Occultation par Saturne',AN:'Anneaux',DR:'Date remarquable'})[e.k]||e.k)}</span>`;
+    const tag=e.f?`<span class="tag t-${e.f}">${ftag(e.f)}</span>`:`<span class="tag t-${e.k}">${t(({OC:'Occultation',EC:'Éclipse',DT:'Double transit',TR:e.sat&&e.sh?'Ombre':'Transit',GTR:'GTR',JE:'Éclipse par Jupiter',JO:'Occultation par Jupiter',SE:'Éclipse par Saturne',SO:'Occultation par Saturne',AN:'Anneaux',DR:'Date remarquable'})[e.k]||e.k)}</span>`;
     const dist = e.dc===undefined?'—':`${t('{0} du centre',nf(e.dc,0)+'″')}<br><span class="small">${e.hidp?t('partiellement masqué par Jupiter'):e.dl<0?nf(e.dl,0)+'″ · '+t('devant le disque'):t('à {0} du bord',nf(e.dl,0)+'″')}</span>`;
     return `<tr data-id="${e.id}" class="${e.t2<NOW?'past':''}${e.tw?' tw':''}">
-      <td class="c-main nowrap"><b>${fDate(dT1(e))}</b><br>${dT1(e)===dT2(e)?t('à {0}',fTime(dT1(e)))+uT(dT1(e)):fRg(dT1(e),dT2(e))}</td>
+      <td class="c-main nowrap"><b>${fDate(dT1(e))}</b><br>${isJ(e)?jvRg(e):dT1(e)===dT2(e)?t('à {0}',fTime(dT1(e)))+uT(dT1(e)):fRg(dT1(e),dT2(e))}</td>
       <td>${tag} ${titleHTML(e)}${(e.mutIn&&e.mutIn.length)?`<div class="mutin">${e.mutIn.map(m=>`+ <span class="tag t-${m.k}">${m.k==='OC'?t('Occultation'):t('Éclipse')}</span> <a href="#" data-open="${lk(m)}">${title(m)}</a> ${fTime(dT1(m))}–${fTime(dT2(m))} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span>`).join('<br>')}</div>`:''}${e.hidp?`<div class="mutin twnote">⚠ ${hidTxt(e)}</div>`:''}${e.tw?`<div class="mutin twnote">${t('au crépuscule nautique : hors du filtre « de nuit », affiché à titre indicatif')}</div>`:''}${e.inDT?`<div class="mutin">${t('pendant un {0}',`<a href="#" data-open="${e.inDT.id}">${t('double transit')}</a>`)}</div>`:''}${e.k!=='GTR'&&seqWorth(e)?`<div class="mutin"><a href="#" data-seq="${e.id}">▶ ${t('séquence de la nuit')}</a></div>`:''}</td>
-      <td data-l="${t('Durée')}" class="nowrap">${e.k==='JE'?fDur((dT2(e)-dT1(e))/60000):e.dur?fDur(e.dur):'—'}</td>
+      <td data-l="${t('Durée')}" class="nowrap">${isJ(e)?fDur((dT2(e)-dT1(e))/60000):e.dur?fDur(e.dur):'—'}</td>
       <td data-l="${t('Chute d’éclat')}">${e.df===undefined?'—':nf(e.df,0)+' %'+(e.dm!==undefined?`<div class="small">Δm ${nf(e.dm,2)}</div>`:'')}</td>
       <td data-l="${t('Impact')}">${e.imp===undefined?'—':nf(e.imp,2)}</td>
       <td data-l="${t('Distance à Jupiter')}">${dist}</td>
-      <td data-l="${t('Visibilité')}"><span class="tag ${e.v.c}">${e.v.t}</span><div class="small">${t('Jupiter {0}° · Soleil {1}°',nf(e.jup[1],0),nf(e.sun[1],0))}</div></td>
+      <td data-l="${t('Visibilité')}"><span class="tag ${evV(e).c}">${evV(e).t}</span><div class="small">${t('Jupiter {0}° · Soleil {1}°',nf((evV(e)===e.v?e:e._jo).jup[1],0),nf((evV(e)===e.v?e:e._jo).sun[1],0))}</div></td>
       <td data-l="${t('Source')}" class="nowrap"><span class="small">${srcCell(e)}</span></td></tr>`;
   });
   const tb=document.querySelector('#tbl tbody');

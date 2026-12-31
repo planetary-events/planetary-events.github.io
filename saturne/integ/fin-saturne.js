@@ -501,14 +501,14 @@ function sjEvents(A){ const P=sjP(A), a=A-12*3600000, b=A+DAY+12*3600000, L=P?sj
 function sjEvList(P,a,b,pre,lab){ const S=P.S, q=x=>S.T0+x*100, L=[], push=e=>{ if(e.s===7||e.s2===7) return; if(e.t2>=a&&e.t1<b){ e.id=pre?pre+L.length:L.length; e.sat=1; e.gen=1; e.dur=(e.t2-e.t1)/60000; e.src='IMCCE'; e.srcd=t('IMCCE (phénomènes des satellites)'); if(lab) e.cs=lab; L.push(e); } };
   for(const [sh,s,c1,c2,d1,d2] of S.tr) push({k:'TR',sh,s,t1:q(c1),t2:q(c2),f1:q(c1)-d1*30000,f2:q(c2)+d2*30000,tm:(q(c1)+q(c2))/2,nm:T(sh?'Ombre de {0}':'Transit de {0}',SN(s))});
   /* éclipse ou occultation par Saturne : début et fin quand les deux se voient ; sinon (le satellite passe de l'ombre derrière le globe, ou l'inverse) un seul instant */
-  for(const [k,arr,nm,n1,n2] of [['SE',S.je,'Éclipse de {0} par Saturne','{0} : début d’éclipse par Saturne','{0} : fin d’éclipse par Saturne'],['SO',S.oc,'Occultation de {0} par Saturne','{0} : début d’occultation par Saturne','{0} : fin d’occultation par Saturne']]) for(const [s,cD,cR,dD,dR] of arr){
+  for(const [k,arr,nm,n1,n2] of [['SE',S.je,'Éclipse de {0} par Saturne','{0} : début d’éclipse par Saturne','{0} : fin d’éclipse par Saturne'],['SO',S.oc,'Occultation de {0} par Saturne','{0} : immersion derrière Saturne','{0} : émersion de Saturne']]) for(const [s,cD,cR,dD,dR] of arr){
     const tD=cD!=null?q(cD)-dD*30000:null, tR=cR!=null?q(cR)+dR*30000:null, t1=tD??tR, t2=tR??tD; push({k,s,tD,tR,t1,t2,f1:t1,f2:t2,tm:(t1+t2)/2,pt:tD==null||tR==null,nm:T(tD!=null&&tR!=null?nm:tD!=null?n1:n2,SN(s))}); }
-  /* éclipse et occultation par Saturne qui s'enchaînent (le satellite passe de l'ombre derrière le globe, ou l'inverse) : une seule ligne,
-     du contact observable de début à celui de fin (les deux contacts intermédiaires se produisent alors que le satellite est déjà invisible) */
-  { const rm=new Set(); for(const [k1,k2,nm] of [['SE','SO','Éclipse puis occultation de {0} par Saturne'],['SO','SE','Occultation puis éclipse de {0} par Saturne']]) for(const e of L){ if(e.k!==k1||rm.has(e)||e.tD==null||e.tR!=null) continue;
-      let best=null; for(const o of L){ if(o.k!==k2||o.s!==e.s||rm.has(o)||o.tR==null||o.tD!=null||o.tR<=e.tD||o.tR-e.tD>16*3600000) continue; if(!best||o.tR<best.tR) best=o; }
-      if(best){ rm.add(best); e.tR=null; e.t2=best.tR; e.f2=best.f2; e.tR2=best.tR; e.pt=false; e.tm=(e.t1+e.t2)/2; e.dur=(e.t2-e.t1)/60000; e.comb=k1+k2; e.nm=T(nm,SN(e.s)); } }
-    if(rm.size){ for(let i=L.length-1;i>=0;i--) if(rm.has(L[i])) L.splice(i,1); L.forEach((e,i)=>{ e.id=pre?pre+i:i; }); } }
+  /* éclipse et occultation par Saturne qui s'enchaînent (le satellite passe de l'ombre derrière le globe, ou l'inverse) : une ligne réunie,
+     du contact observable de début à celui de fin, montrée seulement quand les deux cases sont cochées ; sinon les deux phénomènes séparés */
+  { const add=[]; for(const [k1,k2,nm] of [['SE','SO','Éclipse puis occultation de {0} par Saturne'],['SO','SE','Occultation puis éclipse de {0} par Saturne']]) for(const e of L){ if(e.k!==k1||e._part||e.tD==null||e.tR!=null) continue;
+      let best=null; for(const o of L){ if(o.k!==k2||o.s!==e.s||o._part||o.tR==null||o.tD!=null||o.tR<=e.tD||o.tR-e.tD>16*3600000) continue; if(!best||o.tR<best.tR) best=o; }
+      if(best){ e._part=best._part=1; const c=Object.assign({},e,{_part:0,tR:null,t2:best.tR,f2:best.f2,tR2:best.tR,pt:false,comb:k1+k2}); c.tm=(c.t1+c.t2)/2; c.dur=(c.t2-c.t1)/60000; c.nm=T(nm,SN(e.s)); add.push(c); } }
+    for(const c of add){ c.id=pre?pre+L.length:L.length; L.push(c); } }
   for(const [ty,s1,s2,t1,t2,tm,dr] of S.mu) push({k:ty.slice(0,2)==='OC'?'OC':'EC',s:s1,s2,a:s1,b:s2,t1:q(t1),t2:q(t2),tm:q(tm),dr,df:dr==null?undefined:dr,nm:muTxt(ty,s1,s2,dr)});
   for(const [ty,s1,t1,t2] of (S.rg||[])) push({k:'AN',ty,s:s1,t1:q(t1),t2:q(t2),tm:(q(t1)+q(t2))/2,nm:T(RGC[ty],SN(s1))});
   for(const [dk,tt,v] of (S.dr||[])) push({k:'DR',dk,s:0,pt:true,t1:q(tt),t2:q(tt),tm:q(tt),nm:T(DRL[dk],nfS(Math.abs(v),1))});

@@ -157,7 +157,7 @@ function altOf(ts){ const g=gmst(ts)+SITE.lon, sl=Math.sin(SITE.lat*RD), cl=Math
 /* ---------- visibilité ---------- */
 function visOf(e){
   const s=e.sun[1], j=e.jup[1];
-  if(e.k==='DT'||e.k==='TR'||e.k==='GTR'||e.k==='JE'){
+  if(e.k==='DT'||e.k==='TR'||e.k==='GTR'||e.k==='JE'||e.k==='JO'){
     if(e.nightfrac>=0.999) return {c:'v-ok',t:t('De nuit'),night:true,up:true};
     if(e.nightfrac>0) return {c:'v-ok',t:t('En partie de nuit ({0} %)',Math.round(e.nightfrac*100)),night:true,up:true};
   }
@@ -185,7 +185,7 @@ function visEv(e){ { const altOf=altLin(e.t1,e.t2);
     // phénomène mutuel dont le maximum n'est pas observable mais dont une partie l'est : on le signale « en partie de nuit »
     if((e.k==='OC'||e.k==='EC')&&!e.v.night&&e.nightfrac>0) e.v={c:'v-ok',t:t('En partie de nuit ({0} %)',Math.max(1,Math.round(e.nightfrac*100))),night:true,up:true};
     e.vis=e.v.night?2:(e.v.up?1:0);
-    if(e.k==='DT'||e.k==='TR'||e.k==='GTR'||e.k==='JE'){ let tw=e.v.night; if(!tw) for(let t=e.t1;t<=e.t2;t+=300000){ const v=altOf(t); if(v.s<-6&&v.j>JMIN){ tw=true; break; } } e.v.twil=tw; }
+    if(e.k==='DT'||e.k==='TR'||e.k==='GTR'||e.k==='JE'||e.k==='JO'){ let tw=e.v.night; if(!tw) for(let t=e.t1;t<=e.t2;t+=300000){ const v=altOf(t); if(v.s<-6&&v.j>JMIN){ tw=true; break; } } e.v.twil=tw; }
     else e.v.twil = e.v.night || (e.sun[1]<-6 && e.jup[1]>JMIN);
   }
 }
@@ -219,11 +219,11 @@ function title(e){
   if(e.k==='TR') return e.sh?t('Ombre {0} sur Jupiter',NAMES_DE[e.s]):t('Transit {0}',NAMES_DE[e.s]);
   if(e.k==='GTR'&&e.f) return t('{0} visible (méridien central à {1})',spotName(e.f),fTUp(e.tm));
   if(e.k==='GTR') return t('Grande Tache Rouge visible (méridien central à {0})',fTUp(e.tm));
-  if(e.k==='JE') return jeName(e);
+  if(e.k==='JE'||e.k==='JO') return jvName(e);
   return e.k==='OC'? t('{0} occulte {1}',NAMES[e.a],NAMES[e.b]) : t('{0} éclipse {1}',NAMES[e.a],NAMES[e.b]);
 }
 function titleHTML(e){
-  if(e.k==='JE'){ const r=jeFull(e); return jeName(e).replace(NAMES[e.s],`<span class="sat s${e.s}">${NAMES[e.s]}</span>`)+(r.k!=='ec'?` <span class="small">(${t('invisible pendant {0}',fDur((r.b-r.a)/60000))})</span>`:''); }
+  if(e.k==='JE'||e.k==='JO'){ const v=jv(e), nt=jvNote(e); return jvName(e).replace(NAMES[e.s],`<span class="sat s${e.s}">${NAMES[e.s]}</span>`)+(v.comb?` <span class="small">(${t('invisible pendant {0}',fDur((v.b-v.a)/60000))})</span>`:'')+(nt?` <span class="small">(${nt})</span>`:''); }
   if(e.k==='TR') return e.sh?t('Ombre {0} sur Jupiter',`<span class="sat s${e.s}">${NAMES_DE[e.s]}</span>`):t('Transit {0}',`<span class="sat s${e.s}">${NAMES_DE[e.s]}</span>`);
   if(e.k==='GTR'&&e.f) return t('{0} visible',`<b>${escH(spotName(e.f))}</b>`)+` · <b>${t('méridien central à {0}',fTU(e.tm))}</b> <span class="small">(${LTAG()} ${nf(lonOut(spotLon(e.f,e.tm),e.tm),0)}° · ${nf(SPOTS[e.f].lat,1)}°)</span>`;
   if(e.k==='GTR') return t('Grande Tache Rouge visible')+` · <b>${t('méridien central à {0}',fTU(e.tm))}</b> <span class="small">(${LTAG()} ${nf(lonOut(grsL(e.tm),e.tm),0)}°)</span>`;
@@ -234,13 +234,13 @@ function titleHTML(e){
   const A=`<span class="sat s${e.a}">${NAMES[e.a]}</span>`, B=`<span class="sat s${e.b}">${NAMES[e.b]}</span>`;
   return (e.k==='OC'? t('{0} occulte {1}',A,B) : t('{0} éclipse {1}',A,B))+` <span class="small">${SUBTXT[e.k][e.sub]||''}</span>`;
 }
-function sats(e){ if(e.sat) return e.k==='OC'||e.k==='EC'?new Set([e.a,e.b]):e.k==='DT'?new Set(e.objs.map(o=>o.s)):new Set(e.s?[e.s]:[]); return e.k==='NIGHT'? new Set([1,2,3,4]) : e.k==='DT'? new Set(e.objs.map(o=>o.s)) : e.k==='TR'||e.k==='JE'? new Set([e.s]) : e.k==='GTR'? new Set() : new Set([e.a,e.b]); }
-const isGlobe=e=>e.k==='DT'||e.k==='TR'||e.k==='GTR'||e.k==='JE'||e.k==='JE', isPlain=e=>e.k==='TR'||e.k==='GTR'||e.k==='JE';
+function sats(e){ if(e.sat) return e.k==='OC'||e.k==='EC'?new Set([e.a,e.b]):e.k==='DT'?new Set(e.objs.map(o=>o.s)):new Set(e.s?[e.s]:[]); return e.k==='NIGHT'? new Set([1,2,3,4]) : e.k==='DT'? new Set(e.objs.map(o=>o.s)) : e.k==='TR'||e.k==='JE'||e.k==='JO'? new Set([e.s]) : e.k==='GTR'? new Set() : new Set([e.a,e.b]); }
+const isJ=e=>e.k==='JE'||e.k==='JO', isGlobe=e=>e.k==='DT'||e.k==='TR'||e.k==='GTR'||isJ(e), isPlain=e=>e.k==='TR'||e.k==='GTR'||isJ(e);
 /* heures affichées = premier contact (convention IMCCE depuis 2024, SSP) ; les instants internes t1/t2/tD/tR restent au centre du satellite (géométrie des animations).
    Durées des contacts : SSP dans la saison 2026-2027, valeurs typiques (médianes SSP) en dehors. */
 function durTyp(k,s){ return ((D.durt||{})[k+s])||[0,3.6,3.85,8.15,10.1][s]; }
 function fcAt(c,d){ return c==null?null:c-d*30000; }
-function dT1(e){ return e.k==='JE'?jeFull(e).a:e.f1??e.t1; } function dT2(e){ return e.k==='JE'?jeFull(e).b:e.f2??e.t2; }
+function dT1(e){ return isJ(e)?jv(e).a:e.f1??e.t1; } function dT2(e){ return isJ(e)?jv(e).b:e.f2??e.t2; }
 function setFC(e,d1,d2){ if(e.k==='TR'){ const k=e.sh?'OM':'PA'; e.d1=d1??durTyp(k,e.s); e.d2=d2??durTyp(k,e.s); e.f1=fcAt(e.t1,e.d1); e.f2=fcAt(e.t2,e.d2); }
   else if(e.k==='JE'){ e.dD=d1??durTyp('ÉC',e.s); e.dR=d2??durTyp('ÉC',e.s); e.fD=fcAt(e.tD,e.dD); e.fR=fcAt(e.tR,e.dR); e.f1=e.fD??e.fR; e.f2=e.fR??e.fD; } return e; }
 /* doubles passages : chaque objet reprend le premier contact de son passage ; début et fin affichés = premier contact de l’objet qui les détermine */
@@ -250,6 +250,8 @@ function dtFC(){ for(const e of EV){ if(e.k!=='DT'||!e.objs) continue; for(const
 function buildTR(){ D.tr.forEach((r,i)=>{ const e={id:EV.length,k:'TR',sh:r[0],s:r[1],t1:r[2],t2:r[3],tm:(r[2]+r[3])/2,y:r[4]/1000,rj:r[5]/10,dur:(r[3]-r[2])/60000,src:'IMCCE',srcd:'IMCCE (heures) · position E5',e5:r.length>6?[r[6],r[7]]:null}; const dd=(D.trd||[])[i]||[]; setFC(e,dd[0],dd[1]); EV.push(e); TRL.push(e); }); NTR=TRL.length; }
 function buildJE(){ D.je.forEach((r,i)=>{ const tD=r[1], tR=r[2], t1=tD??tR, t2=tR??tD, dd=(D.jed||[])[i]||[];
     EV.push(setFC({id:EV.length,k:'JE',s:r[0],tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'IMCCE',srcd:'IMCCE (phénomènes des satellites)'},dd[0],dd[1])); NTR++; }); }
+/* occultations par Jupiter de la saison intégrée (calcul de la page), appariées aux éclipses qui s'enchaînent avec elles */
+function buildJO(){ const a=T0, b=T0+NDAYS*DAY; for(const e of joEvents(a,b,{src:'calc',srcd:'calcul de la page (théorie E5)'})){ e.id=EV.length; EV.push(e); NTR++; } joPair(EV); }
 function jeTxt(e){ return e.tD&&e.tR?t('disparition et réapparition'):e.tD?t('disparition dans l’ombre'):t('réapparition hors de l’ombre'); }
 function rjAt(ts){ let b=TRL[0]; for(const o of TRL){ if(Math.abs(o.tm-ts)<Math.abs(b.tm-ts)) b=o; } return b.rj; }
 function buildGTR(){ EV.length=NBASE+NTR; const end=T0+NDAYS*DAY; let t=T0;

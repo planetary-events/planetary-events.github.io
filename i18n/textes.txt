@@ -10671,24 +10671,24 @@ zh: 相位与可见夜侧、中央经线、极光区、火星季节（Ls）及�
 pt: Fase e face noturna visível, meridiano central, zona de auroras, estação marciana (Ls) e tempo na direção de Marte
 
 @ Éclipse puis occultation {0} par Jupiter
-en: Eclipse then occultation {0} by Jupiter
-nl: Verduistering en daarna bedekking {0} door Jupiter
-de: Verfinsterung, dann Bedeckung {0} durch Jupiter
+en: Eclipse then occultation of {0} by Jupiter
+nl: Verduistering en daarna bedekking van {0} door Jupiter
+de: Verfinsterung, dann Bedeckung von {0} durch Jupiter
 ja: 木星による{0}の食、続いて掩蔽
-es: Eclipse y luego ocultación {0} por Júpiter
-it: Eclisse poi occultazione {0} da parte di Giove
+es: Eclipse y luego ocultación de {0} por Júpiter
+it: Eclisse poi occultazione di {0} da parte di Giove
 zh: 木星食{0}后又掩{0}
-pt: Eclipse e depois ocultação {0} por Júpiter
+pt: Eclipse e depois ocultação de {0} por Júpiter
 
 @ Occultation puis éclipse {0} par Jupiter
-en: Occultation then eclipse {0} by Jupiter
-nl: Bedekking en daarna verduistering {0} door Jupiter
-de: Bedeckung, dann Verfinsterung {0} durch Jupiter
+en: Occultation then eclipse of {0} by Jupiter
+nl: Bedekking en daarna verduistering van {0} door Jupiter
+de: Bedeckung, dann Verfinsterung von {0} durch Jupiter
 ja: 木星による{0}の掩蔽、続いて食
-es: Ocultación y luego eclipse {0} por Júpiter
-it: Occultazione poi eclisse {0} da parte di Giove
+es: Ocultación y luego eclipse de {0} por Júpiter
+it: Occultazione poi eclisse di {0} da parte di Giove
 zh: 木星掩{0}后又食{0}
-pt: Ocultação e depois eclipse {0} por Júpiter
+pt: Ocultação e depois eclipse de {0} por Júpiter
 
 @ invisible pendant {0}
 en: invisible for {0}
@@ -10819,6 +10819,226 @@ es: Ocultación y luego eclipse de {0} por Saturno
 it: Occultazione poi eclisse di {0} da parte di Saturno
 zh: 土星掩{0}后又食{0}
 pt: Ocultação e depois eclipse de {0} por Saturno
+
+@ Occultations par Jupiter
+en: Occultations by Jupiter
+nl: Bedekkingen door Jupiter
+de: Bedeckungen durch Jupiter
+ja: 木星による掩蔽
+es: Ocultaciones por Júpiter
+it: Occultazioni da parte di Giove
+zh: 木星掩卫星
+pt: Ocultações por Júpiter
+
+@ Occultation par Jupiter
+en: Occultation by Jupiter
+nl: Bedekking door Jupiter
+de: Bedeckung durch Jupiter
+ja: 木星による掩蔽
+es: Ocultación por Júpiter
+it: Occultazione da parte di Giove
+zh: 木星掩
+pt: Ocultação por Júpiter
+
+@ Occultation {0} par Jupiter
+en: Occultation of {0} by Jupiter
+nl: Bedekking van {0} door Jupiter
+de: Bedeckung von {0} durch Jupiter
+ja: 木星による{0}の掩蔽
+es: Ocultación de {0} por Júpiter
+it: Occultazione di {0} da parte di Giove
+zh: 木星掩{0}
+pt: Ocultação de {0} por Júpiter
+
+@ immersion derrière le disque
+en: immersion behind the disk
+nl: intrede achter de schijf
+de: Eintritt hinter die Scheibe
+ja: 本体の後ろへの潜入
+es: inmersión detrás del disco
+it: immersione dietro il disco
+zh: 掩始（进入本体后方）
+pt: imersão por trás do disco
+
+@ émersion du disque
+en: emersion from the disk
+nl: uittrede achter de schijf vandaan
+de: Austritt hinter der Scheibe
+ja: 本体の後ろからの出現
+es: emersión del disco
+it: emersione dal disco
+zh: 掩终（从本体后方出现）
+pt: emersão do disco
+
+@ immersion
+en: immersion
+nl: intrede
+de: Eintritt
+ja: 潜入
+es: inmersión
+it: immersione
+zh: 掩始
+pt: imersão
+
+@ émersion
+en: emersion
+nl: uittrede
+de: Austritt
+ja: 出現
+es: emersión
+it: emersione
+zh: 掩终
+pt: emersão
+
+@ Remarque
+en: Note
+nl: Opmerking
+de: Hinweis
+ja: 注記
+es: Nota
+it: Nota
+zh: 备注
+pt: Nota
+
+@ fin cachée
+en: end hidden
+nl: einde verborgen
+de: Ende verborgen
+ja: 終了は見えない
+es: final oculto
+it: fine nascosta
+zh: 结束不可见
+pt: fim oculto
+
+@ début caché
+en: start hidden
+nl: begin verborgen
+de: Beginn verborgen
+ja: 開始は見えない
+es: inicio oculto
+it: inizio nascosto
+zh: 开始不可见
+pt: início oculto
+
+@ fin cachée : {0} derrière le disque dès {1}
+en: end hidden: {0} behind the disk from {1}
+nl: einde verborgen: {0} achter de schijf vanaf {1}
+de: Ende verborgen: {0} ab {1} hinter der Scheibe
+ja: 終了は見えない：{0}は{1}から本体の後ろ
+es: final oculto: {0} detrás del disco desde las {1}
+it: fine nascosta: {0} dietro il disco dalle {1}
+zh: 结束不可见：{0}自{1}起位于本体后方
+pt: fim oculto: {0} por trás do disco desde as {1}
+
+@ fin cachée : satellite derrière le disque
+en: end hidden: satellite behind the disk
+nl: einde verborgen: maan achter de schijf
+de: Ende verborgen: Mond hinter der Scheibe
+ja: 終了は見えない：衛星は本体の後ろ
+es: final oculto: satélite detrás del disco
+it: fine nascosta: satellite dietro il disco
+zh: 结束不可见：卫星位于本体后方
+pt: fim oculto: satélite por trás do disco
+
+@ début caché : {0} derrière le disque jusqu’à {1}
+en: start hidden: {0} behind the disk until {1}
+nl: begin verborgen: {0} achter de schijf tot {1}
+de: Beginn verborgen: {0} bis {1} hinter der Scheibe
+ja: 開始は見えない：{0}は{1}まで本体の後ろ
+es: inicio oculto: {0} detrás del disco hasta las {1}
+it: inizio nascosto: {0} dietro il disco fino alle {1}
+zh: 开始不可见：{0}在本体后方直至{1}
+pt: início oculto: {0} por trás do disco até às {1}
+
+@ début caché : satellite derrière le disque
+en: start hidden: satellite behind the disk
+nl: begin verborgen: maan achter de schijf
+de: Beginn verborgen: Mond hinter der Scheibe
+ja: 開始は見えない：衛星は本体の後ろ
+es: inicio oculto: satélite detrás del disco
+it: inizio nascosto: satellite dietro il disco
+zh: 开始不可见：卫星位于本体后方
+pt: início oculto: satélite por trás do disco
+
+@ début caché : {0} déjà dans l’ombre depuis {1}
+en: start hidden: {0} already in the shadow since {1}
+nl: begin verborgen: {0} al in de schaduw sinds {1}
+de: Beginn verborgen: {0} schon seit {1} im Schatten
+ja: 開始は見えない：{0}は{1}から影の中
+es: inicio oculto: {0} ya en la sombra desde las {1}
+it: inizio nascosto: {0} già nell’ombra dalle {1}
+zh: 开始不可见：{0}自{1}起已在影中
+pt: início oculto: {0} já na sombra desde as {1}
+
+@ début caché : satellite dans l’ombre
+en: start hidden: satellite in the shadow
+nl: begin verborgen: maan in de schaduw
+de: Beginn verborgen: Mond im Schatten
+ja: 開始は見えない：衛星は影の中
+es: inicio oculto: satélite en la sombra
+it: inizio nascosto: satellite nell’ombra
+zh: 开始不可见：卫星在影中
+pt: início oculto: satélite na sombra
+
+@ fin cachée : {0} encore dans l’ombre jusqu’à {1}
+en: end hidden: {0} still in the shadow until {1}
+nl: einde verborgen: {0} nog in de schaduw tot {1}
+de: Ende verborgen: {0} noch bis {1} im Schatten
+ja: 終了は見えない：{0}は{1}まで影の中
+es: final oculto: {0} aún en la sombra hasta las {1}
+it: fine nascosta: {0} ancora nell’ombra fino alle {1}
+zh: 结束不可见：{0}直至{1}仍在影中
+pt: fim oculto: {0} ainda na sombra até às {1}
+
+@ fin cachée : satellite dans l’ombre
+en: end hidden: satellite in the shadow
+nl: einde verborgen: maan in de schaduw
+de: Ende verborgen: Mond im Schatten
+ja: 終了は見えない：衛星は影の中
+es: final oculto: satélite en la sombra
+it: fine nascosta: satellite nell’ombra
+zh: 结束不可见：卫星在影中
+pt: fim oculto: satélite na sombra
+
+@ {0} : immersion derrière Saturne
+en: {0}: immersion behind Saturn
+nl: {0}: intrede achter Saturnus
+de: {0}: Eintritt hinter Saturn
+ja: {0}：土星の後ろへ潜入
+es: {0}: inmersión detrás de Saturno
+it: {0}: immersione dietro Saturno
+zh: {0}：掩始（进入土星后方）
+pt: {0}: imersão por trás de Saturno
+
+@ {0} : émersion de Saturne
+en: {0}: emersion from Saturn
+nl: {0}: uittrede achter Saturnus vandaan
+de: {0}: Austritt hinter Saturn
+ja: {0}：土星の後ろから出現
+es: {0}: emersión de Saturno
+it: {0}: emersione da Saturno
+zh: {0}：掩终（从土星后方出现）
+pt: {0}: emersão de Saturno
+
+@ Faites glisser le curseur pour voir le satellite passer derrière le disque de Jupiter puis en ressortir (de 15 min avant à 15 min après). Positions des satellites calculées (méthode simplifiée).
+en: Drag the slider to watch the satellite pass behind Jupiter’s disk and come out again (from 15 min before to 15 min after). Satellite positions computed (simplified method).
+nl: Sleep de schuifregelaar om de maan achter de schijf van Jupiter te zien verdwijnen en weer tevoorschijn te zien komen (van 15 min voor tot 15 min na). Posities van de manen berekend (vereenvoudigde methode).
+de: Ziehen Sie den Regler, um den Mond hinter der Jupiterscheibe verschwinden und wieder hervortreten zu sehen (von 15 min vorher bis 15 min nachher). Mondpositionen berechnet (vereinfachtes Verfahren).
+ja: スライダーを動かすと、衛星が木星本体の後ろに入り、再び出てくる様子を見られます（15分前から15分後まで）。衛星の位置は計算値（簡易法）。
+es: Desliza el cursor para ver el satélite pasar detrás del disco de Júpiter y volver a salir (de 15 min antes a 15 min después). Posiciones de los satélites calculadas (método simplificado).
+it: Trascina il cursore per vedere il satellite passare dietro il disco di Giove e riemergere (da 15 min prima a 15 min dopo). Posizioni dei satelliti calcolate (metodo semplificato).
+zh: 拖动滑块，查看卫星进入木星本体后方再出现的过程（前后各15分钟）。卫星位置为计算值（简化方法）。
+pt: Arraste o cursor para ver o satélite passar por trás do disco de Júpiter e voltar a sair (de 15 min antes a 15 min depois). Posições dos satélites calculadas (método simplificado).
+
+@ h:m36
+en: <b>Occultations by Jupiter</b> (button unticked by default): immersion behind the disk and emersion from the disk of each satellite, computed by the page (satellite positions, simplified theory, within a minute of the E5 ephemerides). A contact is observable only if the satellite is lit: when it is already in the shadow, the time is shown in parentheses. When an eclipse and an occultation follow each other without the satellite reappearing in between, the list and the calendar merge them into a single “Eclipse then occultation” line (or the reverse after opposition) if both buttons are ticked; with only one button, each phenomenon keeps its real times and the contact hidden by the other is flagged. The night’s events show everything, regardless of the buttons.
+nl: <b>Bedekkingen door Jupiter</b> (knop standaard niet aangevinkt): intrede achter de schijf en uittrede van elke maan, berekend door de pagina (posities van de manen, vereenvoudigde theorie, binnen een minuut van de E5-efemeriden). Een contact is alleen waarneembaar als de maan verlicht is: staat ze al in de schaduw, dan staat het tijdstip tussen haakjes. Volgen verduistering en bedekking elkaar op zonder dat de maan tussendoor weer verschijnt, dan voegen de lijst en de kalender ze samen tot één regel „Verduistering en daarna bedekking” (of omgekeerd na de oppositie) als beide knoppen aangevinkt zijn; met één knop houdt elk verschijnsel zijn echte tijdstippen en wordt het door het andere verborgen contact gemeld. De gebeurtenissen van de nacht tonen alles, los van de knoppen.
+de: <b>Bedeckungen durch Jupiter</b> (standardmäßig nicht ausgewählt): Eintritt hinter die Scheibe und Austritt jedes Mondes, von der Seite berechnet (Mondpositionen, vereinfachte Theorie, weniger als eine Minute von den E5-Ephemeriden entfernt). Ein Kontakt ist nur beobachtbar, wenn der Mond beleuchtet ist: Steht er schon im Schatten, steht die Zeit in Klammern. Folgen Verfinsterung und Bedeckung aufeinander, ohne dass der Mond dazwischen wieder erscheint, fassen Liste und Kalender sie zu einer Zeile „Verfinsterung, dann Bedeckung“ zusammen (nach der Opposition umgekehrt), wenn beide Schaltflächen ausgewählt sind; mit nur einer behält jedes Ereignis seine echten Zeiten, und der vom anderen verdeckte Kontakt wird vermerkt. Die Ereignisse der Nacht zeigen alles, unabhängig von den Schaltflächen.
+ja: <b>木星による掩蔽</b>（初期設定では未選択）：各衛星の本体の後ろへの潜入と出現。ページが計算（衛星位置、簡易理論、E5暦との差は1分以内）。接触が観測できるのは衛星が照らされているときだけで、すでに影の中にあるときは時刻を括弧で示します。食と掩蔽が衛星の再出現なしに続く場合、両方のボタンが選択されていれば、一覧とカレンダーは「食、続いて掩蔽」（衝の後は逆）の1行にまとめます。片方だけのときは各現象が実際の時刻を保ち、もう一方に隠された接触を示します。今夜の現象はボタンに関係なくすべて表示します。
+es: <b>Ocultaciones por Júpiter</b> (botón no marcado por defecto): inmersión detrás del disco y emersión del disco de cada satélite, calculadas por la página (posiciones de los satélites, teoría simplificada, a menos de un minuto de las efemérides E5). Un contacto solo es observable si el satélite está iluminado: cuando ya está en la sombra, la hora va entre paréntesis. Cuando eclipse y ocultación se encadenan sin que el satélite reaparezca entre ambos, la lista y el calendario los reúnen en una sola línea «Eclipse y luego ocultación» (o al revés después de la oposición) si ambos botones están marcados; con uno solo, cada fenómeno conserva sus instantes reales y se señala el contacto ocultado por el otro. Los eventos de la noche muestran todo, sin tener en cuenta los botones.
+it: <b>Occultazioni da parte di Giove</b> (pulsante non selezionato per impostazione predefinita): immersione dietro il disco ed emersione dal disco di ogni satellite, calcolate dalla pagina (posizioni dei satelliti, teoria semplificata, entro un minuto dalle effemeridi E5). Un contatto è osservabile solo se il satellite è illuminato: quando è già nell’ombra, l’ora è tra parentesi. Quando eclisse e occultazione si susseguono senza che il satellite ricompaia nel mezzo, l’elenco e il calendario le riuniscono in una sola riga «Eclisse poi occultazione» (o il contrario dopo l’opposizione) se entrambi i pulsanti sono selezionati; con uno solo, ogni fenomeno mantiene i suoi istanti reali e il contatto nascosto dall’altro è segnalato. Gli eventi della notte mostrano tutto, indipendentemente dai pulsanti.
+zh: <b>木星掩卫星</b>（默认不勾选）：各卫星进入本体后方（掩始）与从本体后方出现（掩终），由本页计算（卫星位置，简化理论，与E5历表相差不到1分钟）。只有卫星被照亮时接触才可观测：若卫星已在影中，时刻加括号。若食与掩相继发生且卫星中间未重现，在两个按钮都勾选时，列表和日历将其合并为一行“食后又掩”（冲之后相反）；只勾选一个时，各现象保留真实时刻，并标出被另一现象遮挡的接触。今夜事件不论按钮如何均全部显示。
+pt: <b>Ocultações por Júpiter</b> (botão não assinalado por omissão): imersão por trás do disco e emersão do disco de cada satélite, calculadas pela página (posições dos satélites, teoria simplificada, a menos de um minuto das efemérides E5). Um contacto só é observável se o satélite estiver iluminado: quando já está na sombra, a hora aparece entre parênteses. Quando eclipse e ocultação se encadeiam sem que o satélite reapareça entre os dois, a lista e o calendário juntam-nos numa só linha «Eclipse e depois ocultação» (ou o inverso depois da oposição) se ambos os botões estiverem assinalados; com um só, cada fenómeno mantém os seus instantes reais e o contacto escondido pelo outro é assinalado. Os eventos da noite mostram tudo, independentemente dos botões.
 
 [mars]
 
