@@ -6,6 +6,7 @@
 //   GS   ombre du globe sur les anneaux, longueur visible le long de l'anneau (anneaux B et A)            GS0 disparaît / GS1 réapparaît
 //   RSG  ombre des anneaux sur le globe, hors de la partie du globe cachée par les anneaux (nord-sud)     RSG2 disparaît / RSG1 réapparaît
 //   CDS  lumière passée par la division de Cassini dans cette ombre (« ombre de la division »)          CDS2 disparaît / CDS1 réapparaît
+//        — compté dès qu'il existe, même très fin (filet clair bien contrasté, observé au 350 mm à moins de 0,1″)
 //   GCD  globe vu à travers la division de Cassini ; GCC à travers l'anneau C — partie vue à travers et éclairée  …1 début / …2 fin
 //   OEF  effet d'opposition : angle de phase sous 1° (fenêtre de ±45 j autour de l'opposition)
 //   BEQ  B = B′ : la Terre et le Soleil à la même hauteur au-dessus des anneaux (ombre des anneaux juste derrière eux)
@@ -16,6 +17,8 @@
 const fs=require('fs'), path=require('path'), D=__dirname;
 const F={stab:'ltab_sat.json',rtau:'rings_tau.json',rcol:'rings_col.json',rbjj:'rings_bjj.json'};
 global.document={getElementById:id=>({textContent:fs.readFileSync(path.join(D,F[id]),'utf8')})};
+/* page découpée : les données passent par pevJ / pevLoad (lus ici dans les fichiers) */
+global.pevJ=global.pevLoad=id=>JSON.parse(fs.readFileSync(path.join(D,F[id]),'utf8'));
 const FIN=fs.readFileSync(path.join(D,'integ','fin-saturne.js'),'utf8'),
   a0i=FIN.indexOf('/* ---------- Saturne : géométrie'), b0i=FIN.indexOf('/* ---------- Saturne cette nuit (page de travail');
 require('vm').runInThisContext(FIN.slice(a0i,b0i)+';globalThis.X={satGeom,skyXY,V3,SK,ringAt,ellHit};');
@@ -68,8 +71,9 @@ for(const fn of fs.readdirSync(SD).filter(f=>/^saturne-\d.*\.json$/.test(f)&&(!o
   /* opposition : celle déjà dans le fichier, sinon le plus petit angle de phase */
   const op=dr.find(d=>d[0]==='OPP'); let best=op?T0+op[1]*100:null;
   if(best==null){ let m=1e9; for(let t=A;t<=B;t+=3600000){ const G=satGeom(t,null); if(G.ph<m){ m=G.ph; best=t; } } }
-  const ST=[['GS',G=>wGS(G)>=THR,45],['RSG',G=>wRSG(G)>=THR,0],['CDS',G=>wCDS(G)>=THR,0],['GCD',G=>wGCD(G)>=THR,0],['GCC',G=>wGCC(G)>=THR,0],['OEF',G=>G.ph<1*RAD,45]];
-  for(const [code,f,win] of ST){ const a0=win?Math.max(A,best-win*DAY):A, b0=win?Math.min(B,best+win*DAY):B, at=t=>f(satGeom(t,null)), step=win?3600000:6*3600000;
+  const ST=[['GS',G=>wGS(G)>=THR,45],['RSG',G=>wRSG(G)>=THR,0],['CDS',G=>wCDS(G)>0,0],['GCD',G=>wGCD(G)>=THR,0],['GCC',G=>wGCC(G)>=THR,0],['OEF',G=>G.ph<1*RAD,45]];
+  const DR0=[];   /* états déjà vrais au début de la saison (barre dès le premier jour du calendrier) */
+  for(const [code,f,win] of ST){ if(!win&&f(satGeom(A,null))) DR0.push(code);   /* pas pour les états liés à l'opposition (fenêtre) : la phase est aussi petite à la conjonction */ const a0=win?Math.max(A,best-win*DAY):A, b0=win?Math.min(B,best+win*DAY):B, at=t=>f(satGeom(t,null)), step=win?3600000:6*3600000;
     /* intervalles où l'état est vrai ; nettoyage hors opposition : trous de moins de 3 jours comblés (10 jours pour le globe vu à travers les anneaux, souvent au seuil), intervalles de moins de 1 jour retirés */
     const I=[]; let v0=at(a0), s0=v0?a0:null;
     const edge=(lo,hi,v)=>{ while(hi-lo>MIN){ const m=(lo+hi)/2; if(at(m)===v) lo=m; else hi=m; } return hi; };
@@ -78,6 +82,6 @@ for(const fn of fs.readdirSync(SD).filter(f=>/^saturne-\d.*\.json$/.test(f)&&(!o
     const M=[]; for(const iv of I){ const l=M[M.length-1]; if(!win&&l&&l[1]!=null&&iv[0]-l[1]<(code==='GCD'||code==='GCC'?10:3)*DAY) l[1]=iv[1]; else M.push(iv.slice()); }
     for(const [x,y] of M){ if(!win&&y!=null&&x!==a0&&y-x<DAY) continue; const c1=code==='GS'?'GS1':code+'1', c2=code==='GS'?'GS0':code+'2';
       if(x!==a0) dr.push([c1,q(x),0]); if(y!=null) dr.push([c2,q(y),0]); } }
-  dr.sort((x,y)=>x[1]-y[1]); S.dr=dr; fs.writeFileSync(path.join(SD,fn),JSON.stringify(S));
+  dr.sort((x,y)=>x[1]-y[1]); S.dr=dr; S.dr0=DR0; fs.writeFileSync(path.join(SD,fn),JSON.stringify(S));
   console.log(S.saison,'dates',dr.map(d=>d[0]).join(' '));
 }

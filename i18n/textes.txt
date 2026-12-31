@@ -11040,6 +11040,136 @@ it: <b>Occultazioni da parte di Giove</b> (pulsante non selezionato per impostaz
 zh: <b>木星掩卫星</b>（默认不勾选）：各卫星进入本体后方（掩始）与从本体后方出现（掩终），由本页计算（卫星位置，简化理论，与E5历表相差不到1分钟）。只有卫星被照亮时接触才可观测：若卫星已在影中，时刻加括号。若食与掩相继发生且卫星中间未重现，在两个按钮都勾选时，列表和日历将其合并为一行“食后又掩”（冲之后相反）；只勾选一个时，各现象保留真实时刻，并标出被另一现象遮挡的接触。今夜事件不论按钮如何均全部显示。
 pt: <b>Ocultações por Júpiter</b> (botão não assinalado por omissão): imersão por trás do disco e emersão do disco de cada satélite, calculadas pela página (posições dos satélites, teoria simplificada, a menos de um minuto das efemérides E5). Um contacto só é observável se o satélite estiver iluminado: quando já está na sombra, a hora aparece entre parênteses. Quando eclipse e ocultação se encadeiam sem que o satélite reapareça entre os dois, a lista e o calendário juntam-nos numa só linha «Eclipse e depois ocultação» (ou o inverso depois da oposição) se ambos os botões estiverem assinalados; com um só, cada fenómeno mantém os seus instantes reais e o contacto escondido pelo outro é assinalado. Os eventos da noite mostram tudo, independentemente dos botões.
 
+@ Ombre des anneaux sur le globe
+en: Ring shadow on the globe
+nl: Schaduw van de ringen op de bol
+de: Ringschatten auf der Kugel
+ja: 本体に落ちる環の影
+es: Sombra de los anillos sobre el globo
+it: Ombra degli anelli sul globo
+zh: 环在本体上的影子
+pt: Sombra dos anéis no globo
+
+@ Ombre de la division de Cassini sur le globe
+en: Cassini Division shadow on the globe
+nl: Schaduw van de Cassinischeiding op de bol
+de: Schatten der Cassini-Teilung auf der Kugel
+ja: 本体に落ちるカッシーニの間隙の影
+es: Sombra de la división de Cassini sobre el globo
+it: Ombra della divisione di Cassini sul globo
+zh: 卡西尼环缝在本体上的影子
+pt: Sombra da divisão de Cassini no globo
+
+@ Ombre du globe sur les anneaux
+en: Globe shadow on the rings
+nl: Schaduw van de bol op de ringen
+de: Kugelschatten auf den Ringen
+ja: 環に落ちる本体の影
+es: Sombra del globo sobre los anillos
+it: Ombra del globo sugli anelli
+zh: 本体在环上的影子
+pt: Sombra do globo nos anéis
+
+@ Globe vu à travers la division de Cassini
+en: Globe seen through the Cassini Division
+nl: Bol gezien door de Cassinischeiding
+de: Kugel durch die Cassini-Teilung gesehen
+ja: カッシーニの間隙越しに見える本体
+es: Globo visto a través de la división de Cassini
+it: Globo visto attraverso la divisione di Cassini
+zh: 透过卡西尼环缝看到的本体
+pt: Globo visto através da divisão de Cassini
+
+@ Globe vu à travers l’anneau C
+en: Globe seen through the C ring
+nl: Bol gezien door de C-ring
+de: Kugel durch den C-Ring gesehen
+ja: C環越しに見える本体
+es: Globo visto a través del anillo C
+it: Globo visto attraverso l’anello C
+zh: 透过C环看到的本体
+pt: Globo visto através do anel C
+
+@ Effet d’opposition
+en: Opposition effect
+nl: Oppositie-effect
+de: Oppositionseffekt
+ja: 衝効果
+es: Efecto de oposición
+it: Effetto di opposizione
+zh: 冲效应
+pt: Efeito de oposição
+
+@ B = B′
+en: B = B′
+nl: B = B′
+de: B = B′
+ja: B = B′
+es: B = B′
+it: B = B′
+zh: B = B′
+pt: B = B′
+
+@ Ouverture max.
+en: Max. opening
+nl: Max. opening
+de: Max. Öffnung
+ja: 最大傾斜
+es: Apertura máx.
+it: Apertura max.
+zh: 最大张角
+pt: Abertura máx.
+
+@ Anneaux par la tranche
+en: Rings edge-on
+nl: Ringen van opzij
+de: Ringe in Kantenstellung
+ja: 環が真横
+es: Anillos de canto
+it: Anelli di taglio
+zh: 环侧向
+pt: Anéis de perfil
+
+@ Équinoxe de Saturne
+en: Saturn equinox
+nl: Equinox van Saturnus
+de: Saturn-Äquinoktium
+ja: 土星の分点
+es: Equinoccio de Saturno
+it: Equinozio di Saturno
+zh: 土星分点
+pt: Equinócio de Saturno
+
+@ L’ombre de la division de Cassini sur le globe disparaît
+en: The Cassini Division shadow on the globe disappears
+nl: De schaduw van de Cassinischeiding op de bol verdwijnt
+de: Der Schatten der Cassini-Teilung auf der Kugel verschwindet
+ja: 本体に落ちるカッシーニの間隙の影が消える
+es: La sombra de la división de Cassini sobre el globo desaparece
+it: L’ombra della divisione di Cassini sul globo scompare
+zh: 卡西尼环缝在本体上的影子消失
+pt: A sombra da divisão de Cassini no globo desaparece
+
+@ L’ombre de la division de Cassini sur le globe réapparaît
+en: The Cassini Division shadow on the globe reappears
+nl: De schaduw van de Cassinischeiding op de bol verschijnt weer
+de: Der Schatten der Cassini-Teilung auf der Kugel erscheint wieder
+ja: 本体に落ちるカッシーニの間隙の影が再び現れる
+es: La sombra de la división de Cassini sobre el globo reaparece
+it: L’ombra della divisione di Cassini sul globo ricompare
+zh: 卡西尼环缝在本体上的影子重新出现
+pt: A sombra da divisão de Cassini no globo reaparece
+
+@ Phénomènes des anneaux : une ombre, la division de Cassini ou le globe vu à travers un anneau sont comptés visibles dès que leur largeur apparente atteint 0,1″, seuil à la portée de bons observateurs ; l’ombre de la division de Cassini, filet clair bien contrasté, est comptée dès qu’elle existe ; effet d’opposition : angle de phase sous 1°.
+en: Ring phenomena: a shadow, the Cassini Division or the globe seen through a ring count as visible once their apparent width reaches 0.1″, a threshold within reach of good observers; the Cassini Division shadow, a thin, high-contrast bright line, counts as soon as it exists; opposition effect: phase angle below 1°.
+nl: Ringverschijnselen: een schaduw, de Cassinischeiding of de bol gezien door een ring tellen als zichtbaar zodra hun schijnbare breedte 0,1″ bereikt, een drempel binnen bereik van goede waarnemers; de schaduw van de Cassinischeiding, een dun lichtlijntje met veel contrast, telt zodra ze bestaat; oppositie-effect: fasehoek onder 1°.
+de: Ringphänomene: ein Schatten, die Cassini-Teilung oder die durch einen Ring gesehene Kugel gelten als sichtbar, sobald ihre scheinbare Breite 0,1″ erreicht, eine Schwelle für gute Beobachter; der Schatten der Cassini-Teilung, ein dünner, kontrastreicher heller Strich, zählt, sobald er existiert; Oppositionseffekt: Phasenwinkel unter 1°.
+ja: 環の現象：影、カッシーニの間隙、環越しの本体は、見かけの幅が0.1″に達すると見えるものとします（熟練した観測者に届く閾値）。カッシーニの間隙の影は細くコントラストの高い明るい線なので、存在すれば数えます。衝効果：位相角1°未満。
+es: Fenómenos de los anillos: una sombra, la división de Cassini o el globo visto a través de un anillo se cuentan como visibles cuando su anchura aparente alcanza 0,1″, umbral al alcance de buenos observadores; la sombra de la división de Cassini, una línea clara fina y muy contrastada, se cuenta en cuanto existe; efecto de oposición: ángulo de fase inferior a 1°.
+it: Fenomeni degli anelli: un’ombra, la divisione di Cassini o il globo visto attraverso un anello sono considerati visibili quando la loro larghezza apparente raggiunge 0,1″, soglia alla portata di buoni osservatori; l’ombra della divisione di Cassini, una sottile linea chiara molto contrastata, è contata non appena esiste; effetto di opposizione: angolo di fase sotto 1°.
+zh: 环现象：影子、卡西尼环缝或透过环看到的本体，视宽度达到0.1″即算可见（优秀观测者可及的阈值）；卡西尼环缝的影子是一条细而高对比的亮线，只要存在即计入；冲效应：相位角小于1°。
+pt: Fenómenos dos anéis: uma sombra, a divisão de Cassini ou o globo visto através de um anel contam como visíveis quando a sua largura aparente atinge 0,1″, limiar ao alcance de bons observadores; a sombra da divisão de Cassini, uma linha clara fina e muito contrastada, conta assim que existe; efeito de oposição: ângulo de fase abaixo de 1°.
+
 [mars]
 
 @ Cibles

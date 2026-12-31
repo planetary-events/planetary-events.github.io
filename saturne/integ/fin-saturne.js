@@ -172,7 +172,7 @@ function sglInit(){ if(SGL.ok!==null) return SGL.ok; SGL.ok=false;
     const fs=`precision highp float;
 uniform vec2 VP; uniform vec4 CS; uniform vec2 FL; uniform float SS;
 uniform vec3 E; uniform vec3 NN; uniform vec3 W; uniform vec3 P; uniform vec3 SD; uniform float BP;
-uniform sampler2D RT; uniform vec4 RG; uniform float LV;          /* RG : r0 (rayons), pas (rayons), n, rayon extérieur */
+uniform sampler2D RT; uniform vec4 RG; uniform float LV; uniform float KP;   /* KP : km par rayon (taille d'un sous-point) */          /* RG : r0 (rayons), pas (rayons), n, rayon extérieur */
 uniform sampler2D TX; uniform float HT; uniform vec3 AX; uniform vec3 AY; uniform float WR;
 uniform vec4 MS[8]; uniform float DS; uniform vec4 PH; uniform vec2 GG;   /* PH : c, phase (°), Bs signe ; GG : gain, gamma */
 const float PI=3.14159265359;
@@ -180,10 +180,14 @@ bool ell(vec3 o,vec3 d,out vec2 h){ float ip=1./(BP*BP), oz=dot(o,P), dz=dot(d,P
   float A=dot(d,d)+dz*dz*(ip-1.), B=2.*(dot(o,d)+oz*dz*(ip-1.)), C=dot(o,o)+oz*oz*(ip-1.)-1., D=B*B-4.*A*C; if(D<0.) return false;
   float q=sqrt(D); h=vec2((-B-q)/(2.*A),(-B+q)/(2.*A)); return true; }
 /* profil des anneaux : ligne LV = (tau, éclat face éclairée, face sombre ou -1, pic d'opposition), ligne 6+LV = couleur */
-vec4 rA(float rho){ float x=(rho-RG.x)/RG.y; float i=clamp(floor(x),0.,RG.z-2.), u=clamp(x-i,0.,1.);
-  float v=(LV+0.5)/12.; vec4 a=texture2D(RT,vec2((i+0.5)/RG.z,v)), b=texture2D(RT,vec2((i+1.5)/RG.z,v)); return mix(a,b,u); }
-vec3 rC(float rho){ float x=(rho-RG.x)/RG.y; float i=clamp(floor(x),0.,RG.z-2.), u=clamp(x-i,0.,1.);
-  float v=(LV+6.5)/12.; return mix(texture2D(RT,vec2((i+0.5)/RG.z,v)).rgb,texture2D(RT,vec2((i+1.5)/RG.z,v)).rgb,u); }
+/* gL : niveau de lissage du profil (0 = détail complet … 5), fractionnaire : mélange de deux niveaux voisins */
+float gL=0.;
+vec4 rA1(float rho,float L){ float x=(rho-RG.x)/RG.y; float i=clamp(floor(x),0.,RG.z-2.), u=clamp(x-i,0.,1.);
+  float v=(L+0.5)/12.; vec4 a=texture2D(RT,vec2((i+0.5)/RG.z,v)), b=texture2D(RT,vec2((i+1.5)/RG.z,v)); return mix(a,b,u); }
+vec3 rC1(float rho,float L){ float x=(rho-RG.x)/RG.y; float i=clamp(floor(x),0.,RG.z-2.), u=clamp(x-i,0.,1.);
+  float v=(L+6.5)/12.; return mix(texture2D(RT,vec2((i+0.5)/RG.z,v)).rgb,texture2D(RT,vec2((i+1.5)/RG.z,v)).rgb,u); }
+vec4 rA(float rho){ float l0=floor(gL), u=gL-l0; return u<0.01?rA1(rho,l0):mix(rA1(rho,l0),rA1(rho,min(l0+1.,5.)),u); }
+vec3 rC(float rho){ float l0=floor(gL), u=gL-l0; return u<0.01?rC1(rho,l0):mix(rC1(rho,l0),rC1(rho,min(l0+1.,5.)),u); }
 bool inR(float rho){ return rho>=RG.x&&rho<=RG.w; }
 float sunT(vec3 r,bool skipRing,bool globe){ vec2 h; if(globe&&ell(r,SD,h)&&h.y>1e-6) return 0.;
   float T=1., rz=dot(r,P), sz=dot(SD,P);
@@ -203,13 +207,16 @@ vec3 globe(vec3 r){ float z=dot(r,P), ip=1./(BP*BP); vec3 n=normalize(r+P*(z*(ip
   float T=sunT(r,false,true), I=pow(mu0,0.86)*pow(max(mu,1e-3),-0.14);
   float rs=PH.z*z>0.?0.:0.025*max(0.,-PH.z*dot(n,P));
   return col*(I*T+rs); }
-vec4 samp(vec2 s){ float x=(s.x-CS.x)/CS.z*FL.x, y=-(s.y-CS.y)/CS.z*FL.y;
+vec4 samp(vec2 s){ float x=(s.x-CS.x)/CS.z*FL.x, y=-(s.y-CS.y)/CS.z*FL.y; gL=LV;
   if(abs(x)>RG.w*1.02||abs(y)>RG.w*1.02) return vec4(0.);
   vec3 q=-x*E+y*NN; vec2 h; bool hit=ell(q,W,h); vec3 c=vec3(0.); float a=0.;
   if(hit){ c=globe(q+W*h.x); a=1.; }
   float wz=dot(W,P);
   if(abs(wz)>1e-7){ float tr=-dot(q,P)/wz; vec3 rr=q+W*tr; float rho=length(rr);
-    if(inR(rho)&&(!hit||tr<h.x)){ vec4 ri=rA(rho); if(ri.x>0.002){
+    if(inR(rho)&&(!hit||tr<h.x)){
+      /* anneaux vus de biais : un sous-point couvre KP/f km dans le sens radial (f = raccourci de la direction radiale vue d'ici) */
+      { vec3 ur=rr/max(rho,1e-6); float cw=dot(ur,W), f=sqrt(max(1.-cw*cw,1e-4)), need=KP/f*1.2; gL=max(LV,clamp(need<=20.?0.:log(need/20.)/log(3.1623),0.,5.)); }
+      vec4 ri=rA(rho); if(ri.x>0.002){
       float sz=dot(SD,P), oz=-wz, mus=abs(sz), muo=abs(oz); bool lit=sz*oz>0.;
       float ts=ri.x/max(mus,1e-4), to=ri.x/max(muo,1e-4), op=1.-exp(-to), T=sunT(rr,true,true), I;
       if(ri.z>=0.){ float ref=1.-exp(-ri.x*4.), fac=clamp((1.-exp(-ts-to))/max(ref,1e-3),0.05,1.6); I=lit?ri.y*0.64*fac:ri.z*0.22*min(1.,fac); }
@@ -221,13 +228,13 @@ vec4 samp(vec2 s){ float x=(s.x-CS.x)/CS.z*FL.x, y=-(s.y-CS.y)/CS.z*FL.y;
   vec3 o=pow(min(vec3(1.),c*GG.x/a),vec3(GG.y)); return vec4(o*a,a); }
 void main(){ vec2 f=vec2(gl_FragCoord.x,VP.y-gl_FragCoord.y); vec4 acc=vec4(0.);
   for(int i=0;i<4;i++){ if(float(i)>=SS) break; for(int j=0;j<4;j++){ if(float(j)>=SS) break;
-    acc+=samp(f+vec2((float(i)+0.5)/SS-0.5,(float(j)+0.5)/SS-0.5)); } }
+    acc+=samp(f+vec2((float(i)+(float(j)+0.5)/SS)/SS-0.5,(float(j)+(float(i)+0.5)/SS)/SS-0.5)); } }   /* grille tournée (n tours) : chaque rayon a sa propre colonne et sa propre ligne */
   gl_FragColor=acc/(SS*SS); }`;
     const sh=(t,src)=>{ const o=g.createShader(t); g.shaderSource(o,src); g.compileShader(o); if(!g.getShaderParameter(o,g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o)); return o; };
     const pr=g.createProgram(); g.attachShader(pr,sh(g.VERTEX_SHADER,vs)); g.attachShader(pr,sh(g.FRAGMENT_SHADER,fs)); g.linkProgram(pr); if(!g.getProgramParameter(pr,g.LINK_STATUS)) throw new Error('link');
     g.useProgram(pr); const b=g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER,b); g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
     const loc=g.getAttribLocation(pr,'p'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc,2,g.FLOAT,false,0,0);
-    for(const k of ['VP','CS','FL','SS','E','NN','W','P','SD','BP','RT','RG','LV','TX','HT','AX','AY','WR','MS','DS','PH','GG']) SGL.u[k]=g.getUniformLocation(pr,k);
+    for(const k of ['KP','VP','CS','FL','SS','E','NN','W','P','SD','BP','RT','RG','LV','TX','HT','AX','AY','WR','MS','DS','PH','GG']) SGL.u[k]=g.getUniformLocation(pr,k);
     SGL.c=c; SGL.g=g; SGL.p=pr; SGL.ok=true; return true; }
   catch(e){ console.warn('Saturne WebGL indisponible :',e); SGL.ok=false; return false; } }
 /* table des anneaux (6 niveaux de détail), construite une fois à partir de ringAt (mêmes données que le calcul point par point) */
@@ -258,7 +265,7 @@ function satRenderGL(G,w,h,cx,cy,opt,ss){
     g.uniform2f(u.VP,w,h); g.uniform4f(u.CS,cx,cy,S,0); g.uniform2f(u.FL,opt.flipX?-1:1,opt.flipY?-1:1); g.uniform1f(u.SS,Math.max(1,Math.min(4,ss)));
     g.uniform3fv(u.E,G.e); g.uniform3fv(u.NN,G.nn); g.uniform3fv(u.W,G.w); g.uniform3fv(u.P,G.p); g.uniform3fv(u.SD,G.sd); g.uniform1f(u.BP,SK.BP);
     g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D,SGL.rt); g.uniform1i(u.RT,0);
-    g.uniform4f(u.RG,SRP.r0/SK.RE,SRP.dr/SK.RE,SRP.n,SK.ROUT); g.uniform1f(u.LV,lv);
+    g.uniform4f(u.RG,SRP.r0/SK.RE,SRP.dr/SK.RE,SRP.n,SK.ROUT); g.uniform1f(u.LV,lv); g.uniform1f(u.KP,kmpp);
     if(opt.tex){ sglTex(opt.tex); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D,SGL.tt); g.uniform1i(u.TX,1); g.uniform1f(u.HT,1); }
     else { g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D,SGL.tt||SGL.rt); g.uniform1i(u.TX,1); g.uniform1f(u.HT,0); }
     const p=G.p, ax=V3.n(V3.cr([0,0,1],p)), ay=V3.cr(p,ax); g.uniform3fv(u.AX,ax); g.uniform3fv(u.AY,ay); g.uniform1f(u.WR,opt.W||0);
@@ -340,7 +347,7 @@ const RGA={RD:'{0} passe devant les anneaux : début',RA:'{0} passe derrière le
   DRL={OPP:'Opposition de Saturne',BT0:'La Terre passe dans le plan des anneaux (anneaux vus par la tranche)',BS0:'Le Soleil passe dans le plan des anneaux (équinoxe de Saturne)',UL1:'Début : face non éclairée des anneaux visible',UL2:'Fin : face non éclairée des anneaux visible',BMAX:'Ouverture maximale des anneaux ({0}°)',
   GS0:'L’ombre du globe sur les anneaux disparaît derrière le globe (< 0,1″)',GS1:'L’ombre du globe sur les anneaux réapparaît (≥ 0,1″)',
   RSG2:'L’ombre des anneaux sur le globe disparaît derrière les anneaux (< 0,1″)',RSG1:'L’ombre des anneaux sur le globe réapparaît (≥ 0,1″)',
-  CDS2:'L’ombre de la division de Cassini sur le globe disparaît (< 0,1″)',CDS1:'L’ombre de la division de Cassini sur le globe réapparaît (≥ 0,1″)',
+  CDS2:'L’ombre de la division de Cassini sur le globe disparaît',CDS1:'L’ombre de la division de Cassini sur le globe réapparaît',
   GCD1:'Début : globe visible à travers la division de Cassini (≥ 0,1″)',GCD2:'Fin : globe visible à travers la division de Cassini (< 0,1″)',
   GCC1:'Début : globe visible à travers l’anneau C (≥ 0,1″)',GCC2:'Fin : globe visible à travers l’anneau C (< 0,1″)',
   BEQ:'La Terre et le Soleil à la même hauteur sur les anneaux (B = B′) : ombre des anneaux juste derrière eux',
@@ -451,7 +458,7 @@ function drawNow(hq){ if(!UI.w) return; const ts=curT(), G=satGeom(ts,UI.P,UI.ca
   const W=c.clientWidth, H=Math.round(W*0.52), dpr=Math.min(2,window.devicePixelRatio||1); if(c.width!==W*dpr){ c.width=W*dpr; c.height=H*dpr; c.style.height=H+'px'; }
   const ss=hq?3:1, px=Math.min(c.width/(2.12*SK.ROUT),c.height/(2.3*Math.max(1,SK.ROUT*Math.abs(Math.sin(G.B)))))*UI.zoom, cx=c.width/2, cy=c.height/2;
   const ro={px,flipX:UI.flipX,flipY:UI.flipY,tex:$('tx').checked?STEX:null,W:satW(ts-G.tau)};
-  const glc=satRenderGL(G,c.width,c.height,cx,cy,ro,hq?(c.width*c.height>1.6e6?3:4):2);   /* carte graphique : 2 × 2 rayons par point en mouvement, 3 × 3 ou 4 × 4 à l'arrêt */
+  const glc=satRenderGL(G,c.width,c.height,cx,cy,ro,hq?(c.width*c.height>1.6e6?3:4):(c.width*c.height>1.6e6?2:3));   /* carte graphique : 3 × 3 rayons par point en mouvement (2 × 2 sur très grand écran), 3 × 3 ou 4 × 4 à l'arrêt, en grille tournée */
   x.fillStyle='#000'; x.fillRect(0,0,c.width,c.height);
   if(glc) x.drawImage(glc,0,0);
   else { const oc=document.createElement('canvas'); oc.width=c.width*ss; oc.height=c.height*ss; const ox=oc.getContext('2d'), im=ox.createImageData(oc.width,oc.height);
@@ -567,7 +574,7 @@ function sjGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x
   x.setTransform(DPR(),0,0,DPR(),0,0); ZS=1;
   const z=V.z, sx=(w/2-V.X)*z+w/2, sy=(h/2-V.Y)*z+h/2, R=Rr/SK.ROUT*z, d=DPR();
   const ro={px:R*d,flipX:false,flipY:false,tex:STEX,W:satW(ts-G.tau)};
-  const glc=satRenderGL(G,cv.width,cv.height,sx*d,sy*d,ro,(JN.play||(JN.rt&&JN.rt.on))?2:(cv.width*cv.height>1.6e6?3:4));
+  const glc=satRenderGL(G,cv.width,cv.height,sx*d,sy*d,ro,(JN.play||(JN.rt&&JN.rt.on))?(cv.width*cv.height>1.6e6?2:3):(cv.width*cv.height>1.6e6?3:4));
   x.save(); x.setTransform(1,0,0,1,0,0);
   if(glc) x.drawImage(glc,0,0); else { const im=x.createImageData(cv.width,cv.height); satRender(G,im,sx*d,sy*d,ro); x.putImageData(im,0,0); }
   x.restore();
@@ -650,7 +657,7 @@ if(SATURNE){
   seasEV=function(lab,P){ if(CS.cache[lab]) return CS.cache[lab]; const [A,B]=seasBounds(lab), L=sjEvList(P,A,B,null,lab); for(const e of sjObjEvents(A,B,lab)){ e.id=L.length; L.push(e); }
     for(const e of L){ e.mutIn=[]; visEv(e); }
     const marks=(P.S.dr||[]).filter(r=>r[0]==='OPP').map(r=>[P.S.T0+r[1]*100,t('Opposition')]);
-    return CS.cache[lab]={L,JR:[],A,B,marks}; };
+    return CS.cache[lab]={L,JR:[],A,B,marks,dr0:P.S.dr0||[]}; };
   { const u0=seasUI; seasUI=function(){ u0(); const lab=CS.lab, P=lab&&SEASF[lab], o=document.getElementById('seasNote'), h=document.querySelector('header h1');
       if(o){ o.style.display=P?'':'none'; if(P) o.textContent=T('Saison {0} · données IMCCE du {1} ({2})',lab,P.S.date,P.S.src)+(P.S.tr.length?'':' — '+T('Pas de phénomènes cette saison : les satellites passent au-dessus ou au-dessous du globe.')); }
       if(h&&lab) h.textContent=t('Saturne, ses satellites et ses anneaux — saison {0}',lab); }; }
@@ -666,7 +673,7 @@ function satSetup(){ try{ const md=document.getElementById('metaDesc'); if(md) m
   document.querySelectorAll('#snPanel [data-t],#scPanel [data-t]').forEach(e=>{ e.textContent=t(e.dataset.t); });
   $('h').textContent=t('Saturne cette nuit'); $('cObsL').textContent=t('seulement quand Saturne est observable depuis {0}',SITE.name);
   { const lg=document.getElementById('jnLeg'); if(lg){ const d=document.createElement('div'); d.className='small'; d.id='satSrc'; d.style.cssText='opacity:.75;margin:2px 0 6px'; { const NASA=/nasa/.test((document.getElementById('rset')||{}).textContent||''); d.textContent=t(NASA?'Saturne : phénomènes et positions des satellites de l’IMCCE (service Opale, NOE-6-2018 / INPOP19A) ; globe d’après les cartes Hubble OPAL 2026 et 2018 ; anneaux d’après les profils Voyager du PDS de la NASA (VG_2810, Showalter et Gordon 2004) et l’épaisseur optique Cassini UVIS ; effet d’opposition d’après Salo et French (2010) et Déau et al. (2009).':'Saturne : phénomènes et positions des satellites de l’IMCCE (service Opale, NOE-6-2018 / INPOP19A) ; globe d’après les cartes Hubble OPAL 2026 et 2018 ; profils d’éclat, de couleur et de transparence des anneaux : Björn Jónsson (bjj.mmedia.is), d’après les données Voyager et Cassini (NASA), avec son autorisation ; épaisseur optique Cassini UVIS ; effet d’opposition d’après Salo et French (2010) et Déau et al. (2009).'); if(!NASA){ const a=document.createElement('a'); a.href='https://bjj.mmedia.is/data/s_rings/'; a.target='_blank'; a.rel='noopener'; a.textContent=' ↗'; d.appendChild(a); } } lg.after(d);
-    const d2=document.createElement('div'); d2.className='small'; d2.id='satCrit'; d2.style.cssText='opacity:.75;margin:0 0 6px'; d2.textContent=t('Phénomènes des anneaux : une ombre, la division de Cassini ou le globe vu à travers un anneau sont comptés visibles dès que leur largeur apparente atteint 0,1″, seuil à la portée de bons observateurs ; effet d’opposition : angle de phase sous 1°.'); d.after(d2);
+    const d2=document.createElement('div'); d2.className='small'; d2.id='satCrit'; d2.style.cssText='opacity:.75;margin:0 0 6px'; d2.textContent=t('Phénomènes des anneaux : une ombre, la division de Cassini ou le globe vu à travers un anneau sont comptés visibles dès que leur largeur apparente atteint 0,1″, seuil à la portée de bons observateurs ; l’ombre de la division de Cassini, filet clair bien contrasté, est comptée dès qu’elle existe ; effet d’opposition : angle de phase sous 1°.'); d.after(d2);
     const d3=document.createElement('div'); d3.className='small'; d3.id='satTexSrc'; d3.style.cssText='opacity:.75;margin:0 0 6px'; d3.textContent=t('Cartes des satellites : Stellarium (Oleg Pluton « Helleformer », FarGetaNik, CC BY 4.0 ; Dioné et Encelade : NASA/CICLOPS) ; Japet : Fridger Schrempp (Celestia, GPL), contraste accentué ; rotation synchrone, longitude 0° tournée vers Saturne d’après les positions IMCCE (librations comprises).'); d2.after(d3); } }
   const ttl=()=>pevHead();
   ttl(); setTimeout(ttl,50);

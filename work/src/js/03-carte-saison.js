@@ -160,25 +160,43 @@ function drawChart(){
   geom=g; cv.width=g.W*dpr; cv.height=g.H*dpr; cv.style.width=g.W+'px'; cv.style.height=g.H+'px';
   const x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.drawImage(bgCache,0,0);
   hits=[];
-  /* Saturne : états des anneaux qui durent (de la date de début à celle de fin), en barres fines en haut du calendrier */
-  if(SATURNE&&F.types.has('DR')&&CS.lab){ try{ const [SA,SB]=seasBounds(CS.lab), FAM=[['GS','GS1','GS0','#c9b27a'],['RSG','RSG1','RSG2','#9fb7e8'],['CDS','CDS1','CDS2','#e7d38a'],['GCD','GCD1','GCD2','#8fe3c2'],['GCC','GCC1','GCC2','#7fc7d9'],['OEF','OEF1','OEF2','#ffd27a']];
+  /* Saturne : états des anneaux qui durent, en bande lisible en haut du calendrier (une ligne par phénomène, nommée) ; les instants (opposition, B = B′…) en losanges étiquetés sous la bande */
+  let DRB=PAD.t+40; const DRF=new Set();
+  if(SATURNE&&F.types.has('DR')&&CS.lab){ try{ const [SA,SB]=seasBounds(CS.lab), C0=(CS.cache[CS.lab]||{}).dr0||[],
+      FAM=[['RSG','RSG1','RSG2','#7fa8ff','Ombre des anneaux sur le globe'],['CDS','CDS1','CDS2','#f2dc6b','Ombre de la division de Cassini sur le globe'],['GS','GS1','GS0','#e0a95a','Ombre du globe sur les anneaux'],
+        ['GCD','GCD1','GCD2','#5fe0a8','Globe vu à travers la division de Cassini'],['GCC','GCC1','GCC2','#4fc3e8','Globe vu à travers l’anneau C'],['UL','UL1','UL2','#c58cff','Face non éclairée des anneaux visible'],['OEF','OEF1','OEF2','#ff9f5a','Effet d’opposition']];
       const D=EV.filter(e=>e.k==='DR'&&e.sat).sort((a,b)=>a.t1-b.t1), xOf=(t,end)=>{ const di=xy(t)[0]; return PAD.l+(Math.max(g.xoff,Math.min(g.xoff+g.nd,di+(end?1:0)))-g.xoff)*g.pxd; };
-      let row=0; for(const [fam,c1,c2,col] of FAM){ const L=D.filter(e=>e.dk===c1||e.dk===c2); if(!L.length) continue; const segs=[]; let open=L[0].dk===c2?{t:SA,e:L[0]}:null;
-        for(const e of L){ if(e.dk===c1){ if(!open) open={t:e.t1,e}; } else if(open){ segs.push([open.t,e.t1,open.e===e?e:open.e,e]); open=null; } else segs.push([SA,e.t1,e,e]); }
+      const rows=[]; for(const [fam,c1,c2,col,nm] of FAM){ DRF.add(c1); DRF.add(c2); const L=D.filter(e=>e.dk===c1||e.dk===c2), segs=[];
+        let open=(L.length?L[0].dk===c2:C0.includes(fam))?{t:SA,e:L[0]||null}:null;
+        for(const e of L){ if(e.dk===c1){ if(!open) open={t:e.t1,e}; } else if(open){ segs.push([open.t,e.t1,open.e||e,e]); open=null; } else segs.push([SA,e.t1,e,e]); }
         if(open) segs.push([open.t,SB,open.e,null]);
-        const y=PAD.t+3+row*5; row++;
-        for(const [a,b,e0,e1] of segs){ const x0=xOf(a,false), x1=xOf(b,true); if(x1<=x0) continue; x.fillStyle=col; x.globalAlpha=0.85; x.fillRect(x0,y,x1-x0,3); x.globalAlpha=1;
-          hits.push({e:e0.dk===c2&&e1?e1:e0,x0,x1,y0:y-2,y1:y+5}); } } }catch(err){ console.error(err); } }
+        if(segs.length) rows.push({col,nm:t(nm),segs,c2}); }
+      if(rows.length){ const RH=g.focus?15:13, BH=g.focus?9:8, y0=PAD.t+4, W=g.W-PAD.r;
+        x.fillStyle='rgba(3,5,12,.72)'; x.fillRect(PAD.l,PAD.t,W-PAD.l,rows.length*RH+8);
+        x.font=(g.focus?'bold 11px':'bold 10px')+' system-ui'; x.textBaseline='middle';
+        rows.forEach((r,i)=>{ const yc=y0+i*RH+RH/2;
+          for(const [a,b,e0,e1] of r.segs){ const x0=xOf(a,false), x1=xOf(b,true); if(x1<=x0) continue;
+            x.fillStyle=r.col; x.globalAlpha=0.9; x.fillRect(x0,yc-BH/2,x1-x0,BH); x.globalAlpha=1;
+            if(a>SA){ x.fillStyle='#ffffff'; x.fillRect(x0,yc-BH/2-1,1.5,BH+2); } if(b<SB){ x.fillStyle='#ffffff'; x.fillRect(x1-1.5,yc-BH/2-1,1.5,BH+2); }   /* début et fin marqués */
+            hits.push({e:e0&&e0.dk===r.c2&&e1?e1:(e0||e1),x0,x1,y0:yc-RH/2,y1:yc+RH/2}); }
+          /* nom : dans la première barre assez longue, sinon à droite de la première */
+          const tw=x.measureText(r.nm).width; let done=false;
+          for(const [a,b] of r.segs){ const x0=xOf(a,false), x1=xOf(b,true); if(x1-x0>tw+8){ x.fillStyle='#0b1024'; x.textAlign='left'; x.fillText(r.nm,x0+4,yc+0.5); done=true; break; } }
+          if(!done){ const [a,b]=r.segs[0], x1=Math.min(xOf(b,true),W-tw-6); x.fillStyle=r.col; x.textAlign='left'; x.fillText(r.nm,x1+4,yc+0.5); } });
+        x.textBaseline='alphabetic'; DRB=y0+rows.length*RH+14; } }catch(err){ console.error(err); } }
   const rank={GTR:0,JE:0.5,JO:0.5,TR:1,DT:2}; const placed=[], LB=[];
   for(const e of shown.slice().sort((a,b)=>g.focus? a.t1-b.t1 : (rank[a.k]??3)-(rank[b.k]??3))){
     const [di,fy]=xy(e.tm); if(di<g.xoff||di>=g.xoff+g.nd) continue;
     const big=g.focus&&g.pxd>110;
-    const X=PAD.l+(di-g.xoff+0.5)*g.pxd + (big?({GTR:-0.36,TR:-0.24,DT:-0.12,JE:-0.3,JO:-0.3}[e.k]??0)*g.pxd:0), Y=e.k==='DR'&&e.sat?PAD.t+40:PAD.t+fy*g.ph;   /* dates remarquables de Saturne : sur leur jour, à hauteur fixe (l'heure n'a pas de sens pour un état) */
+    const X=PAD.l+(di-g.xoff+0.5)*g.pxd + (big?({GTR:-0.36,TR:-0.24,DT:-0.12,JE:-0.3,JO:-0.3}[e.k]??0)*g.pxd:0), Y=e.k==='DR'&&e.sat?DRB:PAD.t+fy*g.ph;   /* dates remarquables de Saturne : sur leur jour, à hauteur fixe (l'heure n'a pas de sens pour un état) */
     if(big){ const yl=e.k==='DT'||e.k==='TR'||isJ(e)?PAD.t+xy(e.t1)[1]*g.ph+10:Y+4; x.font='11.5px system-ui'; x.textAlign='left'; x.textBaseline='alphabetic';
       label(x,'',0,0); x.font='11.5px system-ui'; x.textAlign='left'; const txt=isJ(e)?(()=>{ const v=jv(e), P=(ts,ok)=>ok?fTUp(ts):'('+fTUp(ts)+')'; return `${P(v.a,v.va)} ${jvName(e)} (→ ${P(v.b,v.vb)})`+(v.comb||(v.va&&v.vb)?'':' · '+(v.va?t('fin cachée'):t('début caché'))); })():e.k==='GTR'?`${e.f?t('{0} visible',spotName(e.f)):t('GTR visible')} ${fRgp(dT1(e),dT2(e),'–')} · ${t('CM')} ${fTUp(e.tm)}`:`${fTUp(dT1(e))} ${title(e)}`;
       LB.push({X,di,y0:yl,txt,col:e.k==='OC'?'#a9d1ff':e.k==='EC'?'#ffd0a3':e.k==='DT'?'#e2c8ff':e.k==='TR'?'#9ff0e6':e.k==='JE'?'#d7e0ee':e.k==='JO'?'#a9bde0':e.sat?SATKC[e.k]||'#d7e0ee':fcol(e.f,1)}); }
     if(e.sat&&(e.k==='SE'||e.k==='SO'||e.k==='AN'||e.k==='DR')){ const c=SATKC[e.k], s=g.focus?(g.pxd>110?5:4):3.2; x.fillStyle=c;   /* Saturne : éclipses et occultations par la planète (triangles), anneaux (barre), dates remarquables (losange) */
-      if(e.k==='DR'){ const r=g.focus?6:4.5; x.beginPath(); x.moveTo(X,Y-r); x.lineTo(X+r,Y); x.lineTo(X,Y+r); x.lineTo(X-r,Y); x.closePath(); x.fill(); hits.push({e,x0:X-r-3,x1:X+r+3,y0:Y-r-3,y1:Y+r+3}); continue; }
+      if(e.k==='DR'){ if(DRF.has(e.dk)&&CS.lab) continue;   /* début ou fin d'un état : déjà marqué sur sa barre */
+        const r=g.focus?7:5.5; x.fillStyle=e.dk==='OPP'?'#ffd27a':'#e8eefc'; x.beginPath(); x.moveTo(X,Y-r); x.lineTo(X+r,Y); x.lineTo(X,Y+r); x.lineTo(X-r,Y); x.closePath(); x.fill(); x.strokeStyle='#0b1024'; x.lineWidth=1; x.stroke();
+        const lab=t(({OPP:'Opposition',BEQ:'B = B′',BMAX:'Ouverture max.',BT0:'Anneaux par la tranche',BS0:'Équinoxe de Saturne'})[e.dk]||''); if(lab){ x.font='bold 10.5px system-ui'; x.textAlign='center'; x.fillStyle=x.fillStyle; x.fillText(lab,X,Y+r+11); }
+        hits.push({e,x0:X-r-3,x1:X+r+3,y0:Y-r-3,y1:Y+r+3}); continue; }
       if(e.k==='AN'){ const [d1,y1]=xy(e.t1), [d2,y2]=xy(e.t2); const ya=PAD.t+y1*g.ph, yb=d2===d1?PAD.t+y2*g.ph:PAD.t+g.ph, w=g.focus?Math.min(5,Math.max(1.6,g.pxd*0.12)):Math.max(1.4,Math.min(3,g.pxd*0.45));
         x.globalAlpha=0.8; x.fillRect(X-w/2+w*1.8,ya,w,Math.max(2,yb-ya)); x.globalAlpha=1; hits.push({e,x0:X-4+w*1.8,x1:X+4+w*1.8,y0:ya-2,y1:Math.max(ya+6,yb)+2}); continue; }
       const tri=(ts,down)=>{ const [d,fy2]=xy(ts); const XX=X+(d-di)*g.pxd, YY=PAD.t+fy2*g.ph; x.beginPath();
