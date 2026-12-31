@@ -279,7 +279,7 @@ function jeFullC(e){ const r=jeFull(e); for(const c of r.C){ if(!c.sx||c.t!=null
       else { let ts=q; while(ts>p&&!lit(ts)) ts-=60000; if(ts>p){ let lo=ts, hi=ts+60000; for(let k=0;k<8;k++){ const m=(lo+hi)/2; if(lit(m)) lo=m; else hi=m; } c.t=Math.round(lo); } } }catch(_){} }
   return r.C.filter(c=>c.t!=null); }
 /* même vue, heures affichées au premier contact de chaque phase (convention IMCCE) : début de l'entrée dans l'ombre, de l'immersion, de l'émersion, de la sortie de l'ombre */
-function jeFC(e){ if(e._jfc) return e._jfc; const r=jeFull(e), C=jeFullC(e), sh=ts=>{ if(ts==null) return ts; const c=C.find(c=>Math.abs(c.t-ts)<1000); return c?ts-c.d*30000:ts; };
+function jeFC(e){ if(e._jfc) return e._jfc; const r=jeFull(e), C=r.C.filter(c=>c.t!=null), sh=ts=>{ if(ts==null) return ts; const c=C.find(c=>Math.abs(c.t-ts)<1000); return c?ts-c.d*30000:ts; };
   return (e._jfc={a:sh(r.a),b:sh(r.b),segS:r.segS&&r.segS.map(sh),segD:r.segD&&r.segD.map(sh),k:r.k}); }
 function jeName(e){ const k=jeFull(e).k; return k==='ecoc'?t('Éclipse puis occultation {0} par Jupiter',NAMES_DE[e.s]):k==='ocec'?t('Occultation puis éclipse {0} par Jupiter',NAMES_DE[e.s]):t('Éclipse {0} par Jupiter',NAMES_DE[e.s]); }
 /* barre d'un phénomène JE (événements de la nuit) : ombre (gris), derrière le disque (bleu gris), contacts observables (pleins) et cachés (creux) */
@@ -298,8 +298,13 @@ function joScan(a,b){ const out=[], A=a-12*3600000, B=b+12*3600000;
       prev=h; q=n; } }
   return out.sort((x,y)=>x[1]-y[1]); }
 /* événements « occultation par Jupiter » : tD / tR = immersion / émersion quand elles sont observables (satellite éclairé), null quand le satellite est dans l'ombre */
-function joEvents(a,b,extra){ const L=[];
-  for(const [s,tI,tE] of joScan(a,b)){ const lit=ts=>{ try{ return satLight(s,ts)>0.5; }catch(_){ return true; } }, vI=lit(tI-60000)?1:0, vE=lit(tE+60000)?1:0; if(!vI&&!vE) continue;   /* entièrement dans l'ombre : rien à observer */
+/* éclairé ? sans calcul coûteux quand c'est possible : loin de toute éclipse listée, le satellite est éclairé ; dans une éclipse dont les deux contacts sont connus, il est dans l'ombre entre les deux ;
+   sinon (contact d'éclipse caché) calcul complet. Une éclipse non listée (entièrement cachée derrière le disque) se produit pendant l'occultation : ses contacts n'y changent rien. */
+function joLitF(L,s){ const JE=L?L.filter(e=>e.k==='JE'&&e.s===s):null, J0=JE&&JE.length?Math.min(...JE.map(e=>e.tm))-86400000:Infinity, J1=JE&&JE.length?Math.max(...JE.map(e=>e.tm))+86400000:-Infinity;   /* seulement là où la liste des éclipses existe */
+  return ts=>{ if(JE&&ts>J0&&ts<J1){ const c=JE.filter(e=>Math.abs(e.tm-ts)<6*3600000); if(!c.length) return true; if(c.every(e=>e.tD!=null&&e.tR!=null)) return !c.some(e=>ts>e.tD&&ts<e.tR); }
+    try{ return satLight(s,ts)>0.5; }catch(_){ return true; } }; }
+function joEvents(a,b,extra,EVL){ const L=[], LF=[0,1,2,3,4].map(s=>s?joLitF(EVL,s):null);
+  for(const [s,tI,tE] of joScan(a,b)){ const lit=LF[s], vI=lit(tI-60000)?1:0, vE=lit(tE+60000)?1:0; if(!vI&&!vE) continue;   /* entièrement dans l'ombre : rien à observer */
     const dO=durTyp('OC',s); L.push(Object.assign({k:'JO',s,tI,tE,vI,vE,dO,tD:vI?tI:null,tR:vE?tE:null,t1:tI,t2:tE,f1:tI,f2:tE,tm:(tI+tE)/2,dur:(tE-tI)/60000},extra||{})); }
   return L; }
 /* éclipse et occultation qui s'enchaînent sans que le satellite réapparaisse entre les deux */

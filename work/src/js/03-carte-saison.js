@@ -21,7 +21,7 @@ function seasEV(lab,F){ if(CS.cache[lab]) return CS.cache[lab]; const [A,B]=seas
       if(tr>=A&&tr<B) L.push(Object.assign({id:L.length,k:'GTR',t1:tr-hw,t2:tr+hw,tm:tr,dur:2*hw/60000,src:'calc',cs:lab},f?{f}:{})); ts=tr+0.2*DAY; } }
   /* phénomènes mutuels déjà intégrés (campagne IMCCE de la saison intégrée) qui tombent dans cette saison : ils y apparaissent aussi */
   for(const e of EV0) if((e.k==='OC'||e.k==='EC')&&e.tm>=A&&e.tm<B) L.push(Object.assign({},e,{id:L.length,cs:lab}));
-  for(const e of joEvents(A,B,{src:'calc',srcd:'calcul de la page (théorie E5)',cs:lab})){ e.id=L.length; L.push(e); } joPair(L);
+  for(const e of joEvents(A,B,{src:'calc',srcd:'calcul de la page (théorie E5)',cs:lab},L)){ e.id=L.length; L.push(e); } joPair(L);
   for(const e of L){ e.mutIn=[]; visEv(e); }
   return CS.cache[lab]={L,JR,A,B,marks:seasMarks(A,B)}; }
 let CS_ON=null;   /* transits et éclipses de la saison affichée, ajoutés aux tables communes (dessin des détails) */

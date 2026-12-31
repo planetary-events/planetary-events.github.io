@@ -251,7 +251,7 @@ function buildTR(){ D.tr.forEach((r,i)=>{ const e={id:EV.length,k:'TR',sh:r[0],s
 function buildJE(){ D.je.forEach((r,i)=>{ const tD=r[1], tR=r[2], t1=tD??tR, t2=tR??tD, dd=(D.jed||[])[i]||[];
     EV.push(setFC({id:EV.length,k:'JE',s:r[0],tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'IMCCE',srcd:'IMCCE (phénomènes des satellites)'},dd[0],dd[1])); NTR++; }); }
 /* occultations par Jupiter de la saison intégrée (calcul de la page), appariées aux éclipses qui s'enchaînent avec elles */
-function buildJO(){ const a=T0, b=T0+NDAYS*DAY; for(const e of joEvents(a,b,{src:'calc',srcd:'calcul de la page (théorie E5)'})){ e.id=EV.length; EV.push(e); NTR++; } joPair(EV); }
+function buildJO(){ const a=T0, b=T0+NDAYS*DAY; for(const e of joEvents(a,b,{src:'calc',srcd:'calcul de la page (théorie E5)'},EV)){ e.id=EV.length; EV.push(e); NTR++; } joPair(EV); }
 function jeTxt(e){ return e.tD&&e.tR?t('disparition et réapparition'):e.tD?t('disparition dans l’ombre'):t('réapparition hors de l’ombre'); }
 function rjAt(ts){ let b=TRL[0]; for(const o of TRL){ if(Math.abs(o.tm-ts)<Math.abs(b.tm-ts)) b=o; } return b.rj; }
 function buildGTR(){ EV.length=NBASE+NTR; const end=T0+NDAYS*DAY; let t=T0;

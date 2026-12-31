@@ -601,7 +601,7 @@ function jnGen(A){ if(GEN.A===A) return;
       GEN.ev.push(setFC({id:'g'+GEN.ev.length,k:'JE',s,tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'calc',srcd:t('calcul de la page (théorie E5)'),gen:1})); } }
   genJO(A); jnGenSpots(A); }
 /* occultations par Jupiter d'une nuit calculée (hors saison intégrée) */
-function genJO(A){ for(const e of joEvents(A-6*3600000,A+DAY,{src:'calc',srcd:'calcul de la page (théorie E5)',gen:1})){ e.id='g'+GEN.ev.length; GEN.ev.push(e); } joPair(GEN.ev); }
+function genJO(A){ for(const e of joEvents(A-6*3600000,A+DAY,{src:'calc',srcd:'calcul de la page (théorie E5)',gen:1},GEN.ev)){ e.id='g'+GEN.ev.length; GEN.ev.push(e); } joPair(GEN.ev); }
 function jnGenSpots(A){
   const hw=90/870.27*DAY, spots=[[null,grsL]].concat(SPOTS.BA&&A>=BA_FROM?[['BA',ts=>spotLon('BA',ts)]]:[]);
   for(const [f,L] of spots){ let q=A; while(q<A+DAY){ let tr=q+(((L(q)-cmII(q))%360+360)%360)/870.27*DAY; tr+=wrap180(L(tr)-cmII(tr))/870.27*DAY; tr+=wrap180(L(tr)-cmII(tr))/870.27*DAY;

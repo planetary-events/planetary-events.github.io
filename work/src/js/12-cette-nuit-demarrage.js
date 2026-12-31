@@ -35,7 +35,7 @@ function jnSet(A,keepNow){ A=pevClamp('jupiter',A,'jn'); jnGen(A); JN.A=A; tonNi
   document.getElementById('jnTitle').textContent='— '+t('nuit du {0} au {1}',fDay(d1),fDay(d2))+' · '+(ow?t('Jupiter observable de {0} à {1}',fTime(ow[0]),fTime(ow[1]))+uRp(ow[0],ow[1]):t('Jupiter n’est pas observable cette nuit-là depuis ce site.'));
   // événements de la nuit : tous les types, même non cochés
   const a=JN.w[0]-90*60000, b=JN.w[1]+60*60000, iv=q=>isJ(q)?jnJEInt(q):[q.t1,q.t2], tk=q=>q.k==='GTR'?q.tm:iv(q)[0];
-  JN.rows=jnEVs(A).filter(q=>!(q.k==='JO'&&q._je)&&!q._part).filter(q=>q.k==='GTR'?(q.tm>=a&&q.tm<=b):(iv(q)[1]>=a&&iv(q)[0]<=b&&q.k!=='NIGHT')).sort((p,q)=>tk(p)-tk(q)); JN.ev=[a,b]; }
+  JN.rows=jnEVs(A).filter(q=>!(q.k==='JO'&&q._je)&&!q._part&&(q.k==='GTR'||(q.t2>=a-12*3600000&&q.t1<=b+12*3600000))).filter(q=>q.k==='GTR'?(q.tm>=a&&q.tm<=b):(iv(q)[1]>=a&&iv(q)[0]<=b&&q.k!=='NIGHT')).sort((p,q)=>tk(p)-tk(q)); JN.ev=[a,b]; }
 function jnStatus(ts){ const ML=moonsLow(ts), fr=[], sh=[], hid=[];
   for(let s=1;s<=4;s++){ const o=ML[s-1];
     if(TRL.some(q=>!q.sh&&q.s===s&&q.t1<=ts&&ts<=q.t2)) fr.push(NAMES[s]);
