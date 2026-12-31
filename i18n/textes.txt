@@ -11170,6 +11170,96 @@ it: Fenomeni degli anelli: un’ombra, la divisione di Cassini o il globo visto 
 zh: 环现象：影子、卡西尼环缝或透过环看到的本体，视宽度达到0.1″即算可见（优秀观测者可及的阈值）；卡西尼环缝的影子是一条细而高对比的亮线，只要存在即计入；冲效应：相位角小于1°。
 pt: Fenómenos dos anéis: uma sombra, a divisão de Cassini ou o globo visto através de um anel contam como visíveis quando a sua largura aparente atinge 0,1″, limiar ao alcance de bons observadores; a sombra da divisão de Cassini, uma linha clara fina e muito contrastada, conta assim que existe; efeito de oposição: ângulo de fase abaixo de 1°.
 
+@ Anneaux les plus ouverts de la saison (B = {0}°)
+en: Rings most open this season (B = {0}°)
+nl: Ringen het verst geopend dit seizoen (B = {0}°)
+de: Ringe in dieser Saison am weitesten geöffnet (B = {0}°)
+ja: 今シーズン環が最も開く（B = {0}°）
+es: Anillos más abiertos de la temporada (B = {0}°)
+it: Anelli più aperti della stagione (B = {0}°)
+zh: 本季环张角最大（B = {0}°）
+pt: Anéis mais abertos da temporada (B = {0}°)
+
+@ Anneaux les plus fermés de la saison (B = {0}°)
+en: Rings most closed this season (B = {0}°)
+nl: Ringen het verst gesloten dit seizoen (B = {0}°)
+de: Ringe in dieser Saison am stärksten geschlossen (B = {0}°)
+ja: 今シーズン環が最も閉じる（B = {0}°）
+es: Anillos más cerrados de la temporada (B = {0}°)
+it: Anelli più chiusi della stagione (B = {0}°)
+zh: 本季环张角最小（B = {0}°）
+pt: Anéis mais fechados da temporada (B = {0}°)
+
+@ Anneaux les plus ouverts
+en: Rings most open
+nl: Ringen het verst open
+de: Ringe am weitesten offen
+ja: 環が最も開く
+es: Anillos más abiertos
+it: Anelli più aperti
+zh: 环张角最大
+pt: Anéis mais abertos
+
+@ Anneaux les plus fermés
+en: Rings most closed
+nl: Ringen het verst dicht
+de: Ringe am stärksten geschlossen
+ja: 環が最も閉じる
+es: Anillos más cerrados
+it: Anelli più chiusi
+zh: 环张角最小
+pt: Anéis mais fechados
+
+@ plus ouverts
+en: most open
+nl: verst open
+de: am weitesten offen
+ja: 最大
+es: más abiertos
+it: più aperti
+zh: 最大
+pt: mais abertos
+
+@ plus fermés
+en: most closed
+nl: verst dicht
+de: am stärksten geschlossen
+ja: 最小
+es: más cerrados
+it: più chiusi
+zh: 最小
+pt: mais fechados
+
+@ B : ouverture vue de la Terre
+en: B: opening seen from Earth
+nl: B: opening gezien vanaf de aarde
+de: B: Öffnung von der Erde aus
+ja: B：地球から見た傾き
+es: B: apertura vista desde la Tierra
+it: B: apertura vista dalla Terra
+zh: B：从地球看到的张角
+pt: B: abertura vista da Terra
+
+@ B′ : vue du Soleil (pointillé)
+en: B′: seen from the Sun (dashed)
+nl: B′: gezien vanaf de zon (gestippeld)
+de: B′: von der Sonne aus (gestrichelt)
+ja: B′：太陽から見た傾き（破線）
+es: B′: vista desde el Sol (punteado)
+it: B′: vista dal Sole (tratteggio)
+zh: B′：从太阳看到（虚线）
+pt: B′: vista do Sol (tracejado)
+
+@ Ouverture des anneaux sur la saison — fond plus clair : Saturne observable
+en: Ring opening over the season — lighter background: Saturn observable
+nl: Opening van de ringen over het seizoen — lichtere achtergrond: Saturnus waarneembaar
+de: Ringöffnung über die Saison — hellerer Hintergrund: Saturn beobachtbar
+ja: シーズン中の環の傾き — 明るい背景：土星が観測可能
+es: Apertura de los anillos durante la temporada — fondo más claro: Saturno observable
+it: Apertura degli anelli nella stagione — sfondo più chiaro: Saturno osservabile
+zh: 本季环的张角 — 较亮背景：土星可观测
+pt: Abertura dos anéis ao longo da temporada — fundo mais claro: Saturno observável
+
 [mars]
 
 @ Cibles

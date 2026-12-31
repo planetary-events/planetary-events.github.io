@@ -497,6 +497,18 @@ const SJ={P:{},cal:null,calA:null};
 function sjP(A){ const lab=sSeasonOf(A+DAY/2); if(!(lab in SJ.P)){ SJ.P[lab]=null;
     sLoad(lab).then(p=>{ SJ.P[lab]=p; SJ.calA=null; GEN.A=null; if(typeof JN!=='undefined'&&JN.A!=null){ jnSet(JN.A,true); jnDraw(); } }).catch(()=>{ delete SJ.P[lab]; delete SLOAD[lab]; SJ.fail=lab; try{ jnDraw(); }catch(_){} }); }
   return SJ.P[lab]||null; }
+/* éclipse puis occultation par Saturne (ou l'inverse) : contacts intermédiaires cachés, calculés par la page (premier contact, comme l'IMCCE), pour la barre en deux parties comme pour Jupiter */
+function sjComb(e){ if(!e||!e.comb) return null; if(e._sc!==undefined) return e._sc; let r=null;
+  try{ const st=ts=>satMoonState(sjGeom(ts),e.s)||{vis:1,sun:1}, find=(a,b,f)=>{ let q=a; while(q<=b&&!f(st(q))) q+=30000; if(q>b) return null; let lo=q-30000, hi=q; for(let k=0;k<6;k++){ const m=(lo+hi)/2; if(f(st(m))) hi=m; else lo=m; } return hi; };
+    const a=e.t1, b=e.t2;
+    if(e.comb==='SESO'){ const im=find(a,b,m=>m.vis<0.999), ex=im!=null?find(im,b,m=>m.sun>0.001):null; if(im!=null) r={segS:[a,im],segD:[im,b],C:[[a,1],[im,0],...(ex!=null?[[ex,0]]:[]),[b,1]]}; }
+    else { const en=find(a,b,m=>m.sun<0.999), em=en!=null?find(en,b,m=>m.vis>0.001):null; if(em!=null) r={segS:[em,b],segD:[a,em],C:[[a,1],[en,0],[em,0],[b,1]]}; } }catch(_){ r=null; }
+  return (e._sc=r); }
+function sjBar(x,X,q,y,bh){ const r=sjComb(q); if(!r) return false; const seg=(p,c)=>{ const a=X(p[0]), b=Math.max(X(p[1]),a+2); x.fillStyle=c; x.fillRect(a,y-bh/2,b-a,bh); };
+  seg(r.segS,'#4a5370'); seg(r.segD,'#7f9cc9');
+  const rr=Math.max(2.5,bh*0.36); for(const [ts,v] of r.C){ x.beginPath(); x.arc(X(ts),y,rr,0,7); if(v){ x.fillStyle='#ffffff'; x.fill(); } else { x.fillStyle='#0b1024'; x.fill(); x.strokeStyle='#9aa7c7'; x.lineWidth=1.2; x.stroke(); x.lineWidth=1; } }
+  return true; }
+window.sjBar=sjBar; window.sjComb=sjComb;
 function sjGeom(ts){ const A=nightStartOf(ts), P=sjP(A); if(P&&SJ.calA!==A){ SJ.cal=satCalib(P,A-3*3600000,A+DAY+3*3600000); SJ.calA=A; } return satGeom(ts,P,P?SJ.cal:null); }
 /* orientation « pôle en haut » (comme le globe de Jupiter par défaut) : on tourne le repère du ciel de l'angle du pôle */
 function sjPoleUp(G){ const c=Math.cos(G.PA), s=Math.sin(G.PA), e=G.e, n=G.nn;
@@ -505,6 +517,33 @@ function sjPoleUp(G){ const c=Math.cos(G.PA), s=Math.sin(G.PA), e=G.e, n=G.nn;
 const SJCOL={DT:'#c58cff',TR:'#4fd1c5',OM:'#2a9d92',SE:'#cfd8e3',SO:'#8fa3c7',OC:'#5aa9ff',EC:'#ffa24a',AN:'#7fd3d3',DR:'#e8c96a'};
 function sjEvents(A){ const P=sjP(A), a=A-12*3600000, b=A+DAY+12*3600000, L=P?sjEvList(P,a,b,'s'):[]; for(const e of sjObjEvents(a,b)){ e.id='s'+L.length; L.push(e); } for(const e of L) if(e.k==='GTR'){ e.mutIn=[]; visEv(e); } return L; }
 /* phénomènes d'une période [a, b] ; pre : préfixe des identifiants ('s' pour la nuit ; rien pour la saison : id = rang dans la liste) */
+/* ouverture des anneaux sur une saison, jour par jour : B (Terre), B′ (Soleil), élongation ; extrêmes de |B| pendant que Saturne est observable (élongation ≥ 30°) */
+const SJB={};
+function sjBext(lab){ if(SJB[lab]) return SJB[lab]; const [A,Bb]=seasBounds(lab), R=180/Math.PI, T=[], B=[], Bs=[], el=[];
+  for(let ts=A; ts<=Bb; ts+=DAY){ const G=satGeom(ts,null), es=V3.add(V3.s(G.w,G.D),V3.s(G.sd,G.Dsun)), c=V3.dot(G.w,V3.n(es)); T.push(ts); B.push(G.B*R); Bs.push(G.Bs*R); el.push(Math.acos(Math.max(-1,Math.min(1,c)))*R); }
+  const a=B.map(Math.abs), ok=i=>el[i]>=30, ext=[]; let hi=null, lo=null;
+  for(let i=1;i<a.length-1;i++){ if(!ok(i-1)||!ok(i)||!ok(i+1)) continue;
+    const pk=(a[i]>a[i-1]&&a[i]>=a[i+1])?1:(a[i]<a[i-1]&&a[i]<=a[i+1])?-1:0; if(!pk) continue;
+    const den=a[i-1]-2*a[i]+a[i+1], dx=den?Math.max(-0.5,Math.min(0.5,(a[i-1]-a[i+1])/(2*den))):0, v=a[i]-(a[i-1]-a[i+1])*dx/4, ts=T[i]+dx*DAY;
+    if(pk>0&&(!hi||v>hi[2])) hi=['BHI',ts,v*Math.sign(B[i])]; if(pk<0&&v>0.05&&(!lo||v<Math.abs(lo[2]))) lo=['BLO',ts,v*Math.sign(B[i])]; }
+  if(hi) ext.push(hi); if(lo) ext.push(lo);
+  return (SJB[lab]={T,B,Bs,el,ext}); }
+/* petite courbe de B et B′ sous le calendrier (saison affichée) */
+function satBDraw(){ const cv=document.getElementById('satBcv'); if(!cv||!CS.lab||!cv.offsetParent) return; const S=sjBext(CS.lab), {x,w,h}=fitCanvas(cv,130), pl=44, pr=12, pt=14, pb=20, n=S.T.length;
+  x.fillStyle='#0b1024'; x.fillRect(0,0,w,h); if(n<2) return;
+  const vals=S.B.concat(S.Bs); let y0=Math.floor(Math.min(...vals)-0.5), y1=Math.ceil(Math.max(...vals)+0.5); if(y1-y0<2){ y0-=1; y1+=1; }
+  const X=i=>pl+(w-pl-pr)*i/(n-1), Xt=ts=>X((ts-S.T[0])/DAY), Y=v=>pt+(h-pt-pb)*(y1-v)/(y1-y0);
+  /* période où Saturne est observable (élongation ≥ 30°) */
+  x.fillStyle='rgba(120,140,200,.10)'; for(let i=0;i<n;i++) if(S.el[i]>=30) x.fillRect(X(i)-0.5,pt,(w-pl-pr)/(n-1)+1,h-pt-pb);
+  x.font='10px system-ui'; x.fillStyle='#9aa7c7'; x.strokeStyle='rgba(154,167,199,.18)'; x.lineWidth=1; x.textAlign='right';
+  const st=Math.max(1,Math.ceil((y1-y0)/5)); for(let v=Math.ceil(y0/st)*st; v<=y1; v+=st){ x.beginPath(); x.moveTo(pl,Y(v)); x.lineTo(w-pr,Y(v)); x.stroke(); x.fillText(nfS(v,0)+'°',pl-4,Y(v)+3); }
+  x.textAlign='center'; for(let i=0;i<n;i++){ const d=new Date(S.T[i]); if(d.getDate()===1){ x.beginPath(); x.moveTo(X(i),pt); x.lineTo(X(i),h-pb); x.stroke(); x.fillText(d.toLocaleDateString(LANG,{month:'short'}),X(i)+14,h-6); } }
+  const line=(arr,col,dash)=>{ x.strokeStyle=col; x.lineWidth=2; x.setLineDash(dash||[]); x.beginPath(); arr.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v))); x.stroke(); x.setLineDash([]); };
+  line(S.Bs,'#ffd27a',[5,3]); line(S.B,'#e8eefc');
+  for(const [dk,ts,v] of S.ext){ const X0=Xt(ts), Y0=Y(v); x.fillStyle='#e8eefc'; x.beginPath(); x.arc(X0,Y0,4,0,7); x.fill(); x.fillStyle='#e8eefc'; x.font='bold 10.5px system-ui'; x.fillText((dk==='BHI'?T('plus ouverts'):T('plus fermés'))+' '+nfS(Math.abs(v),1)+'°',Math.max(pl+40,Math.min(w-pr-40,X0)),dk==='BHI'?(v>=0?Y0-7:Y0+14):(v>=0?Y0+14:Y0-7)); }
+  const now=Date.now(); if(now>=S.T[0]&&now<=S.T[n-1]){ x.strokeStyle='#ffd27a'; x.globalAlpha=.6; x.beginPath(); x.moveTo(Xt(now),pt); x.lineTo(Xt(now),h-pb); x.stroke(); x.globalAlpha=1; }
+  x.textAlign='left'; x.font='10.5px system-ui'; x.fillStyle='#e8eefc'; x.fillText(T('B : ouverture vue de la Terre'),pl+6,pt+2); x.fillStyle='#ffd27a'; x.fillText(T('B′ : vue du Soleil (pointillé)'),pl+190,pt+2); }
+window.satBDraw=satBDraw; window.sjBext=sjBext;
 function sjEvList(P,a,b,pre,lab){ const S=P.S, q=x=>S.T0+x*100, L=[], push=e=>{ if(e.s===7||e.s2===7) return; if(e.t2>=a&&e.t1<b){ e.id=pre?pre+L.length:L.length; e.sat=1; e.gen=1; e.dur=(e.t2-e.t1)/60000; e.src='IMCCE'; e.srcd=t('IMCCE (phénomènes des satellites)'); if(lab) e.cs=lab; L.push(e); } };
   for(const [sh,s,c1,c2,d1,d2] of S.tr) push({k:'TR',sh,s,t1:q(c1),t2:q(c2),f1:q(c1)-d1*30000,f2:q(c2)+d2*30000,tm:(q(c1)+q(c2))/2,nm:T(sh?'Ombre de {0}':'Transit de {0}',SN(s))});
   /* éclipse ou occultation par Saturne : début et fin quand les deux se voient ; sinon (le satellite passe de l'ombre derrière le globe, ou l'inverse) un seul instant */
@@ -519,6 +558,8 @@ function sjEvList(P,a,b,pre,lab){ const S=P.S, q=x=>S.T0+x*100, L=[], push=e=>{ 
   for(const [ty,s1,s2,t1,t2,tm,dr] of S.mu) push({k:ty.slice(0,2)==='OC'?'OC':'EC',s:s1,s2,a:s1,b:s2,t1:q(t1),t2:q(t2),tm:q(tm),dr,df:dr==null?undefined:dr,nm:muTxt(ty,s1,s2,dr)});
   for(const [ty,s1,t1,t2] of (S.rg||[])) push({k:'AN',ty,s:s1,t1:q(t1),t2:q(t2),tm:(q(t1)+q(t2))/2,nm:T(RGC[ty],SN(s1))});
   for(const [dk,tt,v] of (S.dr||[])) push({k:'DR',dk,s:0,pt:true,t1:q(tt),t2:q(tt),tm:q(tt),nm:T(DRL[dk],nfS(Math.abs(v),1))});
+  /* ouverture des anneaux la plus grande et la plus petite de la saison (pendant que Saturne est observable) */
+  if(lab) for(const [dk,ts,v] of sjBext(lab).ext) push({k:'DR',dk,s:0,pt:true,t1:ts,t2:ts,tm:ts,nm:T(dk==='BHI'?'Anneaux les plus ouverts de la saison (B = {0}°)':'Anneaux les plus fermés de la saison (B = {0}°)',nfS(Math.abs(v),1))});
   /* transits multiples : au moins deux objets (disques ou ombres) de deux satellites différents en même temps devant le globe,
      comptés pour Téthys, Dioné, Rhéa et Titan (Mimas, Encelade et Japet restent en transits simples) ; même règle que pour Jupiter */
   for(const e of dtFromTR(L.filter(e=>e.k==='TR'&&e.s>=3&&e.s<=6),o=>o)){ e.id=pre?pre+L.length:L.length; e.sat=1; e.gen=1; e.src='IMCCE'; e.srcd=t('IMCCE (phénomènes des satellites)'); if(lab) e.cs=lab;
@@ -569,7 +610,6 @@ function sjMoon(x,X,Y,r,m,s,lab,minTex=4){ const al=Math.min(1.6,SSAT[s].al/0.47
 function sjGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   const G0=sjGeom(ts), G=JN.ori==='sky'?G0:sjPoleUp(G0), sb=Math.max(0.12,Math.abs(Math.sin(G.B)));
   let Rr=Math.min((w/2-8)/1.03,(h/2-8)/Math.max(sb*1.03,1/SK.ROUT*1.05),cv._fsH?1e9:250);   /* Rr : rayon extérieur des anneaux en pixels */
-  try{ if(FS.cv===cv&&fsMiniOn()){ const Wm=(parseFloat(fsMini.style.width)||w/3)+24; Rr=Math.min(Rr,(w-Wm-16)/2/1.03); } }catch(_){}   /* plein écran avec les petits graphiques : Saturne entière dans la place restante (décalée à droite) */
   zmUse(cv); ZM.rot=0; const V=zmApply(x,w,h,w/2,h/2,Rr,null,8*SK.ROUT,1/sb,(w/2)/(Rr/SK.ROUT*62));
   x.setTransform(DPR(),0,0,DPR(),0,0); ZS=1;
   const z=V.z, sx=(w/2-V.X)*z+w/2, sy=(h/2-V.Y)*z+h/2, R=Rr/SK.ROUT*z, d=DPR();
@@ -658,7 +698,7 @@ if(SATURNE){
     for(const e of L){ e.mutIn=[]; visEv(e); }
     const marks=(P.S.dr||[]).filter(r=>r[0]==='OPP').map(r=>[P.S.T0+r[1]*100,t('Opposition')]);
     return CS.cache[lab]={L,JR:[],A,B,marks,dr0:P.S.dr0||[]}; };
-  { const u0=seasUI; seasUI=function(){ u0(); const lab=CS.lab, P=lab&&SEASF[lab], o=document.getElementById('seasNote'), h=document.querySelector('header h1');
+  { const u0=seasUI; seasUI=function(){ u0(); try{ satBDraw(); }catch(_){} const lab=CS.lab, P=lab&&SEASF[lab], o=document.getElementById('seasNote'), h=document.querySelector('header h1');
       if(o){ o.style.display=P?'':'none'; if(P) o.textContent=T('Saison {0} · données IMCCE du {1} ({2})',lab,P.S.date,P.S.src)+(P.S.tr.length?'':' — '+T('Pas de phénomènes cette saison : les satellites passent au-dessus ou au-dessous du globe.')); }
       if(h&&lab) h.textContent=t('Saturne, ses satellites et ses anneaux — saison {0}',lab); }; }
   /* clic dans le calendrier ou la liste : la nuit et l'heure du phénomène dans « Saturne cette nuit » */
@@ -673,6 +713,9 @@ function satSetup(){ try{ const md=document.getElementById('metaDesc'); if(md) m
   document.querySelectorAll('#snPanel [data-t],#scPanel [data-t]').forEach(e=>{ e.textContent=t(e.dataset.t); });
   $('h').textContent=t('Saturne cette nuit'); $('cObsL').textContent=t('seulement quand Saturne est observable depuis {0}',SITE.name);
   { const lg=document.getElementById('jnLeg'); if(lg){ const d=document.createElement('div'); d.className='small'; d.id='satSrc'; d.style.cssText='opacity:.75;margin:2px 0 6px'; { const NASA=/nasa/.test((document.getElementById('rset')||{}).textContent||''); d.textContent=t(NASA?'Saturne : phénomènes et positions des satellites de l’IMCCE (service Opale, NOE-6-2018 / INPOP19A) ; globe d’après les cartes Hubble OPAL 2026 et 2018 ; anneaux d’après les profils Voyager du PDS de la NASA (VG_2810, Showalter et Gordon 2004) et l’épaisseur optique Cassini UVIS ; effet d’opposition d’après Salo et French (2010) et Déau et al. (2009).':'Saturne : phénomènes et positions des satellites de l’IMCCE (service Opale, NOE-6-2018 / INPOP19A) ; globe d’après les cartes Hubble OPAL 2026 et 2018 ; profils d’éclat, de couleur et de transparence des anneaux : Björn Jónsson (bjj.mmedia.is), d’après les données Voyager et Cassini (NASA), avec son autorisation ; épaisseur optique Cassini UVIS ; effet d’opposition d’après Salo et French (2010) et Déau et al. (2009).'); if(!NASA){ const a=document.createElement('a'); a.href='https://bjj.mmedia.is/data/s_rings/'; a.target='_blank'; a.rel='noopener'; a.textContent=' ↗'; d.appendChild(a); } } lg.after(d);
+    { const cw=document.getElementById('chartWrap'), host=cw&&cw.parentNode; if(host){ const bw=document.createElement('div'); bw.id='satBw'; bw.style.cssText='margin:8px 0 2px';
+        bw.innerHTML=`<div class="small" style="opacity:.8;margin:0 0 3px">${T('Ouverture des anneaux sur la saison — fond plus clair : Saturne observable')}</div><canvas id="satBcv" style="width:100%;display:block;border-radius:6px"></canvas>`; host.after(bw);
+        addEventListener('resize',()=>{ clearTimeout(bw._r); bw._r=setTimeout(satBDraw,250); }); setTimeout(satBDraw,500); } }
     const d2=document.createElement('div'); d2.className='small'; d2.id='satCrit'; d2.style.cssText='opacity:.75;margin:0 0 6px'; d2.textContent=t('Phénomènes des anneaux : une ombre, la division de Cassini ou le globe vu à travers un anneau sont comptés visibles dès que leur largeur apparente atteint 0,1″, seuil à la portée de bons observateurs ; l’ombre de la division de Cassini, filet clair bien contrasté, est comptée dès qu’elle existe ; effet d’opposition : angle de phase sous 1°.'); d.after(d2);
     const d3=document.createElement('div'); d3.className='small'; d3.id='satTexSrc'; d3.style.cssText='opacity:.75;margin:0 0 6px'; d3.textContent=t('Cartes des satellites : Stellarium (Oleg Pluton « Helleformer », FarGetaNik, CC BY 4.0 ; Dioné et Encelade : NASA/CICLOPS) ; Japet : Fridger Schrempp (Celestia, GPL), contraste accentué ; rotation synchrone, longitude 0° tournée vers Saturne d’après les positions IMCCE (librations comprises).'); d2.after(d3); } }
   const ttl=()=>pevHead();

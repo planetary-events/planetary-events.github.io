@@ -195,7 +195,7 @@ function drawChart(){
     if(e.sat&&(e.k==='SE'||e.k==='SO'||e.k==='AN'||e.k==='DR')){ const c=SATKC[e.k], s=g.focus?(g.pxd>110?5:4):3.2; x.fillStyle=c;   /* Saturne : éclipses et occultations par la planète (triangles), anneaux (barre), dates remarquables (losange) */
       if(e.k==='DR'){ if(DRF.has(e.dk)&&CS.lab) continue;   /* début ou fin d'un état : déjà marqué sur sa barre */
         const r=g.focus?7:5.5; x.fillStyle=e.dk==='OPP'?'#ffd27a':'#e8eefc'; x.beginPath(); x.moveTo(X,Y-r); x.lineTo(X+r,Y); x.lineTo(X,Y+r); x.lineTo(X-r,Y); x.closePath(); x.fill(); x.strokeStyle='#0b1024'; x.lineWidth=1; x.stroke();
-        const lab=t(({OPP:'Opposition',BEQ:'B = B′',BMAX:'Ouverture max.',BT0:'Anneaux par la tranche',BS0:'Équinoxe de Saturne'})[e.dk]||''); if(lab){ x.font='bold 10.5px system-ui'; x.textAlign='center'; x.fillStyle=x.fillStyle; x.fillText(lab,X,Y+r+11); }
+        const lab=t(({OPP:'Opposition',BEQ:'B = B′',BMAX:'Ouverture max.',BT0:'Anneaux par la tranche',BS0:'Équinoxe de Saturne',BHI:'Anneaux les plus ouverts',BLO:'Anneaux les plus fermés'})[e.dk]||''); if(lab){ x.font='bold 10.5px system-ui'; x.textAlign='center'; x.fillStyle=x.fillStyle; x.fillText(lab,X,Y+r+11); }
         hits.push({e,x0:X-r-3,x1:X+r+3,y0:Y-r-3,y1:Y+r+3}); continue; }
       if(e.k==='AN'){ const [d1,y1]=xy(e.t1), [d2,y2]=xy(e.t2); const ya=PAD.t+y1*g.ph, yb=d2===d1?PAD.t+y2*g.ph:PAD.t+g.ph, w=g.focus?Math.min(5,Math.max(1.6,g.pxd*0.12)):Math.max(1.4,Math.min(3,g.pxd*0.45));
         x.globalAlpha=0.8; x.fillRect(X-w/2+w*1.8,ya,w,Math.max(2,yb-ya)); x.globalAlpha=1; hits.push({e,x0:X-4+w*1.8,x1:X+4+w*1.8,y0:ya-2,y1:Math.max(ya+6,yb)+2}); continue; }

@@ -112,7 +112,7 @@ function jnEvDraw(ts){ const cv=document.getElementById('jnEv'), rows=JN.rows, m
   rows.forEach((q,i)=>{ const y=10+i*rh+rh/2, c=jnEvCol(q); if(JN.hl&&jnSameEv(q,JN.hl)){ x.fillStyle='rgba(255,214,102,.16)'; x.fillRect(2,y-rh/2+1,w-4,rh-2); x.strokeStyle='rgba(255,214,102,.55)'; x.strokeRect(2.5,y-rh/2+1.5,w-5,rh-3); } x.textAlign='left'; x.font=(mob?'11.5px':'12.5px')+' system-ui'; x.fillStyle=(ts>=q.t1&&ts<=q.t2)?'#ffffff':'#d7deee'; x.fillText(fit(jnEvName(q),pl-14),8,y+4);
     const [q1,q2]=isJ(q)?jnJEInt(q):[q.t1,q.t2], x1=X(q1), x2=Math.max(X(q2),x1+4);
     if(q.k==='GTR'){ x.globalAlpha=.3; x.fillStyle=c; x.fillRect(x1,y-6,x2-x1,12); x.globalAlpha=1; x.fillStyle=c; x.fillRect(X(q.tm)-1.5,y-9,3,18); }
-    else if(q.k==='JE') jeBar(x,X,q,y,12); else if(q.k==='JO') joBar(x,X,q,y,12);   // ombre, derrière le disque, contacts observables et cachés
+    else if(q.k==='JE') jeBar(x,X,q,y,12); else if(q.k==='JO') joBar(x,X,q,y,12); else if(q.comb&&window.sjBar&&window.sjBar(x,X,q,y,12)){}   // ombre, derrière le disque, contacts observables et cachés
     else { x.globalAlpha=.85; x.fillStyle=c; x.fillRect(x1,y-6,x2-x1,12); x.globalAlpha=1; }
     /* heures de début (avant la barre) et de fin (après), avec le TU ; omises s’il n’y a pas la place (l’infobulle les donne) */
     x.fillStyle='#9aa7c7'; x.font='11px system-ui';

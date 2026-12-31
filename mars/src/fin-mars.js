@@ -47,7 +47,7 @@
     else { // ordinateur : le globe ne dépasse pas la hauteur de l’écran sous son bord supérieur (page en haut), minimum 380 px
       const top=mnCv.getBoundingClientRect().top-document.getElementById('mnPanel').getBoundingClientRect().top, av=innerHeight-top-14; { const H0=Math.round(Math.min(Math.min(520,mnCv.clientWidth||480)*0.92,Math.max(380,av))); mGlobe(mnCv,ts,Math.min(H0,FITH.mn??H0)); pevFit('mn',H0,mnDraw); }
     mTimeline(document.getElementById('mnTl'),ts,mnSpan()); mPhase(document.getElementById('mnPh'),ts,140); drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'mnAlt',mnSpan()); }
-    if(FS.cv===mnCv&&fsMiniOn()){ try{ const H=fsMini._H||200; drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'fsAlt',mnSpan(),Math.round(H*0.72)); fsInfoSet(document.getElementById('fsAlt')); mTimeline(document.getElementById('fsEv'),ts,mnSpan(),Math.round(H*0.42)); }catch(e){ console.error(e); } }
+    if(FS.cv===mnCv&&fsMiniOn()){ try{ const H=fsMini._H||200; drawAlt({tm:mn.A+DAY/2,t1:mn.A,t2:mn.A+DAY,k:'GTR'},ts,'fsAlt',mnSpan(),Math.round(H*0.72)); fsInfoSet(document.getElementById('fsAlt')); mTimeline(document.getElementById('fsEv'),ts,mnSpan(),Math.max(88,Math.round(H*0.42))); }catch(e){ console.error(e); } }
     try{ tonCurUpd('mars',ts); }catch(_){}
     pevBand(mnSl,mn.w); pevRgBtn('mnRg',mn.range); { const L=document.getElementById('mnTime'); if(!L.dataset.edit) L.textContent=`${fDate(ts)} ${fTUp(ts,!mn.play&&!(mn.rt&&mn.rt.on))}`+(mn.rt?mn.rt.badge(ts):''); if(mn.rt) pevTimeFit(L,mn.rt.samples(ts)); }
     document.getElementById('mnTitle').textContent='— '+t('nuit du {0} au {1}',fDay(mn.A+3600000),fDay(mn.A+DAY-3600000))+' · '+t('Jupiter observable de {0} à {1}',fTime((mn.w0||mn.w)[0]),fTime((mn.w0||mn.w)[1]))+uRp((mn.w0||mn.w)[0],(mn.w0||mn.w)[1]);   /* même forme que Jupiter et Saturne */
@@ -61,6 +61,7 @@
   const mnStopPlay=k=>mn.ctl.stop(k);
   PEV_SCR.mars={st:()=>mn,ctl:()=>mn.ctl,P:'mn',draw:mnDraw};
   /* plein écran avec les petits graphiques : Mars décalé vers la droite pour ne pas passer sous eux */
+  window.mnDraw=()=>mnDraw();
   window.mnFsShift=()=>{ const S=ZMS.mnCv; if(!S||!S.geo||FS.cv!==mnCv||!fsMiniOn()) return; const G=S.geo, W=(parseFloat(fsMini.style.width)||G.w/3)+24, d=Math.max(0,W-(G.w/2-G.R*S.z)); if(d>0){ S.u=-d/(S.z*G.R); mnDraw(); } }; pevTScrub(document.getElementById('mnAlt'),{pl:'mars'}); pevTScrub(document.getElementById('mnTl'),{pl:'mars'});
   window.addEventListener('resize',()=>{ clearTimeout(mn.r); mn.r=setTimeout(mnDraw,200); });
   setTimeout(()=>{ mn.ctl.init(); mnDraw(); mn.rt.auto(); },0);   /* après l’application du site d’observation */

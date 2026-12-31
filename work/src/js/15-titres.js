@@ -19,4 +19,4 @@ function pevHead(){ try{
 try{ const sl=document.getElementById('seasLab'); if(sl) new MutationObserver(()=>setTimeout(pevHead,0)).observe(sl,{childList:true,characterData:true,subtree:true}); }catch(_){}
 setTimeout(pevHead,0); window.addEventListener('load',()=>setTimeout(pevHead,50));
 /* légende des événements de la nuit : éclipse et passage derrière Jupiter réunis */
-try{ if(!MARS&&!SATURNE){ const lg=document.getElementById('jnLeg'); if(lg) lg.insertAdjacentHTML('beforeend',' · '+t('éclipse par Jupiter : gris = dans l’ombre, bleu = derrière le disque, ● contact observable, ○ contact caché')); } }catch(_){}
+try{ if(!MARS){ const lg=document.getElementById('jnLeg'); if(lg) lg.insertAdjacentHTML('beforeend',' · '+t('éclipse par Jupiter : gris = dans l’ombre, bleu = derrière le disque, ● contact observable, ○ contact caché')); } }catch(_){}
