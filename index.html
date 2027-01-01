@@ -463,8 +463,24 @@ body.mobile #pevNav #pevSite{display:none}
 .sembar .sempl{display:inline-block;min-width:62px;font-size:12px;font-weight:600;border-radius:8px;padding:0 6px;margin-right:6px;text-align:center}
 .sembar .spJ{background:#5a4630;color:#f1d7b0}.sembar .spM{background:#5a2e26;color:#ffb39c}.sembar .spS{background:#4c4a33;color:#efe2a8}
 .sembar .semics{padding:0 5px;font-size:12px;line-height:18px}
-body.mobile .sembar{font-size:13px}
-body.mobile .sembar .semics{padding:0 4px!important;min-height:0!important;height:22px;line-height:20px;font-size:11px;vertical-align:middle}
+.sembar .semplm{display:none}
+/* smartphone : titre et flèche sur une ligne, puis une fiche par moment (planète et date, phénomène, détail) */
+body.mobile .sembar{font-size:14px;padding:4px 12px 10px}
+body.mobile .sembar .semsep{display:none}
+body.mobile .sembar .semhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center}
+body.mobile .sembar .semt{grid-area:1/1;font-size:15px;line-height:20px;padding:10px 0;white-space:normal}
+body.mobile .sembar .semtg{grid-area:1/2;margin:0;padding:8px 4px;font-size:18px;line-height:24px}
+body.mobile .sembar .semhead>.dim{grid-column:1/-1}
+body.mobile .sembar .semoth{grid-column:1/-1;margin-top:8px}
+body.mobile .sembar .semtop,body.mobile .sembar .semrow{display:grid;align-items:center;gap:5px 8px;padding:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;line-height:1.35}
+body.mobile .sembar .semtop{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);text-decoration:none}
+body.mobile .sembar .semrow{grid-template-columns:auto minmax(0,1fr) 44px;margin-bottom:8px}
+body.mobile .sembar .sempl{display:block;grid-area:1/1;min-width:0;margin:0;padding:1px 8px}
+body.mobile .sembar .semd{grid-area:1/2;font-size:13px;font-weight:600;color:#c9d3ee}
+body.mobile .sembar .semti{grid-area:2/1/3/3;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+body.mobile .sembar .semwhy{grid-area:3/1/4/3;font-size:12.5px;color:#9aa7c7}
+body.mobile .sembar .semlist{margin-top:0;padding-top:0;border-top:0}
+body.mobile .sembar .semics{grid-area:1/3/4/4;width:44px;height:44px;min-height:0!important;padding:0!important;font-size:18px;line-height:1}
 /* saison martienne */
 .mseason{margin:6px 0 8px}
 .mseason .msbar{position:relative;height:30px;margin:4px 2px 2px;background:linear-gradient(90deg,#1b2340,#22305a);border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -5933,9 +5949,9 @@ function semRender(){ const el=document.getElementById('semBar'); if(!el||!SEM.d
   if(SEM.A!==A||!SEM.rows||SEM.site!==SITE.lat+','+SITE.lon||SEM.wx!==(WXM[WXMOD]&&WXM[WXMOD].ft)){ SEM.rows=semCandidates(A,B); SEM.A=A; SEM.site=SITE.lat+','+SITE.lon; SEM.wx=WXM[WXMOD]&&WXM[WXMOD].ft; }
   const R=SEM.rows; if(!R.length){ el.innerHTML=`<div class="semhead"><span class="semt">★ ${t('À observer cette semaine')}</span> <span class="small dim">${t('rien de particulier pour votre lieu dans les 7 prochaines nuits')}</span></div>`; el.style.display=''; return; }
   const top=R.find(o=>o.pl===SEM_CUR)||R[0], oth={}; for(const o of R) if(o.pl!==SEM_CUR&&o.rare) oth[o.pl]=(oth[o.pl]||0)+1;
-  const line=(o,k)=>`<div class="semrow" data-k="${k}"><span class="sempl sp${o.pl}">${semPN(o.pl)}</span><b>${semDay(o.ts)} ${fTUp(o.ts)}</b> · ${semTitle(o)} <span class="small">— ${semWhy(o)}</span> <button class="btn semics" data-i="${k}" title="${t('Ajouter à l’agenda (.ics)')}">📅</button></div>`;
+  const line=(o,k)=>`<div class="semrow" data-k="${k}"><span class="sempl sp${o.pl}">${semPN(o.pl)}</span><b class="semd">${semDay(o.ts)} ${fTUp(o.ts)}</b><span class="semsep"> · </span><span class="semti">${semTitle(o)}</span> <span class="small semwhy"><span class="semsep">— </span>${semWhy(o)}</span> <button class="btn semics" data-i="${k}" title="${t('Ajouter à l’agenda (.ics)')}">📅</button></div>`;
   const os=Object.entries(oth).map(([p,n])=>t('+{0} sur {1}',n,semPN(p))).join(', ');
-  el.innerHTML=`<div class="semhead" role="button" tabindex="0" aria-expanded="${SEM.open}"><span class="semt">★ ${t('À observer cette semaine')}</span> ${SEM.open?'':`<span class="semtop"><b>${semDay(top.ts)} ${fTUp(top.ts)}</b> · ${semTitle(top)} <span class="small">— ${semWhy(top)}</span></span>`}${os?` <span class="small semoth">${os}</span>`:''} <span class="semtg">${SEM.open?'▴':'▾'}</span></div>`+
+  el.innerHTML=`<div class="semhead" role="button" tabindex="0" aria-expanded="${SEM.open}"><span class="semt">★ ${t('À observer cette semaine')}</span> ${SEM.open?'':`<span class="semtop"><span class="sempl semplm sp${top.pl}">${semPN(top.pl)}</span><b class="semd">${semDay(top.ts)} ${fTUp(top.ts)}</b><span class="semsep"> · </span><span class="semti">${semTitle(top)}</span> <span class="small semwhy"><span class="semsep">— </span>${semWhy(top)}</span></span>`}${os?` <span class="small semoth">${os}</span>`:''} <span class="semtg">${SEM.open?'▴':'▾'}</span></div>`+
     (SEM.open?`<div class="semlist">${R.slice(0,6).map((o,k)=>line(o,k)).join('')}<div class="small dim">${t('Classement : rareté, hauteur de la planète et météo annoncée pour votre lieu ; cliquez sur une ligne pour aller à ce moment.')}</div></div>`:'');
   el.style.display='';
   const hd=el.querySelector('.semhead'); hd.onclick=ev=>{ if(!SEM.open&&ev.target.closest('.semtop')){ semGo(top); return; } SEM.open=!SEM.open; semRender(); };
