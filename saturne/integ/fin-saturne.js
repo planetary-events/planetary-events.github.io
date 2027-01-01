@@ -466,7 +466,7 @@ function drawNow(hq){ if(!UI.w) return; const ts=curT(), G=satGeom(ts,UI.P,UI.ca
   const fx=UI.flipX?-1:1, fy=UI.flipY?-1:1; x.font=(11*dpr)+'px sans-serif';
   for(let s=1;s<=8;s++){ const m=satMoonState(G,s); if(!m) continue; const X=cx+m.x*px*fx, Y=cy-m.y*px*fy; if(X<-20||X>c.width+20||Y<-20||Y>c.height+20) continue;
     if(!m.hid){ const al=Math.min(1.6,SSAT[s].al/0.47), L=m.tv*m.sun*al*m.vis, g=Math.round(Math.min(255,225*L)); x.fillStyle=`rgb(${g},${Math.round(g*0.97)},${Math.round(g*0.92)})`; x.beginPath(); x.arc(X,Y,Math.max(1.3*dpr,m.R*px),0,7); x.fill(); }
-    if($('lab').checked){ x.fillStyle=m.hid?'#557':'#9bf'; const st=m.hid?'caché':m.vis<0.999?'passe derrière le globe':m.sun<0.02?'éclipsé':m.sun<0.98?'entre dans l’ombre ou en sort':m.tv<0.98?'derrière les anneaux':''; x.fillText(SN(s)+(st?' ('+T('satellite '+st).replace(/^satellite /,'')+')':''),X+5*dpr,Y-4*dpr); } }
+    if($('lab').checked){ x.fillStyle=m.hid?'#557':'#9bf'; const st=sjPhase(s,m); x.fillText(SN(s)+(st?' ('+T('satellite '+st).replace(/^satellite /,'')+')':''),X+5*dpr,Y-4*dpr); } }
   /* orientation */
   x.fillStyle='#888'; const WL=/^(fr|es|it|pt)$/.test(SLANG)?'O':'W'; x.fillText((UI.flipY?'S':'N')+' ↑   '+(UI.flipX?WL:'E')+' ←',8*dpr,16*dpr);
   $('tm').innerHTML=T('{0} · Saturne à {1}° · Soleil à {2}°',fHT(ts),Math.round(satAlt(ts)),Math.round(sunAlt(ts)));
@@ -601,11 +601,18 @@ function sjMoonTex(x,X,Y,r,m,s,gain){ const G=SJG, Tx=MTEX[s]; if(!G||!Tx||!G.sa
       const L=mu0>0?gain*(0.55*2*mu0/(mu0+mu)+0.45*mu0):0, k=4*(j*N+i), a=Math.min(1,(1-Math.sqrt(rr))*n*1.5+0.15);
       D[k]=Math.min(255,Tx.d[o]*L); D[k+1]=Math.min(255,Tx.d[o+1]*L); D[k+2]=Math.min(255,Tx.d[o+2]*L); D[k+3]=255*Math.min(1,a+0.85); } }
   q.putImageData(im,0,0); x.drawImage(c,X-N/(2*d),Y-N/(2*d),N/d,N/d); return true; }
+/* état affiché à côté du nom : entrée ou sortie, d'après l'état une minute plus tard (un seul nom, pas « entre ou sort ») */
+function sjPhase(s,m){ const nx=()=>{ try{ return satMoonState(sjGeom((DRAW_TS||Date.now())+60000),s); }catch(_){ return null; } };
+  if(m.hid) return 'caché';
+  if(m.vis<0.999){ const n=nx(); return n&&n.vis>m.vis?'ressort de derrière le globe':'passe derrière le globe'; }
+  if(m.sun<0.02) return 'éclipsé';
+  if(m.sun<0.98){ const n=nx(); return n&&n.sun>m.sun?'sort de l’ombre':'entre dans l’ombre'; }
+  return m.tv<0.98?'derrière les anneaux':''; }
 function sjMoon(x,X,Y,r,m,s,lab,minTex=4){ const al=Math.min(1.6,SSAT[s].al/0.47), L=m.tv*m.sun*al*m.vis;
   if(L>0.02&&r>=minTex&&sjMoonTex(x,X,Y,r,m,s,1.15*m.tv*m.sun*Math.min(1.25,s===8?1:al))){}
   else if(L>0.02){ const g=Math.round(Math.min(255,60+190*Math.min(1,L))); x.fillStyle=`rgb(${g},${Math.round(g*0.97)},${Math.round(g*0.92)})`; x.beginPath(); x.arc(X,Y,r,0,7); x.fill(); }
   else { x.fillStyle='rgba(40,45,60,.55)'; x.beginPath(); x.arc(X,Y,r,0,7); x.fill(); x.strokeStyle='rgba(207,216,227,.6)'; x.setLineDash([2,2]); x.beginPath(); x.arc(X,Y,r+2,0,7); x.stroke(); x.setLineDash([]); }
-  if(lab){ const st=m.vis<0.999?'passe derrière le globe':m.sun<0.02?'éclipsé':m.sun<0.98?'entre dans l’ombre ou en sort':m.tv<0.98?'derrière les anneaux':'';
+  if(lab){ const st=sjPhase(s,m);
     label(x,SN(s)+(st?' ('+T('satellite '+st).replace(/^satellite /,'')+')':''),X,Y-r-6,L>0.02?'#c9d2ea':'#8f9bb8','12px system-ui'); } }
 function sjGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
   const G0=sjGeom(ts), G=JN.ori==='sky'?G0:sjPoleUp(G0), sb=Math.max(0.12,Math.abs(Math.sin(G.B)));
@@ -690,7 +697,7 @@ if(SATURNE){
     const f0=zmFbUpd; zmFbUpd=function(S){ if(!S||!S.fbar||S.cv.id!=='jnCv') return f0(S); const show=S.on; S.fbar.style.display=show?'flex':'none'; S.fblab.style.display=show&&S.lk?'':'none';
       S.fbar.querySelectorAll('button').forEach(b=>{ const k=+b.dataset.k; b.classList.toggle('on',k===S.lk); b.style.setProperty('--fc',SFC[k]); });
       if(S.lk){ S.fblab.textContent=t('Fixé : {0}',SN(S.lk)); S.fblab.style.color=SFC[S.lk]; } };
-    const S=ZMS.jnCv; if(S&&S.fbar){ S.fbar.classList.add('fbar2'); S.fbar.innerHTML=`<span class="fbT">${t('Fixer :')}</span>`+[0,1,2,3,4,5,6].map(k=>`<button type="button" data-k="${k}">${k?SN(k):t('Saturne')}</button>`+(k===3?'<span class="fbBr"></span>':'')).join(''); } }
+    const S=ZMS.jnCv; if(S&&S.fbar){ S.fbar.classList.add('fbar2'); const bt=k=>`<button type="button" data-k="${k}">${k?SN(k):t('Saturne')}</button>`; S.fbar.innerHTML=`<div class="fbRow"><span class="fbT">${t('Fixer :')}</span>${[0,1,2,3].map(bt).join('')}</div><div class="fbRow">${[4,5,6,8].map(bt).join('')}</div>`;   /* deux lignes ; le cadre épouse la plus longue */ } }
   /* calendrier et liste de la page : saisons de Saturne (un fichier IMCCE par saison, chargé à la demande) */
   seasLoad=function(lab){ if(SEASF[lab]) return Promise.resolve(SEASF[lab]); if(SEASQ[lab]) return SEASQ[lab];
     return SEASQ[lab]=sLoad(lab).then(P=>{ SEASF[lab]=P; SJ.P[lab]=P; return P; }).catch(()=>{ delete SEASQ[lab]; delete SLOAD[lab]; return null; }); };
@@ -721,7 +728,7 @@ function satSetup(){ try{ const md=document.getElementById('metaDesc'); if(md) m
   const ttl=()=>pevHead();
   ttl(); setTimeout(ttl,50);
   const st=document.createElement('style'); st.textContent='#snPanel .sRow,#scPanel .sRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#snPanel .sRow label,#scPanel .sRow label{white-space:nowrap}.sTab{border-collapse:collapse;width:100%}.sTab td{padding:4px 6px;border-top:1px solid var(--line,#222a38);vertical-align:top}.sTab tr[data-t]{cursor:pointer}.sTab tr[data-t]:hover{background:rgba(255,255,255,.04)}.sTab tr.hors{opacity:.5}.sTab .tu{opacity:.7}#snPanel .k,#scPanel .k{font:11px monospace;padding:1px 4px;border-radius:4px;background:#2a3346}.kPA{background:#2c4a6b!important}.kOM{background:#333!important}.kEC{background:#5a3b17!important}.kOC{background:#3b2f5a!important}.kMU{background:#2c5a3b!important}.kAN{background:#1f5a5a!important}.kDR{background:#6b5a1a!important}#s_dt{background:var(--panel,#1d2533);color:inherit;border:1px solid var(--line,#2c3648);border-radius:6px;padding:4px 8px}';
-  st.textContent+='body.saturne .fbar2{flex-wrap:wrap;max-width:min(420px,80%);justify-content:flex-end;row-gap:4px}body.saturne .fbar2 .fbBr{flex-basis:100%;height:0}.tag.t-SE{background:#3a4152;color:#e6ecf5}.tag.t-SO{background:#2c3a55;color:#d6e2ff}.tag.t-AN{background:#1f4a4a;color:#c9f1f1}.tag.t-DR{background:#5a4a1a;color:#ffeab0}'; document.head.appendChild(st);
+  st.textContent+='body.saturne .fbar2{flex-direction:column;align-items:flex-end;row-gap:4px}body.saturne .fbar2 .fbRow{display:flex;gap:4px;align-items:center}body.mobile.saturne .fbar2 .fbRow{gap:2px}.tag.t-SE{background:#3a4152;color:#e6ecf5}.tag.t-SO{background:#2c3a55;color:#d6e2ff}.tag.t-AN{background:#1f4a4a;color:#c9f1f1}.tag.t-DR{background:#5a4a1a;color:#ffeab0}'; document.head.appendChild(st);
   /* textes fixes de la page : Jupiter → Saturne (comme pour Mars) */
   { const p=PWS[LANG]||PWS.fr, tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||n.parentNode.closest('.pswitch,[data-h=mc3]'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}); const L=[]; while(tw.nextNode()) L.push(tw.currentNode); for(const n of L){ p[0].lastIndex=0; if(p[0].test(n.nodeValue)){ p[0].lastIndex=0; n.nodeValue=n.nodeValue.replace(p[0],p[1]); } p[0].lastIndex=0; } }
   { const sp=document.getElementById('spotPanel'); if(sp){ sp.querySelectorAll('.spotbox').forEach((b,i)=>{ if(b.querySelector('#grsShow')||b.querySelector('#baShow')) b.style.display='none'; });

@@ -388,7 +388,7 @@ async def t_saturne(b, U):
             undef:EV.filter(e=>e.k==='DR'&&/undefined/.test(e.nm||'')).length, fix:document.querySelectorAll('.fbar2 button').length, sat:document.querySelectorAll('#fSat .chip').length,
             hyp:EV.filter(e=>e.s===7||e.s2===7).length, crit:!!document.getElementById('satCrit'), tex:!!document.getElementById('satTexSrc')})""")
         ok(f"Saturne ({L}) : cadre commun, saison {r['lab']}, {r['ev']} phénomènes, aucune traduction manquante, aucune date des anneaux sans nom",
-           r['jn'] and r['sn'] == 'none' and r['ev'] > 100 and not r['miss'] and r['undef'] == 0 and r['fix'] == 7 and r['sat'] == 6 and r['hyp'] == 0 and r['crit'] and r['tex'] and not pg.errs, [r, pg.errs[:2]])
+           r['jn'] and r['sn'] == 'none' and r['ev'] > 100 and not r['miss'] and r['undef'] == 0 and r['fix'] == 8 and r['sat'] == 6 and r['hyp'] == 0 and r['crit'] and r['tex'] and not pg.errs, [r, pg.errs[:2]])
         await ctx.close()
     ctx, pg = await page(b, f'{U}?planet=saturne&lang=fr&test=1', now=None)
     for _ in range(60):
