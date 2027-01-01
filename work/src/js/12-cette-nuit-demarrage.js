@@ -201,6 +201,8 @@ if(PF&&PF.focus){ try{ const f=PF.focus, END=T0+NDAYS*DAY;
   else if(/^w\d+$/.test(f.zv)){ const n=+f.zv.slice(1); let a=nightStartOf(NOW); if(a<T0||a>=END) a=T0; a=Math.min(a,T0+(NDAYS-n)*DAY); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:f.zv},true); }
   else if(f.a>=T0&&f.b<=END&&f.b>f.a) setFocus({a:f.a,b:f.b,nd:f.nd,today:false},true);
 }catch(_){} }
+/* date de l'animation reprise (retour d'une autre planète, lien daté) hors de la saison intégrée : le calendrier et la liste s'ouvrent sur la saison de cette date */
+if(PEV_T){ try{ const lab=seasonOf(SPL,PEV_T); if(lab&&lab!==EMB_LAB&&SEAS_LABS.includes(lab)) setTimeout(()=>calSeason(lab),0); }catch(_){} }
 const langSel=document.getElementById('langSel'); langSel.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}"${k===LANG?' selected':''}>${v}</option>`).join('');
 langSel.onchange=()=>{ const v=langSel.value; try{ localStorage.setItem('phemuLang',v); }catch(_){} const u=new URL(location.href);
   if(v==='fr') u.searchParams.delete('lang'); else u.searchParams.set('lang',v); location.href=u.toString(); };

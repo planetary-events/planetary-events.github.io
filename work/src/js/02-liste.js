@@ -29,7 +29,8 @@ const fFrom=document.getElementById('fFrom'), fTo=document.getElementById('fTo')
 let SEAS=MARS?['2026-10-01','2027-06-30']:['2026-05-01','2027-08-31']; const SEAS0=SEAS.slice();
 function listSeason(a,b){ SEAS=[a,b]; [fFrom,fTo].forEach(x=>{ x.min=a; x.max=b; }); fFrom.value=a; fTo.value=b; readNum(); }   /* période de la liste bornée à la saison affichée */
 [fFrom,fTo].forEach(x=>{ x.min=SEAS[0]; x.max=SEAS[1]; });
-fFrom.value=(PF&&/^\d{4}-\d\d-\d\d$/.test(PF.from||''))?PF.from:SEAS[0]; fTo.value=(PF&&/^\d{4}-\d\d-\d\d$/.test(PF.to||''))?PF.to:SEAS[1];
+{ const ok=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')&&v>=SEAS[0]&&v<=SEAS[1], a=PF&&PF.from, b=PF&&PF.to, keep=ok(a)&&ok(b)&&a<=b;   /* période mémorisée reprise seulement si elle tombe dans la saison affichée (retour d'une autre saison ou planète) */
+  fFrom.value=keep?a:SEAS[0]; fTo.value=keep?b:SEAS[1]; }
 /* filtres numériques : champ vide = pas de limite ; virgule ou point acceptés */
 const FN={dur:['fDurA','fDurB'],df:['fDfA','fDfB'],imp:['fImpA','fImpB'],dl:['fDlA','fDlB']};
 for(const k in FN) FN[k].forEach((id,i)=>{ const v=PF&&PF.num&&PF.num[k]&&PF.num[k][i]; if(v!=null&&v!=='') document.getElementById(id).value=v; });
