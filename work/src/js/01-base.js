@@ -136,6 +136,8 @@ function seasonOf(pl,ts){ const C=CONJ[pl].map(Date.parse); let i=0; while(i<C.l
 function pevTitle(){ try{ if((typeof MARS!=='undefined'&&MARS)||(typeof SATURNE!=='undefined'&&SATURNE)) return; const now=Date.now(); if(pevSeason(now)||now<D.meta.T0) return; const S=seasonOf('jupiter',now), h=document.querySelector('header h1');
     pevHead(); }catch(_){} }
 setTimeout(pevTitle,0);
+/* Saturne : débuts et fins des états des anneaux qui durent (jours ou mois) : donnés au jour près, sans heure */
+const DRST=new Set(['RSG1','RSG2','CDS1','CDS2','GS0','GS1','GCD1','GCD2','GCC1','GCC2','UL1','UL2','OEF1','OEF2']);
 function pevSeason(ts){ return !!D.meta&&ts>=D.meta.T0&&ts<=D.meta.T0+D.meta.NDAYS*DAY; }
 /* nuit ramenée dans la fenêtre ; bornes du calendrier, flèches et message */
 function pevClamp(pl,A,P){ const [a,b]=pevWin(pl), c=A<a?a:A>b?b:A, iso=q=>{ const r=q+3600000, d=new Date(r+tzOff(r)*3600000); return d.toISOString().slice(0,10); };

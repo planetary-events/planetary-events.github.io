@@ -11310,6 +11310,166 @@ it: Stagione {0}: orari di transiti, ombre ed eclissi da parte di Giove dall’I
 zh: 季节 {0}：凌、影凌和木星食的时刻来自IMCCE（多重凌由这些时刻推得）；大红斑由本页计算；互掩互食：IMCCE时刻（点击打开现象时刻的“今夜木星”）。
 pt: Temporada {0}: horas dos trânsitos, sombras e eclipses por Júpiter do IMCCE (trânsitos múltiplos deduzidos destas horas); Grande Mancha Vermelha calculada pela página; fenómenos mútuos: horas do IMCCE (um clique abre «Júpiter esta noite» no momento do fenómeno).
 
+@ (reprise)
+en: (resumed)
+nl: (hervat)
+de: (erneut)
+ja: （再開）
+es: (reanudación)
+it: (ripresa)
+zh: （再次出现）
+pt: (retoma)
+
+@ Du {0} au {1} ({2} jours)
+en: From {0} to {1} ({2} days)
+nl: Van {0} tot {1} ({2} dagen)
+de: Vom {0} bis {1} ({2} Tage)
+ja: {0}から{1}まで（{2}日間）
+es: Del {0} al {1} ({2} días)
+it: Dal {0} al {1} ({2} giorni)
+zh: {0}至{1}（{2}天）
+pt: De {0} a {1} ({2} dias)
+
+@ Déjà en cours au début de la saison
+en: Already under way at the start of the season
+nl: Al bezig bij het begin van het seizoen
+de: Zu Beginn der Saison bereits im Gange
+ja: シーズン開始時にすでに進行中
+es: Ya en curso al inicio de la temporada
+it: Già in corso all’inizio della stagione
+zh: 季节开始时已在进行
+pt: Já em curso no início da temporada
+
+@ Se poursuit après la saison
+en: Continues after the season
+nl: Loopt door na het seizoen
+de: Dauert über die Saison hinaus an
+ja: シーズン終了後も続く
+es: Continúa después de la temporada
+it: Prosegue dopo la stagione
+zh: 季节结束后仍持续
+pt: Continua depois da temporada
+
+@ Maximum : {0} (phase {1}°)
+en: Maximum: {0} (phase {1}°)
+nl: Maximum: {0} (fase {1}°)
+de: Maximum: {0} (Phase {1}°)
+ja: 最大：{0}（位相角 {1}°）
+es: Máximo: {0} (fase {1}°)
+it: Massimo: {0} (fase {1}°)
+zh: 最大：{0}（相位角 {1}°）
+pt: Máximo: {0} (fase {1}°)
+
+@ Maximum : {0} ({1}″)
+en: Maximum: {0} ({1}″)
+nl: Maximum: {0} ({1}″)
+de: Maximum: {0} ({1}″)
+ja: 最大：{0}（{1}″）
+es: Máximo: {0} ({1}″)
+it: Massimo: {0} ({1}″)
+zh: 最大：{0}（{1}″）
+pt: Máximo: {0} ({1}″)
+
+@ Aussi : du {0} au {1}
+en: Also: from {0} to {1}
+nl: Ook: van {0} tot {1}
+de: Außerdem: vom {0} bis {1}
+ja: ほかに：{0}から{1}まで
+es: También: del {0} al {1}
+it: Anche: dal {0} al {1}
+zh: 另见：{0}至{1}
+pt: Também: de {0} a {1}
+
+@ Cliquer : aller à la nuit cliquée, au premier jour, au dernier jour ou au maximum
+en: Click: go to the clicked night, the first day, the last day or the maximum
+nl: Klik: naar de aangeklikte nacht, de eerste dag, de laatste dag of het maximum
+de: Klicken: zur angeklickten Nacht, zum ersten Tag, zum letzten Tag oder zum Maximum
+ja: クリック：クリックした夜、初日、最終日、最大日へ移動
+es: Clic: ir a la noche pulsada, al primer día, al último día o al máximo
+it: Clic: vai alla notte cliccata, al primo giorno, all’ultimo giorno o al massimo
+zh: 点击：前往所点击的夜晚、第一天、最后一天或最大日
+pt: Clicar: ir para a noite clicada, o primeiro dia, o último dia ou o máximo
+
+@ Premier jour : {0}
+en: First day: {0}
+nl: Eerste dag: {0}
+de: Erster Tag: {0}
+ja: 初日：{0}
+es: Primer día: {0}
+it: Primo giorno: {0}
+zh: 第一天：{0}
+pt: Primeiro dia: {0}
+
+@ Dernier jour : {0}
+en: Last day: {0}
+nl: Laatste dag: {0}
+de: Letzter Tag: {0}
+ja: 最終日：{0}
+es: Último día: {0}
+it: Ultimo giorno: {0}
+zh: 最后一天：{0}
+pt: Último dia: {0}
+
+@ Maximum : {0}
+en: Maximum: {0}
+nl: Maximum: {0}
+de: Maximum: {0}
+ja: 最大：{0}
+es: Máximo: {0}
+it: Massimo: {0}
+zh: 最大：{0}
+pt: Máximo: {0}
+
+@ Quadrature ouest
+en: Western quadrature
+nl: Westelijke kwadratuur
+de: Westliche Quadratur
+ja: 西矩
+es: Cuadratura oeste
+it: Quadratura occidentale
+zh: 西方照
+pt: Quadratura oeste
+
+@ Quadrature est
+en: Eastern quadrature
+nl: Oostelijke kwadratuur
+de: Östliche Quadratur
+ja: 東矩
+es: Cuadratura este
+it: Quadratura orientale
+zh: 东方照
+pt: Quadratura leste
+
+@ Quadrature ouest de Saturne (phase {0}°)
+en: Western quadrature of Saturn (phase {0}°)
+nl: Westelijke kwadratuur van Saturnus (fase {0}°)
+de: Westliche Quadratur des Saturn (Phase {0}°)
+ja: 土星の西矩（位相角 {0}°）
+es: Cuadratura oeste de Saturno (fase {0}°)
+it: Quadratura occidentale di Saturno (fase {0}°)
+zh: 土星西方照（相位角 {0}°）
+pt: Quadratura oeste de Saturno (fase {0}°)
+
+@ Quadrature est de Saturne (phase {0}°)
+en: Eastern quadrature of Saturn (phase {0}°)
+nl: Oostelijke kwadratuur van Saturnus (fase {0}°)
+de: Östliche Quadratur des Saturn (Phase {0}°)
+ja: 土星の東矩（位相角 {0}°）
+es: Cuadratura este de Saturno (fase {0}°)
+it: Quadratura orientale di Saturno (fase {0}°)
+zh: 土星东方照（相位角 {0}°）
+pt: Quadratura leste de Saturno (fase {0}°)
+
+@ Maximum : {0} ({1} % du diamètre du globe, {2}″)
+en: Maximum: {0} ({1}% of the globe’s diameter, {2}″)
+nl: Maximum: {0} ({1} % van de diameter van de bol, {2}″)
+de: Maximum: {0} ({1} % des Globusdurchmessers, {2}″)
+ja: 最大：{0}（本体直径の {1}%、{2}″）
+es: Máximo: {0} ({1} % del diámetro del globo, {2}″)
+it: Massimo: {0} ({1} % del diametro del globo, {2}″)
+zh: 最大：{0}（本体直径的 {1}%，{2}″）
+pt: Máximo: {0} ({1} % do diâmetro do globo, {2}″)
+
 [mars]
 
 @ Cibles

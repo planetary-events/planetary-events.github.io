@@ -112,7 +112,7 @@ Serveur local pour les essais : `cd mars/pubsite && python3 -m http.server 8765`
   **Quand l'IMCCE publie une campagne détaillée (ex. PHEMU 2032)** : remplacer les `mu` de la saison par ses heures
   (ou traiter la saison comme 2026-2027 avec `process_imcce.py`), relancer le script, publier.
 - **Saturne** : phénomènes IMCCE 2016-2035 dans `work/saisons/saturne-*.json` ; dates remarquables des anneaux :
-  `cd saturne && node ring_events.js` (environ 17 minutes ; champs `dr` et `dr0`).
+  `cd saturne && node ring_events.js` (environ 25 minutes ; champs `dr`, `dr0` et `drm` : jour le plus marqué de chaque morceau d’état, affiché « Maximum » dans le bandeau des anneaux).
 - L'environnement Claude n'accède pas aux serveurs de l'IMCCE : autoriser l'hôte dans les réglages de Claude
   (Paramètres > Capacités) ou fournir les fichiers téléchargés.
 
@@ -125,6 +125,7 @@ Serveur local pour les essais : `cd mars/pubsite && python3 -m http.server 8765`
 | Rapprochements et occultations (Lune, étoiles < 30′) | `cd tools/rappr && node rappr.js` | `work/rappr.json` |
 | Bandeau « À observer cette semaine » | `python3 tools/semaine/harvest.py` (serveur local lancé) | `work/rares.json` |
 | Dates des anneaux de Saturne | `cd saturne && node ring_events.js` | `work/saisons/saturne-*.json` |
+| Texture de Saturne (coutures) | `cd saturne/tools/texture && python3 coutures.py saturne_origine.jpg ../../../work/tex/saturne.jpg 90` | `work/tex/saturne.jpg` (original gardé : `saturne_origine.jpg`) |
 | Phénomènes mutuels hors campagne | `cd work && python3 mutuels_saisons.py` | `work/saisons/jupiter-*.json` |
 | Occultations par Jupiter | calculées par la page (pas de fichier) | — |
 

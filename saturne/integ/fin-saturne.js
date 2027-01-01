@@ -344,7 +344,7 @@ function sObsWinOld(A){ let a=null,b=null; for(let t=A;t<=A+DAYMS;t+=5*60000){ c
 const RGA={RD:'{0} passe devant les anneaux : début',RA:'{0} passe derrière les anneaux (vu à travers) : début',RO:'{0} passe dans l’ombre des anneaux : début',RS:'L’ombre de {0} passe sur les anneaux : début'},
   RGB={RD:'{0} passe devant les anneaux : fin',RA:'{0} passe derrière les anneaux (vu à travers) : fin',RO:'{0} passe dans l’ombre des anneaux : fin',RS:'L’ombre de {0} passe sur les anneaux : fin'},
   RGC={RD:'{0} devant les anneaux',RA:'{0} derrière les anneaux (vu à travers)',RO:'{0} dans l’ombre des anneaux',RS:'Ombre de {0} sur les anneaux'},
-  DRL={OPP:'Opposition de Saturne',BT0:'La Terre passe dans le plan des anneaux (anneaux vus par la tranche)',BS0:'Le Soleil passe dans le plan des anneaux (équinoxe de Saturne)',UL1:'Début : face non éclairée des anneaux visible',UL2:'Fin : face non éclairée des anneaux visible',BMAX:'Ouverture maximale des anneaux ({0}°)',
+  DRL={OPP:'Opposition de Saturne',QW:'Quadrature ouest de Saturne (phase {0}°)',QE:'Quadrature est de Saturne (phase {0}°)',BT0:'La Terre passe dans le plan des anneaux (anneaux vus par la tranche)',BS0:'Le Soleil passe dans le plan des anneaux (équinoxe de Saturne)',UL1:'Début : face non éclairée des anneaux visible',UL2:'Fin : face non éclairée des anneaux visible',BMAX:'Ouverture maximale des anneaux ({0}°)',
   GS0:'L’ombre du globe sur les anneaux disparaît derrière le globe (< 0,1″)',GS1:'L’ombre du globe sur les anneaux réapparaît (≥ 0,1″)',
   RSG2:'L’ombre des anneaux sur le globe disparaît derrière les anneaux (< 0,1″)',RSG1:'L’ombre des anneaux sur le globe réapparaît (≥ 0,1″)',
   CDS2:'L’ombre de la division de Cassini sur le globe disparaît',CDS1:'L’ombre de la division de Cassini sur le globe réapparaît',
@@ -633,6 +633,7 @@ function sjGlobe(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCv'), {x
     sjMoon(x,X,Y,Math.max(2.2,m.R*R),m,s,true); }
   zmEnd(x,w,h); zbarUpd();
   x.fillStyle='#9aa7c7'; x.font='11px system-ui'; x.textAlign='right'; x.fillText(JN.ori==='sky'?t('N ↑   E ←'):t('N ↑   O →'),w-10,16); x.textAlign='left';
+  if(G.sat&&G.sat[1]) cmTag(x,w,h,DRAW_TS||Date.now());   /* méridiens centraux des Systèmes I, II et III, comme pour Jupiter */
   if(!G.sat||!G.sat[1]){ x.fillStyle='#9aa7c7'; x.font='12px system-ui'; x.fillText(SJ.fail?T('Données de la saison {0} indisponibles',SJ.fail):t('Chargement…'),10,h-12); } }
 /* configuration générale : les 8 satellites, Saturne au centre (pôle en haut) */
 function sjCfg(ts,H){ DRAW_TS=ts; const cv=document.getElementById('jnCfg'), {x,w,h}=fitCanvas(cv,H); x.fillStyle='#03050c'; x.fillRect(0,0,w,h);
@@ -703,8 +704,8 @@ if(SATURNE){
     return SEASQ[lab]=sLoad(lab).then(P=>{ SEASF[lab]=P; SJ.P[lab]=P; return P; }).catch(()=>{ delete SEASQ[lab]; delete SLOAD[lab]; return null; }); };
   seasEV=function(lab,P){ if(CS.cache[lab]) return CS.cache[lab]; const [A,B]=seasBounds(lab), L=sjEvList(P,A,B,null,lab); for(const e of sjObjEvents(A,B,lab)){ e.id=L.length; L.push(e); }
     for(const e of L){ e.mutIn=[]; visEv(e); }
-    const marks=(P.S.dr||[]).filter(r=>r[0]==='OPP').map(r=>[P.S.T0+r[1]*100,t('Opposition')]);
-    return CS.cache[lab]={L,JR:[],A,B,marks,dr0:P.S.dr0||[]}; };
+    const marks=(P.S.dr||[]).filter(r=>r[0]==='OPP'||r[0]==='QW'||r[0]==='QE').map(r=>[P.S.T0+r[1]*100,t(r[0]==='OPP'?'Opposition':r[0]==='QW'?'Quadrature ouest':'Quadrature est')]);
+    return CS.cache[lab]={L,JR:[],A,B,marks,dr0:P.S.dr0||[],drm:(P.S.drm||[]).map(r=>({fam:r[0],a:P.S.T0+r[1]*100,t:P.S.T0+r[2]*100,v:r[3],pct:r[4]}))}; };
   { const u0=seasUI; seasUI=function(){ u0(); try{ satBDraw(); }catch(_){} const lab=CS.lab, P=lab&&SEASF[lab], o=document.getElementById('seasNote'), h=document.querySelector('header h1');
       if(o){ o.style.display=P?'':'none'; if(P) o.textContent=T('Saison {0} · données IMCCE du {1} ({2})',lab,P.S.date,P.S.src)+(P.S.tr.length?'':' — '+T('Pas de phénomènes cette saison : les satellites passent au-dessus ou au-dessous du globe.')); }
       if(h&&lab) h.textContent=t('Saturne, ses satellites et ses anneaux — saison {0}',lab); }; }
