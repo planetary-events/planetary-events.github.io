@@ -697,7 +697,7 @@ if(SATURNE){
     const f0=zmFbUpd; zmFbUpd=function(S){ if(!S||!S.fbar||S.cv.id!=='jnCv') return f0(S); const show=S.on; S.fbar.style.display=show?'flex':'none'; S.fblab.style.display=show&&S.lk?'':'none';
       S.fbar.querySelectorAll('button').forEach(b=>{ const k=+b.dataset.k; b.classList.toggle('on',k===S.lk); b.style.setProperty('--fc',SFC[k]); });
       if(S.lk){ S.fblab.textContent=t('Fixé : {0}',SN(S.lk)); S.fblab.style.color=SFC[S.lk]; } };
-    const S=ZMS.jnCv; if(S&&S.fbar){ S.fbar.classList.add('fbar2'); const bt=k=>`<button type="button" data-k="${k}">${k?SN(k):t('Saturne')}</button>`; S.fbar.innerHTML=`<div class="fbRow"><span class="fbT">${t('Fixer :')}</span>${[0,1,2,3].map(bt).join('')}</div><div class="fbRow">${[4,5,6,8].map(bt).join('')}</div>`;   /* deux lignes ; le cadre épouse la plus longue */ } }
+    const S=ZMS.jnCv; if(S&&S.fbar){ S.fbar.classList.add('fbar2'); const bt=k=>`<button type="button" data-k="${k}">${k?SN(k):t('Saturne')}</button>`; S.fbar.innerHTML=`<div class="fbRow"><span class="fbT">${t('Fixer :')}</span>${[0,1,2].map(bt).join('')}</div><div class="fbRow">${[3,4,5,6,8].map(bt).join('')}</div>`;   /* deux lignes ; le cadre épouse la plus longue */ } }
   /* calendrier et liste de la page : saisons de Saturne (un fichier IMCCE par saison, chargé à la demande) */
   seasLoad=function(lab){ if(SEASF[lab]) return Promise.resolve(SEASF[lab]); if(SEASQ[lab]) return SEASQ[lab];
     return SEASQ[lab]=sLoad(lab).then(P=>{ SEASF[lab]=P; SJ.P[lab]=P; return P; }).catch(()=>{ delete SEASQ[lab]; delete SLOAD[lab]; return null; }); };

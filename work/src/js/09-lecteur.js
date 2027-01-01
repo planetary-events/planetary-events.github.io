@@ -319,7 +319,7 @@ addEventListener('keydown',ev=>{ const tg=ev.target, tn=tg&&tg.tagName; if(ev.ct
 function jTarget(e,ts){ try{ const P=[], add=p=>{ if(p&&isFinite(p[0])&&isFinite(p[1])) P.push([p[0],p[1]]); };
   if(WIDE||e.k==='NIGHT'){ const ML=moonsLow(ts);
     /* priorité : phénomène mutuel en cours, puis éclipse / occultation par Jupiter (± 15 min autour de l'entrée ou de la sortie), puis transits et ombres */
-    const mu=EV0.find(m=>(m.k==='OC'||m.k==='EC')&&m.t1-120000<=ts&&ts<=m.t2+120000);
+    const mu=mutAll().find(m=>(m.k==='OC'||m.k==='EC')&&m.t1-120000<=ts&&ts<=m.t2+120000);
     if(mu){ for(const k of (mu.k==='EC'?[mu.b]:[mu.a,mu.b])) add([ML[k-1].x,ML[k-1].y]); }
     else { const JL=D.je.concat((typeof GEN!=='undefined'&&GEN&&GEN.je)||[]), W=15*60000;
       const je=JL.find(r=>{ const t0=r[1]??r[2]; if(t0==null||Math.abs(t0-ts)>12*3600000) return false; const [p,q]=jeInt(r); return (ts>=p-W&&ts<=p+W)||(ts>=q-W&&ts<=q+W); });

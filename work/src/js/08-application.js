@@ -30,8 +30,8 @@ function jeWarpOf(i,k){ const key=i*2+k; if(JEW.has(key)) return JEW.get(key); l
 function jeWarp(s,ts){ const R=D&&D.je; if(!R) return ts; for(let i=0;i<R.length;i++){ const r=R[i]; if(r[0]!==s) continue; for(const k of [0,1]){ const c=r[1+k]; if(c==null||Math.abs(ts-c)>80*60000) continue; const W=jeWarpOf(i,k); if(W&&Math.abs(ts-W.c)<=W.m) return W.o1+(ts-W.a)*W.kk; } } return ts; }
 function satOcc(s,ts){ try{ const ML=moonsLow(ts), o=ML[s-1], js=jupSunVec(ts); if(!js) return null; const n=Math.hypot(js[0],js[1],js[2]), SM=[js[0]/n,js[1]/n,-js[2]/n];
   const rAU=(typeof LTAB!=='undefined'&&LTAB)?ltI('jr',ts):5.2, aS=696000/(rAU*1.496e8), Q=[];
-  const ins=pevSeason(ts); for(let k=1;k<=4;k++) if(k!==s){ const q=ML[k-1]; Q.push([q.x,q.y,q.z,ins?0:RKM[k]/RJ]); }
-  let M=null, ec=null; if(ins){ ec=EV0.find(e=>e.k==='EC'&&e.b===s&&e.fr&&e.t1-120000<=ts&&ts<=e.t2+120000); if(ec){ const m=Math.max(-ec.half,Math.min(ec.half,(ts-ec.tm)/60000)), f=frameAt(ec,m); M=[f[0],f[1],RKM[s],ec.dz,RKM[ec.a]/ec.dz,ec.th]; } }
+  const ins=pevSeason(ts)||mutCov(ts); for(let k=1;k<=4;k++) if(k!==s){ const q=ML[k-1]; Q.push([q.x,q.y,q.z,ins?0:RKM[k]/RJ]); }
+  let M=null, ec=null; if(ins){ ec=mutAll().find(e=>e.k==='EC'&&e.b===s&&e.fr&&e.t1-120000<=ts&&ts<=e.t2+120000); if(ec){ const m=Math.max(-ec.half,Math.min(ec.half,(ts-ec.tm)/60000)), f=frameAt(ec,m); M=[f[0],f[1],RKM[s],ec.dz,RKM[ec.a]/ec.dz,ec.th]; } }
   let JD=[0,0,0], SMo=SM; { const tw=jeWarp(s,ts); if(tw!==ts){ const w=moonsLow(tw)[s-1], jw=jupSunVec(tw); JD=[w.x-o.x,w.y-o.y,w.z-o.z]; if(jw){ const nw=Math.hypot(jw[0],jw[1],jw[2]); SMo=[jw[0]/nw,jw[1]/nw,-jw[2]/nw]; } } }   /* ombre de Jupiter : position et direction du Soleil à l’instant calé */
   return {C:[o.x,o.y,o.z,RKM[s]/RJ],Q,SM:SMo,aS,M,ec,JD}; }catch(_){ return null; } }
 function satLight(s,ts){ const g=satOcc(s,ts); if(!g) return 1; const P=g.C, SM=g.SM, aS=g.aS, J=g.JD||[0,0,0], PJ=[P[0]+J[0],P[1]+J[1],P[2]+J[2]], dJ=Math.hypot(PJ[0],PJ[1],PJ[2]);

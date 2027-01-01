@@ -11300,6 +11300,16 @@ it: satellite che riemerge da dietro il globo
 zh: 卫星从本体后方出现
 pt: satélite a sair de trás do globo
 
+@ Saison {0} : heures des transits, ombres et éclipses par Jupiter de l’IMCCE (transits multiples déduits de ces heures) ; Grande Tache Rouge calculée par la page ; phénomènes mutuels : heures de l’IMCCE (un clic ouvre « Jupiter cette nuit » au moment du phénomène).
+en: Season {0}: times of transits, shadows and eclipses by Jupiter from the IMCCE (multiple transits derived from these times); Great Red Spot computed by the page; mutual events: IMCCE times (a click opens “Jupiter tonight” at the time of the event).
+nl: Seizoen {0}: tijden van overgangen, schaduwen en verduisteringen door Jupiter van het IMCCE (meervoudige overgangen afgeleid uit deze tijden); Grote Rode Vlek berekend door de pagina; onderlinge verschijnselen: tijden van het IMCCE (een klik opent „Jupiter vannacht” op het moment van het verschijnsel).
+de: Saison {0}: Zeiten der Durchgänge, Schatten und Verfinsterungen durch Jupiter vom IMCCE (Mehrfachdurchgänge aus diesen Zeiten abgeleitet); Großer Roter Fleck von der Seite berechnet; gegenseitige Ereignisse: Zeiten des IMCCE (ein Klick öffnet „Jupiter heute Nacht“ zum Zeitpunkt des Ereignisses).
+ja: シーズン {0}：通過・影・木星による食の時刻はIMCCE（複数通過はこれらの時刻から導出）、大赤斑はページが計算、相互現象：IMCCEの時刻（クリックすると現象の時刻の「今夜の木星」を開きます）。
+es: Temporada {0}: horas de tránsitos, sombras y eclipses por Júpiter del IMCCE (tránsitos múltiples deducidos de estas horas); Gran Mancha Roja calculada por la página; fenómenos mutuos: horas del IMCCE (un clic abre «Júpiter esta noche» en el momento del fenómeno).
+it: Stagione {0}: orari di transiti, ombre ed eclissi da parte di Giove dall’IMCCE (transiti multipli dedotti da questi orari); Grande Macchia Rossa calcolata dalla pagina; fenomeni mutui: orari dell’IMCCE (un clic apre «Giove stanotte» al momento del fenomeno).
+zh: 季节 {0}：凌、影凌和木星食的时刻来自IMCCE（多重凌由这些时刻推得）；大红斑由本页计算；互掩互食：IMCCE时刻（点击打开现象时刻的“今夜木星”）。
+pt: Temporada {0}: horas dos trânsitos, sombras e eclipses por Júpiter do IMCCE (trânsitos múltiplos deduzidos destas horas); Grande Mancha Vermelha calculada pela página; fenómenos mútuos: horas do IMCCE (um clique abre «Júpiter esta noite» no momento do fenómeno).
+
 [mars]
 
 @ Cibles

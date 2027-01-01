@@ -52,7 +52,7 @@ function openNight(A){
 let LK=[]; function lk(q){ LK.push(q); return LK.length-1; }
 function openDetail(e,rangeOverride){
   /* Jupiter et Saturne : seuls les phénomènes mutuels (et leurs séquences) ont leur fenêtre d’animation ; les autres vont à « … cette nuit » */
-  if(e&&!MARS&&e.k!=='OC'&&e.k!=='EC'&&e.k!=='NIGHT'&&rangeOverride!=='seq'&&typeof jnGoEv==='function'&&jnGoEv(e)) return;
+  if(e&&!MARS&&((e.k!=='OC'&&e.k!=='EC')||e.mx||SATURNE)&&e.k!=='NIGHT'&&rangeOverride!=='seq'&&typeof jnGoEv==='function'&&jnGoEv(e)) return;   /* phénomènes mutuels hors campagne intégrée (et Saturne) : aussi vers « … cette nuit » */
   if(FS.cv) fsClose(); cur=e; stopPlay(); zmUse(cv1); zmReset(); { const S=ZMS.cv1; if(S){ S.lk=(e.k==='OC'||e.k==='EC')&&!MARS?e.b:0; S.lkd=null; if(S.lk) S.follow=false; zmFbUpd(S); } } dl.style.display='block'; document.body.style.overflow='hidden'; dl.scrollTop=0;
   document.getElementById('rangeSel').style.display=''; document.getElementById('icsBtn').style.display='';
   if(rangeOverride){ RANGE=rangeOverride; try{ localStorage.setItem('phemuRange',RANGE); }catch(_){} }
@@ -86,7 +86,7 @@ function openDetail(e,rangeOverride){
     fact(t('Hauteur du Soleil (début / milieu / fin)'),e.sun.map(a=>nf(a,0)+'°').join(' / ')),
     fact(t('Durée'),fDur(e.dur)));
   if(WIDE&&RANGE==='seq'){ const s=seqOf(e); facts.push(fact(t('Séquence de la nuit ({0} → {1})',fTU(s.a),fTU(s.b)),s.list.map(q=>`<a href="#" data-open="${lk(q)}">${title(q)}</a> <span class="small">${q.t1===q.t2?fTU(dT1(q)):fRg(dT1(q),dT2(q),'–')}</span>`).join('<br>'))); }
-  if(isGlobe(e)){ const [a,b]=winOf(e); e.mut=EV0.filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b);
+  if(isGlobe(e)){ const [a,b]=winOf(e); e.mut=mutAll().filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b);
     if(e.mut.length) facts.push(fact(t('Phénomène mutuel pendant cette période'),e.mut.map(m=>`<a href="#" data-open="${lk(m)}">${title(m)}</a> <span class="small">${fRg(dT1(m),dT2(m),'–')} · ${nf(m.df,0)} % · <span class="tag ${m.v.c}">${m.v.t}</span></span>`).join('<br>'))); }
   if(MARS){} else if(isPlain(e)&&!isJ(e)){ const [a,b]=winOf(e); e.objs=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2,self:o===e}));
     if(e.k==='TR'){ if(e.nightwin) facts.push(fact(t('Observable de nuit depuis {0}',SITE.name),`${fRg(e.nightwin[0],e.nightwin[1],' → ')}`)); facts.push(fact(t('Diamètre apparent de Jupiter'),nf(2*e.rj,1)+'″')); facts.push(fact(t('Source des heures'),t(e.srcd))); const f5=e5Fact(e); if(f5) facts.push(f5); }
@@ -336,7 +336,7 @@ function joBar(x,X,q,y,bh){ const d=q.dO*30000, a=X(q.tI-d), b=Math.max(X(q.tE-d
   const rr=Math.max(2.5,bh*0.36); for(const [ts,v] of [[q.tI-d,q.vI],[q.tE-d,q.vE]]){ x.beginPath(); x.arc(X(ts),y,rr,0,7); if(v){ x.fillStyle='#ffffff'; x.fill(); } else { x.fillStyle='#0b1024'; x.fill(); x.strokeStyle='#9aa6bd'; x.lineWidth=1.2; x.stroke(); } } }
 function prepWide(e){
   const [a,b]=WIDE; WOBJS=TRL.filter(o=>o.t1<b&&o.t2>a).map(o=>({k:o.sh?'S':'T',s:o.s,t1:o.t1,t2:o.t2}));
-  WMUT=EV0.filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b); WJE=D.je.filter(r=>{ const [p,q]=jeInt(r); return q>a&&p<b; });
+  WMUT=mutAll().filter(m=>(m.k==='OC'||m.k==='EC')&&m.t2>a&&m.t1<b); WJE=D.je.filter(r=>{ const [p,q]=jeInt(r); return q>a&&p<b; });
   WSATS=new Set(); for(const q of (e.k==='NIGHT'?[]:RANGE==='seq'?seqOf(e).list:[e])) if(q.k!=='GTR') for(const s of sats(q)) if(s) WSATS.add(s);
   WOBJS.forEach(o=>WSATS.add(o.s)); WMUT.forEach(m=>{WSATS.add(m.a);WSATS.add(m.b);}); WJE.forEach(r=>WSATS.add(r[0]));
   let mx=1.6; for(let k=0;k<=24;k++){ const ML=moonsLow(a+(b-a)*k/24); for(const s of WSATS) mx=Math.max(mx,Math.abs(ML[s-1].x)); } WEXT=Math.min(28,Math.max(2.6,mx+0.8));

@@ -570,8 +570,11 @@ const SHDT=q=>0.0057755183*(ltI('jr',q)-jDistAU(q))*DAY;
    des transits, ombres et éclipses par Jupiter ; instants stockés au centre du satellite, comme dans les données de la saison intégrée).
    Chargé à la demande quand on va sur cette saison ; en attendant (ou hors ligne), calcul de la page (théorie E5). */
 const SEASF={}, SEASQ={};
+/* tous les phénomènes mutuels connus avec leur géométrie (campagne intégrée + saisons chargées) : pour l'animation, recalée sur les heures IMCCE */
+let MUX=null; function mutAll(){ if(!MUX){ MUX=EV0.filter(e=>e.k==='OC'||e.k==='EC'); for(const k in SEASF){ const F=SEASF[k]; for(const m of (F&&F.mev||[])) MUX.push(m); } } return MUX; }
+function mutCov(ts){ try{ const F=SEASF[seasonOf('jupiter',ts)]; return !!(F&&F.mev&&F.mev.length); }catch(_){ return false; } }
 function seasLoad(lab){ if(SEASF[lab]) return Promise.resolve(SEASF[lab]); if(SEASQ[lab]) return SEASQ[lab];
-  return SEASQ[lab]=fetch('saisons/jupiter-'+lab+'.json').then(r=>r.ok?r.json():null).then(o=>{ if(!o) return; SEASF[lab]=o; GEN.A=null;
+  return SEASQ[lab]=fetch('saisons/jupiter-'+lab+'.json').then(r=>r.ok?r.json():null).then(o=>{ if(!o) return; SEASF[lab]=o; GEN.A=null; MUX=null; OCL=null;
     try{ if(typeof JN!=='undefined'&&JN.A!=null) jnSet(JN.A,true); }catch(e){ console.error(e); }
     try{ if(typeof calSeasLoaded==='function') calSeasLoaded(lab); }catch(e){ console.error(e); } return o; }).catch(()=>{ delete SEASQ[lab]; return null; }); }
 function seasOfNight(A){ const lab=seasonOf('jupiter',A+DAY/2); return {lab,F:SEASF[lab]||null}; }
@@ -584,6 +587,7 @@ function jnGen(A){ if(GEN.A===A) return;
       for(const r of F.je){ const s=r[0], tD=q(r[1]), tR=q(r[2]), t1=tD??tR, t2=tR??tD; if(t2<A-6*3600000||t1>A+DAY) continue;
         GEN.je.push(jeAdd(s,tD,tR,[r[3],r[4]]));
         GEN.ev.push(setFC({id:'g'+GEN.ev.length,k:'JE',s,tD,tR,t1,t2,tm:(t1+t2)/2,dur:(t2-t1)/60000,src:'IMCCE',srcd:sd,gen:1},r[3],r[4])); }
+      for(const e of (F.mev||[])) if(e.t2>A-6*3600000&&e.t1<A+DAY) GEN.ev.push(Object.assign({},e,{id:'g'+GEN.ev.length,gen:1,mx:1}));   /* phénomènes mutuels de l'IMCCE de cette saison */
       for(const e of dtFromTR(GEN.ev,o=>Object.assign(o,{id:'g'+GEN.ev.length,gen:1}))){ e.id='g'+GEN.ev.length; GEN.ev.push(e); }
       genJO(A); jnGenSpots(A); return; } }
   const a=A-12*3600000, b=A+DAY+12*3600000, st=120000, inD=(x,y)=>x*x+(y*FLAT)**2<1;
@@ -621,7 +625,7 @@ function trCorr(o){ if(o._d) return o._d; const f=tt=>{ const m=moonsLow(tt)[o.s
 /* Pendant une occultation mutuelle (± 10 min), le satellite occulté est placé par rapport à l’occultant avec la géométrie du gros plan
    (heures IMCCE) : sans cela, les erreurs individuelles de position (≈ 100–200 km) décalent le contact visible de plusieurs dizaines de secondes. */
 let OCL=null;
-function mutCorr(s,ts){ if(!OCL) OCL=EV0.filter(e=>e.k==='OC'&&e.fr&&e.fr.length>1); const W=600000;
+function mutCorr(s,ts){ if(!OCL) OCL=mutAll().filter(e=>e.k==='OC'&&e.fr&&e.fr.length>1); const W=600000;
   for(const e of OCL){ if(e.b!==s||ts<e.t1-W||ts>e.t2+W) continue;
     const w=ts<e.t1?1-(e.t1-ts)/W:ts>e.t2?1-(ts-e.t2)/W:1, tc=Math.max(e.t1,Math.min(e.t2,ts)), f=frameAt(e,Math.max(-e.half,Math.min(e.half,(tc-e.tm)/60000)));
     const M=moonsLow(tc), A=satXY0(e.a,tc,M[e.a-1]), B=satXY0(s,tc,M[s-1]);
