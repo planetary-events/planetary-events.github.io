@@ -705,6 +705,9 @@ if(SATURNE){
   seasEV=function(lab,P){ if(CS.cache[lab]) return CS.cache[lab]; const [A,B]=seasBounds(lab), L=sjEvList(P,A,B,null,lab); for(const e of sjObjEvents(A,B,lab)){ e.id=L.length; L.push(e); }
     for(const e of L){ e.mutIn=[]; visEv(e); }
     const marks=(P.S.dr||[]).filter(r=>r[0]==='OPP'||r[0]==='QW'||r[0]==='QE').map(r=>[P.S.T0+r[1]*100,t(r[0]==='OPP'?'Opposition':r[0]==='QW'?'Quadrature ouest':'Quadrature est')]);
+    /* conjonction avec le Soleil : angle de phase le plus petit près des dates de la liste (affiné à la minute près), placée même au bord de la saison */
+    for(const d of S_CONJ){ const c0=Date.parse(d+'T00:00:00Z'); if(c0<A-3*DAY||c0>B+3*DAY) continue; try{ const f=t2=>satGeom(t2,null).ph; let a=c0-3*DAY,b=c0+3*DAY; for(let k=0;k<30;k++){ const m1=a+(b-a)/3, m2=b-(b-a)/3; if(f(m1)<f(m2)) b=m2; else a=m1; }
+      const c=(a+b)/2; if(c>=A-DAY&&c<B+DAY) marks.push([Math.max(A,Math.min(B-DAY/2,c)),t('Conjonction')]); }catch(_){} }
     return CS.cache[lab]={L,JR:[],A,B,marks,dr0:P.S.dr0||[],drm:(P.S.drm||[]).map(r=>({fam:r[0],a:P.S.T0+r[1]*100,t:P.S.T0+r[2]*100,v:r[3],pct:r[4]}))}; };
   { const u0=seasUI; seasUI=function(){ u0(); try{ satBDraw(); }catch(_){} const lab=CS.lab, P=lab&&SEASF[lab], o=document.getElementById('seasNote'), h=document.querySelector('header h1');
       if(o){ o.style.display=P?'':'none'; if(P) o.textContent=T('Saison {0} · données IMCCE du {1} ({2})',lab,P.S.date,P.S.src)+(P.S.tr.length?'':' — '+T('Pas de phénomènes cette saison : les satellites passent au-dessus ou au-dessous du globe.')); }

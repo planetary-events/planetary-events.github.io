@@ -54,8 +54,11 @@ function wxValid(m=WXMOD){ const W=WXM[m]; return !!(W&&W.k===wxKey()&&W.h&&W.h.
 /* brouillard : pour tous (validé sur l'historique de Bierset) ; pevAuthor reste pour les fonctions en essai */
 const FOGON=()=>true;
 const pevAuthor=()=>{ try{ return OBS_MOI==='1'||OBS_MOI==='compte'; }catch(_){ return false; } };
+/* limite quotidienne d'Open-Meteo (par connexion) : après une réponse 429, plus aucune requête pendant 1 h */
+let WXQ=0; try{ WXQ=+sessionStorage.getItem('pevWxQ')||0; }catch(_){}
+const wxQuota=()=>Date.now()-WXQ<3600000, wxQuotaHit=()=>{ WXQ=Date.now(); try{ sessionStorage.setItem('pevWxQ',String(WXQ)); }catch(_){} };
 async function wxFetchVis(res){   // visibilité au sol prévue par ICON-D2 (≈ 2 jours, maille 2 km) → colonne 13
-  try{ const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${SITE.lat}&longitude=${SITE.lon}&hourly=visibility&models=icon_d2&forecast_days=3&timeformat=unixtime&timezone=GMT`); if(!r.ok) return;
+  try{ const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${SITE.lat}&longitude=${SITE.lon}&hourly=visibility&models=icon_d2&forecast_days=3&timeformat=unixtime&timezone=GMT`); if(r.status===429) wxQuotaHit(); if(!r.ok) return;
     const j=await r.json(), H=j.hourly; if(!H||!H.time) return; const a=H.visibility||H.visibility_icon_d2; if(!a) return;
     const V=new Map(H.time.map((tt,i)=>[tt*1000,a[i]])); res.h.forEach(x=>{ const v=V.get(x[0]); x[13]=v==null?null:v; }); res.vis=1; }catch(_){} }
 async function wxFetch(m){
@@ -68,7 +71,8 @@ async function wxFetch(m){
 async function wxFetch1(m){
   for(const id of (m==='region'?regionIds():WXMODELS[m].ids)){
     const u=`https://api.open-meteo.com/v1/forecast?latitude=${SITE.lat}&longitude=${SITE.lon}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_250hPa,wind_speed_300hPa,precipitation_probability,precipitation,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,temperature_2m,dew_point_2m&wind_speed_unit=ms&timezone=GMT&timeformat=unixtime&forecast_days=16&models=${id}`;
-    let r; try{ r=await fetch(u); }catch(_){ throw 'net'; } if(!r.ok) continue;
+    if(wxQuota()) throw 'quota';
+    let r; try{ r=await fetch(u); }catch(_){ throw 'net'; } if(r.status===429){ wxQuotaHit(); throw 'quota'; } if(!r.ok) continue;
     const j=await r.json(), H=j.hourly; if(!H||!H.time) continue;
     const g=(n,i)=>{ const a=H[n]||H[n+'_'+id]; return a?a[i]:null; };
     let p300=0; const h=H.time.map((tt,i)=>{ let w=g('wind_speed_250hPa',i); if(w==null){ w=g('wind_speed_300hPa',i); if(w!=null) p300++; } return [tt*1000,g('cloud_cover',i),g('cloud_cover_low',i),g('cloud_cover_mid',i),g('cloud_cover_high',i),w,g('precipitation_probability',i),g('precipitation',i),g('relative_humidity_2m',i),g('wind_speed_10m',i),g('wind_gusts_10m',i),g('temperature_2m',i),g('dew_point_2m',i)]; });
@@ -83,7 +87,7 @@ async function wxLoad(force){
   const CE=wxCmpEff(), need=[WXMOD].concat(CE?[CE]:[]).filter(m=>force||!wxValid(m)||Date.now()-WXM[m].ft>3600000);
   if(!need.length){ renderWx(); tonDirLoad(false); return; }
   WXERR=''; renderWx(true);
-  for(const m of need){ try{ WXM[m]=await wxFetch(m); }catch(x){ WXERR=x==='model'?t('Modèle {0} indisponible pour ce lieu',wxName(m)):t('Prévisions indisponibles (pas de connexion ?)'); if(x==='model') delete WXM[m]; } }
+  for(const m of need){ try{ WXM[m]=await wxFetch(m); }catch(x){ WXERR=x==='quota'?t('Limite quotidienne d’Open-Meteo atteinte pour votre connexion : nouvelles prévisions indisponibles pour l’instant (réessai automatique dans une heure).'):x==='model'?t('Modèle {0} indisponible pour ce lieu',wxName(m)):t('Prévisions indisponibles (pas de connexion ?)'); if(x==='model') delete WXM[m]; } }
   for(const k of Object.keys(WXM)) if(!WXMODELS[k]) delete WXM[k];
   try{ localStorage.setItem('phemuWx2',JSON.stringify(WXM)); }catch(_){}
   renderWx(); tonDirLoad(force); if(cur&&dl.style.display==='block'){ if(MHc){ MOBFIX=0; fitMob(); } else drawDetail(); }
@@ -203,15 +207,19 @@ function dirPlan(A){ const hrs=tonHours(A), plan=[], pts=[], key=new Map();
       if(!key.has(k)){ key.set(k,pts.length); pts.push(P); } row.push(key.get(k)); }
     plan.push({q,alt,az,row}); }
   return {hrs,plan,pts}; }
+const WXDC=new Map();   /* nuits déjà chargées (cette session) */
 async function tonDirLoad(force){
   if(WXDBUSY||!wxValid()) return; const A=tonA(), id=WXM[WXMOD].id, k=[SITE.lat,SITE.lon,A,id,tonRg()].join('|');
   if(!force&&WXD&&WXD.k===k&&Date.now()-WXD.ft<3600000) return;
+  /* nuages dans la direction de la planète : seulement pour les nuits couvertes par la prévision (3 jours) ; chaque point compte comme une requête chez Open-Meteo */
+  if(A<Date.now()-DAY||A>Date.now()+3*DAY||wxQuota()) return;
+  { const c=WXDC.get(k); if(!force&&c&&Date.now()-c.ft<3600000){ WXD=c; renderTonight(); return; } }
   const P=dirPlan(A); if(!P.pts.length){ WXD={k,ft:Date.now(),P,data:[]}; renderTonight(); return; }
   WXDBUSY=true;
   try{ const u=`https://api.open-meteo.com/v1/forecast?latitude=${P.pts.map(p=>p[0]).join(',')}&longitude=${P.pts.map(p=>p[1]).join(',')}&hourly=cloud_cover_low,cloud_cover_mid,cloud_cover_high&timezone=GMT&timeformat=unixtime&forecast_days=3&models=${id}`;
-    const r=await fetch(u); if(r.ok){ let j=await r.json(); if(!Array.isArray(j)) j=[j];
+    const r=await fetch(u); if(r.status===429) wxQuotaHit(); if(r.ok){ let j=await r.json(); if(!Array.isArray(j)) j=[j];
       const g=(H,n)=>H[n]||H[n+'_'+id]||[];
-      WXD={k,ft:Date.now(),P,data:j.map(o=>{ const H=o.hourly||{}; return {t:(H.time||[]).map(x=>x*1000),ch:g(H,'cloud_cover_high'),cm:g(H,'cloud_cover_mid'),cl:g(H,'cloud_cover_low')}; })}; } }
+      WXD={k,ft:Date.now(),P,data:j.map(o=>{ const H=o.hourly||{}; return {t:(H.time||[]).map(x=>x*1000),ch:g(H,'cloud_cover_high'),cm:g(H,'cloud_cover_mid'),cl:g(H,'cloud_cover_low')}; })}; WXDC.set(k,WXD); if(WXDC.size>12) WXDC.delete(WXDC.keys().next().value); } }
   catch(_){} WXDBUSY=false; renderTonight(); }
 function dirVal(D,pi,key,ts){ const o=D.data[pi]; if(!o||!o.t.length) return null; const k=(ts-o.t[0])/3600000, i=Math.floor(k), u=k-i, a=o[key][i], b=o[key][i+1];
   if(a==null) return b??null; if(b==null) return a; return a+(b-a)*u; }
@@ -312,13 +320,21 @@ function updMini(){
   // déplié à la première visite (aucun site mémorisé), replié ensuite
   try{ if(!localStorage.getItem('phemuSite')) document.getElementById('sitePanel').classList.add('open'); }catch(_){} }
 document.getElementById('fltMini').onclick=()=>{ document.getElementById('fltPanel').classList.toggle('open'); updMini(); };
+/* liens externes (satellite, AROME, vent en altitude, seeing) : affichés même quand les prévisions ne sont pas disponibles */
+function wxLinks(){
+  const aromeBE=inB(SITE.lat,SITE.lon,49.4,51.6,2.5,6.5), aromeFR=inB(SITE.lat,SITE.lon,41,55.5,-6,16);
+  return `<div class="small wxlinks">🛰 <a href="https://zoom.earth/maps/satellite/#view=${SITE.lat.toFixed(2)},${SITE.lon.toFixed(2)},7z" target="_blank" rel="noopener">${t('Image satellite (Zoom Earth)')} ↗</a>`+
+    (aromeFR?` · <a href="https://www.meteociel.fr/modeles/arome.php?mode=138${aromeBE?'&map=5':''}" target="_blank" rel="noopener">${t('Carte AROME des couches nuageuses (Meteociel)')} ↗</a>`:'')+
+    ` · <a href="https://www.ventusky.com/?p=${SITE.lat.toFixed(2)};${SITE.lon.toFixed(2)};7&l=wind-200hpa" target="_blank" rel="noopener">${t('Vent à 12 000 m (Ventusky)')} ↗</a>`+
+    ` · <a href="${inB(SITE.lat,SITE.lon,34,72,-25,45)?'https://www.skippysky.com.au/Europe/':inB(SITE.lat,SITE.lon,-45,-10,110,155)?'https://www.skippysky.com.au/Australia/':'https://www.skippysky.com.au/'}" target="_blank" rel="noopener" title="${t('Choisir « seeing » dans la rangée des cartes')}">${t('Seeing (SkippySky)')} ↗</a>`+`</div>`;
+}
 function renderWx(loading){
   renderTonight(loading); updMini();
   const el=document.getElementById('wxBody'); if(!el) return;
   const opts=Object.keys(WXMODELS).map(k=>`<option value="${k}">${wxName(k)}</option>`).join('');
   const ctl=`<div class="wxctl"><label class="nowrap">${t('Modèle')} <select id="wxMod">${opts}</select></label> <label class="nowrap">${t('Comparer avec')} <select id="wxCmp"><option value="">${t('aucun')}</option>${opts}</select></label></div>`;
   const CE=wxCmpEff(), cmp=!!CE;
-  if(!wxValid()){ el.innerHTML=ctl+`<div class="small">${loading?t('Chargement des prévisions…'):WXERR||t('Prévisions indisponibles (pas de connexion ?)')}</div>`; wxBind(); return; }
+  if(!wxValid()){ el.innerHTML=ctl+wxLinks()+`<div class="small">${loading?t('Chargement des prévisions…'):WXERR||t('Prévisions indisponibles (pas de connexion ?)')}</div>`; wxBind(); return; }
   const h=WXM[WXMOD].h, end=h[h.length-1][0]; let A=nightStartOf(Date.now()); const cards=[];
   const FILL=WXM[WXMOD].fill||0;
   for(let n=0;n<14&&A+DAY/2<end;n++,A+=DAY){   /* 14 nuits ; au-delà de 5 jours, la carte est marquée « tendance » */
@@ -341,11 +357,7 @@ function renderWx(loading){
       evTxt=`<div class="small wxev">🔭 `+(L.length?`<b>${t('{0} phénomène(s) observable(s)',L.length)}</b>`+L.slice(0,3).map(q=>`<br>${fTime(tk(q))} ${jnEvName(q)}`).join('')+(L.length>3?'<br>…':''):`<span class="dim">${t('aucun phénomène observable')}</span>`)+`</div>`; } }catch(_){}
     cards.push(`<div class="wxcard${A===tonA()?' wxSel':''}${far?' far'+far:''}" data-night="${A}" title="${t('Afficher cette nuit')}"><div class="wxh">${fDay(d1)} → ${fDay(d2)}</div>${farTxt}${body}${evTxt}</div>`); }
   const age=Math.round((Date.now()-WXM[WXMOD].ft)/60000), p3=WXM[WXMOD].p300||(cmp&&WXM[CE]&&WXM[CE].p300);
-  const aromeBE=inB(SITE.lat,SITE.lon,49.4,51.6,2.5,6.5), aromeFR=inB(SITE.lat,SITE.lon,41,55.5,-6,16);
-  const links=`<div class="small wxlinks">🛰 <a href="https://zoom.earth/maps/satellite/#view=${SITE.lat.toFixed(2)},${SITE.lon.toFixed(2)},7z" target="_blank" rel="noopener">${t('Image satellite (Zoom Earth)')} ↗</a>`+
-    (aromeFR?` · <a href="https://www.meteociel.fr/modeles/arome.php?mode=138${aromeBE?'&map=5':''}" target="_blank" rel="noopener">${t('Carte AROME des couches nuageuses (Meteociel)')} ↗</a>`:'')+
-    ` · <a href="https://www.ventusky.com/?p=${SITE.lat.toFixed(2)};${SITE.lon.toFixed(2)};7&l=wind-200hpa" target="_blank" rel="noopener">${t('Vent à 12 000 m (Ventusky)')} ↗</a>`+
-    ` · <a href="${inB(SITE.lat,SITE.lon,34,72,-25,45)?'https://www.skippysky.com.au/Europe/':inB(SITE.lat,SITE.lon,-45,-10,110,155)?'https://www.skippysky.com.au/Australia/':'https://www.skippysky.com.au/'}" target="_blank" rel="noopener" title="${t('Choisir « seeing » dans la rangée des cartes')}">${t('Seeing (SkippySky)')} ↗</a>`+`</div>`;
+  const links=wxLinks();
   el.innerHTML=ctl+links+wxLegend()+`<div class="wxgrid">${cards.join('')}</div><div class="small" style="margin-top:6px">${t('Prévisions Open-Meteo pour {0}, mises à jour il y a {1} min.',SITE.name,age)} ${WXERR?'· '+WXERR:''} <a href="#" id="wxRef">↻ ${t('Actualiser')}</a> ·${p3?' '+t('Pour un modèle sans niveau 250 hPa, le vent à 300 hPa est utilisé.'):''} ${t('Au-delà de 5 jours, la fiabilité baisse nettement ; au-delà de 10 jours, ce n’est plus qu’une tendance.')}</div>`;
   el.querySelectorAll('.wxcard').forEach(c=>{ c.onclick=()=>{ tonGo(+c.dataset.night); const tp=document.getElementById('tonPanel'); if(tp) tp.scrollIntoView({behavior:'smooth',block:'start'}); }; });
   document.getElementById('wxRef').onclick=ev=>{ ev.preventDefault(); wxLoad(true); };

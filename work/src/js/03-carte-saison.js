@@ -13,8 +13,13 @@ function quadMarks(A,B,kr,kd){ const R=Math.PI/180, f=ts=>{ const a=ltI(kr,ts)*R
     return Math.acos(Math.max(-1,Math.min(1,Math.sin(d)*Math.sin(sd)+Math.cos(d)*Math.cos(sd)*Math.cos(a-sa))))/R-90; }, out=[];
   try{ let t0=A, v0=f(A); for(let ts=A+DAY;ts<B;ts+=DAY){ const v=f(ts); if(v0===0||Math.sign(v)!==Math.sign(v0)){ let a=t0,b=ts; for(let k=0;k<30;k++){ const m=(a+b)/2; if(Math.sign(f(m))===Math.sign(v0)) a=m; else b=m; }
       out.push([(a+b)/2,t(v>v0?'Quadrature ouest':'Quadrature est')]); } t0=ts; v0=v; } }catch(_){} return out; }
+/* conjonctions avec le Soleil (écart angulaire le plus petit) dans la saison, bords compris ; placées dans le calendrier même si elles tombent au bord */
+function conjMarks(A,B,kr,kd){ const R=Math.PI/180, f=ts=>{ const a=ltI(kr,ts)*R, d=ltI(kd,ts)*R, sa=ltI('sra',ts)*R, sd=ltI('sdec',ts)*R;
+    return Math.acos(Math.max(-1,Math.min(1,Math.sin(d)*Math.sin(sd)+Math.cos(d)*Math.cos(sd)*Math.cos(a-sa)))); }, out=[];
+  try{ for(let ts=A-2*DAY;ts<=B+2*DAY;ts+=DAY){ const v=f(ts); if(v<f(ts-DAY)&&v<=f(ts+DAY)&&v<20*R){ let a=ts-DAY,b=ts+DAY; for(let k=0;k<40;k++){ const m1=a+(b-a)/3, m2=b-(b-a)/3; if(f(m1)<f(m2)) b=m2; else a=m1; }
+      const c=(a+b)/2; if(c>=A-DAY&&c<B+DAY) out.push([Math.max(A,Math.min(B-DAY/2,c)),t('Conjonction')]); } } }catch(_){} return out; }
 function seasMarks(A,B){ const out=[]; let best=null; for(let ts=A;ts<B;ts+=DAY){ const d=Math.abs((((ltI('jra',ts)-ltI('sra',ts))%360)+360)%360-180); if(!best||d<best[1]) best=[ts,d]; }   /* opposition : Jupiter à 180° du Soleil */
-  if(best){ let a=best[0]-DAY, b=best[0]+DAY; const f=ts=>Math.abs((((ltI('jra',ts)-ltI('sra',ts))%360)+360)%360-180); for(let k=0;k<30;k++){ const m1=a+(b-a)/3, m2=b-(b-a)/3; if(f(m1)<f(m2)) b=m2; else a=m1; } out.push([(a+b)/2,t('Opposition')]); } return out.concat(quadMarks(A,B,'jra','jdec')); }
+  if(best){ let a=best[0]-DAY, b=best[0]+DAY; const f=ts=>Math.abs((((ltI('jra',ts)-ltI('sra',ts))%360)+360)%360-180); for(let k=0;k<30;k++){ const m1=a+(b-a)/3, m2=b-(b-a)/3; if(f(m1)<f(m2)) b=m2; else a=m1; } out.push([(a+b)/2,t('Opposition')]); } return out.concat(quadMarks(A,B,'jra','jdec'),conjMarks(A,B,'jra','jdec')); }
 function seasEV(lab,F){ if(CS.cache[lab]) return CS.cache[lab]; const [A,B]=seasBounds(lab), q=x=>x==null?null:F.T0+x*100, L=[], sd=t('IMCCE (phénomènes des satellites)');
   for(const r of F.tr){ const sh=r[0], s=r[1], t1=q(r[2]), t2=q(r[3]); if(t2<A||t1>=B) continue; const tm=(t1+t2)/2, P=sh?e5Sat(tm+SHDT(tm),1)[s-1]:e5Sat(tm)[s-1];
     L.push(setFC({id:L.length,k:'TR',sh,s,t1,t2,tm,y:P[1],rj:98.47/jDistAU(tm),dur:(t2-t1)/60000,src:'IMCCE',srcd:sd,cs:lab},r[4],r[5])); }
@@ -34,7 +39,7 @@ function seasEV(lab,F){ if(CS.cache[lab]) return CS.cache[lab]; const [A,B]=seas
 let CS_ON=null;   /* transits et éclipses de la saison affichée, ajoutés aux tables communes (dessin des détails) */
 function calSeason(lab,then){ if(lab===EMB_LAB) lab=null;
   if(MARS){ /* Mars : calendrier de chaque saison calculé par la page (méridien central des formations, zone à aurores, opposition) */
-    if(lab){ const [A,B]=seasBounds(lab); CS.lab=lab; CS.A=A; CS.B=B; T0=A; NDAYS=Math.round((B-A)/DAY); CS.marks=OPPL.mars.map(d=>Date.parse(d+'T12:00:00Z')).filter(x=>x>=A&&x<B).map(x=>[x,t('Opposition')]).concat(quadMarks(A,B,'mra','mdec')); }
+    if(lab){ const [A,B]=seasBounds(lab); CS.lab=lab; CS.A=A; CS.B=B; T0=A; NDAYS=Math.round((B-A)/DAY); CS.marks=OPPL.mars.map(d=>Date.parse(d+'T12:00:00Z')).filter(x=>x>=A&&x<B).map(x=>[x,t('Opposition')]).concat(quadMarks(A,B,'mra','mdec'),conjMarks(A,B,'mra','mdec')); }
     else { CS.lab=null; T0=D.meta.T0; NDAYS=D.meta.NDAYS; }
     buildGTR(); for(let i=NBASE+NTR;i<EV.length;i++) visEv(EV[i]);
     const iso=ts=>isoLocal(ts+3600000); if(lab){ dFrom.min=dTo.min=iso(CS.A); dFrom.max=dTo.max=iso(CS.B-DAY); dFrom.value=iso(CS.A); dTo.value=iso(CS.A+6*DAY); listSeason(iso(CS.A),iso(CS.B-DAY)); }
@@ -120,9 +125,9 @@ function drawBg(g){
       x.fillText(MOIS[d.getUTCMonth()]+(d.getUTCMonth()===0||di<20?' '+d.getUTCFullYear():''),X+Math.max(14,g.pxd*15),PAD.t+g.ph+6); }
   }
   // repères
-  const marks=CS.lab?CS.marks:MARS?[...quadMarks(T0,T0+NDAYS*DAY,'mra','mdec'),[Date.UTC(2027,0,10,12),M_('Rétrogradation')],[Date.UTC(2027,1,19,12),t('Opposition')],[Date.UTC(2027,3,1,12),M_('Fin de rétrogradation')]]:[[Date.UTC(2026,9,10,12),t('Terre dans le plan')],[Date.UTC(2026,11,16,12),t('Équinoxe')],[Date.UTC(2027,1,11,12),t('Opposition')],...(SATURNE?[]:quadMarks(T0,T0+NDAYS*DAY,'jra','jdec'))];
+  const marks=CS.lab?CS.marks:MARS?[...quadMarks(T0,T0+NDAYS*DAY,'mra','mdec'),...conjMarks(T0,T0+NDAYS*DAY,'mra','mdec'),[Date.UTC(2027,0,10,12),M_('Rétrogradation')],[Date.UTC(2027,1,19,12),t('Opposition')],[Date.UTC(2027,3,1,12),M_('Fin de rétrogradation')]]:[[Date.UTC(2026,9,10,12),t('Terre dans le plan')],[Date.UTC(2026,11,16,12),t('Équinoxe')],[Date.UTC(2027,1,11,12),t('Opposition')],...(SATURNE?[]:quadMarks(T0,T0+NDAYS*DAY,'jra','jdec')),...(SATURNE?[]:conjMarks(T0,T0+NDAYS*DAY,'jra','jdec'))];
   x.textBaseline='bottom'; x.fillStyle='#ffd27a';
-  for(const [ts,l] of marks){ const [di]=xy(ts); const X=PAD.l+(di+0.5)*g.pxd; x.strokeStyle='rgba(255,210,122,.5)'; x.setLineDash([3,3]); x.beginPath(); x.moveTo(X,PAD.t); x.lineTo(X,PAD.t+g.ph); x.stroke(); x.setLineDash([]); x.fillText(l,X,PAD.t-3); }
+  for(const [ts,l] of marks){ const [di]=xy(ts); const X=PAD.l+(di+0.5)*g.pxd; x.strokeStyle='rgba(255,210,122,.5)'; x.setLineDash([3,3]); x.beginPath(); x.moveTo(X,PAD.t); x.lineTo(X,PAD.t+g.ph); x.stroke(); x.setLineDash([]); const tw=x.measureText(l).width; x.textAlign=X-tw/2<PAD.l+2?'left':X+tw/2>g.W-PAD.r-2?'right':'center'; x.fillText(l,x.textAlign==='left'?X+3:x.textAlign==='right'?X-3:X,PAD.t-3); } x.textAlign='center';
   return c;
 }
 /* étiquette : à droite du symbole, ou à gauche si elle sortirait du graphique ; décalée vers le bas en cas de chevauchement */
@@ -173,7 +178,7 @@ function drBand(){ if(!(SATURNE&&F.types.has('DR')&&CS.lab)) return null; const 
     if(open) segs.push({a:open.t,b:SB});
     for(const sg of segs){ const m=DM.filter(o=>o.fam===fam&&o.t>=sg.a-DAY&&o.t<=sg.b+DAY).sort((p,q)=>(fam==='OEF'?p.v-q.v:(q.pct??q.v)-(p.pct??p.v)))[0]; if(m){ sg.tm=m.t; sg.vm=m.v; sg.pm=m.pct; } }
     if(segs.length) rows.push({fam,col,nm:t(nm),segs}); }
-  let v=null; if(rows.length){ const BH=mob?16:18, RH=BH+4, inst=D.some(e=>!DRST.has(e.dk)); v={rows,SA,SB,BH,RH,y0:22,h:rows.length*RH+(inst?34:10)}; v.y0=14; }
+  let v=null; if(rows.length){ const BH=mob?16:18, RH=BH+4, inst=D.some(e=>!DRST.has(e.dk)); v={rows,SA,SB,BH,RH,y0:22,h:rows.length*RH+(inst?46:10)}; v.y0=14; }
   DRBC={key,v}; return v; }
 function drDay(ts){ return fDate(ts); }
 function drDays(a,b){ return Math.round((dateNoon(isoLocal(b))-dateNoon(isoLocal(a)))/DAY)+1; }

@@ -11470,6 +11470,26 @@ it: Massimo: {0} ({1} % del diametro del globo, {2}″)
 zh: 最大：{0}（本体直径的 {1}%，{2}″）
 pt: Máximo: {0} ({1} % do diâmetro do globo, {2}″)
 
+@ Conjonction
+en: Conjunction
+nl: Conjunctie
+de: Konjunktion
+ja: 合
+es: Conjunción
+it: Congiunzione
+zh: 合
+pt: Conjunção
+
+@ Limite quotidienne d’Open-Meteo atteinte pour votre connexion : nouvelles prévisions indisponibles pour l’instant (réessai automatique dans une heure).
+en: Open-Meteo’s daily limit has been reached for your connection: new forecasts are unavailable for now (automatic retry in one hour).
+nl: De daglimiet van Open-Meteo is bereikt voor uw verbinding: nieuwe voorspellingen zijn voorlopig niet beschikbaar (automatisch opnieuw over een uur).
+de: Das Tageslimit von Open-Meteo ist für Ihre Verbindung erreicht: neue Vorhersagen sind vorerst nicht verfügbar (automatischer neuer Versuch in einer Stunde).
+ja: お使いの接続で Open-Meteo の1日の上限に達しました。新しい予報は現在取得できません（1時間後に自動で再試行します）。
+es: Se ha alcanzado el límite diario de Open-Meteo para su conexión: nuevas previsiones no disponibles por ahora (reintento automático dentro de una hora).
+it: Raggiunto il limite giornaliero di Open-Meteo per la tua connessione: nuove previsioni non disponibili per ora (nuovo tentativo automatico tra un’ora).
+zh: 您的网络连接已达到 Open-Meteo 每日请求上限：暂时无法获取新的预报（一小时后自动重试）。
+pt: Limite diário do Open-Meteo atingido para a sua ligação: novas previsões indisponíveis por agora (nova tentativa automática dentro de uma hora).
+
 [mars]
 
 @ Cibles
