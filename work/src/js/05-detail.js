@@ -281,6 +281,8 @@ function jeFullC(e){ const r=jeFull(e); for(const c of r.C){ if(!c.sx||c.t!=null
 /* même vue, heures affichées au premier contact de chaque phase (convention IMCCE) : début de l'entrée dans l'ombre, de l'immersion, de l'émersion, de la sortie de l'ombre */
 function jeFC(e){ if(e._jfc) return e._jfc; const r=jeFull(e), C=r.C.filter(c=>c.t!=null), sh=ts=>{ if(ts==null) return ts; const c=C.find(c=>Math.abs(c.t-ts)<1000); return c?ts-c.d*30000:ts; };
   return (e._jfc={a:sh(r.a),b:sh(r.b),segS:r.segS&&r.segS.map(sh),segD:r.segD&&r.segD.map(sh),k:r.k}); }
+/* éclipse et occultation réunies : les trois instants, au premier contact, le contact non observable signalé */
+function jeSteps(e){ try{ return jeFullC(e).slice().sort((a,b)=>a.t-b.t).map(c=>`${t(c.lab)} ${fTUp(c.t-c.d*30000)}`+(c.v?'':` (${t('non observable')})`)).join(' · '); }catch(_){ return ''; } }
 function jeName(e){ const k=jeFull(e).k; return k==='ecoc'?t('Éclipse puis occultation {0} par Jupiter',NAMES_DE[e.s]):k==='ocec'?t('Occultation puis éclipse {0} par Jupiter',NAMES_DE[e.s]):t('Éclipse {0} par Jupiter',NAMES_DE[e.s]); }
 /* barre d'un phénomène JE (événements de la nuit) : ombre (gris), derrière le disque (bleu gris), contacts observables (pleins) et cachés (creux) */
 function jeBar(x,X,q,y,bh){ const r=jeFC(q), seg=(p,c)=>{ if(!p) return; const a=X(p[0]), b=Math.max(X(p[1]),a+2); x.fillStyle=c; x.fillRect(a,y-bh/2,b-a,bh); };

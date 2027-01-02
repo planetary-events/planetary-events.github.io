@@ -247,6 +247,16 @@ function drawChart(){
     if(isJ(e)){ const s=g.focus?(g.pxd>110?5:4):3.2; x.fillStyle=e.k==='JO'?'#8fa3c7':'#cfd8e3';
       const tri=(ts,down)=>{ const [d,fy2]=xy(ts); const XX=X+(d-di)*g.pxd, YY=PAD.t+fy2*g.ph; x.beginPath();
         if(down){ x.moveTo(XX-s,YY-s*0.8); x.lineTo(XX+s,YY-s*0.8); x.lineTo(XX,YY+s*0.8); } else { x.moveTo(XX-s,YY+s*0.8); x.lineTo(XX+s,YY+s*0.8); x.lineTo(XX,YY-s*0.8); } x.closePath(); x.fill(); };
+      /* éclipse et occultation réunies (les deux filtres cochés) : une seule barre continue, du début à la fin, satellite invisible tout du long ;
+         ombre en gris, derrière le disque en bleu gris, petit trait au passage de l'une à l'autre, repère de début et repère de fin */
+      if(e.k==='JE'&&jv(e).comb){ const r=jeFC(e), dxs=(e.s-2.5)*Math.min(7,Math.max(2.5,g.pxd*0.04)), cx=ts=>{ const [d,fy2]=xy(ts); return [X+dxs+(d-di)*g.pxd,PAD.t+fy2*g.ph,d]; }, w=g.focus?Math.min(4,Math.max(1.6,g.pxd*0.1)):Math.max(1.4,Math.min(2.6,g.pxd*0.4));
+        const seg=(p,col)=>{ if(!p) return; const [x1,y1,d1]=cx(p[0]), [x2,y2,d2]=cx(p[1]); x.fillStyle=col; x.globalAlpha=0.85;
+          if(d1===d2) x.fillRect(x1-w/2,y1,w,Math.max(1.5,y2-y1)); else { x.fillRect(x1-w/2,y1,w,PAD.t+g.ph-y1); x.fillRect(x2-w/2,PAD.t,w,Math.max(1.5,y2-PAD.t)); } x.globalAlpha=1; };
+        seg(r.segS,'#cfd8e3'); seg(r.segD,'#8fa3c7');
+        const sw=r.k==='ecoc'?(r.segD&&r.segD[0]):(r.segS&&r.segS[0]); if(sw!=null){ const [xs,ys]=cx(sw); x.fillStyle='#ffffff'; x.fillRect(xs-w*1.6,ys-0.6,w*3.2,1.2); }
+        const tr2=(ts,down)=>{ const [XX,YY]=cx(ts); x.beginPath(); if(down){ x.moveTo(XX-s,YY-s*0.8); x.lineTo(XX+s,YY-s*0.8); x.lineTo(XX,YY+s*0.8); } else { x.moveTo(XX-s,YY+s*0.8); x.lineTo(XX+s,YY+s*0.8); x.lineTo(XX,YY-s*0.8); } x.closePath(); x.fill(); };
+        x.fillStyle=r.k==='ecoc'?'#cfd8e3':'#8fa3c7'; tr2(r.a,true); x.fillStyle=r.k==='ecoc'?'#8fa3c7':'#cfd8e3'; tr2(r.b,false);
+        const [xa,ya]=cx(r.a), [xb,yb]=cx(r.b); hits.push({e,x0:Math.min(xa,xb)-s-3,x1:Math.max(xa,xb)+s+3,y0:Math.min(ya,yb)-s-3,y1:Math.max(ya,yb)+s+3}); continue; }
       if(e.tD&&e.tR){ const [d1,y1]=xy(e.tD),[d2,y2]=xy(e.tR); if(d1===d2){ x.strokeStyle='rgba(207,216,227,.45)'; x.beginPath(); x.moveTo(X+0-0.5,PAD.t+y1*g.ph); x.lineTo(X+0-0.5,PAD.t+y2*g.ph); x.stroke(); } }
       if(e.tD) tri(e.tD,true); if(e.tR) tri(e.tR,false);
       const ya=PAD.t+xy(e.t1)[1]*g.ph, yb=PAD.t+xy(e.t2)[1]*g.ph, XX=X+0;
@@ -297,7 +307,7 @@ function hitAt(ev){ const r=cv.getBoundingClientRect(); const mx=ev.clientX-r.le
   for(const h of hits){ if(mx>=h.x0&&mx<=h.x1&&my>=h.y0&&my<=h.y1){ const d=Math.abs((h.x0+h.x1)/2-mx)+Math.abs((h.y0+h.y1)/2-my); if(d<bd){bd=d;best=h.e;} } } return best; }
 cv.addEventListener('mousemove',ev=>{ const e=hitAt(ev); if(e&&e.k==='DRB'){ cv.style.cursor='pointer'; tip.innerHTML=drTip(e); tip.style.display='block'; tip.style.left=Math.min(ev.clientX+14,innerWidth-320)+'px'; tip.style.top=(ev.clientY+14)+'px'; return; } if(!e){ const A=nightAt(ev); if(A===null){ tip.style.display='none'; cv.style.cursor='default'; return; }
     cv.style.cursor='pointer'; tip.innerHTML=`<span class="small">${t('Cliquer : animation de la nuit du {0} au {1}',fDate(A+3600000),fDate(A+DAY-3600000))}</span>`; tip.style.display='block'; tip.style.left=Math.min(ev.clientX+14,innerWidth-300)+'px'; tip.style.top=(ev.clientY+14)+'px'; return; }
-  cv.style.cursor='pointer'; tip.innerHTML=`<b>${titleHTML(e)}</b><br>${fDate(dT1(e))}, ${e.t1===e.t2?t('à {0}',fTU(dT1(e))):fRg(dT1(e),dT2(e),' → ')}<br>${e.df===undefined?'':t('Chute d’éclat')+' '+nf(e.df,0)+' % · '}<span class="tag ${e.v.c}">${e.v.t}</span>${(e.mutIn&&e.mutIn.length)?'<br>'+e.mutIn.map(m=>'+ '+title(m)+' '+fTU(dT1(m))).join('<br>'):''}<br><span class="small">${t('Cliquer pour le détail')}</span>`;
+  cv.style.cursor='pointer'; tip.innerHTML=`<b>${titleHTML(e)}</b><br>${fDate(dT1(e))}, ${e.t1===e.t2?t('à {0}',fTU(dT1(e))):fRg(dT1(e),dT2(e),' → ')}<br>${isJ(e)&&jv(e).comb?'<span class="small">'+jeSteps(e)+'</span><br>':''}${e.df===undefined?'':t('Chute d’éclat')+' '+nf(e.df,0)+' % · '}<span class="tag ${e.v.c}">${e.v.t}</span>${(e.mutIn&&e.mutIn.length)?'<br>'+e.mutIn.map(m=>'+ '+title(m)+' '+fTU(dT1(m))).join('<br>'):''}<br><span class="small">${t('Cliquer pour le détail')}</span>`;
   tip.style.display='block'; tip.style.left=Math.min(ev.clientX+14,innerWidth-300)+'px'; tip.style.top=(ev.clientY+14)+'px'; });
 cv.addEventListener('mouseleave',()=>tip.style.display='none');
 function nightAt(ev){ if(!geom||geom.pxd<20) return null; /* seulement quand les nuits sont bien distinctes */ const r=cv.getBoundingClientRect(), mx=ev.clientX-r.left, my=ev.clientY-r.top;

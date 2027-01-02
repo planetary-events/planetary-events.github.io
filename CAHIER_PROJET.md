@@ -99,6 +99,9 @@ Dernière mise à jour : 2 janvier 2027 (version publiée pev-v20270101i).
   clairement, n'interroge plus pendant une heure après un refus, ne demande les nuages dans la direction de la planète que pour
   les nuits de la prévision (3 jours) et garde les nuits chargées en mémoire ; les liens externes (Zoom Earth, Meteociel AROME,
   Ventusky, SkippySky) restent affichés même sans prévision.
+- **Éclipse puis occultation par Jupiter** (2 janv. 2027) : avec les deux filtres cochés, une seule barre continue du début
+  à la fin (ombre en gris, derrière le disque en bleu gris, trait à la bascule), repères de début et de fin, et les instants
+  de chaque contact (non observables signalés) dans l'infobulle et la liste ; barres décalées selon le satellite.
 - **Retour d'une autre planète** (1er janv. 2027) : le calendrier s'ouvre sur la saison de la date de l'animation ; la période
   mémorisée de la liste n'est reprise que si elle tombe dans la saison affichée.
 - **Phénomènes mutuels de toutes les saisons** (1er janv. 2027) : champ `mev` des fichiers de saison (`work/mutuels_saisons.py`),
