@@ -276,15 +276,12 @@ function hidTxt(e){ const c=e.hidw.startsWith('satellite')?t('{0} dans l’ombre
 function dtObjTxt(o){ return o.k==='T'?t('Transit {0}',NAMES_DE[o.s]):t('Ombre {0}',NAMES_DE[o.s]); }
 
 /* ---------- cartes de synthèse ---------- */
-function renderCards(){
+function renderCards(){   /* dates clés de la saison affichée (cliquables) puis quelques comptes, calculés sur cette saison */
   const mu=EV.filter(e=>e.k==='OC'||e.k==='EC'), dt=EV.filter(e=>e.k==='DT');
-  const night=mu.filter(e=>e.v.night), fut=mu.filter(e=>e.t2>NOW&&e.v.night);
-  const sh=dt.filter(e=>e.cats.includes('ombres')&&e.v.night);
-  const dd=ts=>LANG==='fr'?null:new Intl.DateTimeFormat(LOCALE,{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(ts);
-  const c=[[dd(Date.UTC(2026,11,16))||'16 déc. 2026',t('Équinoxe sur Jupiter')],[dd(Date.UTC(2027,1,11))||'11 févr. 2027',t('Opposition de Jupiter')],
-    [mu.length,t('phénomènes mutuels (mai 2026 – août 2027)')],[night.length,t('visibles de nuit depuis {0}',SITE.name)],
-    [fut.length,t('encore à venir de nuit')],[sh.length,t('doubles transits d’ombres de nuit')]];
-  document.getElementById('cards').innerHTML=c.map(x=>`<div class="card"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  const night=mu.filter(e=>e.v&&e.v.night), fut=mu.filter(e=>e.t2>NOW&&e.v&&e.v.night);
+  const sh=dt.filter(e=>e.cats&&e.cats.includes('ombres')&&e.v&&e.v.night);
+  const c=(mu.length?[[mu.length,t('phénomènes mutuels dans la saison')],[night.length,t('visibles de nuit depuis {0}',SITE.name)],[fut.length,t('encore à venir de nuit')]]:[]).concat([[sh.length,t('doubles transits d’ombres de nuit')]]);
+  document.getElementById('cards').innerHTML=keyCardsHTML()+c.map(x=>`<div class="card"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 }
 
 

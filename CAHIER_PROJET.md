@@ -99,6 +99,15 @@ Dernière mise à jour : 2 janvier 2027 (version publiée pev-v20270101i).
   clairement, n'interroge plus pendant une heure après un refus, ne demande les nuages dans la direction de la planète que pour
   les nuits de la prévision (3 jours) et garde les nuits chargées en mémoire ; les liens externes (Zoom Earth, Meteociel AROME,
   Ventusky, SkippySky) restent affichés même sans prévision.
+- **Réglages et méthodes séparés** (2 janv. 2027, retours de visiteurs qui ne trouvaient plus les réglages) : barre « ⚙ Réglages »
+  repliée tout en haut de la page, au-dessus de « Cette nuit » ; le bouton « ⚙ Réglages » de la barre de navigation, le site
+  d'observation et un clic sur la barre la déplient et y ramènent de n'importe où ; dépliée d'office au premier passage (aucun lieu
+  enregistré) ; « 📖 Méthodes » devient une section à part (adresse #methodes ; #reglages mène à la barre).
+- **Dates clés de la saison affichée** (2 janv. 2027) : cartes calculées pour les trois planètes (conjonction, quadratures,
+  opposition avec le diamètre apparent quand il est connu, Terre dans le plan et équinoxe pour Jupiter 2026-27, rétrogradation
+  pour Mars 2026-27, B = B′ et ouverture extrême des anneaux pour Saturne), cliquables vers la nuit ; les étiquettes des repères
+  du calendrier sont cliquables aussi. Les anciennes cartes écrites en dur pour 2026-27 restaient affichées dans les autres saisons.
+- **Maxima des états des anneaux** (2 janv. 2027) : instant affiné à 5 min près (le jour ne dépend plus de l'heure d'échantillonnage).
 - **Éclipse puis occultation par Jupiter** (2 janv. 2027) : avec les deux filtres cochés, une seule barre continue du début
   à la fin (ombre en gris, derrière le disque en bleu gris, trait à la bascule), repères de début et de fin, et les instants
   de chaque contact (non observables signalés) dans l'infobulle et la liste ; barres décalées selon le satellite.

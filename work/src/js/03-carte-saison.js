@@ -125,7 +125,7 @@ function drawBg(g){
       x.fillText(MOIS[d.getUTCMonth()]+(d.getUTCMonth()===0||di<20?' '+d.getUTCFullYear():''),X+Math.max(14,g.pxd*15),PAD.t+g.ph+6); }
   }
   // repères
-  const marks=CS.lab?CS.marks:MARS?[...quadMarks(T0,T0+NDAYS*DAY,'mra','mdec'),...conjMarks(T0,T0+NDAYS*DAY,'mra','mdec'),[Date.UTC(2027,0,10,12),M_('Rétrogradation')],[Date.UTC(2027,1,19,12),t('Opposition')],[Date.UTC(2027,3,1,12),M_('Fin de rétrogradation')]]:[[Date.UTC(2026,9,10,12),t('Terre dans le plan')],[Date.UTC(2026,11,16,12),t('Équinoxe')],[Date.UTC(2027,1,11,12),t('Opposition')],...(SATURNE?[]:quadMarks(T0,T0+NDAYS*DAY,'jra','jdec')),...(SATURNE?[]:conjMarks(T0,T0+NDAYS*DAY,'jra','jdec'))];
+  const marks=curMarks();
   x.textBaseline='bottom'; x.fillStyle='#ffd27a';
   for(const [ts,l] of marks){ const [di]=xy(ts); const X=PAD.l+(di+0.5)*g.pxd; x.strokeStyle='rgba(255,210,122,.5)'; x.setLineDash([3,3]); x.beginPath(); x.moveTo(X,PAD.t); x.lineTo(X,PAD.t+g.ph); x.stroke(); x.setLineDash([]); const tw=x.measureText(l).width; x.textAlign=X-tw/2<PAD.l+2?'left':X+tw/2>g.W-PAD.r-2?'right':'center'; x.fillText(l,x.textAlign==='left'?X+3:x.textAlign==='right'?X-3:X,PAD.t-3); } x.textAlign='center';
   return c;
@@ -200,7 +200,22 @@ function drMenu(h,ev){ const old=document.getElementById('drMenu'); if(old) old.
   document.body.appendChild(m); const w=m.offsetWidth, hh=m.offsetHeight; m.style.left=Math.max(6,Math.min(ev.clientX+8,innerWidth-w-6))+'px'; m.style.top=Math.max(6,Math.min(ev.clientY+8,innerHeight-hh-6))+'px';
   m.querySelectorAll('.drmb').forEach(b=>b.onclick=e2=>{ e2.stopPropagation(); drGo(it[+b.dataset.i][1]); }); m.querySelector('.drmx').onclick=e2=>{ e2.stopPropagation(); m.remove(); };
   setTimeout(()=>{ const off=e2=>{ if(!m.contains(e2.target)){ m.remove(); document.removeEventListener('click',off,true); } }; document.addEventListener('click',off,true); document.addEventListener('keydown',function k(e3){ if(e3.key==='Escape'){ m.remove(); document.removeEventListener('keydown',k); } }); },0); }
+/* repères de la saison affichée (conjonction, quadratures, opposition…), pour le fond du calendrier, les dates clés et les clics */
+function curMarks(){ try{ return CS.lab?CS.marks:MARS?[...quadMarks(T0,T0+NDAYS*DAY,'mra','mdec'),...conjMarks(T0,T0+NDAYS*DAY,'mra','mdec'),[Date.UTC(2027,0,10,12),M_('Rétrogradation')],[Date.UTC(2027,1,19,12),t('Opposition')],[Date.UTC(2027,3,1,12),M_('Fin de rétrogradation')]]:[[Date.UTC(2026,9,10,12),t('Terre dans le plan')],[Date.UTC(2026,11,16,12),t('Équinoxe')],[Date.UTC(2027,1,11,12),t('Opposition')],...(SATURNE?[]:quadMarks(T0,T0+NDAYS*DAY,'jra','jdec')),...(SATURNE?[]:conjMarks(T0,T0+NDAYS*DAY,'jra','jdec'))]; }catch(_){ return []; } }
+/* dates clés de la saison affichée : repères + dates remarquables de Saturne (B = B′, anneaux les plus ouverts ou fermés…) */
+const KDL={BEQ:'B = B′',BMAX:'Ouverture max.',BT0:'Anneaux par la tranche',BS0:'Équinoxe de Saturne',BHI:'Anneaux les plus ouverts',BLO:'Anneaux les plus fermés'};
+function keyDates(){ const K=(curMarks()||[]).map(m=>({ts:m[0],l:m[1]}));
+  if(SATURNE) for(const e of EV) if(e.k==='DR'&&e.sat&&KDL[e.dk]) K.push({ts:e.t1,l:t(KDL[e.dk])});
+  K.sort((a,b)=>a.ts-b.ts); return K.filter((k,i)=>!i||k.l!==K[i-1].l||k.ts-K[i-1].ts>DAY); }
+/* diamètre apparent à l'opposition, quand la page le connaît sûrement pour cette date */
+function kdDiam(ts){ try{ if(SATURNE){ const d=window.satDiam&&window.satDiam(ts); return d?nf(d,1)+'″':''; } if(!MARS&&TRL.length&&ts>=TRL[0].tm-DAY&&ts<=TRL[TRL.length-1].tm+DAY) return nf(2*rjAt(ts),1)+'″'; }catch(_){} return ''; }
+function keyCardsHTML(){ return keyDates().map(k=>{ const d=/Opposition/.test(k.l)?kdDiam(k.ts):'', A=nightStartOf(k.ts);
+    return `<div class="card kd" data-ts="${k.ts}" role="button" tabindex="0" title="${t('Cliquer : animation de la nuit du {0} au {1}',fDate(A+3600000),fDate(A+DAY-3600000))}"><b>${fDate(k.ts)}</b><span>${k.l}${d?' · '+t('diamètre {0}',d):''}</span></div>`; }).join(''); }
+document.addEventListener('click',ev=>{ const c=ev.target.closest&&ev.target.closest('#cards .kd'); if(c) drGo(nightStartOf(+c.dataset.ts)); });
+document.addEventListener('keydown',ev=>{ if(ev.key!=='Enter') return; const c=ev.target.closest&&ev.target.closest('#cards .kd'); if(c) drGo(nightStartOf(+c.dataset.ts)); });
+let KDK='';
 function drawChart(){
+  { const kk=(CS.lab||'')+'|'+EV.length+'|'+LANG+'|'+(typeof SITE!=='undefined'?SITE.name:''); if(kk!==KDK){ KDK=kk; try{ renderCards(); }catch(_){} } }
   const g=chartLayout(); const dpr=window.devicePixelRatio||1;
   if(!(g.W>0&&g.H>0)) return;   // calendrier caché (vue « Phénomènes » non affichée) : redessiné à l'affichage
   if(!geom||geom.W!==g.W||geom.H!==g.H){ bgCache=drawBg(g); }
@@ -225,6 +240,10 @@ function drawChart(){
         else if(nx-x1>tw+10){ x.fillStyle=r.col; x.textAlign='left'; x.fillText(nm,x1+5,yc+0.5); }
         else if(x1-x0>34){ let s2=nm; while(s2.length>2&&x.measureText(s2+'…').width>x1-x0-10) s2=s2.slice(0,-1); x.fillStyle='#0b1024'; x.textAlign='left'; x.fillText(s2.trimEnd()+'…',x0+5,yc+0.5); } }); });
     x.textBaseline='alphabetic'; DRB=y0+BD.rows.length*RH+12; }catch(err){ console.error(err); } }
+  /* repères (opposition, quadratures, conjonction…) cliquables sur leur étiquette, en haut du calendrier */
+  { x.font='12px system-ui'; for(const [ts,l] of curMarks()){ const [di]=xy(ts); const X=PAD.l+(di+0.5)*g.pxd, tw=x.measureText(l).width;
+      const al=X-tw/2<PAD.l+2?'left':X+tw/2>g.W-PAD.r-2?'right':'center', x0=al==='left'?X:al==='right'?X-tw-4:X-tw/2-2, x1=x0+tw+6;
+      hits.push({e:{k:'MRK',ts,l},x0,x1,y0:PAD.t-18,y1:PAD.t+14}); } }
   const rank={GTR:0,JE:0.5,JO:0.5,TR:1,DT:2}; const placed=[], LB=[];
   for(const e of shown.slice().sort((a,b)=>g.focus? a.t1-b.t1 : (rank[a.k]??3)-(rank[b.k]??3))){
     const [di,fy]=xy(e.tm); if(di<g.xoff||di>=g.xoff+g.nd) continue;
@@ -305,7 +324,7 @@ function drawChart(){
 }
 function hitAt(ev){ const r=cv.getBoundingClientRect(); const mx=ev.clientX-r.left, my=ev.clientY-r.top; let best=null,bd=1e9;
   for(const h of hits){ if(mx>=h.x0&&mx<=h.x1&&my>=h.y0&&my<=h.y1){ const d=Math.abs((h.x0+h.x1)/2-mx)+Math.abs((h.y0+h.y1)/2-my); if(d<bd){bd=d;best=h.e;} } } return best; }
-cv.addEventListener('mousemove',ev=>{ const e=hitAt(ev); if(e&&e.k==='DRB'){ cv.style.cursor='pointer'; tip.innerHTML=drTip(e); tip.style.display='block'; tip.style.left=Math.min(ev.clientX+14,innerWidth-320)+'px'; tip.style.top=(ev.clientY+14)+'px'; return; } if(!e){ const A=nightAt(ev); if(A===null){ tip.style.display='none'; cv.style.cursor='default'; return; }
+cv.addEventListener('mousemove',ev=>{ const e=hitAt(ev); if(e&&e.k==='MRK'){ const A=nightStartOf(e.ts); cv.style.cursor='pointer'; tip.innerHTML=`<b>${e.l}</b><br>${fDate(e.ts)}<br><span class="small">${t('Cliquer : animation de la nuit du {0} au {1}',fDate(A+3600000),fDate(A+DAY-3600000))}</span>`; tip.style.display='block'; tip.style.left=Math.min(ev.clientX+14,innerWidth-300)+'px'; tip.style.top=(ev.clientY+14)+'px'; return; } if(e&&e.k==='DRB'){ cv.style.cursor='pointer'; tip.innerHTML=drTip(e); tip.style.display='block'; tip.style.left=Math.min(ev.clientX+14,innerWidth-320)+'px'; tip.style.top=(ev.clientY+14)+'px'; return; } if(!e){ const A=nightAt(ev); if(A===null){ tip.style.display='none'; cv.style.cursor='default'; return; }
     cv.style.cursor='pointer'; tip.innerHTML=`<span class="small">${t('Cliquer : animation de la nuit du {0} au {1}',fDate(A+3600000),fDate(A+DAY-3600000))}</span>`; tip.style.display='block'; tip.style.left=Math.min(ev.clientX+14,innerWidth-300)+'px'; tip.style.top=(ev.clientY+14)+'px'; return; }
   cv.style.cursor='pointer'; tip.innerHTML=`<b>${titleHTML(e)}</b><br>${fDate(dT1(e))}, ${e.t1===e.t2?t('à {0}',fTU(dT1(e))):fRg(dT1(e),dT2(e),' → ')}<br>${isJ(e)&&jv(e).comb?'<span class="small">'+jeSteps(e)+'</span><br>':''}${e.df===undefined?'':t('Chute d’éclat')+' '+nf(e.df,0)+' % · '}<span class="tag ${e.v.c}">${e.v.t}</span>${(e.mutIn&&e.mutIn.length)?'<br>'+e.mutIn.map(m=>'+ '+title(m)+' '+fTU(dT1(m))).join('<br>'):''}<br><span class="small">${t('Cliquer pour le détail')}</span>`;
   tip.style.display='block'; tip.style.left=Math.min(ev.clientX+14,innerWidth-300)+'px'; tip.style.top=(ev.clientY+14)+'px'; });
@@ -313,7 +332,7 @@ cv.addEventListener('mouseleave',()=>tip.style.display='none');
 function nightAt(ev){ if(!geom||geom.pxd<20) return null; /* seulement quand les nuits sont bien distinctes */ const r=cv.getBoundingClientRect(), mx=ev.clientX-r.left, my=ev.clientY-r.top;
   if(mx<PAD.l||my<PAD.t||my>PAD.t+geom.ph) return null; const di=Math.floor((mx-PAD.l)/geom.pxd+geom.xoff); if(di<0||di>=NDAYS) return null;
   const A=nightStartOf((di+day0Local)*DAY+DAY-tzOff(T0+di*DAY)*3600000); return (A<T0-DAY||A>T0+NDAYS*DAY)?null:A; }
-cv.addEventListener('click',ev=>{ const e=hitAt(ev); if(e&&e.k==='DRB'){ drMenu(e,ev); return; } if(e){tip.style.display='none'; openDetail(e); return;} const A=nightAt(ev); if(A!==null){ tip.style.display='none'; tonGo(A); const p=document.getElementById(MARS?'mnPanel':'jnPanel'); if(p) p.scrollIntoView({behavior:'smooth',block:'start'}); } });
+cv.addEventListener('click',ev=>{ const e=hitAt(ev); if(e&&e.k==='MRK'){ drGo(nightStartOf(e.ts)); return; } if(e&&e.k==='DRB'){ drMenu(e,ev); return; } if(e){tip.style.display='none'; openDetail(e); return;} const A=nightAt(ev); if(A!==null){ tip.style.display='none'; tonGo(A); const p=document.getElementById(MARS?'mnPanel':'jnPanel'); if(p) p.scrollIntoView({behavior:'smooth',block:'start'}); } });
 document.getElementById('zoom').onchange=ev=>{ const v=ev.target.value;
   if(v==='w1'&&!FOCUS){ setFocus(nextNightRange()); return; }
   if(v.startsWith('w')){ const n=+v.slice(1); let a=FOCUS?FOCUS.a:tonightStart(); if(a<T0||a>=T0+NDAYS*DAY) a=T0; a=Math.min(a,T0+(NDAYS-n)*DAY); setFocus({a,b:a+n*DAY,nd:n,today:false,zv:v}); }

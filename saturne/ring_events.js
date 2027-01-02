@@ -90,6 +90,9 @@ for(const fn of fs.readdirSync(SD).filter(f=>/^saturne-\d.*\.json$/.test(f)&&(!o
       if(x!==a0) dr.push([c1,q(x),0]); if(y!=null) dr.push([c2,q(y),0]);
       /* jour où l'état est le plus marqué dans ce morceau (pas d'un jour, à 22 h TU) : largeur la plus grande, ou phase la plus petite pour l'effet d'opposition */
       { const wf=WF[code], xa=Math.max(win&&x===a0?A:x,A), yb=Math.min(y==null?B:y,B);   /* état lié à l'opposition déjà vrai au bord de la fenêtre : cherché sur toute la saison */ let bt=null,bv=-1e9,bw=0; for(let t=Math.floor(xa/DAY)*DAY+22*3600000;t<=yb;t+=DAY){ if(t<xa) continue; const G=satGeom(t,null), w=wf(G), v=code==='OEF'?w:w/asRE(G); if(v>bv){ bv=v; bt=t; bw=w; } }   /* taille rapportée au globe (indépendante de la distance de Saturne) */
+        /* affinage : ±1 jour par pas d'une heure, puis ±1 h par pas de 5 min (le jour du maximum ne dépend plus de l'heure d'échantillonnage) */
+        if(bt!=null){ const ev=t=>{ const G=satGeom(t,null), w=wf(G); return [code==='OEF'?w:w/asRE(G),w]; };
+          for(const [span,step] of [[DAY,3600000],[3600000,300000]]){ const c=bt; for(let t=c-span;t<=c+span;t+=step){ if(t<xa||t>yb) continue; const [v,w]=ev(t); if(v>bv){ bv=v; bt=t; bw=w; } } } }
         if(bt!=null) DRM.push(code==='OEF'?[code,q(xa),q(bt),Math.round(-bw/RAD*100)/100]:[code,q(xa),q(bt),Math.round(bw*100)/100,Math.round(bv*50*10)/10]); } } }
   dr.sort((x,y)=>x[1]-y[1]); S.dr=dr; S.dr0=DR0; S.drm=DRM; fs.writeFileSync(path.join(SD,fn),JSON.stringify(S));
   console.log(S.saison,'dates',dr.map(d=>d[0]).join(' '));

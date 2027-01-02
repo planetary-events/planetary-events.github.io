@@ -719,7 +719,9 @@ if(SATURNE){
 /* ---------- mise en place dans la page ---------- */
 function satSetup(){ try{ const md=document.getElementById('metaDesc'); if(md) md.setAttribute('content',t('Saturne : satellites et leurs ombres (IMCCE), anneaux, ombres des anneaux et division de Cassini. Animations, météo et heures pour votre lieu. 9 langues.')); }catch(_){} document.body.classList.add('saturne');
   const f=document.getElementById('fltPanel'), cal=f&&f.nextElementSibling, list=cal&&cal.nextElementSibling;
-  [document.getElementById('snPanel'),document.getElementById('scPanel'),document.getElementById('cards')].forEach(e=>{ if(e) e.style.display='none'; });
+  [document.getElementById('snPanel'),document.getElementById('scPanel')].forEach(e=>{ if(e) e.style.display='none'; });
+  renderCards=function(){ const el=document.getElementById('cards'); if(el) el.innerHTML=keyCardsHTML(); };
+  window.satDiam=ts=>{ try{ return 2*sjGeom(ts).sz; }catch(_){ return null; } };   /* diamètre équatorial apparent (″), pour les dates clés */   /* dates clés de la saison (cliquables) */
   [].forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display=''; });
   document.querySelectorAll('#snPanel [data-t],#scPanel [data-t]').forEach(e=>{ e.textContent=t(e.dataset.t); });
   $('h').textContent=t('Saturne cette nuit'); $('cObsL').textContent=t('seulement quand Saturne est observable depuis {0}',SITE.name);
