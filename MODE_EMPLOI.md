@@ -95,6 +95,11 @@ Serveur local pour les essais : `cd mars/pubsite && python3 -m http.server 8765`
     `D:\xavier\OneDrive\Documents\Backup_claude\Planetary-Events\` (ordinateur « zbookxm », via l'application de bureau).
     Si l'ordinateur est injoignable : programmer un rappel qui attend le retour de l'ordinateur ; prévenir après un jour.
 
+**Règle générale (2 janv. 2027) : toute poussée sur GitHub est suivie de la sauvegarde OneDrive**, publication ou pas
+(branche `sources`, dépôt de la page ou ancienne adresse Phemu-Jupiter : mesures, scripts, notes, documentation…).
+Même procédure qu'à l'étape 11 ; si un fichier du OneDrive a été modifié entre-temps (autre session), reprendre son
+`mtimeMs` avec `device_list_dir` et le passer en `expectedMtimeMs`.
+
 ---
 
 ## 3. Données IMCCE
