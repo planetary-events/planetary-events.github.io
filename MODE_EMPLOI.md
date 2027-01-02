@@ -178,3 +178,7 @@ Dans le dossier OneDrive `Planetary-Events\git\` : recoller les morceaux (`copy 
 - Le serveur local de test s'arrête : le relancer avant les essais.
 - Pas d'accès réseau aux sites extérieurs depuis l'environnement (IMCCE, Open-Meteo, Cloudflare Workers) sauf autorisation.
 - Les commandes de plus de 10 minutes doivent tourner en arrière-plan.
+
+## Suivi de la GTR et de l’ovale BA
+
+Les mesures de position (planches et cartes de S. Mizumoto, ALPO-Japan) sont dans `tools/taches/mesures_taches.csv`, avec le script de mesure `tools/taches/mesure_planche.py` et la règle de recalage dans `tools/taches/LISEZMOI.md` : recaler position et/ou dérive quand l’écart au modèle dépasse 2 fois l’incertitude (0,5° de méthode compris) et, pour la position, 1°. À chaque nouvelle planche : mesurer, ajouter au fichier, refaire l’ajustement, appliquer la règle.
