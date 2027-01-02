@@ -2,6 +2,8 @@
 
 `mesures_taches.csv` rassemble les longitudes mesurées (L3 et L2) qui servent à vérifier les modèles de la page
 (`GRS_DEF` et `BA_DEF` dans `work/src/js/04-taches.js`). On y ajoute les mesures de chaque nouvelle planche ou carte.
+Les mesures faites auparavant sur les cartes cylindriques ALPO-Japan (GTR et BA, avec latitude et dimensions) sont dans
+`work/mesures_alpo/` (`journal.csv`, `mesures_gtr_alpo.csv`, `mesures_ba_alpo.csv`) : un ajustement doit tenir compte des deux séries.
 `mesure_planche.py` mesure automatiquement une planche de S. Mizumoto (méthode dans l'en-tête du script).
 
 ## Mesures déjà enregistrées

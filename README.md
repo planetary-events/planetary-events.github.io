@@ -1,6 +1,7 @@
 # Planetary Events — sources
 
 **Mode d'emploi complet (publication, données, recalculs, vérifications, restauration) : `MODE_EMPLOI.md`.**
+**Règles de travail, conventions, décisions et travail en attente : `CAHIER_PROJET.md`.**
 
 Branche `sources` du dépôt planetary-events.github.io. Elle contient les fichiers qui servent à fabriquer la page publiée sur https://planetary-events.github.io/ (branche `main`) et sur l'ancienne adresse https://xaviermeex.github.io/Phemu-Jupiter/. Cette branche n'est pas publiée sur le site.
 
