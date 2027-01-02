@@ -8,7 +8,7 @@
 //   CDS  lumière passée par la division de Cassini dans cette ombre (« ombre de la division »)          CDS2 disparaît / CDS1 réapparaît
 //        — compté dès qu'il existe, même très fin (filet clair bien contrasté, observé au 350 mm à moins de 0,1″)
 //   GCD  globe vu à travers la division de Cassini ; GCC à travers l'anneau C — partie vue à travers et éclairée  …1 début / …2 fin
-//   OEF  effet d'opposition : angle de phase sous 1° (fenêtre de ±45 j autour de l'opposition)
+//   OEF  effet d'opposition : angle de phase sous 0,5° (fenêtre de ±45 j autour de l'opposition)
 //   BEQ  B = B′ : la Terre et le Soleil à la même hauteur au-dessus des anneaux (ombre des anneaux juste derrière eux)
 // Lumière traversant un anneau : exp(−τ/|sin B′|) (τ : épaisseur optique normale Cassini UVIS) ; moins de 50 % = ombre.
 // Même géométrie que la page : le code de géométrie est lu dans integ/fin-saturne.js.
@@ -77,7 +77,7 @@ for(const fn of fs.readdirSync(SD).filter(f=>/^saturne-\d.*\.json$/.test(f)&&(!o
       for(let t=lo;t<=hi;t+=6*3600000){ const v=ph(t); if(v>bv){ bv=v; bt=t; } }
       if(bt-lo<DAY||hi-bt<DAY) continue; for(let t=bt-6*3600000;t<=bt+6*3600000;t+=600000){ const v=ph(t); if(v>=bv){ bv=v; bt=t; } }
       dr.push([code,q(bt),Math.round(bv/RAD*100)/100]); } }
-  const ST=[['GS',G=>wGS(G)>=THR,45],['RSG',G=>wRSG(G)>=THR,0],['CDS',G=>wCDS(G)>0,0],['GCD',G=>wGCD(G)>=THR,0],['GCC',G=>wGCC(G)>=THR,0],['OEF',G=>G.ph<1*RAD,45]];
+  const ST=[['GS',G=>wGS(G)>=THR,45],['RSG',G=>wRSG(G)>=THR,0],['CDS',G=>wCDS(G)>0,0],['GCD',G=>wGCD(G)>=THR,0],['GCC',G=>wGCC(G)>=THR,0],['OEF',G=>G.ph<0.5*RAD,45]];
   const DR0=[], DRM=[], WF={GS:wGS,RSG:wRSG,CDS:wCDS,GCD:wGCD,GCC:wGCC,OEF:G=>-G.ph};   /* DRM : [état, début du morceau, jour le plus marqué (taille rapportée au globe la plus grande), largeur ″ ou phase °, % du diamètre du globe] */   /* états déjà vrais au début de la saison (barre dès le premier jour du calendrier) */
   for(const [code,f,win] of ST){ if(!win&&f(satGeom(A,null))) DR0.push(code);   /* pas pour les états liés à l'opposition (fenêtre) : la phase est aussi petite à la conjonction */ const a0=win?Math.max(A,best-win*DAY):A, b0=win?Math.min(B,best+win*DAY):B, at=t=>f(satGeom(t,null)), step=win?3600000:6*3600000;
     /* intervalles où l'état est vrai ; nettoyage hors opposition : trous de moins de 3 jours comblés (10 jours pour le globe vu à travers les anneaux, souvent au seuil), intervalles de moins de 1 jour retirés */

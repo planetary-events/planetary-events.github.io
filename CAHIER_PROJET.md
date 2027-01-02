@@ -63,7 +63,7 @@ Dernière mise à jour : 2 janvier 2027 (version publiée pev-v20270101i).
 **Affichage**
 - Longitudes des taches : Système III par défaut, calculs internes en Système II (L3 − L2 = −118° le 10 déc. 2025,
   +0,26667 °/jour) ; pour Saturne, calculs en Système III, affichage I, II ou III.
-- Seuil de 0,1″ pour les phénomènes des anneaux ; effet d'opposition à 1° de phase.
+- Seuil de 0,1″ pour les phénomènes des anneaux ; effet d'opposition à 0,5° de phase (1° jusqu'au 1er janv. 2027).
 - Maximum d'un état des anneaux : le jour où l'effet est le plus grand **par rapport au globe** (en % du diamètre, avec les ″
   entre parenthèses) ; pour l'ombre du globe sur les anneaux, il tombe près des quadratures.
 - Saisons : Jupiter et Saturne d'une conjonction à la suivante (sauf la saison intégrée de Jupiter 2026-27, plage de la campagne

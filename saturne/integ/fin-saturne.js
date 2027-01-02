@@ -351,7 +351,7 @@ const RGA={RD:'{0} passe devant les anneaux : début',RA:'{0} passe derrière le
   GCD1:'Début : globe visible à travers la division de Cassini (≥ 0,1″)',GCD2:'Fin : globe visible à travers la division de Cassini (< 0,1″)',
   GCC1:'Début : globe visible à travers l’anneau C (≥ 0,1″)',GCC2:'Fin : globe visible à travers l’anneau C (< 0,1″)',
   BEQ:'La Terre et le Soleil à la même hauteur sur les anneaux (B = B′) : ombre des anneaux juste derrière eux',
-  OEF1:'Début de l’effet d’opposition (anneaux plus brillants, phase sous 1°)',OEF2:'Fin de l’effet d’opposition'};
+  OEF1:'Début de l’effet d’opposition (anneaux plus brillants, phase sous 0,5°)',OEF2:'Fin de l’effet d’opposition'};
 const SN=s=>SNM(s), KL0={PA:'transit',OM:'ombre',EC:'éclipse',OC:'occultation',MU:'mutuel',AN:'anneaux',DR:'date'}, KL=new Proxy(KL0,{get:(o,k)=>o[k]?T('étiquette : '+o[k]).replace(/^étiquette : /,''):''});
 const nfS=(v,d)=>(typeof nf==='function')?nf(v,d):v.toFixed(d);
 function muTxt(ty,a,b,dr){ const oc=ty.slice(0,2)==='OC';
@@ -727,7 +727,7 @@ function satSetup(){ try{ const md=document.getElementById('metaDesc'); if(md) m
     { const cw=document.getElementById('chartWrap'), host=cw&&cw.parentNode; if(host){ const bw=document.createElement('div'); bw.id='satBw'; bw.style.cssText='margin:8px 0 2px';
         bw.innerHTML=`<div class="small" style="opacity:.8;margin:0 0 3px">${T('Ouverture des anneaux sur la saison — fond plus clair : Saturne observable')}</div><canvas id="satBcv" style="width:100%;display:block;border-radius:6px"></canvas>`; host.after(bw);
         addEventListener('resize',()=>{ clearTimeout(bw._r); bw._r=setTimeout(satBDraw,250); }); setTimeout(satBDraw,500); } }
-    const d2=document.createElement('div'); d2.className='small'; d2.id='satCrit'; d2.style.cssText='opacity:.75;margin:0 0 6px'; d2.textContent=t('Phénomènes des anneaux : une ombre, la division de Cassini ou le globe vu à travers un anneau sont comptés visibles dès que leur largeur apparente atteint 0,1″, seuil à la portée de bons observateurs ; l’ombre de la division de Cassini, filet clair bien contrasté, est comptée dès qu’elle existe ; effet d’opposition : angle de phase sous 1°.'); d.after(d2);
+    const d2=document.createElement('div'); d2.className='small'; d2.id='satCrit'; d2.style.cssText='opacity:.75;margin:0 0 6px'; d2.textContent=t('Phénomènes des anneaux : une ombre, la division de Cassini ou le globe vu à travers un anneau sont comptés visibles dès que leur largeur apparente atteint 0,1″, seuil à la portée de bons observateurs ; l’ombre de la division de Cassini, filet clair bien contrasté, est comptée dès qu’elle existe ; effet d’opposition : angle de phase sous 0,5°.'); d.after(d2);
     const d3=document.createElement('div'); d3.className='small'; d3.id='satTexSrc'; d3.style.cssText='opacity:.75;margin:0 0 6px'; d3.textContent=t('Cartes des satellites : Stellarium (Oleg Pluton « Helleformer », FarGetaNik, CC BY 4.0 ; Dioné et Encelade : NASA/CICLOPS) ; Japet : Fridger Schrempp (Celestia, GPL), contraste accentué ; rotation synchrone, longitude 0° tournée vers Saturne d’après les positions IMCCE (librations comprises).'); d2.after(d3); } }
   const ttl=()=>pevHead();
   ttl(); setTimeout(ttl,50);
